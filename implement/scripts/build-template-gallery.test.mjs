@@ -1,7 +1,7 @@
 // node --test scripts/build-template-gallery.test.mjs
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
 
@@ -41,11 +41,37 @@ test("a new template is dated once, existing dates survive, newest comes first",
     await mkdir(`${datesFile}.tmp`);
     assert.throws(build);
     await assert.rejects(readFile(output), { code: "ENOENT" });
+    await rm(`${datesFile}.tmp`, { recursive: true, force: true });
+
+    // a failed output publish rolls the new date back
+    await writeFile(path.join(implement, "assets", "templates", "broken.html"), "<title>broken</title>");
+    await mkdir(output);
+    const beforeFailedPublish = await readFile(datesFile, "utf8");
+    assert.throws(build);
+    assert.equal(await readFile(datesFile, "utf8"), beforeFailedPublish);
 
     // a lost ledger must stop the build, not date every template today
+    await rm(output, { recursive: true });
     await rm(datesFile);
     assert.throws(build);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
+});
+
+
+test("the committed gallery and date ledger cover every template", async () => {
+  const root = path.join(import.meta.dirname, "..", "..");
+  const templateDir = path.join(root, "implement", "assets", "templates");
+  const ids = (await readdir(templateDir)).filter((file) => file.endsWith(".html")).map((file) => file.slice(0, -5)).sort();
+  const dates = Object.keys(JSON.parse(await readFile(path.join(root, "implement", "template-dates.json"), "utf8"))).sort();
+  const gallery = await readFile(path.join(root, "Portable-Presentation-All-Templates.html"), "utf8");
+  const galleryIds = [...gallery.matchAll(/data-id="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(dates, ids);
+  assert.deepEqual([...new Set(galleryIds)].sort(), ids);
+  assert.match(gallery, new RegExp(`รวม ${ids.length} template`));
+
+  const rebuild = await readFile(path.join(root, "implement", "scripts", "rebuild-templates.mjs"), "utf8");
+  assert.ok(rebuild.indexOf('run("validate-templates.mjs")') < rebuild.indexOf('run("gen-theme-docs.mjs")'));
+  assert.ok(rebuild.indexOf('run("gen-theme-docs.mjs")') < rebuild.indexOf('run("build-template-gallery.mjs")'));
 });

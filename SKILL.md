@@ -58,9 +58,9 @@ node scripts/compose-deck.mjs --deck final.html --engine proposal+presenter --ou
 3. Import `tokens.css`, reuse the drawings in `assets/`, and compare your screen with `screenshots/`.
 4. When no theme fits, capture a new direction with the `design-capture` skill into `design/captures/<slug>/` ([design/README.md](design/README.md)).
 
-## Sample gallery
+## Template gallery
 
-`Portable-Presentation-All-Templates.html` shows every theme in every view engine. The team repository leaves it out: build it with `node implement/scripts/build-template-gallery.mjs`. Never hand-build another sample page.
+`Portable-Presentation-All-Templates.html` is the committed static gallery for every theme and view engine. It is also published at [GitHub Pages](https://suzumiyayuugi.github.io/portable-presentation/Portable-Presentation-All-Templates.html). Rebuild it with `node implement/scripts/build-template-gallery.mjs`, or let `node implement/scripts/rebuild-templates.mjs` refresh it after validation. Never hand-build another sample page.
 
 ## Rules that hold everywhere
 

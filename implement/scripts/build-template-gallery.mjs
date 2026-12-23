@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { gzipSync } from "node:zlib";
-import { readFile, readdir, rename, writeFile } from "node:fs/promises";
+import { readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { VIEWS, engineBlock } from "./compose-deck.mjs";
@@ -96,11 +96,28 @@ view.addEventListener("load",()=>{status.hidden=true});document.querySelectorAll
 </script>
 ${photos}
 </body></html>`;
-// dates first: a failed write must not leave a published template undated
-if (added.length) {
-  await writeFile(`${datesFile}.tmp`, `{\n${Object.keys(dates).sort().map((id) => `  ${JSON.stringify(id)}: ${JSON.stringify(dates[id])}`).join(",\n")}\n}\n`);
-  await rename(`${datesFile}.tmp`, datesFile);
-  console.log(`new templates dated ${today}: ${added.join(", ")}`);
+// Publish through temporary files so a failed write never truncates the current gallery.
+const outputTmp = `${output}.tmp`;
+const datesTmp = `${datesFile}.tmp`;
+const originalDates = added.length ? await readFile(datesFile, "utf8") : "";
+let datesPublished = false;
+try {
+  await writeFile(outputTmp, page);
+  if (added.length) {
+    await writeFile(datesTmp, `{\n${Object.keys(dates).sort().map((id) => `  ${JSON.stringify(id)}: ${JSON.stringify(dates[id])}`).join(",\n")}\n}`);
+    await rename(datesTmp, datesFile);
+    datesPublished = true;
+  }
+  await rename(outputTmp, output);
+} catch (error) {
+  await rm(outputTmp, { force: true });
+  await rm(datesTmp, { force: true, recursive: true });
+  if (datesPublished) {
+    const rollbackTmp = `${datesFile}.rollback`;
+    await writeFile(rollbackTmp, originalDates);
+    await rename(rollbackTmp, datesFile);
+  }
+  throw error;
 }
-await writeFile(output, page);
+if (added.length) console.log(`new templates dated ${today}: ${added.join(", ")}`);
 console.log(`wrote ${output} ${(Buffer.byteLength(page) / 1024 / 1024).toFixed(1)} MB ${decks.length} templates`);
