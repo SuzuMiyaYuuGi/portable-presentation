@@ -1,0 +1,19 @@
+/* Noir Detective: tokens for any UI. Generated from implement/assets/templates/noirdetective.html */
+:root {
+  --a1: #d8d2c4;
+  --a2: #7a7466;
+  --a3: #4d4a43;
+  --grad: linear-gradient(#d8d2c4,#d8d2c4);
+  --bg0: #0b0b0d;
+  --bg1: #1a1a1f;
+  --ink: #d8d2c4;
+  --muted: #a39d8f;
+  --line: rgba(216,210,196,.26);
+  --glass: #1a1a1f;
+  --soft: #1a1a1f;
+  --slide-bg: #0b0b0d;
+  --hdr-ink: #d8d2c4;
+  --hdr-muted: #a39d8f;
+  --sans: "Trirong","Leelawadee UI",sans-serif;
+  --display: "Poller One","Trirong",serif;
+}

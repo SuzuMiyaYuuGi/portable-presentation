@@ -1,0 +1,17 @@
+/* Blush Minimal: tokens for any UI. Generated from implement/assets/templates/blush.html */
+:root {
+  --a1: #9c4a5a;
+  --a2: #3d2a2e;
+  --a3: #c7a07a;
+  --grad: linear-gradient(90deg,#9c4a5a,#9c4a5a);
+  --bg0: #f5e6e0;
+  --bg1: #fbf3ef;
+  --ink: #3d2a2e;
+  --muted: #6d5459;
+  --line: rgba(61,42,46,.2);
+  --glass: #fbf3ef;
+  --soft: #ecd8d0;
+  --sans: "Sarabun","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Bodoni Moda","Noto Serif Thai",Georgia,serif;
+  --script: "Pinyon Script","Noto Serif Thai",cursive;
+}

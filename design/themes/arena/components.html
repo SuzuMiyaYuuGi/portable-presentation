@@ -1,0 +1,228 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตารางแข่งและผลคะแนน Ironwave Arena</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Chakra+Petch:wght@400;500;600;700&display=swap">
+<style>
+:root{--a1:#c8102e;--a2:#090b0e;--a3:#0b7a6c;--grad:linear-gradient(90deg,#c8102e,#c8102e);--bg0:#f4f3ef;--bg1:#ffffff;--ink:#0b0c0f;--muted:#43464d;--line:#d3d3cf;--glass:#ffffff;--soft:#e8e7e2;--on-a1:#fff;--slide-bg:#f4f3ef;--hdr-ink:#0b0c0f;--hdr-muted:#43464d;--hdr-accent:#c8102e;--th-ink:#fff;--ar-red:#c8102e;--ar-cyan:#0b6f63;--ar-zebra:#e8e7e2;--sans:"Chakra Petch","Leelawadee UI",Tahoma,sans-serif;--display:"Barlow Condensed","Chakra Petch","Arial Narrow",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.55 var(--sans)}
+.night{--ink:#f8f7f3;--muted:#c6c8cc;--line:#33363d;--ar-red:#ff4561;--ar-cyan:#9dffec;--soft:#1b1d22;background:#08090b;color:var(--ink)}
+.hero-sec{position:relative;isolation:isolate;padding:0;background:#08090b}
+.hero-photo{position:absolute;inset:0;z-index:0;margin:0;overflow:hidden;background:#08090b}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:70% center}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,11,.95) 0,rgba(8,9,11,.86) 46%,rgba(8,9,11,.15) 80%),linear-gradient(180deg,rgba(8,9,11,.78) 0,transparent 20%,transparent 80%,rgba(8,9,11,.85) 100%);pointer-events:none}
+.hero-photo .credit{position:absolute;right:12px;bottom:10px;z-index:2;padding:7px 12px;border-radius:4px;background:rgba(8,9,11,.88);color:#fff;font:400 13px/1.5 var(--sans)}
+.hero-photo .credit a{color:#fff}
+.hero-sec>.wrap{position:relative;z-index:1;padding-top:48px;padding-bottom:48px}
+.wrap{max-width:1148px;margin:0 auto;padding:0 66px}
+section{padding:56px 0}
+a{color:inherit}
+:is(a,button,input,select,[role=tab],summary):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.night :is(a,button,input,select,[role=tab]):focus-visible{outline-color:#fff}
+.bar6{height:6px;background:var(--a1)}
+.top{background:#08090b;color:#f8f7f3;border-bottom:0}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:64px;flex-wrap:wrap}
+.mark{display:grid;place-items:center;width:30px;height:30px;background:#ff4561;color:#08090b;font:800 15px/1 var(--display)}
+.bn{font:800 17px/1.3 var(--display);letter-spacing:.08em}
+.top nav{margin-left:auto}.top ul{display:flex;gap:4px;margin:0;padding:0;list-style:none;flex-wrap:wrap}
+.top a{display:inline-flex;align-items:center;min-height:64px;padding:0 12px;font:700 16px/1.3 var(--display);letter-spacing:.14em;text-decoration:none;color:#c6c8cc;border-bottom:4px solid transparent}
+.top a:hover{color:#fff}.top a[aria-current=page]{color:#f8f7f3;border-bottom-color:#ff4561}
+.kick{display:flex;align-items:center;gap:14px;font:700 14px/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+.kick::before{content:"";width:36px;height:4px;background:var(--ar-red)}
+h1,h2{margin:0;font-weight:700;line-height:1.34}
+h1{font-size:44px}h2{font-size:32px;margin-bottom:20px}
+h3{font-size:20px;font-weight:600;line-height:1.4;margin:12px 0 0}
+.num{font:italic 800 var(--n,48px)/1 var(--display);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.unit{font:700 30px/1 var(--display);font-style:normal;margin-left:6px;color:var(--ar-red)}
+.sub{font-size:20px;max-width:60ch;color:var(--muted);margin:10px 0 0}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:44px;align-items:end}.hero>*{min-width:0}
+.hero .num{--n:200px}
+.score{display:flex;gap:44px;align-items:flex-end}
+.score>div{border-top:4px solid var(--ar-red);padding-top:16px;min-width:140px}
+.score small{display:block;font:700 14px/1.4 var(--display);letter-spacing:.14em;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:44px}
+.stats>div{border-top:4px solid var(--ar-red);padding-top:16px}
+.stats .num{--n:96px;margin-bottom:6px}
+.stats p{margin:6px 0 0;font-size:18px;color:var(--muted)}
+.take{padding:2px 0 2px 18px;border-left:5px solid var(--ar-red);font:600 18px/1.5 var(--sans);margin-top:28px;max-width:70ch}
+.rows{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:110px 34% 1fr;gap:0 22px;align-items:center;min-height:72px;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.row:hover{background:var(--soft)}
+.row .num{color:var(--ar-red)}
+.tag{font:700 14px/1.2 var(--display);letter-spacing:.16em;color:var(--ar-cyan);margin-left:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid transparent;border-radius:0;background:var(--a1);color:#fff;font:600 16px/1.5 var(--sans);cursor:pointer}
+.btn:hover{background:#9b0c23}.btn:active{background:#0b0c0f}
+.btn:disabled{background:var(--soft);color:var(--muted);cursor:not-allowed}
+.btn.sec{background:transparent;color:var(--ink);border-color:currentColor}
+.btn.sec:hover{background:#0b0c0f;color:#fff}.btn.sec:active{background:#43464d}
+.btn.sec:disabled{border-color:#767980;color:#43464d;background:transparent}
+.btn.txt{background:none;color:var(--ink);padding:0 4px;border:0;border-bottom:4px solid var(--a1);min-height:48px;line-height:1.5}
+.btn.txt:hover{color:var(--a1);background:none}.btn.txt:disabled{border-color:transparent;color:#43464d;background:none}
+.night .btn:not(:disabled):not(.sec):not(.txt){background:#ff4561;color:#08090b}
+.night .btn:not(:disabled):not(.sec):not(.txt):hover{background:#f8f7f3}
+.night .btn.sec:not(:disabled):hover{background:#f8f7f3;color:#08090b;border-color:#f8f7f3}
+.night .btn.sec:not(:disabled):active{background:#c6c8cc;color:#08090b;border-color:#c6c8cc}
+.row-b{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;align-items:start}
+.f label{display:block;font-weight:600;margin-bottom:6px}
+.f .help{font-size:14px;line-height:1.5;color:var(--muted);margin:6px 0 0}
+.in{width:100%;min-height:48px;padding:0 14px;border:1px solid #767980;border-radius:0;background:#fff;color:#0b0c0f;font:400 16px/1.5 var(--sans)}
+.in:focus{border-left:5px solid var(--a1);padding-left:10px}
+.f.err .in{border-left:5px solid var(--a1);padding-left:10px}.f.err .help{color:var(--a1);font-weight:600}
+.chk{display:flex;gap:12px;align-items:center;min-height:48px}.chk input{width:24px;height:24px;accent-color:var(--a1)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{background:#0b0c0f;color:#fff;font:700 16px/1.3 var(--display);letter-spacing:.14em;text-align:left;padding:11px 16px}
+td{padding:12px 16px;border-bottom:1px solid var(--line);font-size:17.5px;line-height:1.45;height:52px}
+td:first-child,td.sc{font:italic 800 26px/1.4 var(--display)}
+tr.sel td:first-child{border-left:5px solid var(--a1)}
+.w{color:var(--ar-cyan);font-weight:600;letter-spacing:0}.l{color:var(--ar-red);font-weight:600}
+.live{background:var(--a1);color:#fff;padding:2px 10px;font:700 14px/1.6 var(--display);letter-spacing:.14em}
+[role=tablist]{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+[role=tab]{min-height:48px;padding:6px 24px 8px 0;margin-right:8px;border:0;border-bottom:4px solid transparent;background:none;color:var(--muted);font:700 19px/1.3 var(--display);letter-spacing:.14em;cursor:pointer;white-space:nowrap}
+[role=tab]:hover{color:var(--ink)}[role=tab][aria-selected=true]{color:var(--ink);border-color:var(--ar-red)}
+[role=tabpanel]{padding:20px 0}[role=tabpanel] p{margin:0 0 8px;max-width:64ch}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:44px}
+.empty .num{--n:150px;color:var(--ink)}.empty p{margin:8px 0 16px;font-size:20px}
+.skel div{display:flex;align-items:center;gap:20px;min-height:60px;border-top:1px solid var(--line)}
+.skel .num{color:#767980}.skel i{flex:1;height:1px;background:var(--line)}
+dialog{width:min(560px,calc(100vw - 32px));padding:32px;border:0;border-top:6px solid var(--a1);border-radius:0;background:var(--bg0);color:var(--ink)}
+dialog::backdrop{background:rgba(8,9,11,.8)}
+dialog h2{font-size:32px;margin:0 0 12px}
+dialog .row-b{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+#toast{position:fixed;left:16px;bottom:16px;width:min(360px,calc(100vw - 32px));padding:16px 20px;background:#08090b;color:#fff;border-left:5px solid #9dffec;z-index:20}
+#toast[hidden]{display:none}
+footer{border-top:1px solid var(--line);padding:14px 0;font:700 14px/1.4 var(--display);letter-spacing:.14em;color:var(--muted)}
+@media(max-width:720px){.wrap{padding:0 22px}section{padding:40px 0}h1{font-size:32px}h2{font-size:26px}.hero-sec>.wrap{padding-top:32px;padding-bottom:40px}.hero-photo{position:relative;height:220px}.hero-photo .credit{right:12px;bottom:8px}.hero{grid-template-columns:minmax(0,1fr);gap:32px}.hero .score{min-width:0;gap:20px;flex-wrap:wrap}.hero .score>div{flex:1 1 130px;min-width:0}.hero .score .num{font-size:clamp(56px,20vw,96px)}.stats .num{--n:64px}.top .wrap{gap:0}.top nav{margin-left:0;width:100%;overflow-x:auto}.top a{min-height:52px}.row{grid-template-columns:64px 1fr;padding:12px 0}.row>:last-child{grid-column:2}.row .num{--n:40px}}
+@media(prefers-reduced-motion:no-preference){.stats>div{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}.stats>div:nth-child(2){animation-delay:.08s}.stats>div:nth-child(3){animation-delay:.16s}@keyframes rise{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body>
+<div class="bar6"></div>
+<header class="top"><div class="wrap">
+  <span class="mark" aria-hidden="true">IW</span><span class="bn">IRONWAVE ARENA</span>
+  <nav aria-label="เมนูหลัก"><ul>
+    <li><a href="#" aria-current="page">ตารางแข่ง</a></li><li><a href="#">ผลคะแนน</a></li><li><a href="#">นักกีฬา</a></li><li><a href="#">ตั๋ว</a></li>
+  </ul></nav>
+</div></header>
+
+<main>
+<section class="night hero-sec">
+<figure class="hero-photo">
+  <img src="assets/photo-01-s1.webp" alt="ห่วงบาสเกตบอลกลางแจ้งมองผ่านรั้วสนาม" loading="eager" decoding="async">
+  <figcaption class="credit"><a href="https://www.flickr.com/photos/47833621@N00/1954775457" target="_blank" rel="noopener">ภาพ: LabyrinthX / Flickr (CC BY-SA 2.0)</a></figcaption>
+</figure>
+<div class="wrap">
+  <p class="kick">Season 2026 · Bangkok</p>
+  <div class="hero">
+    <div>
+      <h1>คืนเปิดสนามกับ Northstar</h1>
+      <p class="sub">เกมนัดที่ 1 ของฤดูกาลที่สนามในกรุงเทพ ข้อมูลทั้งหมดเป็นข้อมูลสมมติ</p>
+      <div class="row-b" style="margin-top:24px">
+        <button class="btn" type="button" id="od">ซื้อตั๋วนัดนี้</button>
+        <button class="btn sec" type="button">ดูตารางทั้งฤดูกาล</button>
+        <button class="btn txt" type="button">ตั้งเตือน</button>
+        <button class="btn" type="button" disabled>ตั๋วหมดแล้ว</button>
+      </div>
+    </div>
+    <div class="score" aria-label="คะแนนนัดล่าสุด"><div><small>IRONWAVE</small><div class="num" style="--n:108px">108</div></div><div><small>NORTHSTAR</small><div class="num" style="--n:108px">96</div></div></div>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+  <p class="kick">สถิติหลังจบ 24 นัด</p>
+  <h2>เร็วขึ้นในทุกด้าน</h2>
+  <div class="stats">
+    <div><div class="num">18<span class="unit">นัด</span></div><h3>ชนะ</h3><p>จาก 24 นัด ในลีกกรุงเทพ</p></div>
+    <div><div class="num">108.4</div><h3>คะแนนเฉลี่ย</h3><p>ต่อเกม สูงสุดของลีก</p></div>
+    <div><div class="num">78<span class="unit">%</span></div><h3>ชนะเมื่อคุมเกมรับ</h3><p>จาก 18 นัดที่ฝ่ายตรงข้ามได้ไม่เกิน 95 คะแนน</p></div>
+  </div>
+  <p class="take">ทีมชนะ 78% เมื่อคุมเกมรับได้ จึงเน้นฝึกเกมรับในช่วงปิดฤดูกาล</p>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="wrap">
+  <p class="kick">ประวัติเจอกัน</p>
+  <h2>สี่นัดล่าสุด</h2>
+  <div class="rows">
+    <a class="row" href="#"><div class="num">01</div><div><h3 style="margin:0">Northstar <span class="tag">WIN</span></h3></div><p style="margin:0">ชนะ 108–96 ในบ้าน เปิดสนามด้วยสามคะแนน 14 ลูก</p></a>
+    <a class="row" href="#"><div class="num">02</div><div><h3 style="margin:0">Harbor City <span class="tag">LOSS</span></h3></div><p style="margin:0">แพ้ 89–93 เกมเยือน นัดแรกที่แพ้ในฤดูกาล</p></a>
+    <a class="row" href="#"><div class="num">03</div><div><h3 style="margin:0">Redwood <span class="tag">NEXT</span></h3></div><p style="margin:0">เสาร์ 15 พ.ย. 19:30 น. ที่ Ironwave Arena</p></a>
+  </div>
+</div>
+</section>
+
+<section class="night">
+<div class="wrap">
+  <p class="kick">ผลการแข่งขัน</p>
+  <h2>ตารางล่าสุด</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="ตารางผลการแข่งขัน"><table>
+    <thead><tr><th>วันที่</th><th>คู่แข่ง</th><th>คะแนน</th><th>สถานะ</th></tr></thead>
+    <tbody>
+      <tr class="sel"><td>11 ต.ค.</td><td>Northstar</td><td class="sc">108–96</td><td class="w">ชนะ</td></tr>
+      <tr><td>18 ต.ค.</td><td>Harbor City</td><td class="sc">89–93</td><td class="l">แพ้</td></tr>
+      <tr><td>25 ต.ค.</td><td>Redwood</td><td class="sc">101–88</td><td class="w">ชนะ</td></tr>
+      <tr><td>15 พ.ย.</td><td>Summit</td><td class="sc">––</td><td><span class="live">LIVE</span></td></tr>
+    </tbody>
+  </table></div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+  <p class="kick">ตัวกรอง</p>
+  <h2>ค้นหานัดแข่ง</h2>
+  <form class="form" onsubmit="return false" novalidate>
+    <div class="f"><label for="t">ชื่อทีมคู่แข่ง</label><input class="in" id="t" type="text" aria-describedby="th"><p class="help" id="th">พิมพ์บางส่วนของชื่อทีมได้</p></div>
+    <div class="f"><label for="m">เดือน</label><select class="in" id="m"><option>ทุกเดือน</option><option>ตุลาคม</option><option>พฤศจิกายน</option></select></div>
+    <div class="f err"><label for="s">คะแนนที่ทำได้</label><input class="in" id="s" type="text" value="abc" aria-invalid="true" aria-describedby="sh"><p class="help" id="sh">แก้ไข: ใส่คะแนนเป็นตัวเลขเท่านั้น</p></div>
+    <div class="f"><label class="chk" for="h"><input id="h" type="checkbox"> เฉพาะเกมในบ้าน</label></div>
+  </form>
+
+  <h2 style="margin-top:56px">รายละเอียดนัด</h2>
+  <div role="tablist" aria-label="หมวดข้อมูล">
+    <button role="tab" id="t1" aria-selected="true" aria-controls="p1" type="button">ภาพรวม</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1" type="button">ผู้เล่น</button>
+    <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1" type="button">ตั๋ว</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1"><p>นัดเปิดสนามจบด้วยชัยชนะ 108–96 ทีมยิงสามคะแนนเข้า 14 ลูก</p></div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>ตัวจริงห้าคนลงเล่นรวมกันมากกว่า 150 นาที ข้อมูลสมมติ</p></div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>ตั๋วเริ่มที่ 450 บาท เปิดขายก่อนแข่ง 14 วัน</p></div>
+
+  <h2 style="margin-top:56px">สถานะหน้าจอ</h2>
+  <div class="states">
+    <div class="empty"><div class="num">0–0</div><p>ยังไม่มีผลการแข่งขัน</p><button class="btn sec" type="button" id="ot">เพิ่มนัดแรก</button></div>
+    <div class="skel" aria-busy="true"><p class="kick">กำลังโหลดผล</p>
+      <div><span class="num">––</span><i></i></div><div><span class="num">––</span><i></i></div><div><span class="num">––</span><i></i></div></div>
+  </div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">IRONWAVE ARENA · SEASON 2026</div></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt">ซื้อตั๋วนัดเปิดสนาม</h2>
+  <p>ตั๋วเริ่มที่ 450 บาท ต่อที่นั่ง ซื้อได้ไม่เกิน 6 ที่นั่งต่อคำสั่งซื้อ</p>
+  <div class="row-b"><button class="btn" type="button" id="ok">ยืนยัน</button><button class="btn sec" type="button" id="cc">ยกเลิก</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+const $=s=>document.querySelector(s),d=$('#dlg');let tm,op;
+$('#od').onclick=e=>{op=e.currentTarget;d.showModal()};d.addEventListener('close',()=>op&&op.focus());
+$('#cc').onclick=()=>d.close();
+const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,6000)};
+$('#ok').onclick=()=>{d.close();toast('บันทึกคำสั่งซื้อแล้ว')};
+$('#ot').onclick=()=>toast('เพิ่มนัดแรกในตารางแล้ว');
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k)sel(tabs[(i+k+tabs.length)%tabs.length])}});
+</script>
+</body>
+</html>

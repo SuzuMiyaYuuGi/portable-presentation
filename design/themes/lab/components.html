@@ -1,0 +1,190 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ทะเบียนการศึกษา | Research Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+:root{--a1:#2148d8;--a2:#41bf67;--a3:#111318;--grad:linear-gradient(90deg,#2148d8,#2148d8);--bg0:#f6f8fb;--bg1:#fff;--ink:#111318;--muted:#475061;--line:#cfd6e2;--glass:#fff;--soft:#eef2f8;--on-a1:#fff;--slide-bg:#f8fafc;--th-ink:#fff;--media-r:2px;--lr-cobalt:#2148d8;--lr-green:#1f8a45;--lr-mark2:#41bf67;--lr-zebra:#eef2f8;--sans:"IBM Plex Serif","Noto Sans Thai","Leelawadee UI",Georgia,serif;--display:var(--sans);--mono:"IBM Plex Mono","Noto Sans Thai",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--slide-bg);color:var(--ink);font:400 16px/1.6 var(--sans);border-top:6px solid var(--a1)}
+h1,h2,h3{font-weight:600;line-height:1.34;margin:0}h1,h2{text-wrap:balance}
+a{color:var(--lr-cobalt);text-underline-offset:4px}
+a:hover{color:var(--ink)}
+:is(a,button,input,select,summary,[role=tab]):focus-visible{outline:3px solid var(--lr-cobalt);outline-offset:2px}
+.bar{display:flex;align-items:center;gap:20px;min-height:64px;padding:0 24px;border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.mark{width:32px;height:32px;border-radius:2px;background:var(--a1);color:#fff;display:grid;place-items:center;font:600 14px/1 var(--mono)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{font:500 14px/1.5 var(--mono);color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink);text-decoration:underline}
+nav a[aria-current=page]{color:var(--lr-cobalt);border-bottom-color:var(--lr-cobalt)}
+main{max-width:1100px;margin:0 auto;padding:32px 24px 64px}
+.kicker{font:600 13px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:40px;margin:6px 0 8px}
+.lead{max-width:760px;color:var(--muted);font-size:18px;margin:0 0 24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:0 0 20px}
+.facts>div{padding:14px 16px}.facts>div+div{border-left:1px solid var(--line)}
+.facts dt{font:600 13px/1.5 var(--mono);color:var(--muted)}
+.facts dd{margin:4px 0 0;font:600 22px/1.35 var(--mono)}
+.cap{margin:16px 0 0;padding:2px 0 2px 18px;border-left:5px solid var(--lr-cobalt);font-weight:600}
+.cap b{margin-right:12px;font:600 14px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--lr-cobalt)}
+section{margin:48px 0 0}
+h2{font-size:28px;margin-bottom:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--a1);border-radius:2px;background:var(--a1);color:#fff;font:600 16px/1.5 var(--sans);cursor:pointer}
+.btn:hover{border-color:#1a39ad;background:#1a39ad}.btn:active{border-color:#111318;background:#111318}
+.btn.alt{border-color:#475061;background:#fff;color:var(--ink)}.btn.alt:hover{background:var(--soft)}.btn.alt:active{background:var(--line)}
+.btn.txt{border-color:transparent;background:none;color:var(--lr-cobalt);text-decoration:underline;text-underline-offset:4px}
+.btn.txt:hover{color:var(--ink)}
+.btn:disabled{border-color:var(--soft);background:var(--soft);color:#475061;cursor:not-allowed;pointer-events:none}
+.btn.alt:disabled{border:1px dashed #475061}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;align-items:start}
+label{display:block;font:600 14px/1.5 var(--sans);margin-bottom:4px}
+.input{width:100%;min-height:44px;padding:0 12px;border:1px solid #475061;border-radius:2px;background:#fff;color:var(--ink);font:400 17px/1.5 var(--mono)}
+.input:focus{border:2px solid var(--lr-cobalt)}
+.input[aria-invalid=true]{border:2px solid #b42318}
+.help{font:500 13px/1.5 var(--mono);color:var(--muted);margin:4px 0 0}
+.err{color:#b42318}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}
+.chk input{width:22px;height:22px;accent-color:var(--a1)}
+.study{display:block;padding:24px 0;border-top:1px solid var(--line)}
+.study:first-child{border-top:0}
+.study h3{font-size:22px}.study:hover h3{color:var(--lr-cobalt)}
+.study p{margin:4px 0 10px}
+.mini{font:500 14px/1.5 var(--mono);color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+.status{font:500 14px/1.5 var(--mono)}
+.scroll{overflow-x:auto;border-bottom:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th{background:var(--ink);color:#fff;font:600 14px/1.5 var(--mono);text-align:left;padding:11px 16px}
+td{font:400 17px/1.5 var(--mono);padding:10px 16px;border-bottom:1px solid var(--line)}
+tbody tr:nth-child(odd){background:var(--soft)}
+td:first-child{color:var(--lr-cobalt);font-weight:600}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+[role=tab]{min-height:44px;padding:0 18px;border:0;border-bottom:3px solid transparent;background:none;font:600 15px/1.4 var(--mono);color:var(--muted);cursor:pointer}
+[role=tab]:hover{color:var(--ink)}
+[role=tab][aria-selected=true]{color:var(--lr-cobalt);border-bottom-color:var(--lr-cobalt)}
+[role=tabpanel]{padding:20px 0}
+.est{display:grid;grid-template-columns:26% 14% 1fr;gap:0 24px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.est b{font:600 28px/1.2 var(--mono);color:var(--lr-cobalt)}
+.track{position:relative;height:28px;border-left:2px solid var(--muted)}
+.track i{position:absolute;top:9px;height:10px;width:var(--w);background:var(--lr-cobalt);opacity:.55}
+.track s{position:absolute;top:6px;height:16px;left:var(--lo);width:calc(var(--hi) - var(--lo));border-inline:2px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat}
+dialog{width:min(560px,calc(100% - 32px));padding:28px;border:1px solid var(--ink);border-radius:2px;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(20,23,30,.6)}
+dialog pre{font:400 15px/1.6 var(--mono);white-space:pre-wrap;margin:12px 0 20px}
+#toast{position:fixed;left:16px;bottom:16px;width:min(340px,calc(100% - 32px));padding:12px 16px;background:var(--ink);color:#f3f5f9;font:500 14px/1.5 var(--mono);display:none}
+#toast.on{display:block}
+.empty{border:1px solid var(--line);padding:24px;background:#fff}
+.empty svg{width:100%;max-width:320px;height:auto}
+.load{font:500 14px/1.5 var(--mono);color:var(--muted)}
+.load strong{font:600 28px/1.2 var(--mono);color:var(--ink);display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+@media(max-width:720px){h1{font-size:28px}.btn,.input{min-height:48px}.est{grid-template-columns:1fr auto}.track{grid-column:1/-1}main{padding:24px 16px 48px}.bar{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="mark">RN</span>ทีมวิจัยตัวอย่าง</div>
+  <nav aria-label="หลัก">
+    <a href="#top" aria-current="page">ทะเบียนการศึกษา</a><a href="#tbl">ชุดข้อมูล</a><a href="#ref">อ้างอิง</a>
+  </nav>
+</header>
+<main id="top">
+  <div class="kicker">Study register · preprint draft</div>
+  <h1>ทะเบียนการศึกษาเรื่องช่วงพักสั้น</h1>
+  <p class="lead">ค้นหาการศึกษาที่ลงทะเบียนไว้ ตรวจขนาดตัวอย่าง ช่วงความเชื่อมั่น และสถานะของแต่ละรายการ ข้อมูลทั้งหมดเป็นตัวอย่างสมมติ</p>
+  <dl class="facts" aria-label="ข้อมูลทะเบียน">
+    <div><dt>SAMPLE</dt><dd>n = 48</dd></div><div><dt>DESIGN</dt><dd>2 × 4</dd></div><div><dt>OUTCOME</dt><dd>ACC %</dd></div><div><dt>MODEL</dt><dd>mixed</dd></div>
+  </dl>
+  <p class="cap" id="fig-1"><b>Fig. 1</b>ผลตัวอย่างสนับสนุนทิศทาง แต่ยังไม่ใช่ข้อสรุป</p>
+
+  <section>
+    <h2>ปุ่ม</h2>
+    <div class="row">
+      <button class="btn" id="openDlg">อ้างอิงการศึกษานี้</button>
+      <button class="btn alt" id="toastBtn">คัดลอก DOI</button>
+      <button class="btn txt">ดาวน์โหลดข้อมูล (CSV, 48 KB)</button>
+      <button class="btn" disabled>ส่งเข้าทะเบียน</button>
+      <button class="btn alt" disabled>ล้างตัวกรอง</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>ตัวกรองการศึกษา</h2>
+    <form class="form" onsubmit="return false">
+      <div><label for="n">ขนาดตัวอย่างขั้นต่ำ</label><input class="input" id="n" value="48" inputmode="numeric"><p class="help">หน่วย: คน ใส่ 1 ถึง 500</p></div>
+      <div><label for="s">สถานะ</label><select class="input" id="s"><option>[preprint]</option><option>[peer reviewed]</option><option>[replicated]</option></select></div>
+      <div><label for="p">ระดับความเชื่อมั่น (%)</label><input class="input" id="p" value="120" aria-invalid="true" aria-describedby="pe"><p class="help err" id="pe">ค่าต้องอยู่ระหว่าง 0 ถึง 100</p></div>
+      <div><label class="chk"><input type="checkbox" checked>เฉพาะที่เผยแพร่ข้อมูลดิบ</label></div>
+    </form>
+  </section>
+
+  <section>
+    <h2>การศึกษาที่ลงทะเบียน</h2>
+    <div>
+      <a class="study" href="#fig-1" style="text-decoration:none;color:inherit"><h3>ช่วงพัก 90 วินาทีกับความแม่นยำ</h3><p>ความแม่นยำสูงกว่าช่วงพักมาตรฐาน 4.9 จุดร้อยละใน block ที่ 4</p><div class="mini"><span>n = 48</span><span>d = 0.42</span><span class="status">[preprint]</span></div></a>
+      <a class="study" href="#fig-1" style="text-decoration:none;color:inherit"><h3>ช่วงพักเดินสั้นกับความเหนื่อยล้า</h3><p>ไม่พบความแตกต่างของคะแนนความเหนื่อยล้าระหว่างสองเงื่อนไข</p><div class="mini"><span>n = 62</span><span>d = 0.05</span><span class="status">[peer reviewed]</span></div></a>
+      <a class="study" href="#fig-1" style="text-decoration:none;color:inherit"><h3>การทำซ้ำผลเรื่องความจำใช้งาน</h3><p>ผลทิศทางเดียวกับการศึกษาแรก ช่วงความเชื่อมั่นกว้างกว่า</p><div class="mini"><span>n = 120</span><span>d = 0.31</span><span class="status">[replicated]</span></div></a>
+    </div>
+  </section>
+
+  <section id="tbl">
+    <h2>ชุดข้อมูล</h2>
+    <div class="scroll" tabindex="0" aria-label="ตารางชุดข้อมูล"><table>
+      <thead><tr><th>ชุด</th><th>n</th><th>ACC (%)</th><th>สถานะ</th></tr></thead>
+      <tbody>
+        <tr><td>B1</td><td>48</td><td>71.7</td><td>[preprint]</td></tr>
+        <tr><td>B2</td><td>48</td><td>73.2</td><td>[preprint]</td></tr>
+        <tr><td>B3</td><td>62</td><td>74.0</td><td>[peer reviewed]</td></tr>
+        <tr><td>B4</td><td>120</td><td>76.7</td><td>[withdrawn]</td></tr>
+      </tbody></table></div>
+    <p class="cap"><b>Table 1</b>ค่าความแม่นยำเฉลี่ยของแต่ละชุด</p>
+  </section>
+
+  <section>
+    <h2>ผลประมาณการ</h2>
+    <div class="tabs" role="tablist" aria-label="ตัวชี้วัด">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true">A ความแม่นยำ</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">B ความเร็ว</button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">C ความจำ</button>
+    </div>
+    <div role="tabpanel" id="p1" aria-labelledby="t1">
+      <div class="est"><span>ช่วงพัก 90 วินาที</span><b>4.9</b><div class="track"><i style="--w:49%"></i><s style="--lo:18%;--hi:80%"></s></div></div>
+      <div class="est"><span>ช่วงพักเดิน</span><b>1.2</b><div class="track"><i style="--w:12%"></i><s style="--lo:-4%;--hi:30%"></s></div></div>
+      <p class="help">สเกลเดียวกันทุกแถว 0 ถึง 10 จุดร้อยละ ช่วงความเชื่อมั่น 95%</p>
+    </div>
+    <figure style="margin:0 0 16px"><img src="assets/art-01-s4.svg" alt="กราฟเส้นความแม่นยำรวมแยกตาม block ช่วงพัก 90 วินาทีสูงกว่าทุก block" style="width:100%;max-width:600px;height:auto"><figcaption class="cap"><b>Fig. 3</b>ความแม่นยำ (%) ตาม block 1 ถึง 4 แกนเริ่มที่ 60%</figcaption></figure>
+    <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>เวลาตอบสนองเฉลี่ยลดลง 38 มิลลิวินาที [12, 64] จากตัวอย่าง n = 48</p></div>
+    <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>ความจำใช้งานเปลี่ยนเล็กน้อย d = 0.31 [0.02, 0.60] ยังไม่ควรสรุปเกินนี้</p></div>
+  </section>
+
+  <section class="two">
+    <div><h2>สถานะว่าง</h2><div class="empty"><svg viewBox="0 0 320 120" role="img" aria-label="แกนว่างไม่มีเส้นข้อมูล"><path d="M30 10V100H310" fill="none" stroke="#475061" stroke-width="1.5"/></svg><p class="cap"><b>Fig. 2</b>ยังไม่มีข้อมูล</p><p class="help">เพิ่มผลอย่างน้อย 2 block</p></div></div>
+    <div><h2>กำลังโหลด</h2><div class="empty load" role="status"><strong>–.–</strong>กำลังคำนวณ <span id="cnt">12</span>/48</div></div>
+  </section>
+
+  <section id="ref"><h2>อ้างอิง</h2><p class="help">Page MJ และคณะ. PRISMA 2020 statement. BMJ. 2021;372:n71</p></section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt">อ้างอิงการศึกษา</h2>
+  <pre>ทีมวิจัยตัวอย่าง. ช่วงพัก 90 วินาทีกับความแม่นยำ. Preprint. 2026.</pre>
+  <div class="row"><button class="btn" id="copy">คัดลอก</button><button class="btn alt" id="close">ปิด</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),toast=$('#toast');
+function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),5000)}
+$('#openDlg').onclick=()=>dlg.showModal();$('#close').onclick=()=>dlg.close();
+$('#copy').onclick=()=>{dlg.close();say('คัดลอกการอ้างอิงแล้ว')};
+$('#toastBtn').onclick=()=>say('คัดลอก DOI แล้ว');
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=!on});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();pick((i+k+tabs.length)%tabs.length)}if(e.key==='Home')pick(0);if(e.key==='End')pick(tabs.length-1)}});
+</script>
+</body>
+</html>

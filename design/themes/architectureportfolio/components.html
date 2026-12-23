@@ -1,0 +1,221 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ชุดแบบ หอสมุดชุมชนลานไม้</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --a1: #334155; --a2: #0f766e; --a3: #f59e0b;
+  --grad: linear-gradient(#334155,#334155);
+  --bg0: #eef2f3; --bg1: #ffffff; --ink: #17202a; --muted: #53616d;
+  --line: rgba(23,32,42,.2); --glass: #ffffff; --soft: #dce4e7;
+  --slide-bg: #eef2f3; --hdr-ink: #17202a; --hdr-muted: #53616d;
+  --sans: "IBM Plex Sans Thai","Outfit",sans-serif;
+  --display: "Outfit","IBM Plex Sans Thai",sans-serif;
+  --hair:#c9d3d8; --court:#dfeee9; --rev:#b42318;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+.app{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--ink);padding:24px 0 24px}
+aside .studio{display:flex;align-items:center;gap:10px;padding:0 20px 20px;font:600 14px/1.5 var(--display);letter-spacing:.06em}
+.mark{width:30px;height:30px;aspect-ratio:1;border:1.5px solid var(--ink);border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px}
+aside h2{font:600 14px/1.5 var(--display);letter-spacing:.06em;padding:0 20px 8px;border-bottom:2px solid var(--ink);margin:0 20px 0 0}
+nav a{display:grid;grid-template-columns:72px 1fr;align-items:center;min-height:44px;padding:0 20px;border-bottom:1px solid var(--hair);color:var(--ink);text-decoration:none;position:relative}
+nav a b{font:600 16px/1.3 var(--display)}
+nav a span{text-decoration:underline transparent 1px;text-underline-offset:4px;transition:text-decoration-color .12s}
+nav a:hover span{text-decoration-color:var(--ink)}
+nav a[aria-current=page]{background:var(--court);box-shadow:inset 4px 0 0 var(--a2)}
+:is(a,button,input,select,summary,[role=tab]):focus-visible{outline:2px solid var(--a2);outline-offset:3px}
+main{padding:32px 40px 40px;position:relative}
+main::before{content:"";position:absolute;inset:12px;border:2px solid var(--ink);pointer-events:none}
+main::after{content:"";position:absolute;inset:20px;border:.8px solid var(--ink);pointer-events:none}
+.in{position:relative;max-width:1000px;padding:12px 24px}
+.lab{display:flex;gap:12px;align-items:flex-start;margin:36px 0 16px}
+.ring{flex:none;width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 18px/1 var(--display);background:#fff}
+.lab h1,.lab h2{font:600 24px/1.34 var(--display);font-family:var(--sans);border-bottom:2px solid var(--ink);padding-bottom:2px;display:inline-block}
+.lab h1{font-size:32px}
+.lab p{font:400 15px/1.5 var(--display);color:var(--muted);margin-top:4px}
+.pg .lab{margin-top:8px}
+.note{padding-left:12px;border-left:2px solid var(--a2);font-size:15px;line-height:1.5;margin:12px 0 0 52px;max-width:560px}
+.note.ask{border-color:var(--a3)}
+.note b{display:block;font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0 52px}
+.btn{min-height:44px;padding:0 20px;border:1.5px solid var(--ink);border-radius:0;background:var(--ink);color:#fff;font:600 16px/1.5 var(--sans);cursor:pointer}
+.btn:hover{background:var(--a2);border-color:var(--a2)}
+.btn:active{background:var(--a1)}
+.btn.alt{background:var(--bg1);color:var(--ink)}
+.btn.alt:hover{background:var(--bg1);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.alt:active{background:var(--court)}
+.btn.txt{background:none;border-color:transparent;color:var(--a2);text-decoration:underline 1px;text-underline-offset:4px;padding:0 8px}
+.btn.txt:hover{background:none;text-decoration-thickness:2px}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed}
+.btn.alt:disabled{background:#fff;border:1.5px dashed var(--muted)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin-left:52px;max-width:700px}
+.f{display:flex;flex-direction:column;gap:4px}
+.f label,.f .l{font:600 14px/1.5 var(--display);letter-spacing:.06em}
+.unit{position:relative}
+.unit em{position:absolute;right:12px;top:0;line-height:44px;font:400 14px var(--display);color:var(--muted);font-style:normal;pointer-events:none}
+.input{width:100%;min-height:44px;padding:0 12px;border:1.5px solid var(--muted);border-radius:0;background:var(--bg1);color:var(--ink);font:400 16px/1.5 var(--sans)}
+.input:hover{border-color:var(--ink)}
+.input:focus{border-color:var(--ink)}
+.input[aria-invalid=true]{border-color:var(--rev)}
+.help{font-size:14px;color:var(--muted)}
+.err{font-size:14px;color:var(--rev);display:flex;gap:6px;align-items:center}
+.err b{width:22px;height:22px;display:inline-grid;place-items:center;border:1.5px solid var(--rev);border-radius:50%;font:600 13px var(--display);flex:none}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px}
+.ck input{appearance:none;width:20px;height:20px;border:1.5px solid var(--ink);background:#fff;margin:0;position:relative}
+.ck input:checked::before,.ck input:checked::after{content:"";position:absolute;left:8px;top:2px;width:2px;height:14px;background:var(--ink);transform:rotate(45deg)}
+.ck input:checked::after{height:7px;left:4px;top:8px;transform:rotate(-45deg)}
+.tiles{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px;align-items:end}
+.tile{display:block;color:inherit;text-decoration:none}
+.tile img{display:block;width:100%;height:200px;object-fit:contain;object-position:left bottom}
+.tile .lab{margin:12px 0 0}
+.tile .lab h3{font:600 18px/1.4 var(--sans);border-bottom:2px solid var(--ink);padding-bottom:2px;display:inline-block;transition:border-width .12s}
+.tile:hover .lab h3{border-bottom-width:4px}
+.tile .ring{width:30px;height:30px;font-size:15px}
+.sc{overflow-x:auto;margin-left:0}
+table{border-collapse:collapse;width:100%;min-width:620px;font-variant-numeric:tabular-nums}
+th{font:600 14px/1.3 var(--display);letter-spacing:.06em;text-align:left;border-bottom:2px solid var(--ink);padding:6px 8px}
+td{padding:9px 8px;border-bottom:1px solid var(--hair);min-height:44px}
+td.r,th.r{text-align:right}
+tr[aria-selected=true] td{background:var(--court)}
+tr[aria-selected=true] td:first-child{box-shadow:inset 4px 0 0 var(--a2)}
+tfoot td{border-top:2px solid var(--ink);border-bottom:0;font-weight:700}
+.stat{display:inline-flex;align-items:center;gap:8px}
+.tri{width:22px;height:22px}
+.tabs{display:flex;border-bottom:1px solid var(--ink);margin-left:0;overflow-x:auto}
+[role=tab]{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-bottom:4px solid transparent;margin-bottom:-1px;background:none;color:var(--ink);font:400 16px/1.5 var(--sans);cursor:pointer;white-space:nowrap}
+[role=tab] i{width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--display);font-style:normal}
+[role=tab]:hover{background:var(--soft)}
+[role=tab][aria-selected=true]{border-bottom-color:var(--ink);font-weight:600}
+[role=tab][aria-selected=true] i{background:var(--ink);color:#fff}
+.panel{padding:16px 0}
+.states{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-left:52px}
+.empty{border:1.5px dashed var(--ink);min-height:180px;padding:20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;justify-content:center}
+.bar{height:8px;width:100%;max-width:320px;background:repeating-linear-gradient(90deg,var(--ink) 0 40px,#fff 40px 80px);border:1px solid var(--ink);margin-top:8px}
+.ax{width:100%;max-width:320px;height:0;border-top:1px dashed var(--a2);animation:ax 1.2s steps(5) infinite alternate}
+@keyframes ax{from{width:20%}to{width:100%}}
+.tb{display:grid;grid-template-columns:minmax(0,210px) 146px;width:356px;max-width:100%;margin:48px 24px 20px auto;border:1.5px solid var(--ink);background:var(--bg0);z-index:5}
+.tb>*{padding:4px 10px}.tb>*+*{border-left:1.5px solid var(--ink)}
+.tb small{display:block;font:300 15px/1.3 var(--display);color:var(--muted)}
+.tb b{font:700 26px/1.3 var(--display)}
+dialog{border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:-8px;padding:32px;max-width:600px;width:calc(100% - 32px);background:#fff;color:var(--ink);border-radius:0}
+dialog::backdrop{background:rgba(23,32,42,.45)}
+dialog h2{font:600 24px/1.34 var(--sans);margin-bottom:8px}
+dialog .acts{display:flex;gap:12px;justify-content:flex-end;margin-top:20px;border-top:1.5px solid var(--ink);padding-top:12px}
+#toast{position:fixed;left:24px;bottom:24px;width:340px;max-width:calc(100% - 48px);background:#fff;border:1.5px solid var(--ink);border-left:4px solid var(--a2);padding:12px 16px;font-size:15px;line-height:1.5;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}
+#toast.on{opacity:1}
+.top{display:none}
+@media(max-width:720px){
+  .app{display:block}
+  .top{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 22px;border-bottom:1px solid var(--ink);position:sticky;top:0;background:var(--bg0);z-index:6}
+  aside{display:none;border:0}
+  aside.open{display:block;border-bottom:1px solid var(--ink)}
+  main{padding:16px 0 120px}
+  main::before,main::after{display:none}
+  .in{padding:0 22px}
+  .lab h1{font-size:26px}.lab h2{font-size:22px}
+  .note,.btns,.form,.states{margin-left:0}
+  .form,.tiles,.states{grid-template-columns:1fr}
+  .tb{width:100%;margin:24px 0 0;grid-template-columns:1fr 120px;border-width:1.5px 0 0}
+  .tb b{font-size:20px}
+  #toast{bottom:80px;left:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><span class="mark" aria-hidden="true">◇</span><button class="btn alt" id="mnu" aria-expanded="false">สารบัญแบบ</button></div>
+<div class="app">
+<aside id="side">
+  <div class="studio"><span class="mark" aria-hidden="true">◇</span>AXIS YARD · ตัวอย่าง</div>
+  <h2>สารบัญแบบ</h2>
+  <nav aria-label="สารบัญแบบ">
+    <a href="#"><b>A-000</b><span>ปกและสารบัญ</span></a>
+    <a href="#" aria-current="page"><b>A-101</b><span>ผังพื้นชั้น 1</span></a>
+    <a href="#"><b>A-301</b><span>รูปตัด A–A</span></a>
+    <a href="#"><b>M-601</b><span>แผงวัสดุ</span></a>
+  </nav>
+</aside>
+<main>
+<div class="in pg">
+  <div class="lab"><div class="ring">1</div><div><h1>ผังพื้นชั้น 1</h1><p>GROUND FLOOR PLAN · 1:200 · 576 ตร.ม.</p></div></div>
+  <p class="note"><b>ทุกห้องเปิดเข้าลาน</b>ลานกลาง 6 × 8 ม. รับลมจากทิศใต้ ไม่ต้องเปิดแอร์ช่วงเช้า</p>
+  <p class="note ask"><b>รอตัดสินใจ</b>ตำแหน่งบันไดหนีไฟด้านทิศตะวันออก ต้องได้คำตอบก่อน 14 มกราคม 2570</p>
+  <div class="btns">
+    <button class="btn" id="open">ขอรับรองแบบ</button>
+    <button class="btn alt" id="tst">บันทึกร่าง</button>
+    <button class="btn txt">ดูประวัติแก้ไข</button>
+    <button class="btn alt" disabled>ส่งออก PDF</button>
+  </div>
+
+  <div class="lab"><div class="ring">2</div><div><h2>บันทึกความเห็นผู้ตรวจ</h2><p>REVIEW FORM · NTS</p></div></div>
+  <form class="form" onsubmit="return false" novalidate>
+    <div class="f"><label for="rn">ชื่อห้อง</label><input class="input" id="rn" type="text" value="ห้องอ่านหลัก"><span class="help">ใช้ชื่อเดียวกับผังพื้น</span></div>
+    <div class="f"><label for="lv">ระดับพื้น</label><select class="input" id="lv"><option>+0.00 ชั้น 1</option><option>+4.20 ชั้น 2</option><option>+8.00 ชั้น 3</option></select></div>
+    <div class="f"><label for="wd">ความกว้างประตู</label><div class="unit"><input class="input" id="wd" type="text" value="8o0" aria-invalid="true" aria-describedby="wd-e"><em>มม.</em></div><span class="err" id="wd-e"><b aria-hidden="true">1</b>ใส่เป็นตัวเลข เช่น 900 ทางหนีไฟต้องไม่น้อยกว่า 900</span></div>
+    <div class="f"><span class="l">การรับรอง</span><div class="ck"><input id="ap" type="checkbox"><label for="ap">ตรวจตามผังแล้ว</label></div></div>
+  </form>
+
+  <div class="lab"><div class="ring">3</div><div><h2>แบบที่เกี่ยวข้อง</h2><p>DRAWING SET · ตามมาตราส่วนในแต่ละแผ่น</p></div></div>
+  <div class="tiles">
+    <a class="tile" href="#"><img src="assets/art-07-s2.svg" alt="ผังพื้นชั้น 1 แสดงห้องอ่านหลัก ลานกลาง และคาเฟ่"><div class="lab"><div class="ring">A</div><div><h3>ผังพื้น</h3><p>1:200</p></div></div></a>
+    <a class="tile" href="#"><img src="assets/art-03-s1.svg" alt="รูปด้านหน้าอาคารสามชั้น"><div class="lab"><div class="ring">B</div><div><h3>รูปด้านหน้า</h3><p>1:100</p></div></div></a>
+    <a class="tile" href="#"><img src="assets/art-06-s5.svg" alt="ผังบริเวณและทางเดินของดวงอาทิตย์"><div class="lab"><div class="ring">C</div><div><h3>ผังบริเวณ</h3><p>1:500</p></div></div></a>
+  </div>
+
+  <div class="lab"><div class="ring">4</div><div><h2>ตารางพื้นที่</h2><p>AREA SCHEDULE · ตร.ม.</p></div></div>
+  <div class="sc"><table>
+    <thead><tr><th>แผ่น</th><th>ชั้น</th><th class="r">พื้นที่ (ตร.ม.)</th><th>สถานะ</th></tr></thead>
+    <tbody>
+      <tr aria-selected="true"><td>A-101</td><td>ชั้น 1</td><td class="r">576</td><td><span class="stat"><svg class="tri" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3 20 19H2Z" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="11" y="17" font-size="9" text-anchor="middle" font-family="Outfit">1</text></svg>อนุมัติแล้ว</span></td></tr>
+      <tr><td>A-102</td><td>ชั้น 2</td><td class="r">504</td><td><span class="stat"><svg class="tri" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3 20 19H2Z" fill="#f59e0b" stroke="#17202a" stroke-width="1.5"/><text x="11" y="17" font-size="9" text-anchor="middle" font-family="Outfit">2</text></svg>รอตัดสินใจ</span></td></tr>
+      <tr><td>A-103</td><td>ชั้น 3</td><td class="r">360</td><td><span class="stat"><svg class="tri" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3 20 19H2Z" fill="none" stroke="#53616d" stroke-width="1.5" stroke-dasharray="3 2"/></svg>ร่าง</span></td></tr>
+      <tr><td>A-104</td><td>หลังคา</td><td class="r">120</td><td><span class="stat"><svg class="tri" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3 20 19H2Z" fill="none" stroke="#b42318" stroke-width="1.5"/><text x="11" y="17" font-size="9" text-anchor="middle" font-family="Outfit" fill="#b42318">3</text></svg>ต้องแก้</span></td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="2">รวม</td><td class="r">1,560</td><td></td></tr></tfoot>
+  </table></div>
+
+  <div class="lab"><div class="ring">5</div><div><h2>มุมมองของแบบ</h2><p>VIEWS · NTS</p></div></div>
+  <div class="tabs" role="tablist" aria-label="มุมมอง">
+    <button role="tab" id="t1" aria-selected="true" aria-controls="q1" tabindex="0"><i>1</i>ผัง</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="q2" tabindex="-1"><i>2</i>รูปตัด</button>
+    <button role="tab" id="t3" aria-selected="false" aria-controls="q3" tabindex="-1"><i>3</i>รูปด้าน</button>
+  </div>
+  <div class="panel" role="tabpanel" id="q1" aria-labelledby="t1"><p>ผังแสดงการใช้พื้นที่ ห้องอ่านหลักอยู่ติดลานกลางทั้งสองด้าน</p></div>
+  <div class="panel" role="tabpanel" id="q2" aria-labelledby="t2" hidden><p>รูปตัด A–A แสดงลานสูงสองชั้นที่ระบายลมร้อนออกทางช่องหลังคา ระดับ +11.60</p></div>
+  <div class="panel" role="tabpanel" id="q3" aria-labelledby="t3" hidden><p>รูปด้านหน้าสูง 12.9 ม. ชั้นสองหุ้มระแนงไม้เพื่อกันแดดตะวันตก</p></div>
+
+  <div class="lab"><div class="ring">6</div><div><h2>สถานะหน้าจอ</h2><p>STATES · NTS</p></div></div>
+  <div class="states">
+    <div class="empty"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="16" r="10" fill="none" stroke="#17202a" stroke-width="1.5"/><circle cx="30" cy="20" r="9" fill="none" stroke="#17202a" stroke-width="1.5"/><path d="M24 28V46" stroke="#17202a" stroke-width="2"/></svg><p>ยังไม่มีแบบในชุดนี้</p><button class="btn alt">เพิ่มแผ่นแบบ</button></div>
+    <div class="empty" style="border-style:solid;border-color:var(--hair)"><div class="ax"></div><p>กำลังเปิดแบบ</p><div class="bar" role="progressbar" aria-label="ความคืบหน้า"></div></div>
+  </div>
+</div>
+<div class="tb"><div>หอสมุดชุมชนลานไม้<small>แก้ไขครั้งที่ 3</small></div><div><b>A-101</b><small>แผ่นที่ 2/8</small></div></div>
+</main>
+</div>
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt">ขอรับรองแบบ A-101</h2>
+  <p>ส่งผังพื้นชั้น 1 ให้เทศบาลตรวจ ข้อมูลทั้งหมดเป็นตัวอย่าง</p>
+  <div class="acts"><button class="btn alt" id="no">ยกเลิก</button><button class="btn" id="ok">ส่งแบบ</button></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),t=$('#toast');let tm;
+function toast(m){t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+$('#open').onclick=()=>dlg.showModal();$('#no').onclick=()=>dlg.close();
+$('#ok').onclick=()=>{dlg.close();toast('ส่งแบบ A-101 แล้ว')};
+$('#tst').onclick=()=>toast('บันทึกร่างแล้ว');
+$('#mnu').onclick=e=>{const o=$('#side').classList.toggle('open');e.target.setAttribute('aria-expanded',o)};
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(i){tabs.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=i!==j});tabs[i].focus()}
+tabs.forEach((b,i)=>{b.onclick=()=>sel(i);b.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel((i+k+tabs.length)%tabs.length)}}});
+</script>
+</body>
+</html>

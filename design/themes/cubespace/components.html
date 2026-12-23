@@ -1,0 +1,213 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KUBO SYSTEM — กำหนดชุดขยายสตูดิโอ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700;800&family=IBM+Plex+Sans+Thai:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--a1:#ff3d2e;--a2:#2b59ff;--a3:#ffc400;--bg0:#e9ecf2;--bg1:#fff;--ink:#15171c;--muted:#596273;--line:rgba(21,23,28,.2);--soft:#dce2ec;--sans:"IBM Plex Sans Thai","Leelawadee UI",sans-serif;--display:"Gabarito","IBM Plex Sans Thai",sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--bg0);color:var(--ink);font:500 16px/1.5 var(--sans)}
+button,input,select{font:inherit}
+button,a,input,select,[role=slider]{touch-action:manipulation}
+.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+.topbar{height:72px;background:var(--bg1);border-bottom:2px solid var(--ink);position:relative;z-index:5}
+.topbar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font:800 19px/1 var(--display);letter-spacing:.04em}
+.brand svg{width:32px;height:32px;color:var(--a1)}
+nav{display:flex;align-items:center;gap:8px}
+nav a{min-height:44px;display:grid;place-items:center;padding:0 14px;color:var(--ink);text-decoration:none;font-weight:700;border:2px solid transparent;border-radius:8px}
+nav a:hover{background:var(--a3)}
+nav a[aria-current=page]{border-color:var(--ink);background:var(--a3)}
+.hero{position:relative;height:540px;overflow:hidden;border-bottom:2px solid var(--ink);background:var(--bg0)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero .wrap{position:relative;height:100%;display:flex;align-items:center}
+.hero-copy{width:min(470px,44%);background:var(--bg1);border:2px solid var(--ink);border-radius:10px;padding:30px 32px;box-shadow:10px 12px 0 rgba(21,23,28,.14)}
+.eyebrow{font:700 15px/1.35 var(--display);letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px}
+.hero-copy h1{font:800 clamp(38px,4.2vw,56px)/1.34 var(--display);margin:0;letter-spacing:-.025em}
+.hero-copy p{font-size:18px;margin:16px 0 24px}
+.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{min-height:48px;padding:0 22px;border:2px solid var(--ink);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;font-weight:700;line-height:1.4;transition:background .12s,color .12s,transform .12s}
+.btn.primary{background:var(--a2);color:#fff}
+.btn.primary:hover{background:var(--ink)}
+.btn.secondary{background:var(--bg1);color:var(--ink)}
+.btn.secondary:hover{background:var(--a3)}
+.btn.text{border-color:transparent;background:transparent;color:var(--a2);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.btn.text:hover{color:var(--ink)}
+.btn:active:not(:disabled){transform:translateY(2px)}
+.btn:disabled{background:var(--bg0);color:var(--muted);border-color:var(--soft);cursor:not-allowed}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.ink:hover{background:var(--a2)}
+:is(button,a,input,select,[role=slider],[role=tab]):focus-visible{outline:4px solid var(--a2);outline-offset:3px}
+main{border-left:2px solid var(--ink);border-right:2px solid var(--ink);max-width:1180px;margin:auto;background:var(--bg0)}
+.section{padding:64px 40px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:30px}
+.section h2{font:800 clamp(32px,3.6vw,48px)/1.34 var(--display);margin:0;letter-spacing:-.02em}
+.section-head p{max-width:480px;margin:0;color:var(--muted)}
+.config{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(300px,.77fr);gap:30px;align-items:stretch}
+.stage{position:relative;min-height:560px;border:3px solid var(--ink);border-radius:10px;overflow:hidden;display:grid;place-items:center;background:var(--bg1)}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage::after{content:"";position:absolute;inset:18px;border:1px solid var(--line);pointer-events:none}
+.turn-stage{position:relative;z-index:1;width:340px;max-width:78%;aspect-ratio:1;perspective:900px;cursor:grab;display:grid;place-items:center;border-radius:12px}
+.turn-stage:active{cursor:grabbing}
+.mini-cube{--cs:238px;width:var(--cs);height:var(--cs);position:relative;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(var(--turn,0deg));transition:transform .55s cubic-bezier(.2,.82,.2,1)}
+.modface{position:absolute;inset:0;display:grid;place-content:center;text-align:center;border:3px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);backface-visibility:hidden;box-shadow:inset 0 0 0 7px rgba(255,255,255,.25),inset -14px -18px 28px rgba(21,23,28,.13)}
+.modface:nth-child(1){transform:translateZ(calc(var(--cs)/2))}
+.modface:nth-child(2){transform:rotateY(90deg) translateZ(calc(var(--cs)/2));background:#ff3d2e;color:var(--ink)}
+.modface:nth-child(3){transform:rotateY(180deg) translateZ(calc(var(--cs)/2));background:#2b59ff;color:#fff}
+.modface:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--cs)/2));background:#ffc400;color:var(--ink)}
+.modface small{font:700 13px/1.2 var(--display);letter-spacing:.12em}
+.modface b{display:block;font:800 clamp(28px,4vw,46px)/1.25 var(--display);margin-top:8px}
+.stage-note{position:absolute;z-index:2;left:28px;bottom:26px;background:var(--bg1);border:2px solid var(--ink);border-radius:6px;padding:10px 14px;font-size:14px}
+.stage-note b{font:800 20px/1 var(--display)}
+.chooser{background:var(--bg1);border:3px solid var(--ink);border-radius:10px;padding:30px;display:flex;flex-direction:column}
+.chooser h3{font:800 30px/1.34 var(--display);margin:0}
+.chooser .spec{margin:16px 0;color:var(--muted);min-height:72px}
+.choice-row{display:grid;grid-template-columns:1fr auto;gap:12px;border-top:3px solid var(--ink);border-bottom:1px solid var(--line);padding:16px 0;margin-top:auto}
+.choice-row strong{font:800 34px/1.1 var(--display);white-space:nowrap}
+.choice-row>div:first-child span{display:block;color:var(--muted);font-size:14px}
+.price{text-align:right;white-space:nowrap}
+.price strong{display:inline-block;font:800 34px/1.34 var(--display);white-space:nowrap}
+.price small{display:block;font:500 14px/1.4 var(--sans);color:var(--muted)}
+.chooser-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.chooser-actions .btn{padding:0 12px}
+.chooser p.help{font-size:14px;color:var(--muted);margin:16px 0 0}
+.shelf-wrap{margin-top:36px}
+.shelf-top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:3px solid var(--ink)}
+.bay{padding:18px 18px 0;border-right:1px solid var(--line);min-width:0}
+.bay:first-child{padding-left:0}
+.bay:last-child{border-right:0;padding-right:0}
+.bay img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--ink);border-radius:6px;background:var(--bg0)}
+.bay h3{font:800 24px/1.34 var(--display);margin:14px 0 5px}
+.bay p{margin:0;color:var(--muted);font-size:14px}
+.bay .code{font:700 13px/1.3 var(--display);letter-spacing:.1em;margin-top:10px}
+.split{display:grid;grid-template-columns:.86fr 1.14fr;gap:30px}
+.order-form{background:var(--bg1);border:3px solid var(--ink);border-radius:10px;padding:28px}
+.field{display:grid;gap:7px;margin-bottom:18px}
+.field label,.field legend{font-weight:700}
+.field small{color:var(--muted);font-size:14px}
+.field input[type=text],.field input[type=tel],.field select{min-height:48px;width:100%;padding:0 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}
+.error-note{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.error-note b{background:var(--a1);border-radius:4px;padding:2px 7px}
+.field.bad input{border-left:6px solid var(--a1)}
+.check{min-height:44px;display:flex;align-items:center;gap:10px}
+.check input{width:24px;height:24px;accent-color:var(--a2)}
+.form-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px;padding:24px 0}
+.inline-status{min-height:48px;display:flex;align-items:center;gap:12px;background:var(--bg0);border-radius:8px;padding:10px 14px;margin-top:6px}
+.loader{display:grid;grid-template-columns:repeat(3,14px);gap:5px}
+.loader i{width:14px;height:14px;background:var(--soft)}
+.loader i:nth-child(2){background:var(--a2)}
+.loader i:nth-child(5){background:var(--a1)}
+.loader i:nth-child(8){background:var(--a3)}
+.inventory{background:var(--bg1);border:3px solid var(--ink);border-radius:10px;padding:24px;min-width:0}
+.tabs{display:flex;gap:0;border:2px solid var(--ink);border-radius:8px;overflow:auto}
+.tab{min-height:48px;padding:0 16px;border:0;border-right:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;cursor:pointer;white-space:nowrap}
+.tab:last-child{border-right:0}
+.tab[aria-selected=true]{background:var(--a3)}
+.tab:hover{background:var(--bg0)}
+.table-scroll{overflow-x:auto;margin-top:22px}
+.inventory table{width:100%;min-width:480px;border-collapse:collapse;font-size:15px}
+.inventory th{height:48px;padding:0 12px;background:var(--ink);color:#fff;text-align:left;line-height:1.4}
+.inventory td{height:52px;padding:0 12px;border-bottom:1px solid var(--line)}
+.inventory tr:hover td{background:var(--a3)}
+.num{text-align:right;font:800 17px/1.2 var(--display)}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.status::before{content:"";width:12px;height:12px;background:var(--a2)}
+.status.wait::before{background:var(--a3);clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+.status.fix::before{background:var(--a1);clip-path:polygon(0 0,100% 0,72% 100%,0 100%)}
+.status.ok::before{background:var(--ink)}
+.empty{min-height:260px;display:grid;place-items:center;text-align:center;padding:24px}
+.empty svg{width:120px;height:120px;color:var(--ink)}
+.empty h3{font:800 24px/1.34 var(--display);margin:12px 0 4px}
+.empty p{color:var(--muted);margin:0 0 18px}
+.footer{padding:32px 40px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:14px}
+.footer strong{color:var(--ink)}
+dialog{width:min(560px,calc(100% - 32px));border:2px solid var(--ink);border-radius:10px;padding:0;box-shadow:14px 14px 0 rgba(21,23,28,.18)}
+dialog::backdrop{background:rgba(21,23,28,.72)}
+.dialog-in{padding:30px;position:relative}
+.dialog-in h2{font:800 34px/1.34 var(--display);margin:0 64px 12px 0}
+.dialog-in p{color:var(--muted)}
+.dialog-close{position:absolute;right:18px;top:18px;width:48px;height:48px;border:2px solid var(--ink);border-radius:8px;background:var(--a2);color:#fff;font:800 22px/1 var(--display)}
+.dialog-summary{border-top:3px solid var(--ink);margin:20px 0}
+.dialog-summary div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.dialog-actions{display:flex;gap:12px;flex-wrap:wrap;padding:8px 0 24px}
+.toast{position:fixed;right:24px;bottom:24px;max-width:360px;background:var(--ink);color:#fff;box-shadow:8px 8px 0 rgba(21,23,28,.2);border-radius:6px;padding:14px 18px;z-index:20}
+.toast[hidden]{display:none}
+@media(max-width:860px){.hero{height:460px}
+.hero-copy{width:min(430px,64%)}
+.config,.split{grid-template-columns:1fr}
+.stage{min-height:460px}
+.shelf-top{grid-template-columns:1fr}
+.bay,.bay:first-child,.bay:last-child{padding:18px 0;border-right:0;border-bottom:1px solid var(--line)}
+.bay img{max-height:250px}
+}
+@media(max-width:560px){.wrap{width:min(100% - 24px,1180px)}
+.topbar{height:62px}
+.brand{font-size:15px}
+.brand svg{width:26px;height:26px}
+nav a{padding:0 9px;font-size:14px}
+nav a:not([aria-current]){display:none}
+.hero{height:460px}
+.hero>img{object-position:64% center}
+.hero .wrap{align-items:flex-end;padding-bottom:18px}
+.hero-copy{width:100%;padding:22px}
+.hero-copy p{font-size:16px}
+.hero-actions .btn{width:100%}
+.section{padding:44px 18px}
+.section-head{display:block}
+.section-head p{margin-top:12px}
+.stage{min-height:420px}
+.mini-cube{--cs:190px}
+.chooser{padding:22px}
+.chooser-actions{grid-template-columns:1fr}
+.stage-note{left:14px;bottom:14px}
+.order-form,.inventory{padding:18px}
+.form-actions{display:grid}
+.footer{display:block;padding:26px 18px}
+.toast{left:12px;right:12px;bottom:12px;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+.mini-cube{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="#top" aria-label="KUBO SYSTEM หน้าแรก"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2 8 4.6v9.2L12 22l-8-6.2V6.6L12 2Zm0 2.3L6.2 7.8 12 11.1l5.8-3.3L12 4.3Zm-6 5.3v5.7l5 3.9v-5.7L6 9.6Zm7 3.9v5.7l5-3.9V9.6l-5 3.9Z"/></svg>KUBO SYSTEM</a><nav aria-label="เมนูหลัก"><a href="#configure" aria-current="page">จัดชุดขยาย</a><a href="#delivery">ส่งมอบ</a><a href="#stock">คลังสินค้า</a></nav></div></header>
+<section class="hero" id="top" aria-labelledby="hero-title"><img src="assets/canvas-05-s5.webp" alt="หอลูกบาศก์สี่ขนาดบนเส้นวัดความสูงในสตูดิโอ"><div class="wrap"><div class="hero-copy"><p class="eyebrow">ชุดขยายสำหรับสตูดิโอ</p><h1 id="hero-title">ต่อห้องทำงานจากลูกบาศก์เดียว</h1><p>เลือกโมดูลที่ต้องการ ระบบจะคำนวณชิ้นส่วน น้ำหนัก และราคารวมให้ก่อนส่งมอบ</p><div class="hero-actions"><a class="btn primary" href="#configure">เริ่มจัดชุด</a><a class="btn secondary" href="#stock">ดูของพร้อมส่ง</a></div></div></div></section>
+<main>
+<section class="section" id="configure" aria-labelledby="config-title"><div class="section-head"><div><h2 id="config-title">เลือกโมดูลเสริม</h2></div><p>หมุนลูกบาศก์หรือใช้ปุ่มลูกศรเพื่อดูแต่ละด้าน แล้วเลือก “เพิ่มลงชุด” เมื่อพอใจ</p></div>
+<div class="config"><div class="stage"><img src="assets/canvas-03-s3.webp" alt="เวทีหมุนพร้อมเส้นวัดรอบลูกบาศก์"><div class="turn-stage" id="moduleDial" role="slider" tabindex="0" aria-label="หมุนลูกบาศก์เพื่อเลือกโมดูลเสริม" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="แกนกลาง"><div class="mini-cube" id="miniCube"><div class="modface"><small>MODULE 01</small><b>แกน</b></div><div class="modface"><small>MODULE 02</small><b>ชั้นบน</b></div><div class="modface"><small>MODULE 03</small><b>ฝา</b></div><div class="modface"><small>MODULE 04</small><b>ลิ้นชัก</b></div></div></div><div class="stage-note"><b id="turnNumber">01</b> / 04 · <span id="turnName">แกนกลาง</span></div></div>
+<aside class="chooser"><h3 id="moduleTitle">แกนกลาง</h3><p class="spec" id="moduleSpec">แกนรับแรง 4 ชิ้น พร้อมช่องยึดทุกด้าน</p><div class="choice-row"><div><span>น้ำหนักส่วนเสริม</span><strong id="moduleWeight">2.1 กก.</strong></div><div class="price"><small>ราคาชุดปัจจุบัน</small><strong id="totalPrice">฿18,400</strong></div></div><div class="chooser-actions"><button class="btn primary" type="button" id="addModule">เพิ่มลงชุด</button><button class="btn secondary" type="button" id="quoteOpen">ตรวจสอบใบเสนอราคา</button></div><p class="help">ราคาอ้างอิงสำหรับชุดฐาน 1 ชุดและโมดูลที่เลือก ยังไม่รวมค่าติดตั้งหน้างาน</p></aside></div>
+<div class="shelf-wrap" aria-label="ชุดที่ลูกค้าเลือกบ่อย"><div class="shelf-top"><article class="bay"><img src="assets/canvas-06-s6.webp" alt="กล่องลูกบาศก์เปิดฝาพร้อมโมดูลสามชิ้น"><h3>ชุดเปิดฝาสามโมดูล</h3><p>เปิดฝาขึ้นเพื่อดูตำแหน่งแผงควบคุม แบตเตอรี่ และเซ็นเซอร์</p><p class="code">OPEN / 03</p></article><article class="bay"><img src="assets/canvas-04-s4.webp" alt="ลูกบาศก์ยี่สิบเจ็ดส่วนที่มีเก้าส่วนสีแดง"><h3>ชุดทดลอง 27 ช่อง</h3><p>แบ่งช่องทำงานเป็น 27 ส่วน พร้อมช่องสำรอง 9 ช่อง</p><p class="code">LAB / 27</p></article><article class="bay"><img src="assets/canvas-07-s7.webp" alt="ลูกบาศก์สี่ขนาดเรียงบนเส้นวัด"><h3>แผนขยายสี่ช่วง</h3><p>เริ่มจากชุดใหญ่และถอดขนาดลงตามลำดับการผลิต</p><p class="code">GROW / 04</p></article></div></div></section>
+<section class="section" id="delivery" aria-labelledby="delivery-title"><div class="section-head"><div><h2 id="delivery-title">ข้อมูลส่งมอบ</h2></div><p>กรอกชื่อชุดและช่องทางติดต่อ ระบบจะตรวจสต็อกก่อนยืนยันราคา</p></div><div class="split"><form class="order-form" id="orderForm"><div class="field"><label for="kitName">ชื่อชุดในโครงการ</label><input id="kitName" type="text" value="สตูดิโอชั้นสอง" aria-describedby="kitHelp"><small id="kitHelp">ใช้ชื่อนี้บนใบส่งของและป้ายประกอบ</small></div><div class="field"><label for="installPlace">ช่องทางส่งมอบ</label><select id="installPlace"><option>ส่งพร้อมติดตั้งที่หน้างาน</option><option>รับที่คลัง กรุงเทพฯ</option><option>ส่งแบบประกอบเอง</option></select></div><div class="field bad"><label for="phone">เบอร์ติดต่อหน้างาน</label><input id="phone" type="tel" value="08" aria-invalid="true" aria-describedby="phoneError"><div class="error-note" id="phoneError"><b>ข้อผิดพลาด</b><span>กรุณาใส่เบอร์โทรให้ครบ 10 หลัก</span></div></div><label class="check"><input type="checkbox" id="install" checked><span>ต้องการนัดช่างติดตั้งพร้อมส่งมอบ</span></label><div class="form-actions"><button class="btn primary" type="button" id="stockCheck">ตรวจสต็อกและยืนยัน</button><button class="btn secondary" type="button" id="saveKit">บันทึกชุดนี้</button><button class="btn text" type="button" id="installInfo">ดูเงื่อนไขการติดตั้ง</button><button class="btn" type="button" disabled>ชำระเงินแล้ว</button></div><div class="inline-status" id="stockLoading" hidden aria-live="polite"><span class="loader" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>กำลังตรวจสต็อกและน้ำหนักจัดส่ง…</span></div></form>
+<div class="inventory" id="stock"><h2 style="font-size:30px;margin:0 0 20px">สถานะชุดในคลัง</h2><div class="tabs" role="tablist" aria-label="สถานะคลัง"><button class="tab" role="tab" id="tab1" aria-selected="true" aria-controls="panel1">พร้อมส่ง</button><button class="tab" role="tab" id="tab2" aria-selected="false" aria-controls="panel2" tabindex="-1">กำลังประกอบ</button><button class="tab" role="tab" id="tab3" aria-selected="false" aria-controls="panel3" tabindex="-1">อะไหล่ทดแทน</button></div><div role="tabpanel" id="panel1" aria-labelledby="tab1"><div class="table-scroll"><table><thead><tr><th>รายการ</th><th>รหัส</th><th class="num">พร้อมส่ง</th><th>สถานะ</th></tr></thead><tbody><tr><td>แกนกลาง 120 มม.</td><td>KU-027-01</td><td class="num">12</td><td><span class="status">พร้อมส่ง</span></td></tr><tr><td>ชั้นบน 96 มม.</td><td>KU-096-02</td><td class="num">8</td><td><span class="status wait">รอชำระ</span></td></tr><tr><td>ฝาด้านข้าง</td><td>KU-072-03</td><td class="num">4</td><td><span class="status fix">ต้องแก้ไข</span></td></tr><tr><td>ลิ้นชักคู่</td><td>KU-054-04</td><td class="num">10</td><td><span class="status ok">พร้อมส่ง</span></td></tr></tbody></table></div></div><div role="tabpanel" id="panel2" aria-labelledby="tab2" hidden><p>รายการประกอบรอบนี้ใช้เวลาไม่เกินสองวันทำการ</p><div class="table-scroll"><table><thead><tr><th>รายการ</th><th>จำนวน</th><th>กำหนดเสร็จ</th><th>สถานะ</th></tr></thead><tbody><tr><td>ชุดขยาย Q4</td><td>3</td><td>26 ธ.ค. 2569</td><td><span class="status wait">กำลังประกอบ</span></td></tr></tbody></table></div></div><div role="tabpanel" id="panel3" aria-labelledby="tab3" hidden><div class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m12 3 7 4v8l-7 4-7-4V7l7-4Zm0 0v7m0 0-7-3m7 3 7-3M5 15l7-4 7 4M12 18v-7"/></svg><div><h3>ยังไม่มีอะไหล่ทดแทน</h3><p>เมื่อต้องเปลี่ยนชิ้นใด ระบบจะแสดงรหัสและราคาที่นี่</p><button class="btn primary" type="button" id="emptyAction">แจ้งความต้องการอะไหล่</button></div></div></div></div></div></section>
+<footer class="footer"><span><strong>KUBO SYSTEM</strong> · ชุดลูกบาศก์สำหรับสตูดิโอและห้องทดลองขนาดเล็ก</span><span>ราคาและจำนวนเป็นข้อมูลสาธิตสำหรับหน้าใช้งาน</span></footer>
+</main>
+<dialog id="quoteDialog" aria-labelledby="dialogTitle"><div class="dialog-in"><button class="dialog-close" type="button" aria-label="ปิดหน้าตรวจสอบ">×</button><h2 id="dialogTitle">ตรวจสอบชุดก่อนส่งคำขอ</h2><p>ตรวจรายการและราคาอีกครั้ง ใบเสนอราคายังไม่ผูกกับคำสั่งซื้อจนกว่าจะยืนยัน</p><div class="dialog-summary"><div><span>โมดูลที่เลือก</span><strong id="dialogModule">แกนกลาง</strong></div><div><span>ราคารวม</span><strong>฿<span id="dialogPrice">18,400</span></strong></div></div><div class="dialog-actions"><button class="btn primary" type="button" id="sendQuote">ส่งคำขอใบเสนอราคา</button><button class="btn secondary" type="button" id="dialogBack">กลับไปแก้ไข</button></div></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+const mods=[{name:'แกนกลาง',short:'แกน',spec:'แกนรับแรง 4 ชิ้น พร้อมช่องยึดทุกด้าน',weight:'2.1 กก.',add:0,scene:'assets/canvas-04-s4.webp'},{name:'ชั้นบน',short:'ชั้นบน',spec:'เพิ่มช่องเก็บสามระดับ เหมาะกับอุปกรณ์เบา',weight:'1.4 กก.',add:3200,scene:'assets/canvas-05-s5.webp'},{name:'ฝาด้านข้าง',short:'ฝา',spec:'ฝาล็อกด้วยแม่เหล็กสองจุดและเปิดได้จากด้านหน้า',weight:'0.8 กก.',add:1400,scene:'assets/canvas-08-s8.webp'},{name:'ลิ้นชักคู่',short:'ลิ้นชัก',spec:'ลิ้นชักสองช่องสำหรับสายไฟและอะไหล่สำรอง',weight:'1.2 กก.',add:2600,scene:'assets/canvas-06-s6.webp'}];
+const $=s=>document.querySelector(s), basePrice=18400; let value=0,last=null,down=false;
+const money=n=>n.toLocaleString('th-TH');
+function setModule(v,quiet=false){value=Math.max(0,Math.min(100,Math.round(v/25)*25));const i=Math.min(3,Math.floor(value/25)),m=mods[i],price=basePrice+m.add;const dial=$('#moduleDial');dial.setAttribute('aria-valuenow',value);dial.setAttribute('aria-valuetext',m.name);dial.setAttribute('aria-label','หมุนลูกบาศก์เพื่อเลือกโมดูลเสริม: '+m.name);$('#miniCube').style.setProperty('--turn',(-i*90)+'deg');$('#turnNumber').textContent=String(i+1).padStart(2,'0');$('#turnName').textContent=m.name;$('#moduleTitle').textContent=m.name;$('#moduleSpec').textContent=m.spec;$('#moduleWeight').textContent=m.weight;$('#totalPrice').textContent='฿'+money(price);$('#dialogModule').textContent=m.name;$('#dialogPrice').textContent=money(price);if(!quiet&&!dial.matches(':focus'))dial.focus({preventScroll:true})}
+function angle(e){const r=$('#moduleDial').getBoundingClientRect(),a=(Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2))*180/Math.PI+360)%360;return a/360*100}
+$('#moduleDial').addEventListener('pointerdown',e=>{down=true;e.currentTarget.setPointerCapture(e.pointerId);setModule(angle(e));e.currentTarget.focus({preventScroll:true})});$('#moduleDial').addEventListener('pointermove',e=>{if(down)setModule(angle(e))});for(const n of ['pointerup','pointercancel'])document.addEventListener(n,()=>down=false);
+$('#moduleDial').addEventListener('keydown',e=>{const k={ArrowRight:25,ArrowUp:25,ArrowLeft:-25,ArrowDown:-25,PageUp:25,PageDown:-25}[e.key];if(k){e.preventDefault();setModule(value+k)}else if(e.key==='Home'||e.key==='End'){e.preventDefault();setModule(e.key==='Home'?0:100)}});
+const tabs=[...document.querySelectorAll('[role=tab]')];function choose(i,focus=false){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j});if(focus)tabs[i].focus()}tabs.forEach((t,i)=>{t.addEventListener('click',()=>choose(i));t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1,Home:-99,End:99}[e.key];if(d){e.preventDefault();choose(Math.max(0,Math.min(tabs.length-1,i+d)),true)}})});
+const dialog=$('#quoteDialog');$('#quoteOpen').addEventListener('click',()=>dialog.showModal());$('#dialogBack').addEventListener('click',()=>dialog.close());$('.dialog-close').addEventListener('click',()=>dialog.close());$('#emptyAction').addEventListener('click',()=>{dialog.showModal()});
+const toast=$('#toast');function say(t){toast.textContent=t;toast.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>toast.hidden=true,6000)}
+$('#addModule').addEventListener('click',()=>say('เพิ่ม '+mods[Math.min(3,Math.floor(value/25))].name+' ลงในชุดแล้ว'));
+$('#saveKit').addEventListener('click',()=>say('บันทึกชุด “'+$('#kitName').value.trim()+'” ไว้ในเครื่องนี้แล้ว'));
+$('#installInfo').addEventListener('click',()=>say('ติดตั้งหน้างานใช้เวลา 45–60 นาที และต้องมีทางเข้ากว้างอย่างน้อย 90 ซม.'));
+$('#sendQuote').addEventListener('click',()=>{dialog.close();say('ส่งคำขอใบเสนอราคาแล้ว ทีมขายจะติดต่อกลับภายใน 1 วันทำการ')});
+$('#stockCheck').addEventListener('click',()=>{const loading=$('#stockLoading'),b=$('#stockCheck');loading.hidden=false;b.disabled=true;setTimeout(()=>{loading.hidden=true;b.disabled=false;say('ตรวจสต็อกแล้ว: ชุดพร้อมจัดส่งภายใน 2 วันทำการ')},1200)});
+const phone=$('#phone');phone.addEventListener('input',()=>{const ok=/^0\d{9}$/.test(phone.value.trim());phone.setAttribute('aria-invalid',String(!ok));phone.closest('.field').classList.toggle('bad',!ok)});
+setModule(0,true);
+</script>
+</body>
+</html>

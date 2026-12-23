@@ -1,0 +1,188 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ทริปเฟซ–มาร์ราเกช · ริยาดตัวอย่าง</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&family=Noto+Serif+Thai:wght@400;600;700&display=swap">
+<style>
+:root {
+  --a1: #0f766e;
+  --a2: #9a3412;
+  --a3: #d97706;
+  --grad: linear-gradient(#0f766e,#0f766e);
+  --bg0: #f5eee2;
+  --bg1: #fffaf0;
+  --ink: #24352f;
+  --muted: #5a5446;
+  --line: rgba(36,53,47,.22);
+  --glass: #fffaf0;
+  --soft: #e8dcc9;
+  --slide-bg: #f5eee2;
+  --hdr-ink: #24352f;
+  --hdr-muted: #5a5446;
+  --sans: "Noto Serif Thai","Leelawadee UI",serif;
+  --display: "El Messiri","Noto Serif Thai",serif;
+}
+
+:root{--tile:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2084%2084'%3E%3Crect%20width='84'%20height='84'%20fill='%230b4f4a'/%3E%3Cpolygon%20points='56.2,7.8%2056.1,27.9%2076.2,27.8%2062.0,42.0%2076.2,56.2%2056.1,56.1%2056.2,76.2%2042.0,62.0%2027.8,76.2%2027.9,56.1%207.8,56.2%2022.0,42.0%207.8,27.8%2027.9,27.9%2027.8,7.8%2042.0,22.0'%20fill='%23f5eee2'/%3E%3Cpolygon%20points='50.8,20.8%2050.5,33.5%2063.2,33.2%2054.0,42.0%2063.2,50.8%2050.5,50.5%2050.8,63.2%2042.0,54.0%2033.2,63.2%2033.5,50.5%2020.8,50.8%2030.0,42.0%2020.8,33.2%2033.5,33.5%2033.2,20.8%2042.0,30.0'%20fill='%230f766e'/%3E%3Ccircle%20cx='42'%20cy='42'%20r='6'%20fill='%23d97706'/%3E%3Cpolygon%20points='12.0,-12.0%206.0,0.0%2012.0,12.0%200.0,6.0%20-12.0,12.0%20-6.0,0.0%20-12.0,-12.0%20-0.0,-6.0'%20fill='%239a3412'/%3E%3Cpolygon%20points='96.0,-12.0%2090.0,0.0%2096.0,12.0%2084.0,6.0%2072.0,12.0%2078.0,0.0%2072.0,-12.0%2084.0,-6.0'%20fill='%239a3412'/%3E%3Cpolygon%20points='12.0,72.0%206.0,84.0%2012.0,96.0%200.0,90.0%20-12.0,96.0%20-6.0,84.0%20-12.0,72.0%20-0.0,78.0'%20fill='%239a3412'/%3E%3Cpolygon%20points='96.0,72.0%2090.0,84.0%2096.0,96.0%2084.0,90.0%2072.0,96.0%2078.0,84.0%2072.0,72.0%2084.0,78.0'%20fill='%239a3412'/%3E%3C/svg%3E");--teal:#0f766e;--rust:#9a3412;--saf:#d97706;--deep:#0b4f4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 17px/1.55 var(--sans)}
+a{color:var(--rust)}
+.floor{min-height:64px;background:var(--deep);color:var(--bg0)}
+.floor .in{max-width:1232px;margin:0 auto;padding:0 24px;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font:700 18px/1.4 var(--display);letter-spacing:.12em;color:var(--bg1)}
+.floor nav ul{display:flex;gap:0 8px;list-style:none;margin:0;padding:0}
+.floor nav a{display:flex;align-items:center;min-height:64px;padding:0 18px;color:var(--bg1);font-weight:700;font-size:16px;text-decoration:none;border-top:5px solid transparent}
+.floor nav a:hover{box-shadow:inset 0 -3px 0 var(--saf)}
+.floor nav a[aria-current=page]{background:var(--bg0);color:var(--ink);border-top-color:var(--saf)}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:3px solid var(--ink);outline-offset:7px}
+.floor :focus-visible{outline-color:#ffd58a;outline-offset:-6px}
+.band{height:42px;background:var(--tile) center/84px 84px}
+.wall{padding:84px 84px 0;background:var(--tile) center top/84px 84px #0b4f4a}
+.arch{max-width:1060px;margin:0 auto;position:relative;box-shadow:-5px 0 0 0 transparent}
+.arch .top{display:block;width:100%;height:240px;overflow:visible;position:relative;z-index:1}
+.arch .top path{vector-effect:non-scaling-stroke}
+.arch .body{position:relative;margin-top:-1px;background:var(--bg0);padding:8px 72px 56px;box-shadow:-5px 0 0 var(--saf),-35px 0 0 var(--rust),5px 0 0 var(--saf),35px 0 0 var(--rust)}
+.ttl{position:absolute;left:50%;top:92px;transform:translateX(-50%);width:min(52%,440px);text-align:center;z-index:2}
+.ttl .sm{font:600 15px var(--display);letter-spacing:.12em;color:var(--teal);margin:0}
+h1{font:700 40px/1.34 var(--sans);color:var(--rust);margin:2px 0 0}
+h2{font:700 34px/1.34 var(--sans);margin:0 0 18px;color:var(--rust)}
+.lead{font-size:19px;line-height:1.6;max-width:640px;margin:0 0 24px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 30px;margin:0 0 28px;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding-top:10px;border-top:2px solid var(--teal)}
+.list b{font:700 22px/1.3 var(--display);color:var(--rust)}
+.btns{display:flex;flex-wrap:wrap;gap:18px 20px;align-items:center}
+.btn{min-height:48px;padding:0 26px;border:0;border-radius:0;background:var(--teal);color:var(--bg1);font:700 16px/1.5 var(--sans);cursor:pointer;box-shadow:0 0 0 3px var(--bg0),0 0 0 5px var(--saf)}
+.btn:hover{background:var(--deep)}.btn:active{background:var(--rust)}
+.btn.alt{border:2px solid var(--teal);background:var(--bg1);color:var(--ink);box-shadow:none}.btn.alt:hover{box-shadow:0 0 0 3px var(--bg0),0 0 0 5px var(--saf)}.btn.alt:active{background:var(--deep);color:var(--bg1)}
+.btn.txt{background:none;box-shadow:none;color:var(--rust);text-decoration:underline 2px var(--teal);text-underline-offset:5px;padding:0 10px}.btn.txt:hover{background:none;color:var(--deep)}.btn.txt:active{background:none;color:var(--ink)}
+.btn:disabled{background:var(--soft);color:var(--muted);box-shadow:none;cursor:not-allowed}
+.plain{max-width:1060px;margin:0 auto;padding:56px 24px 8px}
+.plaques{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.plaque{padding:8px 14px 10px;border:2px solid var(--teal);background:var(--bg0)}
+.plaque h3{margin:0;font:700 17px/1.4 var(--sans)}.plaque p{margin:2px 0 0;font-size:16px}.plaque b{font:700 22px var(--display);color:var(--rust)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 28px;align-items:start}
+label,.l{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+.input,select{width:100%;min-height:48px;padding:0 14px;border:2px solid var(--teal);border-radius:0;background:var(--bg1);color:var(--ink);font:400 16px/1.5 var(--sans)}
+.input:focus,select:focus{border-color:var(--rust)}
+.help{font-size:15px;color:var(--muted);margin:4px 0 0}
+[aria-invalid=true]{border-color:var(--rust)}
+.er{background:var(--rust);color:var(--bg1);padding:6px 12px;margin:0;font-size:15px;line-height:1.5}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:400}.chk input{width:24px;height:24px;accent-color:var(--teal)}
+.scroll{overflow-x:auto}
+table{width:100%;min-width:620px;border-collapse:collapse}
+th{background:var(--deep);color:var(--bg1);font-weight:700;font-size:15px;text-align:left;padding:10px 12px}
+td{height:48px;padding:0 12px;border-bottom:1px solid rgba(36,53,47,.25)}
+td.n,th.n{text-align:right;font:700 18px var(--display)}th.n{font:700 15px var(--sans)}
+tr.sel td{background:var(--soft)}tr.sel td:first-child{box-shadow:inset 5px 0 0 var(--saf)}
+.st{display:inline-flex;align-items:center;gap:8px}
+.sq{width:14px;height:14px;background:var(--rust)}
+[role=tablist]{display:flex;flex-wrap:wrap;border-bottom:5px solid var(--saf)}
+[role=tab]{min-height:46px;padding:0 24px;background:var(--bg0);border:2px solid var(--teal);border-bottom:0;margin-right:-2px;color:var(--ink);font:700 16px/1.5 var(--sans);cursor:pointer}
+[role=tab]:hover{background:var(--soft)}
+[role=tab][aria-selected=true]{background:var(--rust);color:var(--bg1);border-color:var(--rust)}
+[role=tabpanel]{padding:20px 4px;max-width:640px}
+dialog{width:min(520px,calc(100% - 32px));padding:32px;border:5px solid var(--rust);outline:3px solid var(--saf);outline-offset:0;border-radius:0;background:var(--bg1);color:var(--ink)}
+dialog::backdrop{background:rgba(16,48,45,.8)}
+dialog h2{font-size:28px}
+.toast{position:fixed;top:74px;left:16px;display:flex;gap:10px;align-items:center;background:var(--bg1);border:2px solid var(--saf);padding:10px 16px;z-index:30;max-width:calc(100% - 32px)}
+.toast[hidden]{display:none}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px;align-items:start}
+.kt{opacity:1}#loading[aria-busy] .kt{animation:kk .12s both}
+@keyframes kk{from{opacity:0}}
+footer .ft{max-width:1060px;margin:0 auto;padding:16px 24px;font-size:14px;color:var(--bg0)}
+@media(max-width:900px){.wall{padding:42px 42px 0;background-size:84px 84px}.arch .body{padding:0 40px 40px}}
+@media(max-width:720px){.wall{padding:0;background:var(--bg0)}.arch .top{display:none}.arch .body{box-shadow:none;margin:0;padding:24px 22px}.ttl{position:static;transform:none;width:auto;text-align:left;margin-bottom:16px;padding:0 20px}h1{font-size:30px}h2{font-size:26px}.band{height:42px;background-size:42px 42px}.plain{padding:36px 22px 8px}
+ .floor{position:sticky;top:0;z-index:20}.floor .in{padding:0 22px}.floor nav ul{gap:0}.floor nav a{padding:0 12px;min-height:48px}.floor .in{min-height:0}.toast{top:auto;bottom:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="floor"><div class="in">
+ <div class="brand"><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><path fill="#d97706" d="M128 16l24 72 72 24-72 24-24 72-24-72-72-24 72-24z"/></svg>RIYAD ZELLIGE</div>
+ <nav aria-label="หลัก"><ul><li><a href="#">ทริป</a></li><li><a href="#" aria-current="page">เส้นทาง</a></li><li><a href="#">เวิร์กช็อป</a></li><li><a href="#">ติดต่อ</a></li></ul></nav>
+</div></header>
+<div class="band" aria-hidden="true"></div>
+<main>
+<div class="wall"><div class="arch">
+ <svg class="top" viewBox="0 0 1060 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 240V232C-53 134 371 46 530 0C689 46 1113 134 1060 232V240" fill="none" stroke="#9a3412" stroke-width="60"/><path d="M0 240V232C-53 134 371 46 530 0C689 46 1113 134 1060 232V240" fill="none" stroke="#d97706" stroke-width="10"/><path d="M0 240V232C-53 134 371 46 530 0C689 46 1113 134 1060 232V240Z" fill="#f5eee2"/></svg>
+ <div class="ttl"><p class="sm">TRIP 07 · MOROCCO</p><h1>เฟซ มาร์ราเกช<br>แปดวันบนเส้นกระเบื้อง</h1></div>
+ <div class="body">
+  <p class="lead">เดินทางสิบหกที่นั่ง เริ่มที่โรงงานกระเบื้องเมืองเฟซ จบที่ริยาดกลางเมืองมาร์ราเกช เหลือ 6 จาก 16 ที่นั่ง (ข้อมูลสมมติ)</p>
+  <ol class="list">
+   <li><b>1</b><span>ที่พักริยาด 7 คืน</span></li><li><b>2</b><span>เวิร์กช็อปตัดกระเบื้อง 1 วัน</span></li><li><b>3</b><span>รถรับส่งทุกเมือง</span></li><li><b>4</b><span>อาหารเช้าทุกวัน และทาจีนสองมื้อ</span></li>
+  </ol>
+  <div class="btns"><button class="btn" type="button" id="openDlg">จองที่นั่ง</button><button class="btn alt" type="button" id="toastBtn">เก็บทริปนี้ไว้</button></div>
+ </div>
+</div></div>
+<div class="band" aria-hidden="true"></div>
+
+<div class="plain">
+<section aria-labelledby="a1"><h2 id="a1">สามเรื่องก่อนเดินทาง</h2>
+ <div class="plaques">
+  <div class="plaque"><h3>หนังสือเดินทาง</h3><p>เหลืออายุ <b>6</b> เดือนขึ้นไป</p></div>
+  <div class="plaque"><h3>ค่าทริป</h3><p><b>89,500</b> บาท ต่อคน</p></div>
+  <div class="plaque"><h3>เวลาแวะโรงงาน</h3><p>วันที่ 2 เวลา <b>09:30–13:00</b></p></div>
+ </div>
+</section>
+
+<section style="padding-top:44px" aria-labelledby="a2"><h2 id="a2">ตารางที่นั่ง</h2>
+ <div class="scroll" tabindex="0" role="region" aria-label="ตารางรอบเดินทาง"><table>
+  <thead><tr><th>รอบ</th><th>วันเดินทาง</th><th>สถานะ</th><th class="n">ที่นั่งเหลือ</th></tr></thead>
+  <tbody>
+   <tr><td>รอบ 1</td><td>12–19 ก.พ. 2570</td><td><span class="st"><svg width="16" height="16" viewBox="-40 -40 80 80" aria-hidden="true"><polygon points="14.2,-34.2 14.1,-14.1 34.2,-14.2 20.0,0.0 34.2,14.2 14.1,14.1 14.2,34.2 0.0,20.0 -14.2,34.2 -14.1,14.1 -34.2,14.2 -20.0,0.0 -34.2,-14.2 -14.1,-14.1 -14.2,-34.2 -0.0,-20.0" fill="#0f766e" stroke="#24352f" stroke-width="5"/></svg>ยืนยัน</span></td><td class="n">6</td></tr>
+   <tr class="sel"><td>รอบ 2</td><td>5–12 มี.ค. 2570</td><td><span class="st"><svg width="16" height="16" viewBox="-20 -20 40 40" aria-hidden="true"><polygon points="12.7,-12.7 6.0,0.0 12.7,12.7 0.0,6.0 -12.7,12.7 -6.0,0.0 -12.7,-12.7 -0.0,-6.0" fill="#d97706" stroke="#24352f" stroke-width="2.5"/></svg>รอชำระ</span></td><td class="n">9</td></tr>
+   <tr><td>รอบ 3</td><td>2–9 เม.ย. 2570</td><td><span class="st"><span class="sq"></span>เต็ม</span></td><td class="n">0</td></tr>
+   <tr><td>รอบ 4</td><td>7–14 พ.ค. 2570</td><td><span class="st"><svg width="16" height="16" viewBox="-40 -40 80 80" aria-hidden="true"><polygon points="14.2,-34.2 14.1,-14.1 34.2,-14.2 20.0,0.0 34.2,14.2 14.1,14.1 14.2,34.2 0.0,20.0 -14.2,34.2 -14.1,14.1 -34.2,14.2 -20.0,0.0 -34.2,-14.2 -14.1,-14.1 -14.2,-34.2 -0.0,-20.0" fill="none" stroke="#24352f" stroke-width="5"/></svg>เปิดเร็ว ๆ นี้</span></td><td class="n">16</td></tr>
+  </tbody></table></div>
+</section>
+
+<section style="padding-top:44px" aria-labelledby="a3"><h2 id="a3">รายวัน</h2>
+ <div role="tablist" aria-label="วัน">
+  <button role="tab" id="t1" aria-selected="true" aria-controls="p1">วันที่ 1</button>
+  <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">วันที่ 2</button>
+  <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">วันที่ 3</button>
+ </div>
+ <div role="tabpanel" id="p1" aria-labelledby="t1"><p style="margin:0">ถึงเมืองเฟซ เดินตลาดเก่า ดื่มชาใบมิ้นต์ และพักที่ริยาด บ้านที่ล้อมลานกลางบ้าน</p></div>
+ <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p style="margin:0">เยี่ยมโรงงานกระเบื้อง ดูช่างตัดแผ่นสี่เหลี่ยมให้เป็นดาวแปดแฉก แล้วลองต่อกระเบื้องเอง</p></div>
+ <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p style="margin:0">เดินทางไปมาร์ราเกช ทาจีนมื้อเย็นใช้เครื่องเทศ 54 กรัมต่อหม้อ</p></div>
+</section>
+
+<section style="padding-top:44px" aria-labelledby="a4"><h2 id="a4">ข้อมูลผู้เดินทาง</h2>
+ <form class="form" onsubmit="return false">
+  <div><label for="nm">ชื่อตามหนังสือเดินทาง</label><input class="input" id="nm" type="text" value="สมศรี ตัวอย่าง"><p class="help">เขียนตัวอักษรอังกฤษตามหน้าหนังสือเดินทาง</p></div>
+  <div><label for="rd">รอบเดินทาง</label><select id="rd"><option>รอบ 1 · 12–19 ก.พ. 2570</option><option>รอบ 2 · 5–12 มี.ค. 2570</option></select></div>
+  <div><label for="pp">หมายเลขหนังสือเดินทาง</label><input class="input" id="pp" type="text" aria-invalid="true" aria-describedby="pe" value="AA12"><p class="er" id="pe">กรอกหมายเลขหนังสือเดินทาง 9 หลัก</p></div>
+  <div><span class="l">อาหาร</span><label class="chk"><input type="checkbox"> ไม่ทานเนื้อสัตว์</label></div>
+ </form>
+ <div class="btns" style="margin-top:28px"><button class="btn" type="button">ส่งข้อมูล</button><button class="btn txt" type="button" id="loadBtn">เรียงเส้นทางอีกครั้ง</button><button class="btn" type="button" disabled>ชำระเงิน</button></div>
+</section>
+
+<section style="padding:44px 0 0" class="states" aria-label="สถานะหน้า">
+ <div><svg width="168" height="168" viewBox="-42 -42 84 84" fill="none" stroke="#5a5446" stroke-width="1.5" stroke-dasharray="4 3" aria-hidden="true"><polygon points="14.2,-34.2 14.1,-14.1 34.2,-14.2 20.0,0.0 34.2,14.2 14.1,14.1 14.2,34.2 0.0,20.0 -14.2,34.2 -14.1,14.1 -34.2,14.2 -20.0,0.0 -34.2,-14.2 -14.1,-14.1 -14.2,-34.2 -0.0,-20.0"/><polygon points="8.8,-21.2 8.5,-8.5 21.2,-8.8 12.0,0.0 21.2,8.8 8.5,8.5 8.8,21.2 0.0,12.0 -8.8,21.2 -8.5,8.5 -21.2,8.8 -12.0,0.0 -21.2,-8.8 -8.5,-8.5 -8.8,-21.2 -0.0,-12.0"/></svg><h3 style="margin:8px 0 10px;font-size:20px">ยังไม่มีทริปในเดือนนี้</h3><button class="btn alt" type="button">ดูเดือนอื่น</button></div>
+ <div id="loading" role="status"><svg width="120" height="120" viewBox="-80 -80 160 160" aria-hidden="true"><polygon class="kt" style="animation-delay:0ms" points="0,0 -14.5,-35.1 0.0,-76.0 14.5,-35.1" fill="#0f766e" stroke="#f5eee2" stroke-width="2"/><polygon class="kt" style="animation-delay:120ms" points="0,0 14.5,-35.1 53.7,-53.7 35.1,-14.5" fill="#9a3412" stroke="#f5eee2" stroke-width="2"/><polygon class="kt" style="animation-delay:240ms" points="0,0 35.1,-14.5 76.0,0.0 35.1,14.5" fill="#d97706" stroke="#f5eee2" stroke-width="2"/><polygon class="kt" style="animation-delay:360ms" points="0,0 35.1,14.5 53.7,53.7 14.5,35.1" fill="#0b4f4a" stroke="#f5eee2" stroke-width="2"/><polygon class="kt" style="animation-delay:480ms" points="0,0 14.5,35.1 0.0,76.0 -14.5,35.1" fill="#0f766e" stroke="#f5eee2" stroke-width="2"/><polygon class="kt" style="animation-delay:600ms" points="0,0 -14.5,35.1 -53.7,53.7 -35.1,14.5" fill="#9a3412" stroke="#f5eee2" stroke-width="2"/><polygon class="kt" style="animation-delay:720ms" points="0,0 -35.1,14.5 -76.0,0.0 -35.1,-14.5" fill="#d97706" stroke="#f5eee2" stroke-width="2"/><polygon class="kt" style="animation-delay:840ms" points="0,0 -35.1,-14.5 -53.7,-53.7 -14.5,-35.1" fill="#0b4f4a" stroke="#f5eee2" stroke-width="2"/></svg><p style="margin:8px 0 0;font-weight:700">กำลังเรียงกระเบื้อง</p></div>
+</section>
+</div>
+</main>
+<div class="band" aria-hidden="true" style="margin-top:56px"></div>
+<footer class="floor"><div class="ft">ริยาดตัวอย่างและราคาทั้งหมดเป็นข้อมูลสมมติ · ทริป 07 หน้า 2</div></footer>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">ยืนยันการจองที่นั่ง</h2><p>รอบ 1 วันที่ 12–19 กุมภาพันธ์ 2570 ราคา 89,500 บาท ต่อคน เหลือ 6 จาก 16 ที่นั่ง เราจะกันที่นั่งให้ 24 ชั่วโมง</p>
+ <div class="btns"><button class="btn" data-close>ยืนยัน</button><button class="btn txt" data-close>ปิด</button></div></dialog>
+<div class="toast" id="toast" role="status" hidden><svg width="16" height="16" viewBox="-20 -20 40 40" aria-hidden="true"><polygon points="12.7,-12.7 6.0,0.0 12.7,12.7 0.0,6.0 -12.7,12.7 -6.0,0.0 -12.7,-12.7 -0.0,-6.0" fill="#d97706" stroke="#24352f" stroke-width="2.5"/></svg>เก็บทริปนี้ไว้แล้ว</div>
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();pick(tabs[(i+k+tabs.length)%tabs.length])}if(e.key==='Home'){e.preventDefault();pick(tabs[0])}if(e.key==='End'){e.preventDefault();pick(tabs[tabs.length-1])}}});
+const dlg=document.getElementById('dlg');
+document.getElementById('openDlg').onclick=()=>dlg.showModal();
+dlg.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>dlg.close());
+const toast=document.getElementById('toast');let tm;
+document.getElementById('toastBtn').onclick=()=>{toast.hidden=false;clearTimeout(tm);tm=setTimeout(()=>toast.hidden=true,6000)};
+const ld=document.getElementById('loadBtn');
+if(ld)ld.onclick=()=>{const s=document.getElementById('loading');s.setAttribute('aria-busy','true');s.dataset.on='1';setTimeout(()=>{s.removeAttribute('aria-busy');delete s.dataset.on},2400)};
+
+</script>
+</body>
+</html>

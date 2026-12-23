@@ -1,0 +1,26 @@
+/* Wellness Care: tokens for any UI. Generated from implement/assets/templates/wellness.html */
+:root {
+  --a1: #27665e;
+  --a2: #65a99a;
+  --a3: #d9b678;
+  --a4: #bfd9ce;
+  --grad: linear-gradient(90deg,#27665e,#27665e);
+  --bg0: #eff6f1;
+  --bg1: #f8fbf8;
+  --ink: #17352f;
+  --muted: #445c55;
+  --line: #c3d8cd;
+  --glass: #f8fbf8;
+  --soft: #deebe4;
+  --on-a1: #ffffff;
+  --slide-bg: #f3f8f4;
+  --th-ink: #ffffff;
+  --media-r: 0px;
+  --person-r: 50%;
+  --wc-teal: #226058;
+  --wc-sage: #65a99a;
+  --wc-sand: #b9873a;
+  --wc-zebra: #e3eee7;
+  --sans: "Nunito Sans","Noto Sans Thai Looped","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Quicksand","Noto Sans Thai Looped","Leelawadee UI",Tahoma,sans-serif;
+}

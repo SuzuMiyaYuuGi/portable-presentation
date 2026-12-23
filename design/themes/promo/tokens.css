@@ -1,0 +1,24 @@
+/* Promo Blast: tokens for any UI. Generated from implement/assets/templates/promo.html */
+:root {
+  --a1: #c8101c;
+  --a2: #ffd400;
+  --a3: #ff8a00;
+  --grad: linear-gradient(90deg,#ff3039,#ff3039);
+  --bg0: #fff8f2;
+  --bg1: #ffffff;
+  --ink: #1d0709;
+  --muted: #5a3d3f;
+  --line: #ead3cb;
+  --glass: #ffffff;
+  --soft: #fbebe3;
+  --on-a1: #ffffff;
+  --slide-bg: #fff8f2;
+  --th-ink: #ffffff;
+  --media-r: 0px;
+  --pr-red: #c8101c;
+  --pr-mark: #ff3039;
+  --pr-perf: #d9a79f;
+  --pr-zebra: #fbebe3;
+  --sans: "Rubik","Kanit","Leelawadee UI",sans-serif;
+  --display: "Rubik","Kanit","Leelawadee UI",sans-serif;
+}

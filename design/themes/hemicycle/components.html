@@ -1,0 +1,581 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สภาเยาวชนตัวอย่าง · ผลลงมติ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500;600&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#f5f1e8;--bg1:#eee7d9;--soft:#e5ded0;--ink:#1f2a44;--muted:#595a5a;--a1:#8c6d3f;--a2:#a23b3b;--a3:#3f7d6e;--line:rgba(31,42,68,.22);--display:"Libre Bodoni","Sarabun",serif;--sans:"Sarabun","Leelawadee UI",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg0)}
+body{margin:0;background:var(--bg0);color:var(--ink);font:500 16px/1.5 var(--sans)}
+img{display:block;max-width:100%}
+a{color:var(--ink);text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--a1);outline-offset:3px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:min(1240px,calc(100% - 48px));margin:auto}
+.site-head{background:var(--bg0);border-bottom:1px solid var(--line)}
+.head-in{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.brand svg{width:31px;height:31px;color:var(--a1);flex:none}
+.brand b{display:block;font:600 15px/1.35 var(--sans)}
+.brand small{display:block;font:500 14px/1.4 var(--sans);color:var(--muted)}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+nav a{min-height:48px;display:inline-flex;align-items:center;padding:0 14px;color:var(--ink);text-decoration:none;font:500 15px/1.4 var(--sans)}
+nav a:hover{background:var(--soft)}
+nav a[aria-current=page]{font-weight:600;box-shadow:inset 0 -3px 0 var(--ink)}
+.hero{position:relative;min-height:560px;overflow:hidden;background:var(--bg0)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.desk-plate{position:absolute;left:clamp(20px,5vw,68px);bottom:28px;z-index:2;width:min(500px,calc(100% - 40px));padding:24px 28px 24px;background:var(--bg0);border-top:2px solid var(--a1);border-left:6px solid var(--ink);box-shadow:10px 12px 0 rgba(31,42,68,.12)}
+.kicker{display:block;font:500 14px/1.45 var(--display);letter-spacing:.14em;color:#6f1f1f;text-transform:uppercase}
+h1{font:600 62px/1.34 var(--display);letter-spacing:-.02em;margin:8px 0 10px;color:var(--ink)}
+.lead{margin:0 0 18px;font-size:18px;line-height:1.55;color:var(--ink)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:24px 0}
+.btn{min-height:48px;padding:0 20px;border:2px solid var(--ink);border-radius:3px;background:var(--bg0);color:var(--ink);font:500 16px/1.4 var(--sans);display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg0)}
+.btn.primary:hover{background:#2c3855;border-color:#2c3855}
+.btn.secondary{background:var(--bg0);border-color:var(--ink);color:var(--ink)}
+.btn.text{border:0;background:transparent;min-height:48px;padding:0 6px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--a1);text-decoration-thickness:1px;text-underline-offset:4px}
+.btn.text:hover{color:var(--a2);background:transparent}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--ink);cursor:not-allowed;transform:none}
+.section{padding:42px 0 16px}
+.chamber-band{background:var(--bg0);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:34px 0 24px}
+.chamber-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:14px}
+.chamber-head h2{font:600 44px/1.34 var(--display);letter-spacing:-.02em;margin:6px 0 0}
+.chamber-head .status-line{margin:0;color:var(--muted);font-size:15px;line-height:1.5;text-align:right}
+.chamber-wrap{position:relative;width:100%}
+#chamberSvg{display:block;width:100%;height:auto;cursor:pointer;background:var(--bg0)}
+#chamberSvg:focus-visible{outline:3px solid var(--a1);outline-offset:-3px}
+.seat{transition:fill .15s linear}
+.seat-cursor{fill:none;stroke:var(--a1);stroke-width:3;pointer-events:none}
+.chamber-loading{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(245,241,232,.9);color:var(--ink);font:600 16px/1.5 var(--sans)}
+.arcs{position:relative;width:64px;height:64px}
+.arcs i{position:absolute;inset:0;border:3px solid transparent;border-top-color:var(--ink);border-right-color:var(--a1);border-radius:50%;animation:hmSpin 1.3s linear infinite}
+.arcs i:nth-child(2){inset:8px;animation-direction:reverse;animation-duration:1.7s}
+.arcs i:nth-child(3){inset:16px;animation-duration:2.1s}
+@keyframes hmSpin{to{transform:rotate(360deg)}}
+.aisles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 10px}
+.aisle{min-height:64px;padding:8px 14px;border:1px solid var(--line);border-radius:90px 90px 3px 3px;background:var(--bg1);color:var(--ink);font:500 15px/1.35 var(--sans);display:flex;align-items:center;justify-content:center;gap:10px;text-align:left}
+.aisle:hover{background:var(--soft)}
+.aisle span{font:600 22px/1 var(--display);color:var(--ink);min-width:28px;text-align:center}
+.aisle[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg0)}
+.aisle[aria-selected=true] span{color:#e8d7ae}
+.aisle-panels{margin-bottom:22px}
+.aisle-panels [role=tabpanel]{padding:10px 14px;border-left:3px solid var(--a1);background:var(--bg1);font-size:16px;line-height:1.5}
+.aisle-panels p{margin:0}
+.vote-grid{display:grid;grid-template-columns:360px minmax(0,1fr) 260px;gap:26px;align-items:start}
+.vote-grid>*{min-width:0}
+.tally{border:6px solid var(--ink);background:#fbf8f1;padding:16px 18px;box-shadow:10px 12px 0 rgba(31,42,68,.12)}
+.tally-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.tally-top b{font:600 58px/1.15 var(--display);white-space:nowrap}
+.tally-top small{text-align:right;color:#4d4e4f;font-size:15px;line-height:1.4}
+.bar{position:relative;height:12px;margin:12px 0 8px;background:#ded7c8}
+.bar i{display:block;height:100%;background:var(--a2)}
+.bar::after{content:"";position:absolute;left:50.333%;top:-6px;width:3px;height:24px;background:var(--a1)}
+.vote-result{margin:0;font-weight:600;color:var(--a2);line-height:1.5;font-size:16px}
+.majority-line{display:flex;align-items:center;gap:8px;margin-top:6px;font-weight:600}
+.majority-line::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--a3)}
+.majority-line.fail::before{background:var(--a2)}
+.vote-groups{display:grid;gap:10px;margin-top:16px}
+.vote-row{display:grid;grid-template-columns:1fr;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+.vote-row-top{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.4}
+.vote-row-top b{font-weight:600;white-space:nowrap}
+.vote-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.vote-btn{min-height:44px;padding:6px 4px;border:0;border-radius:3px;background:#e4ddcf;color:var(--ink);font:500 15px/1.35 var(--sans);box-shadow:0 3px 0 #b9af9e}
+.vote-btn:hover{background:var(--soft)}
+.vote-btn[aria-pressed=true]{background:var(--ink);color:var(--bg0);box-shadow:0 3px 0 var(--a1)}
+.vote-btn[data-v=against][aria-pressed=true]{background:var(--a2);color:var(--bg0)}
+.vote-btn[data-v=abstain][aria-pressed=true]{background:#285f57;color:var(--bg0)}
+.vote-actions{margin-top:20px}
+.vote-actions p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.panel-head h3{font:600 24px/1.34 var(--display);margin:0}
+.panel-head span{color:var(--muted);font-size:14px;line-height:1.5}
+.table-wrap{overflow-x:auto;max-width:100%;min-width:0}
+.vote-table{width:100%;border-collapse:collapse;min-width:420px}
+.vote-table th,.vote-table td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+.vote-table th{font:500 14px/1.4 var(--display);letter-spacing:.1em;text-transform:uppercase;background:var(--bg1)}
+.vote-table th.num,.vote-table td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vote-table td.num{font-family:var(--display);font-weight:600;font-size:17px}
+.vote-table #totalRow td{border-bottom:0;border-top:2px solid var(--ink);font-weight:600}
+.status{display:inline-flex;align-items:center;gap:7px;font-weight:600;white-space:nowrap}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--ink);flex:none}
+.status[data-state=pass]::before{background:var(--a3);border-color:var(--a3)}
+.status[data-state=fail]::before{background:var(--a2);border-color:var(--a2)}
+.status[data-state=for]::before{background:var(--a2);border-color:var(--a2)}
+.status[data-state=against]::before{background:var(--ink);border-color:var(--ink)}
+.status[data-state=abstain]::before{background:#285f57;border-color:#285f57}
+.member-tools{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px}
+.member-tools label{font:600 14px/1.4 var(--sans)}
+.member-tools select{min-height:44px;width:100%;border:1px solid var(--line);border-radius:3px;background:#fbf8f1;color:var(--ink);font:500 15px/1.4 var(--sans);padding:0 10px}
+.member-tools p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.minutes{margin:0;padding:0;list-style:none;counter-reset:minute}
+.minutes li{counter-increment:minute;position:relative;padding:0 0 14px 44px;border-left:2px solid var(--line);margin-left:14px}
+.minutes li::before{content:counter(minute,decimal-leading-zero);position:absolute;left:-14px;top:-2px;width:28px;height:28px;display:grid;place-items:center;background:var(--bg0);color:var(--ink);font:600 16px/1 var(--display);border:1px solid var(--a1);border-radius:50%}
+.minutes b{display:block;font-weight:600;font-size:15px;line-height:1.4}
+.minutes span{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+.margin-figure{margin:0 0 14px}
+.margin-figure img{width:100%;height:auto;border:1px solid var(--line)}
+.margin-figure figcaption{margin-top:5px;color:var(--muted);font-size:14px;line-height:1.45}
+.speaker-section{padding:46px 0 20px}
+.speaker-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px;align-items:start}
+.paper-slip{background:#fbf8f1;border-top:2px solid var(--ink);border-left:6px solid var(--a1);padding:24px 26px}
+.paper-slip h2{font:600 38px/1.34 var(--display);margin:6px 0 8px}
+.paper-slip p.lead{margin:0 0 16px;color:var(--muted);font-size:17px;line-height:1.6}
+.speaker-form{display:grid;gap:14px}
+.field label{display:block;font:600 15px/1.4 var(--sans);margin-bottom:5px}
+.input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:3px;background:#fbf8f1;color:var(--ink);font:500 16px/1.5 var(--sans)}
+.input:hover{border-color:var(--ink)}
+.input:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+.input[aria-invalid=true]{border:2px solid var(--ink);border-left:6px solid var(--a2);padding-left:12px}
+.help{font-size:14px;line-height:1.5;color:var(--muted);margin:4px 0 0}
+.error{font-size:14px;line-height:1.5;color:var(--ink);font-weight:600;margin:4px 0 0;padding-left:10px;border-left:4px solid var(--a2)}
+.success{font-size:14px;line-height:1.5;color:var(--ink);font-weight:600;margin:4px 0 0}
+.check-row{display:flex;align-items:center;gap:10px;min-height:48px;font-size:16px;line-height:1.5}
+.check-row input{width:24px;height:24px;accent-color:var(--ink);flex:none}
+.speaker-list{list-style:none;margin:0;padding:0}
+.speaker-list li{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+.speaker-list b{display:block;font-weight:600}
+.speaker-list span{display:block;color:var(--muted);font-size:14px}
+.empty-notes{display:flex;gap:16px;align-items:flex-start;padding:16px 0}
+.empty-paper{width:64px;height:74px;flex:none;border:2px solid var(--ink);background:#fbf8f1;position:relative}
+.empty-paper::before,.empty-paper::after{content:"";position:absolute;left:10px;right:10px;height:2px;background:var(--ink)}
+.empty-paper::before{top:18px;box-shadow:0 12px 0 var(--ink),0 24px 0 var(--ink)}
+.empty-copy b{display:block;font:600 22px/1.35 var(--display);margin-bottom:4px}
+.empty-copy p{margin:0 0 10px;color:var(--muted);font-size:15px;line-height:1.5}
+dialog{border:2px solid var(--ink);border-radius:3px;padding:0;width:calc(100% - 32px);max-width:560px;background:var(--bg0);color:var(--ink);box-shadow:10px 12px 0 rgba(31,42,68,.18)}
+dialog::backdrop{background:rgba(31,42,68,.55)}
+.dialog-in{padding:26px 28px 24px;border-top:4px solid var(--a1)}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.dialog-close{min-width:44px;min-height:44px;border:2px solid var(--ink);border-radius:3px;background:var(--bg0);color:var(--ink);font:600 22px/1 var(--sans)}
+dialog h2{font:600 34px/1.34 var(--display);margin:8px 0 8px}
+.dialog-meta{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.5}
+.dialog-list{list-style:none;margin:0 0 16px;padding:0}
+.dialog-list li{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5}
+.dialog-list b{font-weight:600;text-align:right}
+.toast{position:fixed;left:24px;bottom:24px;z-index:30;max-width:380px;padding:12px 16px;background:var(--ink);border-left:6px solid var(--a1);color:var(--bg0);font-size:15px;line-height:1.5;box-shadow:8px 10px 0 rgba(31,42,68,.16)}
+.site-foot{margin-top:42px;padding:22px 0 36px;border-top:1px solid var(--line)}
+.site-foot p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+@media(max-width:1080px){.vote-grid{grid-template-columns:360px minmax(0,1fr)}.minutes-col{grid-column:1 / -1}.minutes{display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px}.speaker-grid{grid-template-columns:1fr}}
+@media(max-width:820px){.vote-grid{grid-template-columns:minmax(0,1fr)}.chamber-head{display:block}.chamber-head .status-line{text-align:left;margin-top:6px}.aisles{grid-template-columns:1fr}.aisle{min-height:52px;border-radius:3px;justify-content:flex-start}.minutes{display:block}.speaker-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.wrap{width:min(1240px,calc(100% - 32px))}.head-in{min-height:56px}.hero{min-height:520px}.desk-plate{left:16px;bottom:16px;width:calc(100% - 32px);padding:20px 20px}h1{font-size:44px}.lead{font-size:16px}.chamber-head h2{font-size:34px}.tally-top b{font-size:48px}.paper-slip{padding:20px 18px}.paper-slip h2{font-size:32px}.toast{left:12px;right:12px;bottom:12px;max-width:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="สภาเยาวชนตัวอย่าง หน้าแรก">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27h26M6 23h20M8 19a8 8 0 0 1 16 0M11 19v-8m5 8V7m5 12v-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span><b>สภาเยาวชนตัวอย่าง</b><small>สมัยสามัญ ครั้งที่ 14 · 300 ที่นั่ง</small></span>
+    </a>
+    <nav aria-label="เมนูหลัก">
+      <a href="#vote" aria-current="page">ผลลงมติ</a>
+      <a href="#aisles">ญัตติและบันทึก</a>
+      <a href="#speakers">ขออภิปราย</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <img src="assets/canvas-01-s1.webp" width="1280" height="720" alt="ห้องประชุมครึ่งวงกลมสามร้อยที่นั่งพร้อมโต๊ะประธานและแสงอบอุ่นจากด้านบนซ้าย">
+    <div class="desk-plate">
+      <span class="kicker">HEMICYCLE / VOTE RESULT</span>
+      <h1 id="hero-title">ผลลงมติ<br>ที่ทุกเสียงนับได้</h1>
+      <p class="lead">สามกลุ่ม สามร้อยที่นั่ง และเส้นเสียงส่วนใหญ่ที่ 151 — เลือกจุดยืนของแต่ละกลุ่มแล้วดูห้องเปลี่ยนตามจริง</p>
+      <div class="actions">
+        <a class="btn primary" href="#vote">เปิดผลลงมติ</a>
+        <a class="btn secondary" href="#speakers">ขออภิปราย</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="chamber-band" id="vote" aria-labelledby="vote-title">
+    <div class="wrap chamber-head">
+      <div><span class="kicker">VOTE / 300 SEATS</span><h2 id="vote-title">ครึ่งวงกลมนี้คือผลลงมติ</h2></div>
+      <p class="status-line" id="motionLine">ญัตติ 01 · งบประมาณโปร่งใส · ต้องมีเสียงเห็นชอบมากกว่า 150</p>
+    </div>
+    <div class="chamber-wrap" id="chamberWrap">
+      <svg id="chamberSvg" viewBox="0 0 1280 600" role="group" tabindex="0" aria-label="แผนผังที่นั่ง 300 ที่นั่งของสภาเยาวชนตัวอย่าง คลิกที่นั่งหรือใช้ปุ่มลูกศรแล้วกด Enter เพื่อเปิดแฟ้มสมาชิก">
+        <title>แผนผังที่นั่งครึ่งวงกลม 300 ที่นั่ง</title>
+        <desc>ที่นั่งเรียงเป็นแปดส่วนโค้ง สีแสดงจุดยืนของแต่ละกลุ่มในญัตติที่เลือก</desc>
+        <g id="ringGuides" aria-hidden="true"></g>
+        <path d="M580 552h120l20 48H560z" fill="#1f2a44" aria-hidden="true"/>
+        <path d="M600 560h80l12 32h-104z" fill="#eee7d9" aria-hidden="true"/>
+        <g id="seatLayer"></g>
+        <circle class="seat-cursor" id="seatCursor" cx="640" cy="300" r="13" aria-hidden="true"/>
+      </svg>
+      <div class="chamber-loading" id="chamberLoading" hidden aria-live="polite"><div class="arcs" aria-hidden="true"><i></i><i></i><i></i></div><span>กำลังนับคะแนน</span></div>
+    </div>
+
+    <div class="wrap" id="aisles">
+      <div class="aisles" role="tablist" aria-label="เลือกญัตติตามช่องทางเดิน">
+        <button class="aisle" type="button" role="tab" id="aisle-1" aria-selected="true" aria-controls="motion-1" tabindex="0"><span>01</span>งบประมาณโปร่งใส</button>
+        <button class="aisle" type="button" role="tab" id="aisle-2" aria-selected="false" aria-controls="motion-2" tabindex="-1"><span>02</span>สิทธิของนักเรียน</button>
+        <button class="aisle" type="button" role="tab" id="aisle-3" aria-selected="false" aria-controls="motion-3" tabindex="-1"><span>03</span>พื้นที่สีเขียว</button>
+      </div>
+      <div class="aisle-panels">
+        <div role="tabpanel" id="motion-1" aria-labelledby="aisle-1"><p>ญัตติ 01 · จัดสรรงบประมาณให้เปิดเผยทุกขั้นตอน และรายงานการใช้จ่ายต่อที่ประชุมทุกไตรมาส</p></div>
+        <div role="tabpanel" id="motion-2" aria-labelledby="aisle-2" hidden><p>ญัตติ 02 · รับรองสิทธิการมีส่วนร่วมของนักเรียนในการตัดสินใจเรื่องที่กระทบชีวิตในโรงเรียน</p></div>
+        <div role="tabpanel" id="motion-3" aria-labelledby="aisle-3" hidden><p>ญัตติ 03 · รักษาพื้นที่สีเขียวและเพิ่มร่มเงาในชุมชน โดยให้เยาวชนร่วมสำรวจและติดตามผล</p></div>
+      </div>
+
+      <div class="vote-grid">
+        <div>
+          <div class="tally" aria-live="polite">
+            <div class="tally-top"><b id="forCount">210</b><small>เสียงเห็นชอบ<br>จาก 300 ที่นั่ง</small></div>
+            <div class="bar" aria-hidden="true"><i id="voteBar" style="width:70%"></i></div>
+            <p class="vote-result" id="resultText">เห็นชอบ 210 · ไม่เห็นชอบ 90 · งดออกเสียง 0</p>
+            <div class="majority-line" id="majorityLine">ผ่านมติ · เสียงเห็นชอบมากกว่า 150</div>
+          </div>
+          <div class="vote-groups" aria-label="เลือกจุดยืนของแต่ละกลุ่ม">
+            <div class="vote-row" data-group="0">
+              <div class="vote-row-top"><span>เยาวชนเขตเมือง</span><b>105 ที่นั่ง</b></div>
+              <div class="vote-picks" role="group" aria-label="เยาวชนเขตเมือง">
+                <button class="vote-btn" type="button" data-v="for" aria-pressed="true">เห็นชอบ</button>
+                <button class="vote-btn" type="button" data-v="against" aria-pressed="false">ไม่เห็นชอบ</button>
+                <button class="vote-btn" type="button" data-v="abstain" aria-pressed="false">งดออกเสียง</button>
+              </div>
+            </div>
+            <div class="vote-row" data-group="1">
+              <div class="vote-row-top"><span>สภาท้องถิ่น</span><b>105 ที่นั่ง</b></div>
+              <div class="vote-picks" role="group" aria-label="สภาท้องถิ่น">
+                <button class="vote-btn" type="button" data-v="for" aria-pressed="true">เห็นชอบ</button>
+                <button class="vote-btn" type="button" data-v="against" aria-pressed="false">ไม่เห็นชอบ</button>
+                <button class="vote-btn" type="button" data-v="abstain" aria-pressed="false">งดออกเสียง</button>
+              </div>
+            </div>
+            <div class="vote-row" data-group="2">
+              <div class="vote-row-top"><span>เครือข่ายการศึกษา</span><b>90 ที่นั่ง</b></div>
+              <div class="vote-picks" role="group" aria-label="เครือข่ายการศึกษา">
+                <button class="vote-btn" type="button" data-v="for" aria-pressed="false">เห็นชอบ</button>
+                <button class="vote-btn" type="button" data-v="against" aria-pressed="true">ไม่เห็นชอบ</button>
+                <button class="vote-btn" type="button" data-v="abstain" aria-pressed="false">งดออกเสียง</button>
+              </div>
+            </div>
+          </div>
+          <div class="actions vote-actions">
+            <button class="btn primary" id="saveVote" type="button">บันทึกผลลงมติ</button>
+            <button class="btn secondary" id="openMemberBtn" type="button">เปิดแฟ้มสมาชิกที่เลือก</button>
+          </div>
+          <p>ใช้ปุ่มลูกศรภายในแต่ละกลุ่มเพื่อเลื่อนตัวเลือก และกด Enter หรือ Space เพื่อยืนยัน</p>
+        </div>
+
+        <div>
+          <div class="panel-head"><h3>คะแนนเสียงรายกลุ่ม</h3><span>ตัวเลขเป็นตัวอย่างสำหรับสาธิต</span></div>
+          <div class="table-wrap">
+            <table class="vote-table">
+              <caption class="sr-only">ตารางคะแนนเสียงรายกลุ่มและผลรวมของญัตติที่เลือก</caption>
+              <thead><tr><th>กลุ่ม</th><th class="num">ที่นั่ง</th><th class="num">เห็นชอบ</th><th>สถานะ</th></tr></thead>
+              <tbody>
+                <tr data-row="0"><td>เยาวชนเขตเมือง</td><td class="num">105</td><td class="num" data-for>0</td><td><span class="status" data-state="for"><span data-status>เห็นชอบ</span></span></td></tr>
+                <tr data-row="1"><td>สภาท้องถิ่น</td><td class="num">105</td><td class="num" data-for>0</td><td><span class="status" data-state="for"><span data-status>เห็นชอบ</span></span></td></tr>
+                <tr data-row="2"><td>เครือข่ายการศึกษา</td><td class="num">90</td><td class="num" data-for>0</td><td><span class="status" data-state="for"><span data-status>เห็นชอบ</span></span></td></tr>
+                <tr id="totalRow"><td>รวมทั้งสภา</td><td class="num">300</td><td class="num" data-for>0</td><td><span class="status" data-state="pass"><span data-status>ผ่าน</span></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="member-tools">
+            <label for="memberPick">เลือกสมาชิกเพื่อเปิดแฟ้ม</label>
+            <select id="memberPick"></select>
+            <p>คลิกที่นั่งบนครึ่งวงกลม หรือเลือกจากรายการนี้เมื่อใช้หน้าจอเล็ก</p>
+          </div>
+        </div>
+
+        <aside class="minutes-col" aria-label="บันทึกการประชุม">
+          <figure class="margin-figure">
+            <img src="assets/canvas-05-s5.webp" width="1280" height="720" alt="แผนผังการเข้าร่วมประชุมห้าครั้ง แสดงด้วยระดับสีเขียวของที่นั่งสามร้อยที่นั่ง">
+            <figcaption>การเข้าร่วมเฉลี่ย 55.5% · สองร้อยสามสิบเจ็ดที่นั่งเข้าร่วมอย่างน้อยหนึ่งครั้ง</figcaption>
+          </figure>
+          <ol class="minutes">
+            <li><b>เปิดสมัยและรับรองวาระ</b><span>ครั้งที่ 14 · สมาชิก 300 ที่นั่ง</span></li>
+            <li id="minuteMotion"><b>แถลงญัตติ</b><span>ญัตติ 01 · งบประมาณโปร่งใส</span></li>
+            <li><b>ลงคะแนนรายกลุ่ม</b><span>สามกลุ่มลงคะแนนโดยเปิดเผย</span></li>
+            <li id="minuteResult"><b>ผลลงมติ</b><span>เห็นชอบ 210 · ไม่เห็นชอบ 90 · งดออกเสียง 0 · ผ่าน</span></li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="speaker-section wrap" id="speakers" aria-labelledby="speakers-title">
+    <div class="speaker-grid">
+      <div class="paper-slip">
+        <span class="kicker">SPEAKER REQUEST</span>
+        <h2 id="speakers-title">ขอสิทธิอภิปราย</h2>
+        <p class="lead">กรอกชื่อและเบอร์ติดต่อ เลือกญัตติที่จะอภิปราย ระบบจะเพิ่มชื่อไว้ในรายชื่อผู้ขออภิปรายด้านข้าง</p>
+        <form class="speaker-form" id="speakerForm" novalidate>
+          <div class="field">
+            <label for="speakerName">ชื่อผู้ขออภิปราย</label>
+            <input class="input" id="speakerName" type="text" placeholder="เช่น นภัสสร ใจดี" aria-describedby="nameHelp">
+            <p class="help" id="nameHelp">ชื่อนี้จะแสดงในรายชื่อผู้ขออภิปรายของญัตติ</p>
+          </div>
+          <div class="field">
+            <label for="speakerPhone">เบอร์โทรติดต่อ</label>
+            <input class="input" id="speakerPhone" type="text" value="08" aria-invalid="true" aria-describedby="phoneError">
+            <p class="error" id="phoneError">ไม่ผ่าน · ต้องกรอกเบอร์ให้ครบ 10 หลักก่อนส่งคำขอ</p>
+          </div>
+          <div class="field">
+            <label for="speakerMotion">ญัตติที่จะอภิปราย</label>
+            <select class="input" id="speakerMotion">
+              <option>ญัตติ 01 · งบประมาณโปร่งใส</option>
+              <option>ญัตติ 02 · สิทธิของนักเรียน</option>
+              <option>ญัตติ 03 · พื้นที่สีเขียว</option>
+            </select>
+          </div>
+          <label class="check-row" for="publishConsent"><input type="checkbox" id="publishConsent"><span>ยินยอมให้เผยแพร่บันทึกการอภิปราย</span></label>
+          <div class="actions">
+            <button class="btn primary" id="submitSpeaker" type="submit" disabled>ส่งคำขอ</button>
+            <button class="btn secondary" id="checkSpeaker" type="button">ตรวจข้อมูล</button>
+            <button class="btn text" id="clearSpeaker" type="button">ล้างฟอร์ม</button>
+          </div>
+          <p class="help" id="speakerHint">ตรวจเบอร์โทรและใส่ชื่อก่อนส่งคำขอ</p>
+        </form>
+      </div>
+      <div>
+        <div class="panel-head"><h3>รายชื่อผู้ขออภิปราย</h3><span>เรียงตามลำดับคำขอ</span></div>
+        <div class="empty-notes" id="speakersEmpty">
+          <div class="empty-paper" aria-hidden="true"></div>
+          <div class="empty-copy">
+            <b>ยังไม่มีผู้ขออภิปรายในญัตตินี้</b>
+            <p>เมื่อมีผู้ส่งคำขอ ชื่อและญัตติจะถูกจดไว้ตรงนี้ก่อนเปิดอภิปราย</p>
+            <button class="btn secondary" type="button" id="goSpeakerForm">ไปที่แบบฟอร์ม</button>
+          </div>
+        </div>
+        <ul class="speaker-list" id="speakerList"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="memberDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-in">
+    <div class="dialog-head"><span class="kicker">MEMBER / FILE</span><button class="dialog-close" id="closeDialog" type="button" aria-label="ปิดแฟ้มสมาชิก">×</button></div>
+    <h2 id="dialogTitle">แฟ้มสมาชิก</h2>
+    <p class="dialog-meta" id="dialogMeta">ทะเบียน 001</p>
+    <ul class="dialog-list">
+      <li><span>ชื่อสมาชิก</span><b id="dialogName">สมาชิกตัวอย่าง</b></li>
+      <li><span>กลุ่ม</span><b id="dialogGroup">เยาวชนเขตเมือง</b></li>
+      <li><span>ที่นั่ง</span><b id="dialogSeat">แถว 1 · ที่ 1</b></li>
+      <li><span>ญัตติ</span><b id="dialogMotion">ญัตติ 01 · งบประมาณโปร่งใส</b></li>
+      <li><span>จุดยืน</span><b id="dialogVote">เห็นชอบ</b></li>
+    </ul>
+    <div class="actions">
+      <button class="btn primary" id="dialogClose2" type="button">เข้าใจแล้ว</button>
+      <button class="btn secondary" id="dialogOpenVote" type="button">ไปที่แผงลงมติ</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<p id="voteAnnounce" class="sr-only" role="status" aria-live="polite"></p>
+
+<footer class="site-foot">
+  <div class="wrap"><p>สภาเยาวชนตัวอย่าง · ตั้งขึ้นเพื่อสาธิต · ไม่มีพรรคการเมืองหรือสัญลักษณ์ทางการใดในหน้านี้</p></div>
+</footer>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const GROUPS=[{name:'เยาวชนเขตเมือง',seats:105},{name:'สภาท้องถิ่น',seats:105},{name:'เครือข่ายการศึกษา',seats:90}];
+  const MOTIONS=[
+    {code:'01',title:'งบประมาณโปร่งใส',defaults:['for','for','against']},
+    {code:'02',title:'สิทธิของนักเรียน',defaults:['for','abstain','against']},
+    {code:'03',title:'พื้นที่สีเขียว',defaults:['for','for','for']}
+  ];
+  const VOTE_TEXT={for:'เห็นชอบ',against:'ไม่เห็นชอบ',abstain:'งดออกเสียง'};
+  const VOTE_COLOR={for:'#a23b3b',against:'#1f2a44',abstain:'#3f7d6e'};
+  const NAMES=['นภัสสร','ภูริ','ธนิดา','จิรวัฒน์','ปรียา','กิตติ','อรพรรณ','สุรชัย','น้ำทิพย์','ปกรณ์'];
+  const LAST=['ใจดี','ศรีสุข','รุ่งเรือง','แสงทอง','พงษ์ไพร','นาคสุข'];
+  const RING_COUNTS=[24,30,36,40,42,44,44,40];
+  let motionIndex=0;
+  let votes=MOTIONS[0].defaults.slice();
+  let selectedSeat=0;
+  const seatPositions=[];
+  let toastTimer=0;
+
+  function memberInfo(i){
+    const group=i<105?0:i<210?1:2;
+    return {i,group,name:NAMES[i%NAMES.length]+' '+LAST[i%LAST.length],code:'MEM-'+String(i+1).padStart(3,'0'),ring:i, vote:votes[group]};
+  }
+  function buildChamber(){
+    const ns='http://www.w3.org/2000/svg';
+    const guides=$('ringGuides'),layer=$('seatLayer'),cx=640,cy=580,r0=230,dr=44,a0=192,a1=348;
+    const guidePts=[];for(let k=0;k<=60;k++){const a=(a0+(a1-a0)*k/60)*Math.PI/180;guidePts.push((cx+Math.cos(a)*r0)+(cy+Math.sin(a)*r0))}
+    const path=document.createElementNS(ns,'path');
+    path.setAttribute('d','M'+guidePts.join('L'));
+    path.setAttribute('fill','none');path.setAttribute('stroke','rgba(31,42,68,.12)');path.setAttribute('stroke-width','2');
+    guides.appendChild(path);
+    let idx=0;
+    RING_COUNTS.forEach((count,j)=>{
+      const r=r0+dr*j;
+      const pts=[];for(let k=0;k<=40;k++){const a=(a0+(a1-a0)*k/40)*Math.PI/180;pts.push((cx+Math.cos(a)*r)+(cy+Math.sin(a)*r))}
+      const ring=document.createElementNS(ns,'path');
+      ring.setAttribute('d','M'+pts.join('L'));ring.setAttribute('fill','none');ring.setAttribute('stroke','rgba(31,42,68,.10)');ring.setAttribute('stroke-width','1.5');
+      guides.appendChild(ring);
+      for(let i=0;i<count;i++){
+        const q=(i+.5)/count,a=(a0+(a1-a0)*q)*Math.PI/180;
+        const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
+        const group=idx<105?0:idx<210?1:2;
+        const c=document.createElementNS(ns,'circle');
+        c.setAttribute('class','seat');c.setAttribute('cx',x.toFixed(2));c.setAttribute('cy',y.toFixed(2));c.setAttribute('r','6.6');
+        c.setAttribute('fill',VOTE_COLOR[votes[group]]);
+        layer.appendChild(c);
+        seatPositions.push({x,y,group,element:c,ring:j+1,inRing:i+1});
+        idx++;
+      }
+    });
+  }
+  function updateChamber(){
+    seatPositions.forEach(s=>{s.element.setAttribute('fill',VOTE_COLOR[votes[s.group]])});
+    const cur=seatPositions[selectedSeat];
+    if(cur){$('seatCursor').setAttribute('cx',cur.x);$('seatCursor').setAttribute('cy',cur.y)}
+    const sel=$('memberPick');if(sel && sel.options[selectedSeat])sel.value=String(selectedSeat);
+  }
+  function counts(){
+    let f=0,a=0,b=0;GROUPS.forEach((g,i)=>{if(votes[i]==='for')f+=g.seats;else if(votes[i]==='against')a+=g.seats;else b+=g.seats});
+    return {f,a,b};
+  }
+  function updateVotesUI(){
+    const v=counts(),pass=v.f>150;
+    $('forCount').textContent=v.f;
+    $('voteBar').style.width=(v.f/300*100)+'%';
+    $('voteBar').style.background=pass?'#a23b3b':'#1f2a44';
+    $('resultText').textContent='เห็นชอบ '+v.f+' · ไม่เห็นชอบ '+v.a+' · งดออกเสียง '+v.b;
+    $('majorityLine').className='majority-line'+(pass?'':' fail');
+    $('majorityLine').textContent=pass?'ผ่านมติ · เสียงเห็นชอบมากกว่า 150':'ไม่ผ่านมติ · ต้องมีเสียงเห็นชอบมากกว่า 150';
+    document.querySelectorAll('.vote-row').forEach(row=>{
+      const g=+row.dataset.group;
+      row.querySelectorAll('.vote-btn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===votes[g])));
+    });
+    document.querySelectorAll('.vote-table tbody tr[data-row]').forEach(tr=>{
+      const g=+tr.dataset.row,forSeats=votes[g]==='for'?GROUPS[g].seats:0;
+      tr.querySelector('[data-for]').textContent=forSeats;
+      const st=tr.querySelector('.status');st.dataset.state=votes[g];
+      st.querySelector('[data-status]').textContent=VOTE_TEXT[votes[g]];
+    });
+    const foot=document.getElementById('totalRow');
+    foot.querySelector('[data-for]').textContent=v.f;
+    const fst=foot.querySelector('.status');fst.dataset.state=pass?'pass':'fail';
+    fst.querySelector('[data-status]').textContent=pass?'ผ่าน':'ไม่ผ่าน';
+    $('minuteMotion').innerHTML='<b>แถลงญัตติ</b><span>ญัตติ '+MOTIONS[motionIndex].code+' · '+MOTIONS[motionIndex].title+'</span>';
+    $('minuteResult').innerHTML='<b>ผลลงมติ</b><span>เห็นชอบ '+v.f+' · ไม่เห็นชอบ '+v.a+' · งดออกเสียง '+v.b+' · '+(pass?'ผ่าน':'ไม่ผ่าน')+'</span>';
+    $('motionLine').textContent='ญัตติ '+MOTIONS[motionIndex].code+' · '+MOTIONS[motionIndex].title+' · ต้องมีเสียงเห็นชอบมากกว่า 150';
+    $('voteAnnounce').textContent='ญัตติ '+MOTIONS[motionIndex].code+' ผลลงมติ เห็นชอบ '+v.f+' ไม่เห็นชอบ '+v.a+' งดออกเสียง '+v.b+' '+(pass?'ผ่าน':'ไม่ผ่าน');
+  }
+  // vote group buttons with roving arrow keys
+  document.querySelectorAll('.vote-row').forEach(row=>{
+    const g=+row.dataset.group,btns=[...row.querySelectorAll('.vote-btn')];
+    btns.forEach((b,i)=>{
+      b.addEventListener('click',()=>{votes[g]=b.dataset.v;updateChamber();updateVotesUI()});
+      b.addEventListener('keydown',e=>{
+        let j=-1;
+        if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(i+1)%3;
+        else if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(i+2)%3;
+        else if(e.key==='Home')j=0;else if(e.key==='End')j=2;
+        if(j>=0){e.preventDefault();btns[j].focus();btns[j].click()}
+      });
+    });
+  });
+  // aisle tabs
+  const tabs=[...document.querySelectorAll('[role=tab]')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+  function setMotion(i,showLoading){
+    motionIndex=i;votes=MOTIONS[i].defaults.slice();
+    tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1;panels[j].hidden=j!==i});
+    updateChamber();updateVotesUI();
+    if(showLoading){$('chamberLoading').hidden=false;$('chamberWrap').setAttribute('aria-busy','true');setTimeout(()=>{$('chamberLoading').hidden=true;$('chamberWrap').setAttribute('aria-busy','false')},600)}
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>setMotion(i,true));
+    t.addEventListener('keydown',e=>{
+      let j=-1;
+      if(e.key==='ArrowRight')j=(i+1)%tabs.length;
+      else if(e.key==='ArrowLeft')j=(i+tabs.length-1)%tabs.length;
+      else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;
+      if(j>=0){e.preventDefault();tabs[j].focus();setMotion(j,true)}
+    });
+  });
+  // member selection: seat click, keyboard on chamber, select+button
+  const memberPick=$('memberPick');
+  for(let i=0;i<300;i++){
+    const o=document.createElement('option');o.value=String(i);
+    o.textContent=String(i+1).padStart(3,'0')+' · '+GROUPS[i<105?0:i<210?1:2].name;
+    memberPick.appendChild(o);
+  }
+  memberPick.addEventListener('change',()=>{selectedSeat=+memberPick.value;updateChamber();$('voteAnnounce').textContent='เลือกที่นั่ง '+String(selectedSeat+1).padStart(3,'0')});
+  const svg=$('chamberSvg');
+  function svgPoint(ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):null}
+  function openMember(idx){
+    selectedSeat=idx;updateChamber();
+    const m=memberInfo(idx),sp=seatPositions[idx];
+    $('dialogMeta').textContent='ทะเบียน '+m.code;
+    $('dialogName').textContent=m.name;
+    $('dialogGroup').textContent=GROUPS[m.group].name;
+    $('dialogSeat').textContent='แถว '+(sp?sp.ring:1)+' · ที่ '+(sp?sp.inRing:1);
+    $('dialogMotion').textContent='ญัตติ '+MOTIONS[motionIndex].code+' · '+MOTIONS[motionIndex].title;
+    $('dialogVote').textContent=VOTE_TEXT[m.vote];
+    $('memberDialog').showModal();
+  }
+  svg.addEventListener('click',ev=>{
+    const p=svgPoint(ev);if(!p)return;
+    let best=-1,bd=1e9;
+    seatPositions.forEach((s,i)=>{const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<bd){bd=d;best=i}});
+    if(best>=0 && bd<26)openMember(best);
+  });
+  let chamberKeyIndex=0;
+  svg.addEventListener('keydown',e=>{
+    let changed=false;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'){selectedSeat=(selectedSeat+1)%300;changed=true}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){selectedSeat=(selectedSeat+299)%300;changed=true}
+    else if(e.key==='Home'){selectedSeat=0;changed=true}
+    else if(e.key==='End'){selectedSeat=299;changed=true}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();openMember(selectedSeat);return}
+    if(changed){e.preventDefault();updateChamber();$('voteAnnounce').textContent='ที่นั่งที่เลือก '+String(selectedSeat+1).padStart(3,'0')}
+  });
+  $('openMemberBtn').addEventListener('click',()=>openMember(selectedSeat));
+  $('closeDialog').addEventListener('click',()=>$('memberDialog').close());
+  $('dialogClose2').addEventListener('click',()=>$('memberDialog').close());
+  $('dialogOpenVote').addEventListener('click',()=>{$('memberDialog').close();document.getElementById('vote').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+  $('saveVote').addEventListener('click',()=>{
+    const v=counts(),pass=v.f>150;
+    $('toast').textContent='บันทึกผลลงมติ ญัตติ '+MOTIONS[motionIndex].code+' · เห็นชอบ '+v.f+' · ไม่เห็นชอบ '+v.a+' · งดออกเสียง '+v.b+' · '+(pass?'ผ่าน':'ไม่ผ่าน');
+    $('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4800);
+  });
+  $('toast').addEventListener('mouseenter',()=>clearTimeout(toastTimer));
+  $('toast').addEventListener('mouseleave',()=>{toastTimer=setTimeout(()=>$('toast').hidden=true,2200)});
+  // speaker form
+  const speakerPhone=$('speakerPhone'),phoneError=$('phoneError'),speakerName=$('speakerName'),submitSpeaker=$('submitSpeaker'),speakerHint=$('speakerHint');
+  function validateSpeaker(show){
+    const phoneOk=/^0\d{9}$/.test(speakerPhone.value.trim()),nameOk=speakerName.value.trim().length>0;
+    if(phoneOk){speakerPhone.removeAttribute('aria-invalid');phoneError.className='success';phoneError.textContent='ผ่าน · เบอร์ติดต่อพร้อมส่งคำขอ'}
+    else if(show){speakerPhone.setAttribute('aria-invalid','true');phoneError.className='error';phoneError.textContent='ไม่ผ่าน · ต้องกรอกเบอร์ให้ครบ 10 หลักก่อนส่งคำขอ'}
+    submitSpeaker.disabled=!(phoneOk&&nameOk);
+    speakerHint.textContent=(phoneOk&&nameOk)?'ข้อมูลพร้อมส่งคำขอแล้ว':'ตรวจเบอร์โทรและใส่ชื่อก่อนส่งคำขอ';
+    return phoneOk&&nameOk;
+  }
+  $('checkSpeaker').addEventListener('click',()=>{if(validateSpeaker(true))$('toast').textContent='ข้อมูลพร้อมส่งคำขอแล้ว',$('toast').hidden=false,clearTimeout(toastTimer),toastTimer=setTimeout(()=>$('toast').hidden=true,4800)});
+  speakerPhone.addEventListener('input',()=>validateSpeaker(false));
+  speakerName.addEventListener('input',()=>validateSpeaker(false));
+  $('clearSpeaker').addEventListener('click',()=>{speakerName.value='';speakerPhone.value='08';speakerPhone.setAttribute('aria-invalid','true');phoneError.className='error';phoneError.textContent='ไม่ผ่าน · ต้องกรอกเบอร์ให้ครบ 10 หลักก่อนส่งคำขอ';$('publishConsent').checked=false;validateSpeaker(true)});
+  $('speakerForm').addEventListener('submit',e=>{
+    e.preventDefault();if(!validateSpeaker(true))return;
+    const li=document.createElement('li');li.innerHTML='<b>'+speakerName.value.trim()+'</b><span>'+$('speakerMotion').value+' · ขอเวลาอภิปราย 3 นาที</span>';
+    $('speakerList').appendChild(li);$('speakersEmpty').hidden=true;
+    $('toast').textContent='เพิ่ม '+speakerName.value.trim()+' เข้ารายชื่อผู้ขออภิปรายแล้ว';$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4800);
+  });
+  $('goSpeakerForm').addEventListener('click',()=>speakerName.focus());
+  buildChamber();setMotion(0,false);
+})();
+</script>
+</body>
+</html>

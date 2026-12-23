@@ -1,0 +1,19 @@
+/* High-Tech Control: tokens for any UI. Generated from implement/assets/templates/hightech.html */
+:root {
+  --a1: #6d39ff;
+  --a2: #00b8a9;
+  --a3: #ffb000;
+  --grad: linear-gradient(90deg,#6d39ff,#00b8a9);
+  --bg0: #edf0f5;
+  --bg1: #fff;
+  --ink: #111725;
+  --muted: #566074;
+  --line: rgba(17,23,37,.24);
+  --glass: #fff;
+  --soft: #dfe4ec;
+  --sans: "Exo 2","Chakra Petch","Leelawadee UI",sans-serif;
+  --display: "Exo 2","Chakra Petch","Leelawadee UI",sans-serif;
+  --raster-hero: .42;
+  --raster-rest: .07;
+  --raster-saturation: .88;
+}

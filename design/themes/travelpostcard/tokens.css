@@ -1,0 +1,19 @@
+/* Travel Postcard: tokens for any UI. Generated from implement/assets/templates/travelpostcard.html */
+:root {
+  --a1: #d94841;
+  --a2: #075985;
+  --a3: #f59e0b;
+  --grad: linear-gradient(#d94841,#d94841);
+  --bg0: #e8f6f7;
+  --bg1: #fffdf7;
+  --ink: #1e3a4a;
+  --muted: #46606a;
+  --line: rgba(30,58,74,.2);
+  --glass: #fffdf7;
+  --soft: #d5ece8;
+  --slide-bg: #e8f6f7;
+  --hdr-ink: #1e3a4a;
+  --hdr-muted: #46606a;
+  --sans: "Noto Serif Thai","Leelawadee UI",serif;
+  --display: "Gloock","Noto Serif Thai",serif;
+}

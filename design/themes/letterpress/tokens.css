@@ -1,0 +1,19 @@
+/* Letterpress Paper: tokens for any UI. Generated from implement/assets/templates/letterpress.html */
+:root {
+  --a1: #7f1d1d;
+  --a2: #3d3a36;
+  --a3: #b68b40;
+  --grad: linear-gradient(#7f1d1d,#7f1d1d);
+  --bg0: #3d3a36;
+  --bg1: #efe7d5;
+  --ink: #2f2a24;
+  --muted: #5d5347;
+  --line: rgba(47,42,36,.2);
+  --glass: #efe7d5;
+  --soft: #e1d4ba;
+  --slide-bg: #3d3a36;
+  --hdr-ink: #2f2a24;
+  --hdr-muted: #5d5347;
+  --sans: "Pridi",serif;
+  --display: "Pridi","Libre Baskerville",serif;
+}

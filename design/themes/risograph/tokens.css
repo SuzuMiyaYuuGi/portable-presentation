@@ -1,0 +1,19 @@
+/* Risograph Print: tokens for any UI. Generated from implement/assets/templates/risograph.html */
+:root {
+  --a1: #e94f37;
+  --a2: #274c77;
+  --a3: #f2cc8f;
+  --grad: linear-gradient(#e94f37,#e94f37);
+  --bg0: #f9efe2;
+  --bg1: #fffaf2;
+  --ink: #273043;
+  --muted: #4f5868;
+  --line: rgba(39,48,67,.25);
+  --glass: #fffaf2;
+  --soft: #f2d4c8;
+  --slide-bg: #f9efe2;
+  --hdr-ink: #273043;
+  --hdr-muted: #4f5868;
+  --sans: "Anuphan",sans-serif;
+  --display: "Anuphan",sans-serif;
+}

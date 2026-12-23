@@ -1,0 +1,19 @@
+/* Glassmorphism Aurora: tokens for any UI. Generated from implement/assets/templates/auroraglass.html */
+:root {
+  --a1: #2563eb;
+  --a2: #0f766e;
+  --a3: #8b5cf6;
+  --grad: linear-gradient(#2563eb,#2563eb);
+  --bg0: #eaf3ff;
+  --bg1: #ffffff;
+  --ink: #102a43;
+  --muted: #46637f;
+  --line: rgba(37,99,235,.2);
+  --glass: #ffffff;
+  --soft: #dce9ff;
+  --slide-bg: #eaf3ff;
+  --hdr-ink: #102a43;
+  --hdr-muted: #46637f;
+  --sans: "Noto Sans Thai","DM Sans",sans-serif;
+  --display: "DM Sans","Noto Sans Thai",sans-serif;
+}

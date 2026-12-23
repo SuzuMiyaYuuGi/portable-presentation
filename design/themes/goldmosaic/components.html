@@ -1,0 +1,185 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>โครงการหอทองคำ — ผนังผู้บริจาค</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Pridi:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--a1:#efd58a;--a2:#c8982f;--a3:#2f6b6b;--bg0:#0f2438;--bg1:#18354d;--ink:#f4ead2;--plaster:#e8dcc3;--dark:#0f2438;--muted:#b8aa8f;--line:rgba(239,213,138,.28);--soft:#18354d;--red:#7a1f2b;--sans:"Pridi","Leelawadee UI",serif;--display:"Pridi","Leelawadee UI",serif;--code:"Cinzel Decorative",serif}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--sans);background-image:linear-gradient(rgba(239,213,138,.085) 1px,transparent 1px),linear-gradient(90deg,rgba(239,213,138,.085) 1px,transparent 1px);background-size:28px 28px}
+button,input,select{font:inherit}
+button,a,input,select,[role=tab],[role=slider]{touch-action:manipulation}
+.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+.topbar{min-height:64px;background:rgba(15,36,56,.94);border-bottom:1px solid var(--line)}
+.topbar .wrap{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 15px/1.4 var(--sans)}
+.brand svg{width:30px;height:30px;color:var(--a1)}
+nav{display:flex;gap:8px}
+nav a{min-height:46px;display:grid;place-items:center;padding:0 13px;color:var(--muted);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--a1)}
+.hero{position:relative;height:560px;overflow:hidden;border-bottom:2px solid var(--a1);background:var(--bg0)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-copy{position:absolute;z-index:2;left:48px;bottom:38px;width:min(480px,44%);padding:24px 28px;background:var(--plaster);color:var(--dark);border-left:7px solid var(--red);clip-path:polygon(0 0,96% 0,100% 10%,97% 22%,100% 37%,96% 53%,99% 69%,95% 85%,99% 100%,0 100%)}
+.kicker{display:block;font:700 14px/1.35 var(--code);letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:7px}
+.hero-copy h1{font:600 clamp(40px,4.6vw,62px)/1.34 var(--display);margin:0;color:var(--dark)}
+.hero-copy p{margin:10px 0 0;color:#344758;font-size:18px}
+.btn{min-height:48px;padding:0 16px;border:2px solid var(--a1);border-radius:0;background:var(--bg0);color:var(--ink);font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;transition:background .12s,color .12s,transform .12s}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--a1);border-color:var(--a1);color:var(--dark)}
+.btn.primary:hover{background:#ffe8a6}
+.btn.text{border-color:transparent;padding:0 4px;background:transparent;color:var(--ink);text-decoration:underline;text-decoration-color:var(--a1);text-decoration-thickness:2px;text-underline-offset:4px}
+.btn.text:hover{color:var(--a1);background:transparent}
+.plaster-form .btn.text{color:var(--dark);text-decoration-color:var(--red)}
+.plaster-form .btn.text:hover{color:var(--red)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed}
+:is(button,a,input,select,[role=tab],[role=slider]):focus-visible{outline:3px solid var(--red);outline-offset:3px;box-shadow:0 0 0 5px var(--plaster)}
+section{border-bottom:1px solid var(--line)}
+.wall-section{padding:62px 48px;background:rgba(15,36,56,.78)}
+.wall-head{max-width:760px;margin:0 auto 28px;padding:20px 26px;background:var(--plaster);color:var(--dark);clip-path:polygon(0 0,96% 0,99% 6%,97% 18%,100% 33%,98% 50%,100% 68%,96% 84%,99% 100%,0 100%);text-align:center}
+.wall-head h2{font:600 clamp(34px,3.7vw,48px)/1.34 var(--display);margin:0}
+.wall-head p{margin:8px auto 0;max-width:610px;color:#344758}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1080px;margin:0 auto 34px}
+.group{position:relative;padding:14px;background:#0b1b2b;border:1px solid var(--a2);box-shadow:8px 8px 0 rgba(0,0,0,.25)}
+.group::before{content:"";position:absolute;inset:4px;pointer-events:none;background:linear-gradient(90deg,transparent 31%,rgba(239,213,138,.12) 31% 32%,transparent 32% 65%,rgba(239,213,138,.12) 65% 66%,transparent 66%),linear-gradient(0deg,transparent 31%,rgba(239,213,138,.12) 31% 32%,transparent 32% 65%,rgba(239,213,138,.12) 65% 66%,transparent 66%)}
+.group img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;position:relative;z-index:1;border:1px solid var(--a1)}
+.group .plaster{position:relative;z-index:2;margin:-18px 12px 0;padding:10px 12px;background:var(--plaster);color:var(--dark)}
+.group h3{font:600 22px/1.36 var(--display);margin:0}
+.group p{margin:2px 0 0;color:#344758;font-size:14px}
+.group b{display:block;font-family:var(--code);color:var(--red);white-space:nowrap;margin-top:4px}
+.fill-console{position:relative;max-width:1080px;margin:0 auto;padding:24px;background:#0b1b2b;border:1px solid var(--a1);display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.7fr);gap:28px;align-items:center}
+.fill-console h3{font:600 28px/1.36 var(--display);margin:0 0 8px}
+.fill-console p{margin:0;color:var(--muted);font-size:15px}
+.tessera-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;padding:7px;background:#081520;border:1px solid var(--a2);margin-top:16px}
+.tessera-grid i{aspect-ratio:1;background:#1d3448;border:1px solid #29465d;transition:background .18s,transform .18s}
+.tessera-grid i.on{background:linear-gradient(135deg,var(--a1),var(--a2));border-color:#725514;box-shadow:inset 1px 1px rgba(255,246,200,.55)}
+.amount-readout{padding:20px;background:var(--plaster);color:var(--dark);border-left:5px solid var(--red)}
+.amount-readout label{display:block;font-weight:600}
+.amount-readout input[type=range]{width:100%;height:46px;margin:8px 0 4px;accent-color:var(--a2)}
+.amount-readout output{display:block;font:700 42px/1.34 var(--code);white-space:nowrap}
+.amount-readout small{display:block;color:#344758;font-size:14px;margin-top:2px}
+.amount-readout b{display:block;margin-top:8px;color:var(--red);white-space:nowrap}
+.form-wall{padding:60px 48px 68px;background:rgba(15,36,56,.9)}
+.form-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(330px,.9fr);gap:28px;align-items:start;max-width:1120px;margin:auto}
+.plaster-form{padding:28px;background:var(--plaster);color:var(--dark);border-left:6px solid var(--red);clip-path:polygon(0 0,97% 0,100% 6%,98% 17%,100% 30%,97% 45%,100% 61%,97% 78%,99% 100%,0 100%)}
+.plaster-form h2{font:600 36px/1.36 var(--display);margin:0 0 8px}
+.plaster-form>p{margin:0 0 20px;color:#344758}
+.field{display:grid;gap:5px;margin-bottom:15px}
+.field label{font-weight:600}
+.field small{font-size:14px;color:#344758}
+.field input[type=text],.field input[type=email],.field select{min-height:48px;width:100%;padding:0 13px;border:2px solid var(--dark);background:#fff;color:var(--dark)}
+.field.bad input{border-left:5px solid var(--red)}
+.error-note{font-size:14px;font-weight:600;color:var(--red)}
+.check{min-height:44px;display:flex;align-items:center;gap:10px}
+.check input{width:22px;height:22px;accent-color:var(--red)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:24px 0 0}
+.loading{display:flex;align-items:center;gap:12px;min-height:52px;margin-top:8px;padding:10px 14px;border-left:4px solid var(--a2);background:#0f2438;color:var(--ink)}
+.loading[hidden]{display:none}
+.diamond-load{display:grid;grid-template-columns:repeat(2,12px);gap:3px}
+.diamond-load i{width:12px;height:12px;background:var(--a2)}
+.ledger{background:#0b1b2b;border:1px solid var(--a1);padding:22px;min-width:0}
+.ledger h2{font:600 32px/1.36 var(--display);margin:0 0 14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line);padding-bottom:9px}
+.tab{min-height:46px;padding:0 14px;border:2px solid var(--a1);border-radius:0;background:var(--bg0);color:var(--ink);font-weight:600;cursor:pointer;white-space:nowrap}
+.tab:hover{background:var(--soft)}
+.tab[aria-selected=true]{background:var(--a1);color:var(--dark)}
+.panel{padding-top:14px}
+.table-wrap{overflow-x:auto;max-width:100%}
+.table{width:100%;min-width:480px;border-collapse:collapse;font-size:15px}
+.table th{height:46px;padding:0 10px;background:var(--a1);color:var(--dark);text-align:left}
+.table td{height:50px;padding:0 10px;border-bottom:1px solid var(--line)}
+.table tr:hover td{background:var(--soft)}
+.table .num{text-align:right;font-family:var(--code);white-space:nowrap}
+.status{display:inline-flex;align-items:center;gap:7px}
+.status::before{content:"";width:10px;height:10px;background:var(--a1);box-shadow:2px 2px 0 var(--red)}
+.status.done::before{background:var(--a3);box-shadow:none}
+.status.wait::before{background:var(--a2)}
+.empty{min-height:230px;display:grid;place-items:center;text-align:center;padding:20px}
+.empty svg{width:100px;height:80px;color:var(--a1)}
+.empty h3{font:600 24px/1.36 var(--display);margin:8px 0 4px}
+.empty p{color:var(--muted);margin:0 0 14px}
+.footer{padding:24px 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:14px}
+.footer strong{color:var(--ink)}
+dialog{width:min(560px,calc(100% - 30px));padding:26px;border:2px solid var(--a1);border-left:10px solid var(--red);border-radius:0;background:var(--bg0);color:var(--ink);box-shadow:10px 10px 0 rgba(0,0,0,.36)}
+dialog::backdrop{background:rgba(4,13,21,.72)}
+dialog h2{font:600 32px/1.36 var(--display);margin:0 48px 8px 0}
+dialog p{color:var(--muted)}
+.dialog-close{position:absolute;right:16px;top:16px;width:48px;height:48px;border:2px solid var(--a1);background:var(--bg1);color:var(--ink);font-weight:700}
+.receipt{list-style:none;padding:16px;margin:18px 0;background:var(--bg1)}
+.receipt li{display:flex;justify-content:space-between;gap:16px;padding:7px 0}
+.receipt strong{color:var(--a1);white-space:nowrap}
+.dialog-actions{display:flex;gap:12px;flex-wrap:wrap;padding:24px 0 0}
+.toast{position:fixed;left:24px;bottom:24px;max-width:360px;padding:14px 16px;background:var(--plaster);color:var(--dark);border-left:5px solid var(--red);box-shadow:8px 8px 0 rgba(0,0,0,.3);z-index:20}
+.toast[hidden]{display:none}
+@media(max-width:900px){.groups{grid-template-columns:1fr}
+.fill-console,.form-layout{grid-template-columns:1fr}
+.hero-copy{width:min(470px,68%)}
+}
+@media(max-width:560px){.wrap{width:calc(100% - 24px)}
+.topbar .wrap{min-height:62px}
+.brand{font-size:15px}
+nav a{padding:0 9px;font-size:14px}
+nav a:not([aria-current]){display:none}
+.hero{height:470px}
+.hero>img{object-position:center}
+.hero-copy{left:12px;right:12px;bottom:12px;width:auto;padding:18px}
+.hero-copy h1{font-size:38px}
+.wall-section,.form-wall{padding:42px 14px}
+.wall-head,.plaster-form{padding:20px;clip-path:none}
+.fill-console{padding:16px}
+.amount-readout output{font-size:32px}
+.actions{display:grid}
+.actions .btn{width:100%}
+.footer{display:block;padding:22px 18px}
+.toast{left:12px;right:12px;bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="#wall"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h7v7H3V3Zm11 0h7v7h-7V3ZM3 14h7v7H3v-7Zm11 0h7v7h-7v-7Z"/></svg>โครงการหอทองคำ</a><nav aria-label="เมนูหลัก"><a href="#wall" aria-current="page">ผนังผู้บริจาค</a><a href="#groups">กลุ่มผู้บริจาค</a><a href="#ledger">ทะเบียน</a></nav></div></header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="hero" id="top" aria-labelledby="hero-title"><img src="assets/canvas-01-s1.webp" alt="ผนังโมเสกสีน้ำเงินกับซุ้มทองคำและแถบกระเบื้องด้านล่าง"><div class="hero-copy"><span class="kicker">หอทองคำ · แคมเปญ 2569</span><h1 id="hero-title">หนึ่งผนัง หนึ่งหมื่นแปดพันชิ้น</h1><p>ทุกชิ้นกระเบื้องคือหนึ่งส่วนของผนัง และทุกชื่อผู้บริจาคถูกวางไว้ตรงตำแหน่งของชิ้นนั้นจริง</p></div></section>
+<main>
+<section class="wall-section" id="wall" aria-labelledby="wall-title"><div class="wall-head"><span class="kicker">ผนังผู้บริจาค</span><h2 id="wall-title">ผนังนี้สร้างจากการเรียงทีละชิ้น</h2><p>ผนังด้านล่างคือแผนการจัดวางจริง ยอดบริจาคจะเติมชิ้นกระเบื้องลงในช่องโดยตรง ตัวเลขจึงอ่านย้อนกับภาพได้ทันที</p></div><div class="fill-console"><div><h3>เติมกระเบื้องตามยอดบริจาค</h3><p>เลื่อนยอดเพื่อดูจำนวนชิ้นกระเบื้องที่ถูกวางจริงบนผนัง ตัวอย่าง 60 ช่อง</p><div class="tessera-grid" id="tesseraGrid" aria-hidden="true"></div></div><div class="amount-readout"><label for="donationRange">ยอดบริจาค</label><input id="donationRange" type="range" min="0" max="100" step="1" value="72" aria-describedby="donationHelp"><output id="donationAmount">฿360,000</output><small id="donationHelp">ทุกยอดแสดงเป็นจำนวนชิ้นในผนังตัวอย่าง</small><b id="tesseraCount">43 / 60 ชิ้น</b></div></div>
+<div class="groups" id="groups" aria-label="กลุ่มผู้บริจาคสามแบบ">
+<article class="group"><img src="assets/canvas-02-s2.webp" alt="ผนังเทสเซอรีสีเขียวทองรอบแผ่นจารึก"><div class="plaster"><h3>กองทุนชุมชน</h3><p>ผู้บริจาครายย่อย 412 คน</p><b>฿1,280,000</b></div></article>
+<article class="group"><img src="assets/canvas-03-s3.webp" alt="ต้นไม้ชีวิตที่กำลังถูกเรียงด้วยชิ้นกระเบื้อง"><div class="plaster"><h3>กองทุนต้นไม้</h3><p>ผู้สนับสนุนรายเดือน 96 คน</p><b>฿2,460,000</b></div></article>
+<article class="group"><img src="assets/canvas-06-s6.webp" alt="นกโมเสกสามตัวบนผนังน้ำเงิน"><div class="plaster"><h3>กองทุนมรดก</h3><p>ผู้สนับสนุนรุ่นแรก 38 คน</p><b>฿3,120,000</b></div></article></div></section>
+<section class="form-wall" id="inscription" aria-labelledby="inscription-title"><div class="form-layout">
+<form class="plaster-form" id="plasterForm"><span class="kicker">แบบจารึกชื่อ</span><h2 id="inscription-title">จารึกชื่อบนแผ่นปูน</h2><p>ชื่อนี้จะถูกวางไว้ข้างกระเบื้องทองหนึ่งชิ้นและเก็บไว้ในบันทึกของผนัง</p><div class="field"><label for="donorName">ชื่อที่จะจารึก</label><input id="donorName" type="text" value="ครอบครัวศรีสวัสดิ์" aria-describedby="nameHelp"><small id="nameHelp">ชื่อจริงหรือชื่อที่แสดงต่อสาธารณะ</small></div><div class="field"><label for="level">ระดับการสนับสนุน</label><select id="level"><option>เงินต้น 5,000 บาท</option><option>เงินต้น 10,000 บาท</option><option>เงินต้น 25,000 บาท</option></select></div><div class="field bad"><label for="email">อีเมลติดต่อ</label><input id="email" type="email" value="kun" aria-invalid="true" aria-describedby="emailError"><div class="error-note" id="emailError">ไม่ผ่าน · กรุณาใส่อีเมลให้ครบก่อนส่งคำจารึก</div></div><label class="check"><input type="checkbox" id="anonymous"> <span>แสดงชื่อนี้โดยไม่เปิดเผยชื่อจริง</span></label><div class="actions"><button class="btn primary" type="button" id="openInscribe">ตรวจคำจารึก</button><button class="btn" type="button" id="checkTiles">ตรวจช่องว่างกระเบื้อง</button><button class="btn text" type="button" id="ruleInfo">กติกาการจารึก</button><button class="btn" type="button" disabled>ชำระเงินแล้ว</button></div><div class="loading" id="tileLoading" hidden aria-live="polite"><span class="diamond-load" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>กำลังตรวจตำแหน่งชิ้นกระเบื้องที่ว่าง…</span></div></form>
+<div class="ledger" id="ledger" aria-labelledby="ledger-title"><h2 id="ledger-title">ทะเบียนผู้บริจาค</h2><div class="tabs" role="tablist" aria-label="สถานะผู้บริจาค"><button class="tab" role="tab" id="tab1" aria-selected="true" aria-controls="panel1">ผนังกลาง</button><button class="tab" role="tab" id="tab2" aria-selected="false" aria-controls="panel2" tabindex="-1">ปีกเหนือ</button><button class="tab" role="tab" id="tab3" aria-selected="false" aria-controls="panel3" tabindex="-1">รอจารึก</button></div><div class="panel" role="tabpanel" id="panel1" aria-labelledby="tab1"><div class="table-wrap"><table class="table"><thead><tr><th>ผู้บริจาค</th><th>กลุ่ม</th><th class="num">ยอด</th><th>สถานะ</th></tr></thead><tbody><tr><td>ครอบครัวศรีสวัสดิ์</td><td>ต้นไม้</td><td class="num">฿25,000</td><td><span class="status done">จารึกแล้ว</span></td></tr><tr><td>กลุ่มเพื่อนบ้านสี่</td><td>ชุมชน</td><td class="num">฿10,000</td><td><span class="status">กำลังเรียง</span></td></tr><tr><td>บริษัทปากคลอง</td><td>มรดก</td><td class="num">฿50,000</td><td><span class="status wait">รอตรวจ</span></td></tr><tr><td>คุณมานีและครอบครัว</td><td>ชุมชน</td><td class="num">฿5,000</td><td><span class="status done">จารึกแล้ว</span></td></tr></tbody></table></div></div><div class="panel" role="tabpanel" id="panel2" aria-labelledby="tab2" hidden><p>ปีกเหนือมีช่องชิ้นกระเบื้องว่าง 34 ช่อง และกำลังรอการตรวจแบบจากช่างอนุรักษ์</p></div><div class="panel" role="tabpanel" id="panel3" aria-labelledby="tab3" hidden><div class="empty"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="4" y="4" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/><rect x="26" y="4" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="25" width="18" height="3" fill="currentColor"/></svg><div><h3>ยังไม่มีชื่อที่รอจารึก</h3><p>เมื่อตรวจคำจารึกและชำระยอดแล้ว ชั้นกระเบื้อง จะถูกกันไว้ให้คุณ</p></div></div></div></div></div></section>
+<footer class="footer"><span><strong>โครงการหอทองคำ</strong> · ผนังอนุรักษ์และกองทุนศิลปะชุมชน</span><span> โครงการ ตัวเลข และรายชื่อทั้งหมดเป็นข้อมูลสมมติ</span></footer>
+</main>
+<dialog id="inscriptionDialog" aria-labelledby="dialogTitle"><button class="dialog-close" type="button" aria-label="ปิดหน้าตรวจคำจารึก">×</button><h2 id="dialogTitle">ตรวจคำจารึกก่อนยืนยัน</h2><p>นโยบายนี้เป็นการแสดงแบบ ไม่ตัดเงินจากหน้าเว็บ</p><ul class="receipt"><li><span>ชื่อบนแผ่นปูน</span><strong id="dialogName">ครอบครัวศรีสวัสดิ์</strong></li><li><span>ระดับ</span><strong id="dialogLevel">เงินต้น 10,000 บาท</strong></li><li><span>ยอดรวม</span><strong id="dialogAmount">฿360,000</strong></li></ul><div class="dialog-actions"><button class="btn primary" type="button" id="confirmInscription">ยืนยันคำจารึก</button><button class="btn" type="button" id="backInscribe">กลับไปแก้ไข</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+const $=s=>document.querySelector(s);const grid=$('#tesseraGrid');for(let i=0;i<60;i++)grid.appendChild(document.createElement('i'));
+function amount(v){const n=Math.round(v*.6);document.querySelectorAll('#tesseraGrid i').forEach((x,i)=>x.classList.toggle('on',i<n));$('#donationAmount').textContent='฿'+(v*5000).toLocaleString('th-TH');$('#tesseraCount').textContent=n+' / 60 ชิ้น';$('#donationRange').setAttribute('aria-valuetext','บริจาค '+(v*5000).toLocaleString('th-TH')+' บาท เติม '+n+' ชิ้น');$('#dialogAmount').textContent='฿'+(v*5000).toLocaleString('th-TH')}
+$('#donationRange').addEventListener('input',e=>amount(+e.target.value));amount(72);
+const tabs=[...document.querySelectorAll('[role=tab]')];function choose(i,focus=false){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j});if(focus)tabs[i].focus()}tabs.forEach((t,i)=>{t.addEventListener('click',()=>choose(i));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:e.key==='End'?99:e.key==='Home'?-99:0;if(d){e.preventDefault();choose(Math.max(0,Math.min(tabs.length-1,i+d)),true)}})});
+const dialog=$('#inscriptionDialog');$('#openInscribe').addEventListener('click',()=>dialog.showModal());$('#backInscribe').addEventListener('click',()=>dialog.close());$('.dialog-close').addEventListener('click',()=>dialog.close());const toast=$('#toast');function say(t){toast.textContent=t;toast.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>toast.hidden=true,6000)}$('#confirmInscription').addEventListener('click',()=>{dialog.close();say('บันทึกคำจารึกแล้ว ช่างจะตรวจตำแหน่งชิ้นกระเบื้องและยืนยันก่อนลงกระเบื้อง')});$('#ruleInfo').addEventListener('click',()=>say('ชื่อต้องไม่เกิน 28 ตัวอักษร และจะจารึกเมื่อยอดบริจาคได้รับการยืนยัน'));$('#checkTiles').addEventListener('click',()=>{const b=$('#checkTiles'),x=$('#tileLoading');x.hidden=false;b.disabled=true;setTimeout(()=>{x.hidden=true;b.disabled=false;say('ผนัง ปี นี้มีช่องว่าง 17 ช่องสำหรับชื่อใหม่')},1100)});$('#donorName').addEventListener('input',()=>$('#dialogName').textContent=$('#donorName').value.trim()||'ผู้บริจาค');$('#level').addEventListener('change',()=>$('#dialogLevel').textContent=$('#level').value);$('#email').addEventListener('input',()=>{const e=$('#email'),ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim());e.setAttribute('aria-invalid',String(!ok));e.closest('.field').classList.toggle('bad',!ok)});
+</script>
+</body>
+</html>

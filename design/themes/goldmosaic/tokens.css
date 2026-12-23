@@ -1,0 +1,19 @@
+/* Gold Mosaic: tokens for any UI. Generated from implement/assets/templates/goldmosaic.html */
+:root {
+  --a1: #efd58a;
+  --a2: #c8982f;
+  --a3: #2f6b6b;
+  --grad: linear-gradient(#efd58a,#efd58a);
+  --bg0: #0f2438;
+  --bg1: #18354d;
+  --ink: #f4ead2;
+  --muted: #b8aa8f;
+  --line: rgba(239,213,138,.28);
+  --glass: #18354d;
+  --soft: #18354d;
+  --slide-bg: #0f2438;
+  --hdr-ink: #f4ead2;
+  --hdr-muted: #b8aa8f;
+  --sans: "Pridi","Leelawadee UI",sans-serif;
+  --display: "Pridi","Leelawadee UI",sans-serif;
+}

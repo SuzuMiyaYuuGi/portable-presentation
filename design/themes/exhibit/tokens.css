@@ -1,0 +1,25 @@
+/* Museum Exhibit: tokens for any UI. Generated from implement/assets/templates/exhibit.html */
+:root {
+  --a1: #8a5a23;
+  --a2: #38564d;
+  --a3: #f6f0e4;
+  --grad: linear-gradient(90deg,#8a5a23,#8a5a23);
+  --bg0: #f1ebe0;
+  --bg1: #faf6ee;
+  --ink: #221d17;
+  --muted: #4a4136;
+  --line: #d3c6b1;
+  --glass: #faf6ee;
+  --soft: #e7dece;
+  --on-a1: #fff9ef;
+  --slide-bg: #f1ebe0;
+  --media-r: 0px;
+  --person-r: 0px;
+  --th-ink: #fff;
+  --ex-brass: #8a5a23;
+  --ex-green: #38564d;
+  --ex-zebra: #e7dece;
+  --sans: "Spectral","Noto Sans Thai Looped","Noto Serif Thai",Georgia,serif;
+  --display: "Spectral","Noto Sans Thai Looped","Noto Serif Thai",Georgia,serif;
+  --accent: "Charm","Noto Sans Thai Looped",cursive;
+}

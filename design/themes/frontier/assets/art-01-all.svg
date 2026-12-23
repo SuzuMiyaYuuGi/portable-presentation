@@ -1,0 +1,28 @@
+<svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" style="fill:rgb(0, 0, 0)" width="1280" height="720">
+  <g fill="none" stroke-width="1" style="fill:none;stroke:rgba(18,21,26,0.341)">
+    <path d="M1600 40C1450 20 1380 100 1290 92S1130 18 1015 54 880 168 760 144 570 50 460 104 315 248 142 226 30 142-40 144" style="fill:none;stroke:rgba(18,21,26,0.341)"/>
+    <path d="M1600 120C1468 92 1386 178 1280 164S1120 82 1002 128 876 244 736 222 566 114 446 176 292 326 118 292 8 218-38 218" style="fill:none;stroke:rgba(18,21,26,0.341)"/>
+    <path d="M1600 208C1470 176 1390 258 1278 244S1118 160 994 210 860 344 728 318 544 200 428 264 276 420 96 382-2 300-34 304" style="fill:none;stroke:rgba(18,21,26,0.341)"/>
+    <path d="M1600 302C1470 270 1390 344 1272 332S1108 252 988 300 850 432 714 406 540 294 416 350 260 504 88 472 6 400-30 404" style="fill:none;stroke:rgba(18,21,26,0.341)"/>
+  </g>
+  <g fill="none" stroke-width="1.4" style="fill:none;stroke:rgba(18,22,25,0.6);stroke-width:1.4px">
+    <path d="M1600 384C1478 354 1404 414 1298 404S1144 330 1022 372 888 486 758 466 584 374 472 420 320 546 158 522 40 470 8 474" style="fill:none;stroke:rgba(18,22,25,0.6);stroke-width:1.4px"/>
+  </g>
+  <g fill="none" stroke-width="1" style="fill:none;stroke:rgba(18,23,23,0.22)">
+    <path d="M1180 0V900M760 610H1600" style="fill:none;stroke:rgba(18,23,23,0.22)"/>
+    <path d="M900 0C870 78 932 128 900 204S838 332 884 410 958 540 918 624 854 760 904 900" style="fill:none;stroke:rgba(18,23,23,0.22)"/>
+    <path d="M1438 0C1402 94 1480 144 1442 238S1358 364 1404 460 1496 584 1452 684 1381 824 1432 900" style="fill:none;stroke:rgba(18,23,23,0.22)"/>
+  </g>
+  <defs>
+    <pattern id="frTicks" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M35 70v-9M33 24h4M36 20v8" fill="none" stroke-width="1" style="fill:none;stroke:rgba(19,21,25,0.478)"/>
+      <circle cx="36" cy="36" r="1.4" style="fill:rgba(18,21,26,0.341)"/>
+    </pattern>
+  </defs>
+  <rect x="760" y="0" width="840" height="610" fill="url(#frTicks)" opacity=".65" style="fill:url('#frTicks');opacity:0.65"/>
+  <g fill="none" stroke-width="1" style="fill:none;stroke:rgba(18,21,26,0.341)">
+    <path d="M1120 790C1255 728 1420 742 1600 682" style="fill:none;stroke:rgba(18,21,26,0.341)"/>
+    <path d="M1060 842C1212 774 1408 796 1600 726" style="fill:none;stroke:rgba(18,21,26,0.341)"/>
+    <path d="M1000 896C1184 824 1398 846 1600 780" style="fill:none;stroke:rgba(18,21,26,0.341)"/>
+  </g>
+</svg>

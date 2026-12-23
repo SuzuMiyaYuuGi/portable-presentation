@@ -1,0 +1,19 @@
+/* Documentary Film: tokens for any UI. Generated from implement/assets/templates/documentaryfilm.html */
+:root {
+  --a1: #e07a5f;
+  --a2: #1f2937;
+  --a3: #f2cc8f;
+  --grad: linear-gradient(#e07a5f,#e07a5f);
+  --bg0: #0b0a09;
+  --bg1: #201b18;
+  --ink: #fff7ed;
+  --muted: #d6c4b5;
+  --line: rgba(255,247,237,.24);
+  --glass: #201b18;
+  --soft: #3b302a;
+  --slide-bg: #0b0a09;
+  --hdr-ink: #fff7ed;
+  --hdr-muted: #d6c4b5;
+  --sans: "Sarabun",sans-serif;
+  --display: "Sarabun",sans-serif;
+}

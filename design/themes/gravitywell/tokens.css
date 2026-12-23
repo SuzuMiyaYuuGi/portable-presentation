@@ -1,0 +1,19 @@
+/* Gravity Well: tokens for any UI. Generated from implement/assets/templates/gravitywell.html */
+:root {
+  --a1: #7aa2ff;
+  --a2: #ff8a3d;
+  --a3: #c9d6ff;
+  --grad: linear-gradient(#7aa2ff,#7aa2ff);
+  --bg0: #05060f;
+  --bg1: #0c1030;
+  --ink: #f2f4ff;
+  --muted: #aab4dd;
+  --line: rgba(122,162,255,.3);
+  --glass: #0c1030;
+  --soft: #141a44;
+  --slide-bg: #05060f;
+  --hdr-ink: #f2f4ff;
+  --hdr-muted: #aab4dd;
+  --sans: "Anuphan","Leelawadee UI",sans-serif;
+  --display: "Megrim","Anuphan",sans-serif;
+}

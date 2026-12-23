@@ -1,0 +1,19 @@
+/* Split-Flap Terminal: tokens for any UI. Generated from implement/assets/templates/splitflap.html */
+:root {
+  --a1: #ffc21a;
+  --a2: #e2483d;
+  --a3: #f4f1e6;
+  --grad: linear-gradient(#ffc21a,#ffc21a);
+  --bg0: #0e0f11;
+  --bg1: #17191d;
+  --ink: #f4f1e6;
+  --muted: #b9b5a8;
+  --line: rgba(244,241,230,.18);
+  --glass: #17191d;
+  --soft: #17191d;
+  --slide-bg: #0e0f11;
+  --hdr-ink: #f4f1e6;
+  --hdr-muted: #b9b5a8;
+  --sans: "K2D","Leelawadee UI",sans-serif;
+  --display: "K2D","Leelawadee UI",sans-serif;
+}

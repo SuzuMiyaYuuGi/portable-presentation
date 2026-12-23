@@ -1,0 +1,163 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA ONE · คุณสมบัติของระบบและการสั่งซื้อ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Kanit:wght@400;500;600&display=swap">
+<style>
+:root{--a1:#00e5ff;--a2:#ff4ecd;--a3:#8cff00;--grad:linear-gradient(#00e5ff,#00e5ff);--bg0:#0b1020;--bg1:#111a36;--ink:#eef7ff;--muted:#c4d2ea;--line:rgba(0,229,255,.35);--glass:#111a36;--soft:#1b2547;--slide-bg:#0b1020;--hdr-ink:#eef7ff;--hdr-muted:#c4d2ea;--sans:"Kanit","Leelawadee UI",sans-serif;--display:"Michroma","Kanit",sans-serif;--chrome:linear-gradient(#f3f8ff,#b5c5e4 46%,#8296c0 54%,#d4e0f5)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 17px/1.55 var(--sans);background:radial-gradient(900px 520px at 78% 8%,#26306e 0,transparent 70%),radial-gradient(700px 500px at 0 100%,#2a1550 0,transparent 70%),#0b1020;background-attachment:fixed;padding-bottom:96px;overflow-x:hidden}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+:is(.dock,.bar,.chrome) :is(a,button):focus-visible{outline-color:#0b1020}
+a{color:var(--a1);text-underline-offset:4px}a:hover{color:var(--ink)}a:active{color:var(--a2)}
+.wrap{max-width:1200px;margin:0 auto;padding:32px 20px 0}
+.win{border-radius:18px;background:var(--bg1);border:2px solid #9fb3d6;box-shadow:0 0 0 1px #0b1020,0 18px 40px rgba(0,0,0,.5);margin-bottom:32px;overflow:hidden;animation:pop .55s cubic-bezier(.16,1,.3,1) both}
+.bar{display:flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;background:var(--chrome);color:#0b1020;font:400 13px/1.4 var(--display)}
+.bar i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,var(--b,#ff4ecd) 40%,#5a1048 100%);flex:none}
+.bar i:nth-child(2){--b:#ffd84a}.bar i:nth-child(3){--b:#8cff00}
+.bar span{margin-left:8px;letter-spacing:.03em}
+.body{padding:20px 24px 24px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+.hero img{width:100%;max-height:420px;object-fit:contain}
+h1{font:600 40px/1.34 var(--sans);margin:0 0 12px}
+h2{font:600 22px/1.4 var(--sans);margin:0 0 12px}
+h3{font:600 20px/1.4 var(--sans);margin:0 0 4px}
+p{margin:0 0 12px}.sm{font-size:15px;color:var(--muted)}
+.fig{font:400 34px/1.3 var(--display);color:var(--a1);text-shadow:0 0 18px rgba(0,229,255,.55)}.fig small{font-size:13px;color:var(--muted);text-shadow:none}
+.lcd{padding:14px 20px;border:2px solid #9fb3d6;border-radius:14px;background:#062a2f;color:#eaffd0;font:500 20px/1.5 var(--sans);max-width:360px}
+.lcd small{display:block;color:#8cff00;font:400 13px/1.5 var(--display)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0}
+.btn{min-height:46px;padding:0 24px;border:0;border-radius:23px;background:#00e5ff;color:#04121f;font:600 17px/1.5 var(--sans);box-shadow:inset 0 2px 0 rgba(255,255,255,.6);cursor:pointer}
+.btn:hover{background:#7cf3ff}.btn:active{background:#00b8d4;box-shadow:none;transform:translateY(1px)}
+.btn.metal{background:var(--chrome);box-shadow:0 0 0 1px #0b1020;color:#0b1020}.btn.metal:hover{filter:brightness(1.06)}.btn.metal:active{background:linear-gradient(to top,#f3f8ff,#b5c5e4 46%,#8296c0 54%,#d4e0f5);transform:translateY(1px)}
+.btn.txt{background:none;box-shadow:none;color:var(--a1);text-decoration:underline;padding:0 12px}.btn.txt:hover{color:var(--ink)}.btn.txt:active{color:var(--a2);transform:none}
+.btn:disabled{background:var(--soft);color:var(--muted);box-shadow:none;cursor:not-allowed;transform:none}
+.btn.txt:disabled{background:none;text-decoration:none}.btn.metal:disabled{background:var(--soft);box-shadow:none}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 28px}
+.field label{display:block;font-weight:500;font-size:15px}.help{display:block;font-size:15px;color:var(--muted);margin-bottom:4px}
+.in{width:100%;min-height:46px;padding:0 16px;border:1px solid #9fb3d6;border-radius:10px;background:#0a1124;color:var(--ink);font:400 17px/1.5 var(--sans);box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+.in:focus{border-color:#00e5ff}
+.err .in{border-color:#ff8a9a}.em{display:flex;gap:8px;align-items:center;margin:6px 0 0;color:#ff8a9a;font-weight:500}
+.em b{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:#ff8a9a;color:#04121f;font:400 13px var(--display)}
+.chk{display:flex;align-items:center;gap:12px;min-height:46px}.chk input{width:22px;height:22px;accent-color:#00e5ff}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.three .win{margin:0}
+.three img{width:100%;height:160px;object-fit:contain;background:#0a1124;border-radius:10px}
+.chip{display:inline-block;padding:6px 16px;border-radius:20px;border:1.5px solid rgba(238,247,255,.5);font-size:15px;margin:8px 8px 0 0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+caption{text-align:left;font-size:15px;color:var(--muted);padding-bottom:6px}
+th,td{padding:11px 12px 11px 0;text-align:left;border-bottom:1px solid rgba(159,179,214,.25)}
+th{color:var(--muted);font-weight:400}
+thead th{font:400 13px var(--display)}
+tbody tr:hover{background:var(--soft)}
+.s{display:inline-flex;align-items:center;gap:10px}.s::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c,#8cff00);box-shadow:0 0 8px var(--c,#8cff00)}
+.s.y{--c:#ffd84a}.s.g{--c:#5b6a96}.s.g::before{box-shadow:none}.s.p{--c:#ff4ecd}
+[role=tablist]{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid #9fb3d6}
+[role=tab]{min-height:46px;padding:8px 20px;border:2px solid #9fb3d6;border-bottom:0;border-radius:10px 10px 0 0;background:var(--soft);color:var(--muted);font:500 16px/1.5 var(--sans);cursor:pointer}
+[role=tab]:hover{color:var(--ink)}
+[role=tab][aria-selected=true]{background:#00e5ff;color:#04121f}
+[role=tabpanel]{padding-top:16px}
+.meter{height:14px;border-radius:7px;background:#0a1124;border:1px solid #4b5ea6;overflow:hidden;max-width:420px}.meter i{display:block;height:100%;width:var(--v,60%);background:linear-gradient(90deg,#00e5ff,#8cff00)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}.cols .win{margin:0}
+.shut{text-align:left}.lamps{display:flex;gap:20px;flex-wrap:wrap;margin:16px 0}
+.lamp{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--l);color:#04121f;font:400 26px var(--display);border:0;cursor:pointer;box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}
+.lamp:hover{filter:brightness(1.12)}
+dialog{width:min(720px,calc(100% - 24px));padding:0;border:2px solid #9fb3d6;border-radius:18px;background:var(--bg1);color:var(--ink);box-shadow:0 0 0 1px #0b1020,0 18px 40px rgba(0,0,0,.5);overflow:hidden}
+dialog::backdrop{background:rgba(11,16,32,.7)}
+dialog[open]{animation:pop .26s cubic-bezier(.16,1,.3,1)}
+dialog .bar button{margin-left:auto;min-height:36px;min-width:44px;border:0;background:none;font:600 20px var(--sans);color:#0b1020;cursor:pointer}
+.dl{padding:28px 34px 30px}.dl h2{font-size:34px;line-height:1.34}
+.ch{display:flex;gap:20px;flex-wrap:wrap}.ch>div{width:200px;text-align:center}.ch .lamp{margin:0 auto 8px}
+#toast{position:fixed;right:16px;bottom:80px;z-index:40;width:min(320px,calc(100% - 32px));display:none;gap:12px;padding:12px 16px;border-radius:10px 10px 10px 2px;background:var(--bg1);border:2px solid #9fb3d6;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+#toast.on{display:flex}#toast i{width:12px;height:12px;border-radius:50%;background:#8cff00;box-shadow:0 0 8px #8cff00;margin-top:9px;flex:none}#toast b{color:var(--a2);font-weight:500}
+.dock{position:fixed;left:24px;bottom:8px;z-index:30;display:flex;align-items:center;gap:6px;min-height:50px;padding:0 14px 0 6px;border-radius:25px;background:linear-gradient(#e9f2ff,#9eb1d6 48%,#7a8fb9 52%,#c8d6f0);color:#0b1020;box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(0,0,0,.4)}
+.ball{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#00e5ff;color:#04121f;margin-right:6px}
+.brand{font:400 13px var(--display);letter-spacing:.04em;margin-right:10px;color:#0b1020}
+.dock a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;color:#0b1020;text-decoration:none;font:500 15px var(--sans);position:relative}
+.dock a:hover{background:rgba(11,16,32,.1)}
+.dock a[aria-current=page]{background:rgba(11,16,32,.18)}
+.dock a[aria-current=page]::after{content:"";position:absolute;left:50%;bottom:2px;width:6px;height:6px;border-radius:50%;background:#0b1020;transform:translateX(-50%)}
+footer{padding:0 20px 24px;text-align:center;color:var(--muted);font-size:15px}
+@keyframes pop{0%{opacity:0;transform:scale(.86)}70%{opacity:1;transform:scale(1.02)}100%{transform:none}}
+@media(max-width:860px){.hero,.three,.cols{grid-template-columns:1fr}h1{font-size:30px}.three{gap:24px}}
+@media(max-width:560px){.wrap{padding:16px 16px 0}.body{padding:16px}.dl{padding:20px}.dl h2{font-size:25px}
+ .dock{left:0;right:0;bottom:0;border-radius:0;min-height:64px;justify-content:space-around;padding:0 4px}.brand,.ball{display:none}.dock a{padding:0 8px;font-size:14px;min-height:48px}
+ #toast{bottom:76px}.lamp{width:72px;height:72px}.ch>div{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <section class="win" aria-labelledby="h1"><div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>คุณสมบัติของระบบ · NOVA ONE</span></div>
+ <div class="body hero">
+  <div><h1 id="h1">คนลองใช้ 14 วัน แล้วไม่อยากคืนเครื่อง</h1><p>เครื่องเล่นเพลงพกพา NOVA ONE จุได้ 64 GB เล่นต่อเนื่อง 38 ชั่วโมง ราคา 3,990 บาท มัดจำ 500 บาท</p>
+   <div class="lcd" role="status"><small>TRACK 02 · 01:26 / 03:48</small>ค่ำคืนริมระเบียง</div>
+   <div class="btns"><button class="btn" id="open" type="button">สั่งซื้อ NOVA ONE</button><button class="btn metal" id="save" type="button">เก็บไว้ดูทีหลัง</button><button class="btn txt" type="button">อ่านรีวิว</button><button class="btn" type="button" disabled>ชำระเงิน</button></div></div>
+  <img src="assets/art-02-s1.svg" alt="เครื่องเล่นเพลงโครเมียมวงโคจรสีฟ้า">
+ </div></section>
+
+ <div class="three">
+  <article class="win"><div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>PLAYER</span></div><div class="body"><img src="assets/art-03-s2.svg" alt="เครื่องเล่นพร้อมแถบเสียง 10 ช่อง"><h3 style="margin-top:12px">เครื่องเล่น 10 ช่องเสียง</h3><p class="sm">ปรับเสียงได้ละเอียด ±12 เดซิเบล</p><span class="chip">64 GB</span><span class="chip">38 ชั่วโมง</span></div></article>
+  <article class="win"><div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>DISC</span></div><div class="body"><img src="assets/art-05-s4.svg" alt="แผ่นเสียงที่วงแหวนแทนความยาวเพลง"><h3 style="margin-top:12px">แผ่นเพลงประจำเดือน</h3><p class="sm">วงแหวนกว้างคือเพลงยาว รวม 8 เพลง</p><span class="chip">8 เพลง</span><span class="chip">32 นาที</span></div></article>
+  <article class="win"><div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>LEVEL</span></div><div class="body"><img src="assets/art-01-s6.svg" alt="ด่านเกมพิกเซลห้าขั้นแทนแผนการวางขาย"><h3 style="margin-top:12px">แผนวางขาย 5 ด่าน</h3><p class="sm">ผ่านแล้ว 3 ด่าน กำลังอยู่ด่านที่ 4</p><span class="chip">ด่าน 4 จาก 5</span></div></article>
+ </div>
+
+ <section class="win" style="margin-top:32px"><div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>ORDER FORM</span></div><div class="body">
+ <h2>ข้อมูลการสั่งซื้อ</h2>
+ <form class="form" onsubmit="return false" novalidate>
+  <div class="field"><label for="nm">ชื่อผู้รับ</label><span class="help" id="nh">ตัวอย่าง: คุณนภา ทดสอบ</span><input class="in" id="nm" type="text" aria-describedby="nh" value="คุณนภา ทดสอบ"></div>
+  <div class="field"><label for="cl">สีเครื่อง</label><span class="help">มีให้เลือก 3 สี</span><select class="in" id="cl"><option>เงินโครเมียม</option><option>ฟ้าน้ำแข็ง</option><option>ชมพูควอตซ์</option></select></div>
+  <div class="field err"><label for="ph">เบอร์โทร</label><span class="help">ใช้แจ้งวันจัดส่ง</span><input class="in" id="ph" type="text" value="0812" aria-invalid="true" aria-describedby="pe"><p class="em" id="pe"><b aria-hidden="true">!</b>ใส่เบอร์ให้ครบ 10 หลัก</p></div>
+  <div class="field"><label class="chk"><input type="checkbox" checked>รับแจ้งเตือนเมื่อสินค้าพร้อมส่ง</label></div>
+ </form></div></section>
+
+ <section class="win"><div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>PROPERTIES</span></div><div class="body">
+ <h2>รายการคำสั่งซื้อ</h2>
+ <div class="tw" tabindex="0" role="region" aria-label="ตารางคำสั่งซื้อ"><table>
+  <caption>ข้อมูลตัวอย่าง · ณ 15 ม.ค. 2570</caption>
+  <thead><tr><th scope="col">รายการ</th><th scope="col">จำนวน</th><th scope="col">ราคา</th><th scope="col">สถานะ</th></tr></thead>
+  <tbody>
+   <tr><th scope="row" style="color:var(--ink)">NOVA ONE เงิน</th><td>1</td><td>3,990 บาท</td><td><span class="s">ออนไลน์ พร้อมส่ง</span></td></tr>
+   <tr><th scope="row" style="color:var(--ink)">สายคล้องคอ</th><td>2</td><td>290 บาท</td><td><span class="s y">ไม่อยู่ รอสินค้า</span></td></tr>
+   <tr><th scope="row" style="color:var(--ink)">เคสโครเมียม</th><td>1</td><td>590 บาท</td><td><span class="s p">ตอนนี้ กำลังแพ็ก</span></td></tr>
+   <tr><th scope="row" style="color:var(--ink)">แผ่นเพลงรุ่นพิเศษ</th><td>1</td><td>450 บาท</td><td><span class="s g">ออฟไลน์ หมดชั่วคราว</span></td></tr>
+  </tbody></table></div></div></section>
+
+ <div class="cols">
+  <section class="win"><div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>TABS</span></div><div class="body">
+   <div role="tablist" aria-label="รายละเอียด"><button role="tab" id="t1" aria-selected="true" aria-controls="p1">ขนาด</button><button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">แบตเตอรี่</button><button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">การรับประกัน</button></div>
+   <div role="tabpanel" id="p1" aria-labelledby="t1"><p class="fig">64<small> GB</small></p><p>พื้นที่เก็บเพลงได้ประมาณ 16,000 เพลง</p></div>
+   <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p class="fig">38<small> ชั่วโมง</small></p><div class="meter" aria-hidden="true"><i style="--v:76%"></i></div><p style="margin-top:8px">ชาร์จเต็มใน 90 นาที</p></div>
+   <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p class="fig">12<small> เดือน</small></p><p>ซ่อมฟรีที่ศูนย์ตัวอย่าง</p></div>
+  </div></section>
+  <section class="win"><div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>STATUS</span></div><div class="body">
+   <div class="lcd" style="margin-bottom:16px"><small>NO DISC</small>ยังไม่มีเพลงในเครื่อง</div>
+   <button class="btn" type="button">เพิ่มเพลงแรก</button>
+   <div role="status" style="margin-top:20px"><div class="lcd" style="font-size:17px"><small>CONNECTING…</small>กำลังเชื่อมต่อ</div><div class="meter" style="margin-top:12px" aria-hidden="true"><i style="--v:42%"></i></div></div>
+  </div></section>
+ </div>
+</div>
+<footer>NOVA ONE ชื่อ ตัวเลข และข้อความทั้งหมดเป็นข้อมูลตัวอย่าง</footer>
+<nav class="dock" aria-label="เมนูหลัก"><span class="ball" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#04121f"><circle cx="12" cy="12" r="6"/><path d="M2 14c4 4 14 2 20-3-6 3-14 3-20 3z" fill="none" stroke="#04121f" stroke-width="1.6"/></svg></span><span class="brand">NOVA</span>
+ <a href="#" aria-current="page">เครื่อง</a><a href="#">สั่งซื้อ</a><a href="#">เพลง</a><a href="#">ช่วยเหลือ</a></nav>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>SHUTDOWN</span><button id="x" type="button" aria-label="ปิดหน้าต่าง">×</button></div>
+ <div class="dl"><h2 id="dt">จะทำอะไรกับคำสั่งซื้อนี้</h2><div class="ch">
+  <div><button class="lamp" id="ok" style="--l:#8cff00" type="button" aria-label="ยืนยัน">OK</button><b>ยืนยัน</b><p class="sm">ส่งคำสั่งซื้อทันที</p></div>
+  <div><button class="lamp" style="--l:#00e5ff" type="button" aria-label="แก้ไข" id="ed">ED</button><b>แก้ไข</b><p class="sm">กลับไปแก้ข้อมูล</p></div>
+  <div><button class="lamp" style="--l:#ff4ecd" type="button" aria-label="ยกเลิก" id="no">X</button><b>ยกเลิก</b><p class="sm">ล้างตะกร้า</p></div></div></div></dialog>
+<div id="toast" role="status"><i aria-hidden="true"></i><div><b>NOVA</b><br>รับคำสั่งซื้อแล้ว เลขที่ 0214</div></div>
+<script>
+const $=s=>document.querySelector(s),d=$('#dlg'),t=$('#toast');let k;
+const say=()=>{t.classList.add('on');clearTimeout(k);k=setTimeout(()=>t.classList.remove('on'),7000)};
+$('#open').onclick=()=>d.showModal();$('#x').onclick=$('#no').onclick=$('#ed').onclick=()=>d.close();$('#ok').onclick=()=>{d.close();say()};$('#save').onclick=say;
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(i){tabs.forEach((x,j)=>{const on=i===j;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});tabs[i].focus()}
+tabs.forEach((x,i)=>{x.onclick=()=>pick(i);x.onkeydown=e=>{const v={ArrowRight:1,ArrowLeft:-1}[e.key];if(v){e.preventDefault();pick((i+v+tabs.length)%tabs.length)}}});
+</script>
+</body>
+</html>

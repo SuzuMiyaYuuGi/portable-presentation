@@ -1,0 +1,187 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ค้นหาเที่ยวบิน · อัลติจูดแอร์</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700&family=Prompt:wght@400;600;700&display=swap">
+<style>
+:root{--a1:#1769e0;--a2:#f47558;--a3:#f6bf45;--grad:linear-gradient(90deg,#1769e0,#1769e0);--bg0:#dff2ff;--bg1:#f8fcff;--ink:#17304e;--muted:#4f6981;--line:rgba(23,48,78,.2);--glass:#fff;--soft:#cbe5f5;--sans:"Jost","Prompt","Leelawadee UI",sans-serif;--display:"Jost","Prompt","Leelawadee UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg1);color:var(--ink);font:400 16px/1.6 var(--sans)}
+.sky{background:radial-gradient(ellipse at 18% 24%,rgba(255,255,255,.88) 0 8%,transparent 9%),radial-gradient(ellipse at 30% 27%,rgba(255,255,255,.7) 0 7%,transparent 8%),radial-gradient(ellipse at 82% 70%,rgba(255,255,255,.72) 0 10%,transparent 11%),linear-gradient(#bde6ff 0 62%,#fff2d9 100%);position:relative;overflow:hidden;padding:0 30px 120px}
+.art{position:absolute;right:0;top:0;width:60%;height:100%;opacity:.9;pointer-events:none}
+.wrap{position:relative;max-width:1100px;margin:0 auto}
+header{display:flex;align-items:center;gap:28px;padding:20px 0;flex-wrap:wrap}
+.mark{width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 10px 26px rgba(23,105,224,.18);display:grid;place-items:center}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;margin-right:auto}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;color:var(--ink);font-weight:600;text-decoration:none}
+nav a:hover{background:var(--bg0)}
+nav a[aria-current=page]{background:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[role=tab]:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.livery :is(a,button,input,select):focus-visible{outline-color:#fff}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+h1{font:700 52px/1.34 var(--sans);margin:60px 0 12px;max-width:620px}
+h1 em{color:var(--a1);font-style:normal}
+.lead{font-size:20px;line-height:1.5;max-width:520px;margin:0 0 36px}
+.livery{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:end;padding:24px 28px;border-radius:60px;background:var(--a1);color:#fff;box-shadow:0 16px 32px rgba(23,105,224,.25)}
+.livery label{display:block;font-size:14px;font-weight:600}
+.livery .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.livery .ico{width:52px;height:52px;display:grid;place-items:center}
+main{max-width:1100px;margin:-60px auto 0;padding:0 30px 100px;position:relative}
+section{margin-top:56px}
+h2{font:700 30px/1.34 var(--sans);margin:0 0 6px}
+.panel{background:var(--glass);border-radius:38px 38px 16px 16px;padding:24px;box-shadow:0 14px 30px rgba(23,70,112,.14);transition:box-shadow .2s}
+.panel:hover{box-shadow:0 20px 30px rgba(23,70,112,.14)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}.grid3.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.n{font:700 40px/1.3 var(--display);color:#1758b4;font-variant-numeric:tabular-nums}
+.k{color:var(--muted);font-size:15px;line-height:1.5}
+.track{height:2px;margin:10px 0;background:repeating-linear-gradient(90deg,var(--muted) 0 2px,transparent 2px 10px)}
+.tag{display:inline-block;padding:6px 14px;border:1px solid #8bbce0;border-radius:999px;background:#fff;color:var(--ink);font:600 13px/1.5 var(--sans)}
+.tag.late{background:#fff2d9}
+.tag.off{background:var(--ink);color:#fff}
+.btn{min-height:48px;padding:0 26px;border:1px solid var(--a1);border-radius:999px;background:var(--a1);color:#fff;font:600 16px/1.5 var(--sans);box-shadow:0 8px 18px rgba(23,105,224,.25);cursor:pointer}
+.btn:hover{background:#0f56bf}
+.btn:active{background:#0c479e;box-shadow:none;transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn.alt:hover{background:var(--bg0)}
+.btn.txt{background:none;border:0;box-shadow:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--a1);text-underline-offset:4px;padding:0 10px}
+.btn.txt:hover{color:var(--a1);background:#fff}
+.livery .btn{background:#fff;color:var(--a1);border-color:#fff;box-shadow:none}
+.btn:disabled{border-color:var(--soft);background:var(--soft);color:var(--ink);box-shadow:none;transform:none;cursor:not-allowed}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+.form{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 22px;margin-top:20px}
+.f label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.input,select{width:100%;min-height:52px;padding:0 16px;border:1px solid var(--muted);border-radius:16px;background:#fff;color:var(--ink);font:400 16px/1.5 var(--sans)}
+.input:focus,select:focus{border-color:var(--a1)}
+.help{font-size:14px;color:var(--muted);margin:4px 0 0}
+[aria-invalid=true]{border:2px solid var(--ink)}
+.err{display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0 0}
+.err i{width:20px;height:20px;border-radius:50%;background:var(--a2);display:grid;place-items:center;font:700 13px/1 var(--sans);font-style:normal;color:var(--ink);flex:none}
+.chk{display:flex;gap:12px;align-items:center;min-height:44px}
+.chk input{width:24px;height:24px;accent-color:var(--a1)}
+.tabs{display:inline-flex;background:#fff;border-radius:999px;padding:4px;margin-top:16px}
+[role=tab]{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:none;color:var(--ink);font:600 16px/1.5 var(--sans);cursor:pointer}
+[role=tab]:hover{background:var(--bg0)}
+[role=tab][aria-selected=true]{background:var(--a1);color:#fff}
+.tablewrap{overflow-x:auto;border-radius:38px 38px 16px 16px;background:#fff;box-shadow:0 14px 30px rgba(23,70,112,.14);margin-top:20px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th{background:var(--soft);font-size:13px;font-weight:600;text-align:left;padding:12px 16px}
+td{padding:10px 16px;min-height:44px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+td:first-child{font-weight:700}
+.empty,.load{display:grid;justify-items:center;text-align:center;gap:6px;padding:28px}
+.plane{position:relative;width:160px;height:24px;background:repeating-linear-gradient(90deg,var(--muted) 0 2px,transparent 2px 10px) 0 11px/100% 2px no-repeat}
+.plane b{position:absolute;left:0;top:0;width:24px;height:24px;background:var(--a1);clip-path:polygon(0 0,100% 50%,0 100%,25% 50%);animation:go 1.6s linear infinite}
+@keyframes go{to{left:calc(100% - 24px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.panel,.tablewrap{animation:rise .25s both}
+dialog{border:0;border-radius:38px 38px 16px 16px;padding:28px;max-width:520px;width:calc(100% - 32px);box-shadow:0 14px 30px rgba(23,70,112,.3);color:var(--ink)}
+dialog::backdrop{background:rgba(23,48,78,.55)}
+.x{float:right;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg0);color:var(--ink);font:600 20px/1 var(--sans);cursor:pointer}
+.x:hover{background:var(--soft)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);min-height:56px;padding:0 28px;border-radius:999px;background:var(--a1);color:#fff;font-weight:600;display:none;align-items:center;box-shadow:0 16px 32px rgba(23,105,224,.25);z-index:9}
+#toast.on{display:flex}
+@media(max-width:720px){
+.sky{padding:0 22px 90px}.art{display:none}h1{font-size:32px;margin-top:36px}.lead{font-size:18px}
+.livery{grid-template-columns:1fr;border-radius:38px;padding:20px 24px}.livery .fields,.grid3,.grid3.two,.form{grid-template-columns:minmax(0,1fr)}
+main{padding:0 22px 110px}.n{font-size:40px}
+header nav{position:fixed;left:12px;right:12px;bottom:12px;height:64px;min-width:0;background:#fff;border-radius:32px;box-shadow:0 14px 30px rgba(23,70,112,.14);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;z-index:5;padding:0 6px;gap:0}
+nav a{padding:0 4px;font-size:13px;line-height:1.35;min-width:0;justify-content:center;text-align:center}
+#toast{bottom:96px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.plane b{left:68px}}
+</style>
+</head>
+<body>
+<div class="sky">
+<img class="art" src="assets/art-01-all.svg" alt="" style="object-fit:cover;object-position:right bottom">
+<div class="wrap">
+<header>
+<div class="brand"><span class="mark"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1769e0" stroke-width="2" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg></span>อัลติจูดแอร์</div>
+<nav aria-label="เมนูหลัก"><a href="#" aria-current="page">ค้นหาเที่ยวบิน</a><a href="#">เช็กอิน</a><a href="#">ทริปของฉัน</a><a href="#">ช่วยเหลือ</a></nav>
+</header>
+<p class="eyebrow" style="margin:50px 0 0">เส้นทางใหม่ · 3 เมือง</p>
+<h1>บินตรงในเวลาที่ทุกเมือง<em>ใกล้ขึ้น</em></h1>
+<p class="lead">ตรวจเวลา กระเป๋า และที่นั่งก่อนจอง เวลาทั้งหมดเป็นเวลาท้องถิ่น</p>
+<form class="livery" onsubmit="return false" aria-label="จองเที่ยวบิน">
+<span class="ico"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg></span>
+<div class="fields">
+<div><label for="from">ต้นทาง</label><select id="from"><option>เชียงใหม่ (CNX)</option><option>ขอนแก่น (KKC)</option></select></div>
+<div><label for="to">ปลายทาง</label><select id="to"><option>กรุงเทพฯ (BKK)</option><option>ภูเก็ต (HKT)</option></select></div>
+<div><label for="dt">วันเดินทาง</label><input class="input" id="dt" type="text" value="1 มีนาคม 2571"></div>
+</div>
+<button class="btn" type="button" id="search">ค้นหาเที่ยวบิน</button>
+</form>
+</div>
+</div>
+
+<main>
+<section>
+<h2>เที่ยวบินตรงวันนี้</h2>
+<p class="k">ข้อมูลตัวอย่าง อัลติจูดแอร์ เป็นชื่อสมมติ</p>
+<div class="tabs" role="tablist" aria-label="ประเภทการเดินทาง">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0">เที่ยวเดียว</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">ไปกลับ</button>
+</div>
+<div id="p1" role="tabpanel" aria-labelledby="t1">
+<div class="grid3">
+<article class="panel"><span class="tag">✓ ตรงเวลา</span><div class="n">08:10</div><div class="track"></div><div class="k">เชียงใหม่ → กรุงเทพฯ · 1 ชั่วโมง 10 นาที · บินตรง</div><div class="row"><button class="btn alt" type="button">เลือก 1,890 บาท</button></div></article>
+<article class="panel"><span class="tag late">ล่าช้า 25 นาที</span><div class="n">12:45</div><div class="track"></div><div class="k">ขอนแก่น → กรุงเทพฯ · 55 นาที · บินตรง</div><div class="row"><button class="btn alt" type="button">เลือก 1,450 บาท</button></div></article>
+<article class="panel"><img src="assets/art-01-all.svg" alt="" width="100%" height="64" style="object-fit:cover;object-position:right bottom;border-radius:16px;height:64px"><div class="n">17:30</div><div class="k">ภูเก็ต → กรุงเทพฯ · 1 ชั่วโมง 25 นาที · กระเป๋าถือ 7 กิโลกรัม</div><div class="row"><button class="btn" type="button">เลือก 2,100 บาท</button></div></article>
+</div>
+</div>
+<div id="p2" role="tabpanel" aria-labelledby="t2" hidden><div class="panel" style="margin-top:20px"><p style="margin:0">ไปกลับ ลด 10% เมื่อจองพร้อมกัน เลือกวันกลับก่อนค้นหา</p></div></div>
+</section>
+
+<section>
+<h2>ข้อมูลผู้โดยสาร</h2>
+<div class="panel" style="margin-top:20px">
+<form class="form" onsubmit="return false">
+<div class="f"><label for="nm">ชื่อผู้โดยสาร</label><input class="input" id="nm" type="text" placeholder="สมชาย ใจดี" aria-describedby="nmh"><p class="help" id="nmh">ตรงตามบัตรประชาชน</p></div>
+<div class="f"><label for="seat">ที่นั่ง</label><select id="seat"><option>ริมหน้าต่าง</option><option>ริมทางเดิน</option></select></div>
+<div class="f"><label for="em">อีเมล</label><input class="input" id="em" type="text" value="somchai@" aria-invalid="true" aria-describedby="eme"><p class="err" id="eme"><i>!</i>อีเมลต้องมี @ และโดเมน เช่น name@example.com</p></div>
+<div class="f"><div class="chk"><input id="bag" type="checkbox" checked><label for="bag" style="margin:0;font-weight:400">เพิ่มกระเป๋าใต้ท้องเครื่อง 20 กิโลกรัม</label></div></div>
+</form>
+<div class="row"><button class="btn" type="button" id="open">ยืนยันการจอง</button><button class="btn alt" type="button">บันทึกร่าง</button><button class="btn txt" type="button">ล้างข้อมูล</button><button class="btn" type="button" disabled>ชำระเงิน</button></div>
+</div>
+</section>
+
+<section>
+<h2>สถานะเที่ยวบิน</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>เที่ยวบิน</th><th>เส้นทาง</th><th>เวลา</th><th>สถานะ</th></tr></thead>
+<tbody>
+<tr><td>AX 201</td><td>CNX → BKK</td><td>08:10 น.</td><td><span class="tag">✓ ตรงเวลา</span></td></tr>
+<tr><td>AX 318</td><td>KKC → BKK</td><td>12:45 น.</td><td><span class="tag late">ล่าช้า 25 นาที</span></td></tr>
+<tr><td>AX 442</td><td>HKT → BKK</td><td>17:30 น.</td><td><span class="tag off">ปิดประตูแล้ว</span></td></tr>
+<tr><td>AX 507</td><td>BKK → CNX</td><td>19:05 น.</td><td><span class="tag off">× ยกเลิก</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="grid3 two">
+<div class="panel empty"><svg width="200" height="70" viewBox="0 0 200 70" aria-hidden="true"><circle cx="60" cy="40" r="20" fill="#cbe5f5"/><circle cx="85" cy="32" r="26" fill="#cbe5f5"/><circle cx="112" cy="42" r="18" fill="#cbe5f5"/><path d="M125 38C150 20 170 55 196 12" stroke="#4f6981" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/></svg><strong>ยังไม่มีทริป</strong><span class="k">เลือกเที่ยวบินแล้วทริปจะมาอยู่ที่นี่</span><button class="btn alt" type="button">ค้นหาเส้นทาง</button></div>
+<div class="panel load" role="status"><div class="plane"><b></b></div><strong>กำลังค้นหาเที่ยวบิน</strong><span class="k">โปรดรอสักครู่</span></div>
+</section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt1">
+<button class="x" type="button" id="close" aria-label="ปิด">×</button>
+<h2 id="dt1">ยืนยันการจอง</h2>
+<p>AX 201 เชียงใหม่ → กรุงเทพฯ วันที่ 1 มีนาคม 2571 เวลา 08:10 น. ที่นั่งริมหน้าต่าง</p>
+<div class="row"><button class="btn" type="button" id="ok">ยืนยัน</button><button class="btn alt" type="button" id="cancel">ยกเลิก</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),toast=$('#toast');
+function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),6000)}
+$('#open').onclick=()=>{dlg.showModal()};
+$('#close').onclick=$('#cancel').onclick=()=>dlg.close();
+$('#ok').onclick=()=>{dlg.close();say('บันทึกที่นั่งแล้ว')};
+$('#search').onclick=()=>say('พบ 3 เที่ยวบินตรง');
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length])}if(e.key=='Home')pick(tabs[0]);if(e.key=='End')pick(tabs[tabs.length-1])}});
+</script>
+</body>
+</html>

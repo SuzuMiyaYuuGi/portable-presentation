@@ -1,0 +1,203 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUNSET COMMONS ตั๋วเทศกาลริมแม่น้ำ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Kanit:wght@400;600;700&family=Mali:wght@400;600&display=swap">
+<style>
+:root{--a1:#f97316;--a2:#be185d;--a3:#facc15;--grad:linear-gradient(#f97316,#f97316);--bg0:#fff1e6;--bg1:#fffaf0;--ink:#3b1624;--muted:#6b3b41;--line:rgba(59,22,36,.2);--glass:#fffaf0;--soft:#ffe0b2;--slide-bg:#fff1e6;--hdr-ink:#3b1624;--hdr-muted:#6b3b41;--sans:"Mali","Kanit",sans-serif;--display:"Kanit",sans-serif;--anton:"Anton","Kanit",sans-serif;--cream:#fff1e6;--pink:#f9a8d4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 17px/1.6 var(--sans)}
+a{color:inherit}
+:is(a,button,input,select,[role=tab],summary):focus-visible{outline:4px solid #3b1624;outline-offset:3px}
+.night :is(a,button,input,select,[role=tab]):focus-visible{outline-color:var(--a3)}
+.night{background:#3b1624;color:#fff1e6;--muted:#f3d9c4}.day{background:#fff1e6;color:#3b1624}
+.pad{padding-inline:clamp(20px,3vw,40px)}
+.top{display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap}
+.disc{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--a2);color:var(--cream);font:400 12px/1 var(--anton)}
+.brand{font:400 18px/1.4 var(--anton);letter-spacing:.04em}
+.top .buy{margin-left:auto}
+.links{display:flex;align-items:flex-start;height:72px}
+.links a{flex:1;display:flex;align-items:center;justify-content:center;height:56px;font:600 17px/1.5 var(--display);text-decoration:none}
+.links a:nth-child(1){background:var(--a1);color:#3b1624}.links a:nth-child(2){background:var(--a2);color:var(--cream)}.links a:nth-child(3){background:var(--a3);color:#3b1624}.links a:nth-child(4){background:var(--pink);color:#3b1624}
+.links a[aria-current=page]{height:72px}
+.links a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.wall{display:block;width:100%;height:auto}
+.slit{display:flex;justify-content:space-between;gap:24px;min-height:54px;align-items:center;font:600 17px/1.5 var(--sans)}
+.slit b{font:700 30px/1.34 var(--display)}
+h1.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h2{font:700 30px/1.34 var(--display);margin:0 0 14px}
+h3{font:600 21px/1.34 var(--display);margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:3px solid transparent;border-radius:0;background:var(--a2);color:var(--cream);font:600 18px/1.5 var(--display);cursor:pointer}
+.btn:hover{background:#3b1624}.btn:active{background:var(--a3);color:#3b1624}
+.night .btn{background:var(--a3);color:#3b1624}.night .btn:hover{background:#fff1e6}.night .btn:active{background:var(--a1)}
+.btn.alt{border-color:currentColor;background:none;color:inherit}
+.day .btn.alt:hover{background:#3b1624;color:#fff1e6}.night .btn.alt:hover{background:#fff1e6;color:#3b1624}
+.btn.alt:active{background:var(--a3);color:#3b1624}
+.btn.txt,.night .btn.txt{background:none;color:inherit;padding:0 4px;border:0;border-bottom:3px solid currentColor;min-height:48px}
+.btn.txt:hover,.night .btn.txt:hover{background:none;border-bottom-width:6px;color:inherit}
+.btn.txt:active{background:none;color:var(--a2)}.night .btn.txt:active{color:var(--a3)}
+.btn:disabled,.night .btn:disabled{background:#ffe0b2;color:#6b3b41;border-color:transparent;pointer-events:none}
+.day .btn.alt:disabled{background:none;border:3px dashed #6b3b41}
+.btn.txt:disabled,.night .btn.txt:disabled{background:none;color:#6b3b41;border:0}
+.night .btn.txt:disabled{color:#f3d9c4}
+.act{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:28px 0 40px}
+.stripes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.stripes>*{padding:40px 30px 40px;min-height:480px}
+.s1{background:var(--a1);color:#3b1624}.s2{background:var(--a2);color:#fff1e6}.s3{background:var(--a3);color:#3b1624}
+.stripes svg{display:block;width:100%;height:auto;margin-bottom:14px}
+.stripes h2{margin-top:150px;font-size:30px}
+.acts{list-style:none;margin:16px 0 0;padding:0}
+.acts li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:7px 0;border-top:2px solid currentColor}
+.acts time{font:400 19px/1.4 var(--anton)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;align-items:start}
+.f label{display:block;font:600 17px/1.5 var(--display);margin-bottom:6px}
+.f .h{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.in{width:100%;min-height:52px;padding:0 16px;border:3px solid #3b1624;border-radius:0;background:#fffaf0;color:#3b1624;font:400 17px/1.5 var(--sans)}
+.in:focus{border-left:10px solid var(--a3)}
+.f.err .h{color:#3b1624;font-weight:600}.tri{display:inline-block;width:0;height:0;border:12px solid transparent;border-bottom:20px solid var(--a3);border-top:0;vertical-align:middle;margin-right:8px;position:relative}
+.step{display:flex;align-items:center;gap:0}.step button{min-width:52px;min-height:52px;border:3px solid #3b1624;background:var(--a3);color:#3b1624;font:700 22px/1 var(--display);cursor:pointer;border-radius:0}.step button:hover{background:#fff1e6}.step output{min-width:64px;text-align:center;font:400 28px/1.4 var(--anton)}
+.chk{display:flex;align-items:center;gap:12px;min-height:52px;font-weight:600}.chk input{width:28px;height:28px;accent-color:#be185d}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{font:600 17px/1.5 var(--display);text-align:left;padding:10px 12px}
+td{border-top:2px solid currentColor;height:52px;padding:0 12px}
+td.t,td.p{font:400 22px/1.4 var(--anton)}td.p{text-align:right}th.p{text-align:right}
+tr.now td{background:var(--a3);color:#3b1624}
+.stud{display:inline-flex;align-items:center;gap:10px;font-weight:600}.stud::before{content:"";width:28px;height:28px;border-radius:50%;border:3px solid #3b1624;background:var(--a3);flex:none;display:inline-block}
+.stud.ok::before{background:var(--a2);box-shadow:inset 0 0 0 5px var(--a2)}.stud.wt::before{background:#fff1e6}.stud.no::before{background:#3b1624;border-color:#3b1624}
+.night .stud::before{border-color:#fff1e6}
+[role=tablist]{display:flex;align-items:flex-end;gap:0}
+[role=tab]{flex:1;max-width:240px;height:44px;border:0;border-radius:0;font:600 17px/1.5 var(--display);cursor:pointer;color:#3b1624}
+[role=tab]:nth-child(1){background:var(--a1)}[role=tab]:nth-child(2){background:var(--a2);color:#fff1e6}[role=tab]:nth-child(3){background:var(--a3)}
+[role=tab][aria-selected=true]{height:56px}
+[role=tab]:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+[role=tabpanel]{padding:24px 30px;min-height:96px}[role=tabpanel] p{margin:0;max-width:44em}
+#p1{background:var(--a1);color:#3b1624}#p2{background:var(--a2);color:#fff1e6}#p3{background:var(--a3);color:#3b1624}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:start}
+.ring{display:block;width:100%;max-width:260px;height:auto;margin-bottom:10px}
+.ring path{stroke:#3b1624;fill:none;stroke-width:16;opacity:.25}.ring.load path{animation:lt 1.2s infinite}.ring.load path:nth-child(2){animation-delay:.15s}.ring.load path:nth-child(3){animation-delay:.3s}.ring.load path:nth-child(4){animation-delay:.45s}.ring.load path:nth-child(5){animation-delay:.6s}
+@keyframes lt{0%,100%{opacity:.25}40%{opacity:1}}
+dialog{width:100vw;max-width:100vw;margin:auto 0;padding:0;border:0;background:var(--a2);color:#fff1e6;position:fixed}
+dialog::backdrop{background:rgba(59,22,36,.8)}
+dialog .tk{position:relative;max-width:720px;margin:0 auto;padding:36px 60px 36px 24px}
+dialog .tk::before{content:"";position:absolute;left:0;right:0;top:12px;height:0;border-top:3px dashed #f9a8d4}
+dialog .tk::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:0;border-top:3px dashed #f9a8d4}
+dialog .x{position:absolute;right:0;top:50%;transform:translateY(-50%);width:48px;min-height:52px;padding:0;background:#3b1624;color:#fff1e6;border:0;border-radius:20px 0 0 20px;font:700 20px/1 var(--display);cursor:pointer}
+dialog h2{margin:0 0 8px}
+dialog .btn{background:var(--a3);color:#3b1624}dialog .btn:hover{background:#fff1e6}
+dialog .btn.alt{background:none;color:#fff1e6;border-color:#fff1e6}dialog .btn.alt:hover{background:#fff1e6;color:#3b1624}
+dialog :focus-visible{outline-color:var(--a3)}
+#toast{position:fixed;left:0;bottom:16px;display:flex;align-items:center;gap:14px;min-height:56px;padding:0 24px 0 16px;background:var(--a2);color:#fff1e6;border-top:3px dashed #f9a8d4;border-bottom:3px dashed #f9a8d4;font-size:17px;z-index:20;max-width:calc(100vw - 16px)}
+#toast[hidden]{display:none}#toast i{width:28px;height:28px;flex:none;border-radius:50%;background:var(--a3);border:3px solid #3b1624}
+footer{padding:20px 0;font-size:15px;line-height:1.5}
+@media(max-width:720px){body{padding-bottom:72px}.links{position:fixed;left:0;right:0;bottom:0;z-index:15;height:72px;align-items:flex-end}.links a{height:52px;font-size:15px}.links a[aria-current=page]{height:68px}.slit{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 0}.stripes>*{min-height:0;padding:28px 22px}.stripes h2{margin-top:20px}.act .btn:first-child{width:100%}#toast{bottom:84px}dialog .tk{padding-right:56px}}
+@media(prefers-reduced-motion:no-preference){.stripes>*{animation:grow .7s cubic-bezier(.3,1.4,.5,1) both;transform-origin:bottom}.stripes>*:nth-child(2){animation-delay:.15s}.stripes>*:nth-child(3){animation-delay:.3s}@keyframes grow{from{opacity:0;transform:scaleY(.6)}}}
+@media(prefers-reduced-motion:reduce){.ring.load path{animation:none;opacity:.8}}
+</style>
+</head>
+<body>
+<header class="night pad"><div class="top">
+  <span class="disc" aria-hidden="true">S</span><span class="brand">SUNSET COMMONS</span>
+  <button class="btn buy" type="button" id="od" style="min-height:44px">ซื้อบัตร</button>
+</div>
+<nav aria-label="เมนูหลัก" class="links" style="margin-inline:calc(-1*clamp(20px,3vw,40px))">
+  <a href="#" aria-current="page">โปรแกรม</a><a href="#">บัตร</a><a href="#">เดินทาง</a><a href="#">กติกา</a>
+</nav></header>
+
+<main>
+<section class="night pad" style="padding-bottom:12px">
+  <h1 class="vh">SUNSET COMMONS เทศกาลดนตรีริมแม่น้ำ มีนาคม 2570</h1>
+  <svg class="wall" viewBox="0 0 1280 420" aria-hidden="true" style="margin-top:24px">
+    <g font-family="Anton">
+      <text x="40" y="130" textLength="1200" lengthAdjust="spacingAndGlyphs" font-size="150" fill="#F97316">SUNSET</text>
+      <text x="40" y="275" textLength="1200" lengthAdjust="spacingAndGlyphs" font-size="140" fill="#FACC15">COMMONS</text>
+      <text x="40" y="395" textLength="1200" lengthAdjust="spacingAndGlyphs" font-size="100" fill="#F9A8D4">MARCH 2570</text>
+    </g>
+  </svg>
+  <div class="slit"><b>เทศกาลดนตรีริมแม่น้ำ 3 วัน</b><span>21–23 มี.ค. 2570 · สวนริมน้ำตัวอย่าง · 1,650 บาท</span></div>
+  <div class="act" style="padding-bottom:28px">
+    <button class="btn" type="button" id="od2">ซื้อบัตร 3 วัน</button>
+    <button class="btn alt" type="button">ดูโปรแกรม</button>
+    <button class="btn txt" type="button">แผนที่งาน</button>
+    <button class="btn" type="button" disabled>บัตรวันแรกหมด</button>
+  </div>
+</section>
+
+<section class="stripes" aria-label="สามวัน">
+  <article class="s1"><svg viewBox="0 0 367 220" aria-hidden="true"><g font-family="Anton"><text x="0" y="66" textLength="367" lengthAdjust="spacingAndGlyphs" font-size="75" fill="#3B1624">21 MAR</text><text x="0" y="205" textLength="367" lengthAdjust="spacingAndGlyphs" font-size="140" fill="#3B1624">FRI</text></g></svg><h2>เริ่มต้นตอนเย็น</h2>
+    <ul class="acts"><li><time>17:30</time><span>วงจากริมคลอง</span></li><li><time>19:00</time><span>ซินธ์ป๊อปสี่คน</span></li><li><time>21:30</time><span>วงเฮดไลน์คืนแรก</span></li></ul></article>
+  <article class="s2"><svg viewBox="0 0 367 220" aria-hidden="true"><g font-family="Anton"><text x="0" y="66" textLength="367" lengthAdjust="spacingAndGlyphs" font-size="75" fill="#FFF1E6">22 MAR</text><text x="0" y="205" textLength="367" lengthAdjust="spacingAndGlyphs" font-size="140" fill="#FFF1E6">SAT</text></g></svg><h2>เต็มวัน เต็มเวที</h2>
+    <ul class="acts"><li><time>15:00</time><span>ตลาดนัดอาหารเปิด</span></li><li><time>18:00</time><span>วงลูกทุ่งสมัยใหม่</span></li><li><time>22:00</time><span>ดีเจปิดเวที</span></li></ul></article>
+  <article class="s3"><svg viewBox="0 0 367 220" aria-hidden="true"><g font-family="Anton"><text x="0" y="66" textLength="367" lengthAdjust="spacingAndGlyphs" font-size="75" fill="#3B1624">23 MAR</text><text x="0" y="205" textLength="367" lengthAdjust="spacingAndGlyphs" font-size="140" fill="#3B1624">SUN</text></g></svg><h2>ปิดงานช้า ๆ</h2>
+    <ul class="acts"><li><time>14:00</time><span>เวิร์กช็อปครอบครัว</span></li><li><time>17:00</time><span>วงโฟล์กริมน้ำ</span></li><li><time>20:00</time><span>ปิดงานพร้อมกัน</span></li></ul></article>
+</section>
+
+<section class="day pad" style="padding-block:56px">
+  <div class="slit"><b>จองบัตร</b><span>ชำระเงินภายใน 15 นาที</span></div>
+  <form class="form" onsubmit="return false" novalidate>
+    <div class="f"><label for="nm">ชื่อผู้ซื้อ</label><input class="in" id="nm" type="text" aria-describedby="nmh"><p class="h" id="nmh">ใช้ชื่อตามบัตรประชาชน</p></div>
+    <div class="f"><label for="ty">ประเภทบัตร</label><select class="in" id="ty"><option>บัตร 3 วัน 1,650 บาท</option><option>บัตรวันเสาร์ 790 บาท</option></select></div>
+    <div class="f err"><label for="tel">เบอร์โทร</label><input class="in" id="tel" type="text" value="081234" aria-invalid="true" aria-describedby="telh"><p class="h" id="telh"><span class="tri" aria-hidden="true"></span>กรอกเบอร์โทรให้ครบ 10 หลัก</p></div>
+    <div class="f"><label for="q">จำนวนบัตร</label><div class="step" role="group" aria-label="จำนวนบัตร"><button type="button" aria-label="ลด" id="mi">−</button><output id="q" for="mi pl">2</output><button type="button" aria-label="เพิ่ม" id="pl">+</button></div></div>
+    <div class="f"><label class="chk" for="ag"><input id="ag" type="checkbox"> ยอมรับกติกาการเข้างาน</label></div>
+  </form>
+</section>
+
+<section class="day pad" style="padding-bottom:56px">
+  <div class="slit"><b>ตารางเวทีหลัก</b><span>วันเสาร์ 22 มี.ค.</span></div>
+  <div class="sc" tabindex="0" role="region" aria-label="ตารางการแสดง"><table>
+    <thead><tr><th>เวลา</th><th>วง</th><th>สถานะ</th><th class="p">ราคาบัตร</th></tr></thead>
+    <tbody>
+      <tr><td class="t">18:00</td><td>วงลูกทุ่งสมัยใหม่</td><td><span class="stud ok">ยืนยันแล้ว</span></td><td class="p">790</td></tr>
+      <tr class="now"><td class="t">20:00</td><td>ซินธ์ป๊อปสี่คน</td><td><span class="stud">เหลือน้อย</span></td><td class="p">790</td></tr>
+      <tr><td class="t">21:30</td><td>วงเฮดไลน์</td><td><span class="stud wt">รอจ่ายเงิน</span></td><td class="p">1,650</td></tr>
+      <tr><td class="t">22:30</td><td>ดีเจปิดเวที</td><td><span class="stud no">ขายหมด</span></td><td class="p">790</td></tr>
+    </tbody></table></div>
+
+  <div style="margin-top:56px">
+    <div role="tablist" aria-label="หมวดข้อมูล">
+      <button role="tab" id="t1" aria-selected="true" aria-controls="p1" type="button">เดินทาง</button>
+      <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1" type="button">อาหาร</button>
+      <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1" type="button">กติกา</button>
+    </div>
+    <div role="tabpanel" id="p1" aria-labelledby="t1"><p>เรือฟรีออกทุก 20 นาทีจากท่าเรือตัวอย่าง ที่จอดรถมี 300 คัน</p></div>
+    <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>น้ำดื่มฟรี 8 จุด ร้านอาหาร 60 ร้าน ปิดเวลา 23:00</p></div>
+    <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>ห้ามนำแก้วแก้วและสัตว์เลี้ยง เวทีปิด 23:00 ทุกคืน</p></div>
+  </div>
+</section>
+
+<section class="night pad" style="padding-block:56px">
+  <svg class="wall" viewBox="0 0 1280 90" aria-hidden="true"><text x="40" y="80" textLength="1200" lengthAdjust="spacingAndGlyphs" font-family="Anton" font-size="90" fill="#FACC15">SEE YOU BY THE RIVER</text></svg>
+  <div class="pair" style="margin-top:40px">
+    <div><h2>วันนี้ยังไม่มีการแสดง</h2><p style="margin:0 0 20px">โปรแกรมของวันนี้ยังไม่เปิด ลองดูวันถัดไป</p><button class="btn" type="button" id="ot">ดูวันถัดไป</button></div>
+    <div aria-busy="true"><svg class="ring load" viewBox="0 0 260 130" aria-hidden="true" style="max-width:260px"><g style="stroke:#FFF1E6"><path d="M130 120m-100 0a100 100 0 0 1 200 0" style="stroke:#FFF1E6"/><path d="M130 120m-80 0a80 80 0 0 1 160 0" style="stroke:#FFF1E6"/><path d="M130 120m-60 0a60 60 0 0 1 120 0" style="stroke:#FFF1E6"/><path d="M130 120m-40 0a40 40 0 0 1 80 0" style="stroke:#FFF1E6"/><path d="M130 120m-20 0a20 20 0 0 1 40 0" style="stroke:#FFF1E6"/></g></svg><p style="margin:0;font:600 17px/1.5 var(--sans)">กำลังหาบัตรให้</p></div>
+  </div>
+  <footer>SUNSET COMMONS วงดนตรี ราคา และที่อยู่เว็บเป็นข้อมูลสมมติทั้งหมด</footer>
+</section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="tk">
+    <h2 id="dt">ยืนยันซื้อบัตร 3 วัน</h2>
+    <p style="margin:0 0 20px">2 ใบ รวม 3,300 บาท ใช้สายรัดข้อมือเข้างานได้ทั้งสามวัน</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap"><button class="btn" type="button" id="ok">ชำระเงิน</button><button class="btn alt" type="button" id="cc">ยกเลิก</button></div>
+    <button class="x" type="button" id="cx" aria-label="ปิด">×</button>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+const $=s=>document.querySelector(s),d=$('#dlg');let tm,op,n=2;
+const toast=m=>{const t=$('#toast');t.innerHTML='<i></i><span></span>';t.lastChild.textContent=m;t.hidden=false;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,6000)};
+[$('#od'),$('#od2')].forEach(b=>b.onclick=e=>{op=e.currentTarget;d.showModal()});d.addEventListener('close',()=>op&&op.focus());
+['#cc','#cx'].forEach(s=>$(s).onclick=()=>d.close());$('#ok').onclick=()=>{d.close();toast('ล็อกบัตรไว้ให้แล้ว ชำระภายใน 15 นาที')};
+$('#ot').onclick=()=>toast('แสดงโปรแกรมวันถัดไปแล้ว');
+$('#mi').onclick=()=>{n=Math.max(1,n-1);$('#q').textContent=n};$('#pl').onclick=()=>{n=Math.min(8,n+1);$('#q').textContent=n};
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k)sel(tabs[(i+k+tabs.length)%tabs.length])}});
+</script>
+</body>
+</html>

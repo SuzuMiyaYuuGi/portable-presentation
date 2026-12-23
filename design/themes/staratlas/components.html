@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คืนฟ้ามืด · สมาคมดูดาวเหนือ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Forum&family=Niramit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#0b1430;--bg1:#16224c;--soft:#12204a;--ink:#f1e4c2;--muted:#c6d0e0;--a1:#c9a24b;--a2:#7cc0d8;--line:rgba(201,162,75,.34);--sans:"Niramit","Leelawadee UI",sans-serif;--display:"Charm","Niramit",serif;--num:"Forum",Georgia,serif}
+*{box-sizing:border-box}
+html{background:#071026;scroll-behavior:smooth}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.58 var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:var(--a2);text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:min(1240px,calc(100% - 96px));margin:auto}
+.top{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 48px;border-bottom:1px solid var(--line);background:#081126}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;flex:none}
+.brand svg{width:30px;height:30px;color:var(--a1);flex:none}
+.brand b{display:block;font:700 16px/1.35 var(--display);letter-spacing:0}
+.brand span{display:block;font-size:13px;line-height:1.35;color:var(--muted)}
+nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 13px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{background:var(--soft)}
+nav a[aria-current=page]{color:var(--a2);box-shadow:inset 0 -2px 0 var(--a1)}
+.top-status{font-size:14px;color:var(--muted);white-space:nowrap}
+.hero{background:var(--bg0)}
+.hero-picture{height:520px;overflow:hidden;background:#071026;border-bottom:1px solid var(--line)}
+.hero-img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero-docket{width:min(1240px,calc(100% - 96px));margin:0 auto;display:grid;grid-template-columns:150px minmax(0,1fr) 270px;gap:28px;align-items:center;padding:24px 0 30px}
+.hero-date{padding-right:24px;border-right:1px solid var(--line);font-family:var(--num);color:var(--muted)}
+.hero-date span{display:block;font:400 14px/1.4 var(--sans);color:var(--a2)}
+.hero-date b{display:block;margin:2px 0 0;font:400 56px/1.05 var(--num);color:var(--a1);letter-spacing:-.02em}
+.hero-date strong{display:block;font-weight:400;font-size:16px;line-height:1.4}
+.kicker{font:400 13px/1.5 var(--num);letter-spacing:.12em;color:var(--a2);text-transform:uppercase;margin:0 0 12px}
+h1,h2,h3{font-family:var(--display);margin:0;color:var(--ink);font-weight:700}
+h1{font-size:58px;line-height:1.38;letter-spacing:-.01em}
+h2{font-size:42px;line-height:1.36}
+h3{font-size:28px;line-height:1.38}
+.hero-docket h1{font-size:56px}
+.hero-lead{margin:7px 0 0;max-width:700px;color:var(--muted);font-size:17px;line-height:1.58}
+.hero-actions{display:grid;gap:10px}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border:1px solid rgba(201,162,75,.55);border-radius:2px;background:var(--bg1);color:var(--ink);text-decoration:none;font-weight:600;text-align:center}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--a1);border-color:var(--a1);color:var(--bg0)}
+.btn.primary:hover{background:#e0b866;border-color:#e0b866}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--soft);border-color:var(--line);color:var(--muted);cursor:not-allowed;transform:none}
+.btn.text{border-color:transparent;background:transparent;color:var(--a2);padding:0 8px;text-decoration:underline;text-decoration-thickness:2px}
+.sky-section{padding:62px 0 72px;border-bottom:1px solid var(--line)}
+.observatory{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,560px) minmax(0,1fr);gap:22px;align-items:center}
+.eyebrow{font:400 13px/1.5 var(--num);letter-spacing:.12em;color:var(--a2);text-transform:uppercase;margin:0 0 14px}
+.sky-copy h2{font-size:40px}
+.sky-lead{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.6}
+.month-readout{margin-top:20px;padding-left:16px;border-left:2px solid var(--a1)}
+.month-label{display:block;font-size:13px;color:var(--muted)}
+.selected-month{display:block;margin:2px 0 0;font:700 44px/1.36 var(--display);color:var(--a1);white-space:nowrap}
+.selected-constellation{display:block;margin-top:2px;font:600 27px/1.38 var(--display);color:var(--ink)}
+.selected-note{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
+.session-facts{margin:18px 0 0;display:grid;gap:0}
+.fact-row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
+.fact-row dt{font-size:13px;color:var(--muted)}
+.fact-row dd{margin:0;font:400 18px/1.35 var(--num);color:var(--ink);text-align:right;white-space:nowrap}
+.status{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg1);font-size:13px;line-height:1.35;color:var(--ink)}
+.status::before{content:"";width:8px;height:8px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);background:var(--a2);flex:none}
+.status.closed::before{background:var(--a1)}
+.planisphere{--btn-w:48px;position:relative;width:min(560px,100%);aspect-ratio:1;margin:auto;border:1px solid rgba(201,162,75,.55);border-radius:50%;background:var(--bg0);box-shadow:0 0 0 10px rgba(201,162,75,.05),0 0 0 11px var(--line);display:grid;place-items:center;isolation:isolate}
+.planisphere::before{content:"";position:absolute;inset:10%;border:1px dashed rgba(201,162,75,.26);border-radius:50%;pointer-events:none}
+.chart-svg{position:relative;z-index:1;width:75%;height:75%;display:block;overflow:visible}
+.constellation{display:none}
+.constellation.active{display:block}
+.month-ring{position:absolute;inset:0;z-index:4;pointer-events:none}
+.month{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);transform:translate(-50%,-50%);min-width:48px;min-height:44px;padding:0 8px;border:1px solid rgba(201,162,75,.55);border-radius:999px;background:var(--bg1);color:var(--ink);font:600 13px/1.35 var(--sans);white-space:nowrap;pointer-events:auto}
+.month:hover{background:var(--soft)}
+.month[aria-pressed=true]{background:var(--a1);border-color:var(--a1);color:var(--bg0);box-shadow:0 0 0 6px rgba(201,162,75,.16)}
+.chart-loading{position:absolute;inset:17%;z-index:3;display:grid;place-items:center;align-content:center;gap:12px;border-radius:50%;background:var(--bg0);border:1px solid var(--line);text-align:center;padding:18px;pointer-events:none}
+.loading-stars{position:relative;width:126px;height:126px}
+.loading-stars span{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);background:var(--a2);transform:rotate(calc(var(--i)*30deg)) translateY(-57px);animation:pulse 1.35s linear infinite;animation-delay:calc(var(--i)*.1s)}
+@keyframes pulse{0%,100%{opacity:.25;background:var(--a2)}45%{opacity:1;background:var(--ink)}}
+.obs-ribbon{position:relative;min-height:520px;display:flex;flex-direction:column;padding:26px 18px 20px 38px;border:1px solid var(--line);border-left:3px solid var(--a1);border-radius:0 120px 120px 0;background:var(--bg1);overflow:hidden}
+.ribbon-arc{position:absolute;left:6px;top:16px;bottom:16px;width:54px;height:calc(100% - 32px);pointer-events:none}
+.ribbon-body{position:relative;z-index:1;display:flex;flex-direction:column;gap:11px;min-height:100%}
+.ecliptic-tag{margin:0 0 2px;font:400 13px/1.4 var(--num);letter-spacing:.1em;color:var(--a2)}
+.obs-ribbon h2{font-size:36px;line-height:1.36}
+.ribbon-month{margin:0;color:var(--muted);font-size:15px}
+.sky-objects{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.sky-objects li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;align-items:start;margin-left:calc(var(--i) * 7px);padding:10px 0;border-top:1px solid var(--line)}
+.sky-object-dot{width:8px;height:8px;margin-top:6px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);background:var(--a1)}
+.sky-objects b{display:block;font-size:16px;line-height:1.4;color:var(--ink)}
+.sky-objects span{display:block;font-size:14px;line-height:1.45;color:var(--muted)}
+.ribbon-empty{margin-top:6px;padding:14px;border:1px dashed var(--a1);border-radius:2px;background:var(--soft)}
+.ribbon-empty b{display:block;font:700 23px/1.38 var(--display)}
+.ribbon-empty p{margin:5px 0 12px;color:var(--muted);font-size:14px;line-height:1.5}
+.mag-key{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.mag-key-media{height:148px;overflow:hidden;border:1px solid var(--line);background:#071026}
+.mag-key-media img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.mag-caption{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
+.schedule{padding:64px 0 68px;border-bottom:1px solid var(--line)}
+.schedule-head{max-width:800px;margin:0 auto 24px;text-align:center}
+.schedule-head h2{font-size:44px}
+.schedule-lead{margin:10px 0 0;color:var(--muted);font-size:16px}
+.schedule-console{border:1px solid rgba(201,162,75,.55);border-radius:2px;background:var(--bg1)}
+.tabs{display:flex;align-items:stretch;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--soft)}
+.tab{min-height:46px;padding:0 20px;border:0;border-right:1px solid var(--line);border-bottom:2px solid transparent;background:transparent;color:var(--muted);font-weight:600;white-space:nowrap}
+.tab:hover{color:var(--ink);background:rgba(201,162,75,.07)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--a1);background:var(--bg1)}
+.tabpanels{padding:18px}
+.tabpanel[hidden]{display:none}
+.table-scroll{overflow-x:auto;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;background:var(--bg1);font-size:14px}
+thead th{background:var(--soft);color:var(--ink);font-weight:600;white-space:nowrap}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(201,162,75,.07)}
+td.num,th.num{text-align:right;font-family:var(--num);font-variant-numeric:tabular-nums}
+.plate-media{height:300px;margin:0;overflow:hidden;border:1px solid var(--line);background:#071026}
+.plate-media img{width:100%;height:100%;object-fit:cover;object-position:50% 48%}
+.plate-copy{margin:12px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
+.empty-slot{padding:30px 22px 26px;border:1px dashed var(--line);text-align:center;background:var(--bg1)}
+.empty-slot svg{width:min(300px,78%);height:78px;margin:0 auto 8px;display:block}
+.empty-slot h3{font-size:25px;margin:0 0 5px}
+.empty-slot p{margin:0 auto 14px;max-width:480px;color:var(--muted);font-size:15px}
+.booking{padding:64px 0 74px}
+.booking-strip{position:relative;padding:26px 28px 28px;border:1px solid var(--line);border-left:4px solid var(--a1);border-radius:2px 96px 96px 2px;background:var(--bg1)}
+.booking-head h2{font-size:40px}
+.booking-lead{margin:8px 0 0;color:var(--muted);font-size:16px;max-width:760px}
+.booking-summary{display:inline-block;margin:14px 0 0;padding:9px 13px;border:1px dashed var(--a1);border-radius:2px;background:var(--bg0);color:var(--ink);font:400 17px/1.4 var(--num);white-space:nowrap}
+.field-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px;margin-top:22px}
+.field{display:grid;gap:6px}
+.field label,.check-label{font-size:14px;font-weight:600;color:var(--ink)}
+.field input,.field select{min-height:44px;width:100%;padding:0 12px;border:1px solid rgba(201,162,75,.55);border-radius:2px;background:var(--bg0);color:var(--ink);line-height:1.4}
+.field input::placeholder{color:var(--muted);opacity:1}
+.field input[aria-invalid=true]{border:2px solid var(--a1);box-shadow:inset 6px 0 0 var(--a1)}
+.field input:focus,.field select:focus{outline:3px solid var(--ink);outline-offset:2px}
+.help{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+.field-error{margin:0;font-size:13px;line-height:1.45;color:var(--a1);font-weight:600}
+.weather-row{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:44px}
+.weather-row input{width:22px;height:22px;accent-color:var(--a1)}
+.form-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:2px}
+.form-actions small{font-size:14px;line-height:1.45;color:var(--muted)}
+.foot{padding:24px 0 38px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+dialog{border:1px solid rgba(201,162,75,.55);border-radius:2px;padding:0;background:var(--bg1);color:var(--ink);width:min(600px,calc(100% - 32px));max-height:88vh;overflow:auto;box-shadow:0 16px 34px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(7,15,38,.76)}
+.dialog-in{position:relative;padding:30px}
+.dialog-close{position:absolute;right:16px;top:16px;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);font:400 24px/1 var(--sans)}
+.dialog-in h2{font-size:34px;padding-right:52px;line-height:1.36}
+.dialog-lead{margin:12px 0 0;color:var(--muted);font-size:16px;line-height:1.55}
+.dialog-media{height:230px;margin:20px 0 0;overflow:hidden;border:1px solid var(--line);background:#071026}
+.dialog-media img{width:100%;height:100%;object-fit:cover;object-position:50% 52%}
+.dialog-caption{margin:8px 0 0;color:var(--muted);font-size:13px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px}
+#toast{position:fixed;left:24px;bottom:24px;z-index:30;width:min(360px,calc(100% - 48px));padding:14px 16px;border:1px solid rgba(201,162,75,.55);border-left:4px solid var(--a1);border-radius:2px;background:var(--soft);color:var(--ink);font-size:15px;line-height:1.5;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+@media(max-width:1080px){
+  .observatory{grid-template-columns:minmax(0,1fr);gap:26px}
+  .planisphere{order:1;width:min(560px,100%)}
+  .sky-copy{order:2;max-width:720px;margin:0 auto}
+  .obs-ribbon{order:3;min-height:0;border-radius:2px 96px 96px 2px}
+}
+@media(max-width:760px){
+  .wrap{width:calc(100% - 32px)}
+  .top{padding:12px 16px;align-items:flex-start;flex-wrap:wrap;gap:8px}
+  .brand{width:100%}
+  .top-status{width:100%;white-space:normal}
+  nav{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  .hero-picture{height:460px}
+  .hero-docket{width:calc(100% - 32px);grid-template-columns:1fr;gap:16px;padding:20px 0 26px}
+  .hero-date{padding:0 0 12px;border-right:0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px}
+  .hero-date b{font-size:40px;margin:0}
+  .hero-docket h1{font-size:42px}
+  .hero-actions{grid-template-columns:1fr 1fr}
+  .sky-section,.schedule,.booking{padding:48px 0}
+  .sky-copy h2,.schedule-head h2,.booking-head h2{font-size:34px}
+  .selected-month{font-size:38px}
+  .planisphere{--btn-w:44px}
+  .month{min-width:44px;min-height:44px;padding:0 6px;font-size:13px}
+  .chart-svg{width:74%;height:74%}
+  .obs-ribbon{padding:22px 14px 18px 32px;border-radius:2px 72px 72px 2px}
+  .obs-ribbon h2{font-size:32px}
+  .sky-objects li{margin-left:calc(var(--i) * 4px)}
+  .schedule-console{border-radius:2px}
+  .tab{padding:0 14px}
+  .plate-media{height:200px}
+  .booking-strip{padding:22px 16px 24px;border-radius:2px 54px 54px 2px}
+  .field-row{grid-template-columns:1fr}
+  .form-actions{display:grid}
+  .form-actions .btn{width:100%}
+  .dialog-in{padding:24px 18px}
+  #toast{left:16px;right:16px;bottom:16px;width:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top" aria-label="สมาคมดูดาวเหนือ กลับขึ้นต้น">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2 19.2 12.8 30 16l-10.8 3.2L16 30l-3.2-10.8L2 16l10.8-3.2Z"/></svg>
+    <span><b>สมาคมดูดาวเหนือ</b><span>คืนฟ้ามืด · แผนที่ดาวและรอบสังเกตการณ์</span></span>
+  </a>
+  <nav aria-label="เมนูหลัก">
+    <a href="#sky" aria-current="page">แผนที่คืนนี้</a>
+    <a href="#schedule">ตารางรอบ</a>
+    <a href="#book">จองที่นั่ง</a>
+  </nav>
+  <span class="top-status" id="topStatus" role="status" aria-live="polite">รอบมกราคม · เปิดจอง</span>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-picture">
+      <img class="hero-img" src="assets/canvas-01-s1.webp" alt="แผ่นแผนที่ดาวเหนือกรอบทอง วงกลมกลางท้องฟ้า และกลุ่มดาวสี่ทิศ">
+    </div>
+    <div class="hero-docket">
+      <div class="hero-date" aria-label="รอบประจำเดือน">
+        <span>รอบประจำเดือน</span><b id="heroYear">2569</b><strong id="heroMonth">มกราคม</strong>
+      </div>
+      <div>
+        <p class="kicker">STAR PARTY · ดอยอินทนนท์</p>
+        <h1 id="hero-title">คืนฟ้ามืด<br>อยู่เหนือหัวเรา</h1>
+        <p class="hero-lead">เลื่อนเดือนบนขอบแผนที่ดาว ดูกลุ่มดาวและรายการสังเกตของคืนนั้น แล้วจองที่นั่งก่อนฟ้าจะสว่าง</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn primary" id="openGuide" type="button">อ่านวิธีอ่านแผนที่</button>
+        <a class="btn" href="#book">จองรอบนี้</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sky-section" id="sky" aria-labelledby="sky-title">
+    <div class="wrap observatory">
+      <div class="sky-copy">
+        <p class="eyebrow">PLANISPHAERIUM · รายเดือน</p>
+        <h2 id="sky-title">เลือกเดือนที่ขอบฟ้า</h2>
+        <p class="sky-lead">เดือนบนขอบวงกลมคือปุ่มเลือกท้องฟ้า เลือกเดือนใด แผนที่ตรงกลางจะเปลี่ยนกลุ่มดาวและรายการสังเกตทางขวา</p>
+        <div class="month-readout" aria-live="polite">
+          <span class="month-label">เดือนที่เลือก</span>
+          <strong class="selected-month" id="selectedMonth">มกราคม</strong>
+          <span class="selected-constellation" id="selectedConstellation">นายพราน</span>
+          <p class="selected-note" id="selectedNote">เข็มขัดสามดวงเด่น ซีริอุสอยู่ซ้ายล่าง</p>
+        </div>
+        <dl class="session-facts">
+          <div class="fact-row"><dt>เวลาเริ่มรอบ</dt><dd id="sessionTime">18:30</dd></div>
+          <div class="fact-row"><dt>ค่าที่นั่ง</dt><dd id="sessionPrice">฿520 / คน</dd></div>
+          <div class="fact-row"><dt>สถานะรอบ</dt><dd><span class="status" id="sessionStatus">เปิดจอง</span></dd></div>
+        </dl>
+      </div>
+
+      <div class="planisphere" id="planisphere" role="group" aria-label="แผนที่ดาวรายเดือน" aria-busy="false">
+        <svg class="chart-svg" viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <radialGradient id="chartSky" cx="48%" cy="42%" r="62%">
+              <stop offset="0" stop-color="#1a2d63"/>
+              <stop offset=".66" stop-color="#0d1940"/>
+              <stop offset="1" stop-color="#081126"/>
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="186" fill="url(#chartSky)" stroke="#c9a24b" stroke-width="1.4"/>
+          <circle cx="200" cy="200" r="165" fill="none" stroke="#c9a24b" stroke-width="1" opacity=".54"/>
+          <circle cx="200" cy="200" r="137" fill="none" stroke="#c9a24b" stroke-width="1" stroke-dasharray="2 9" opacity=".45"/>
+          <path d="M50 232 C121 94 285 70 357 223" fill="none" stroke="#7cc0d8" stroke-width="1.2" stroke-dasharray="4 8" opacity=".62"/>
+          <g class="constellation active" data-sky="orion" transform="translate(200 200) scale(2.15)" fill="none" stroke="#c9a24b" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M0-40-28-12-13 7 0 10 13 7 28-14 17 29-19 31-28-12M0-40 28-14"/>
+            <g fill="#f1e4c2" stroke="none">
+              <circle cx="0" cy="-40" r="2.1"/><circle cx="-28" cy="-12" r="1.5"/><circle cx="-19" cy="31" r="1.7"/><circle cx="17" cy="29" r="1.5"/><circle cx="28" cy="-14" r="1.6"/><circle cx="-13" cy="7" r="1.2"/><circle cx="0" cy="10" r="1.2"/><circle cx="13" cy="7" r="1.2"/>
+            </g>
+          </g>
+          <g class="constellation" data-sky="leo" transform="translate(200 200) scale(2.15)" fill="none" stroke="#c9a24b" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-36 24-23-5 3-25 30-18 22 13 3 33-20 34-36 24M-23-5-4-14 13-3 3 33"/>
+            <g fill="#f1e4c2" stroke="none">
+              <circle cx="-36" cy="24" r="1.4"/><circle cx="-23" cy="-5" r="1.9"/><circle cx="3" cy="-25" r="1.7"/><circle cx="30" cy="-18" r="1.5"/><circle cx="22" cy="13" r="1.5"/><circle cx="3" cy="33" r="1.8"/><circle cx="-20" cy="34" r="1.4"/><circle cx="-4" cy="-14" r="1.2"/><circle cx="13" cy="-3" r="1.2"/>
+            </g>
+          </g>
+          <g class="constellation" data-sky="virgo" transform="translate(200 200) scale(2.15)" fill="none" stroke="#c9a24b" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-12-39 16-26 38-3 12 14 2 42-23 31-38 7-17-12-12-39M-17-12-12-39"/>
+            <g fill="#f1e4c2" stroke="none">
+              <circle cx="-12" cy="-39" r="1.7"/><circle cx="16" cy="-26" r="1.4"/><circle cx="38" cy="-3" r="1.4"/><circle cx="12" cy="14" r="1.5"/><circle cx="2" cy="42" r="1.9"/><circle cx="-23" cy="31" r="1.4"/><circle cx="-38" cy="7" r="1.4"/><circle cx="-17" cy="-12" r="1.5"/>
+            </g>
+          </g>
+          <g class="constellation" data-sky="scorpio" transform="translate(200 200) scale(2.15)" fill="none" stroke="#c9a24b" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-36-23-25-33-16-18-7-8 4 6 20 23 37 29 43 15 32 7"/>
+            <g fill="#f1e4c2" stroke="none">
+              <circle cx="-36" cy="-23" r="1.4"/><circle cx="-25" cy="-33" r="1.4"/><circle cx="-16" cy="-18" r="1.4"/><circle cx="-7" cy="-8" r="1.4"/><circle cx="4" cy="6" r="2.1"/><circle cx="20" cy="23" r="1.4"/><circle cx="37" cy="29" r="1.5"/><circle cx="43" cy="15" r="1.3"/><circle cx="32" cy="7" r="1.3"/>
+            </g>
+          </g>
+          <g class="constellation" data-sky="sagittarius" transform="translate(200 200) scale(2.15)" fill="none" stroke="#c9a24b" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-30 17-16 25 7 23 19 7 3-4-17 0-30 17 7 23 22-16 26 5"/>
+            <g fill="#f1e4c2" stroke="none">
+              <circle cx="-30" cy="17" r="1.4"/><circle cx="-16" cy="25" r="1.4"/><circle cx="7" cy="23" r="1.4"/><circle cx="19" cy="7" r="1.4"/><circle cx="3" cy="-4" r="1.4"/><circle cx="-17" cy="0" r="1.4"/><circle cx="22" cy="-16" r="1.5"/><circle cx="26" cy="5" r="1.4"/>
+            </g>
+          </g>
+          <g class="constellation" data-sky="pegasus" transform="translate(200 200) scale(2.15)" fill="none" stroke="#c9a24b" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-34-26 22-31 28 18-28 25-34-26M-34-26-48-8-43 23M22-31 42-8 37 26"/>
+            <g fill="#f1e4c2" stroke="none">
+              <circle cx="-34" cy="-26" r="1.8"/><circle cx="22" cy="-31" r="1.8"/><circle cx="28" cy="18" r="1.5"/><circle cx="-28" cy="25" r="1.8"/><circle cx="-48" cy="-8" r="1.4"/><circle cx="42" cy="-8" r="1.4"/><circle cx="-43" cy="23" r="1.3"/><circle cx="37" cy="26" r="1.3"/><circle cx="-16" cy="-7" r="1.2"/><circle cx="16" cy="5" r="1.2"/>
+            </g>
+          </g>
+          <g class="constellation" data-sky="taurus" transform="translate(200 200) scale(2.15)" fill="none" stroke="#c9a24b" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-42-21-23-4 0-12 25-23 39-32M0-12-11 17 13 31"/>
+            <g fill="#f1e4c2" stroke="none">
+              <circle cx="-42" cy="-21" r="1.8"/><circle cx="0" cy="-12" r="2.2"/><circle cx="39" cy="-32" r="1.4"/><circle cx="-11" cy="17" r="1.4"/><circle cx="13" cy="31" r="1.4"/><circle cx="25" cy="-23" r="1.2"/>
+            </g>
+          </g>
+          <circle cx="200" cy="200" r="3" fill="#c9a24b"/>
+        </svg>
+
+        <div class="chart-loading" id="chartLoading" hidden role="status" aria-live="polite" aria-busy="true">
+          <div class="loading-stars" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span></div>
+          <span>กำลังหมุนแผนที่ดาว…</span>
+        </div>
+
+        <div class="month-ring" id="monthRing" role="group" aria-label="เลือกเดือนของแผนที่ดาว">
+          <button class="month" type="button" data-month="0" style="--x:50;--y:7" aria-label="มกราคม" aria-pressed="true" tabindex="0">ม.ค.</button>
+          <button class="month" type="button" data-month="1" style="--x:71.5;--y:12.8" aria-label="กุมภาพันธ์" aria-pressed="false" tabindex="-1">ก.พ.</button>
+          <button class="month" type="button" data-month="2" style="--x:87.2;--y:28.5" aria-label="มีนาคม" aria-pressed="false" tabindex="-1">มี.ค.</button>
+          <button class="month" type="button" data-month="3" style="--x:93;--y:50" aria-label="เมษายน" aria-pressed="false" tabindex="-1">เม.ย.</button>
+          <button class="month" type="button" data-month="4" style="--x:87.2;--y:71.5" aria-label="พฤษภาคม" aria-pressed="false" tabindex="-1">พ.ค.</button>
+          <button class="month" type="button" data-month="5" style="--x:71.5;--y:87.2" aria-label="มิถุนายน" aria-pressed="false" tabindex="-1">มิ.ย.</button>
+          <button class="month" type="button" data-month="6" style="--x:50;--y:93" aria-label="กรกฎาคม" aria-pressed="false" tabindex="-1">ก.ค.</button>
+          <button class="month" type="button" data-month="7" style="--x:28.5;--y:87.2" aria-label="สิงหาคม" aria-pressed="false" tabindex="-1">ส.ค.</button>
+          <button class="month" type="button" data-month="8" style="--x:12.8;--y:71.5" aria-label="กันยายน" aria-pressed="false" tabindex="-1">ก.ย.</button>
+          <button class="month" type="button" data-month="9" style="--x:7;--y:50" aria-label="ตุลาคม" aria-pressed="false" tabindex="-1">ต.ค.</button>
+          <button class="month" type="button" data-month="10" style="--x:12.8;--y:28.5" aria-label="พฤศจิกายน" aria-pressed="false" tabindex="-1">พ.ย.</button>
+          <button class="month" type="button" data-month="11" style="--x:28.5;--y:12.8" aria-label="ธันวาคม" aria-pressed="false" tabindex="-1">ธ.ค.</button>
+        </div>
+      </div>
+
+      <aside class="obs-ribbon" aria-labelledby="ribbon-title">
+        <svg class="ribbon-arc" viewBox="0 0 64 560" preserveAspectRatio="none" aria-hidden="true"><path d="M44 0C2 170 78 365 20 560" fill="none" stroke="#c9a24b" stroke-width="1.4" stroke-dasharray="5 8" opacity=".72"/><path d="M52-4C8 170 88 365 28 564" fill="none" stroke="#7cc0d8" stroke-width="1" stroke-dasharray="2 10" opacity=".42"/></svg>
+        <div class="ribbon-body">
+          <p class="ecliptic-tag">ECLIPTIC · ตามแนวสุริยวิถี</p>
+          <h2 id="ribbon-title">รายการดูคืนนี้</h2>
+          <p class="ribbon-month"><span id="ribbonMonth">มกราคม</span> · <span id="ribbonCount">4 เป้าหมาย</span></p>
+          <ol class="sky-objects" id="skyObjects"></ol>
+          <div class="ribbon-empty" id="ribbonEmpty" hidden>
+            <b>ยังไม่มีรอบในเดือนนี้</b>
+            <p>ช่วงมรสุมปิดรอบชั่วคราว หน้าแผนที่ยังเปิดให้ดูกลุ่มดาวของเดือนนั้นได้ตามปกติ</p>
+            <button class="btn text" id="notifyMonth" type="button">แจ้งเตือนเมื่อเปิดรอบ</button>
+          </div>
+          <figure class="mag-key">
+            <div class="mag-key-media"><img src="assets/canvas-02-s2.webp" alt="สเกลโชติมาตรเจ็ดดาวเทียบขนาดดาวกับความสว่าง"></div>
+          </figure>
+          <p class="mag-caption">สเกลโชติมาตร: ตัวเลขน้อยกว่าคือดาวสว่างกว่า ห้าขั้นต่างกันเท่ากับความสว่างต่างกัน 100 เท่า</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="schedule" id="schedule" aria-labelledby="schedule-title">
+    <div class="wrap">
+      <div class="schedule-head">
+        <p class="eyebrow">NIGHT LOG · สามช่วงสังเกตการณ์</p>
+        <h2 id="schedule-title">คืนเดียวแบ่งเป็นสามช่วงฟ้า</h2>
+        <p class="schedule-lead">แต่ละรอบเริ่มนับจากเวลาที่เปิดประตู ไม่ใช่เวลานาฬิกาเดียวกันทั้งปี ดูเป้าหมายและที่นั่งว่างในถาดตารางด้านล่าง</p>
+      </div>
+      <div class="schedule-console">
+        <div class="tabs" role="tablist" aria-label="ข้อมูลเพิ่มเติมของคืนดูดาว">
+          <button class="tab" id="tab-legs" role="tab" aria-selected="true" aria-controls="panel-legs" tabindex="0">สามช่วงสังเกตการณ์</button>
+          <button class="tab" id="tab-life" role="tab" aria-selected="false" aria-controls="panel-life" tabindex="-1">ชีวิตของดาว</button>
+          <button class="tab" id="tab-backup" role="tab" aria-selected="false" aria-controls="panel-backup" tabindex="-1">วันสำรองฝน</button>
+        </div>
+        <div class="tabpanels">
+          <div class="tabpanel" id="panel-legs" role="tabpanel" aria-labelledby="tab-legs">
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>ช่วง</th><th class="num">เริ่มหลังเปิดรอบ</th><th>เป้าหมาย</th><th class="num">ที่นั่งว่าง</th></tr></thead>
+                <tbody>
+                  <tr><td>เปิดท้องฟ้า</td><td class="num">+30 นาที</td><td>เข็มขัดนายพราน · ดาวลูกไก่</td><td class="num">18</td></tr>
+                  <tr><td>ไต่ทางช้างเผือก</td><td class="num">+90 นาที</td><td>กลุ่มดาวหมีใหญ่ · ดาวเหนือ</td><td class="num">22</td></tr>
+                  <tr><td>เก็บดาวต่ำขอบฟ้า</td><td class="num">+150 นาที</td><td>ทางช้างเผือก · ดาวยักษ์สีแดง</td><td class="num">9</td></tr>
+                  <tr><td>ก่อนฟ้าสว่าง</td><td class="num">+210 นาที</td><td>กลุ่มดาวสิงโต · ดาวเรกูลัส</td><td class="num">12</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="tabpanel" id="panel-life" role="tabpanel" aria-labelledby="tab-life" hidden>
+            <figure class="plate-media">
+              <img src="assets/canvas-05-s5.webp" alt="เส้นทางชีวิตของดาวตั้งแต่เมฆฝุ่นถึงดาวแคระขาว">
+            </figure>
+            <p class="plate-copy">ก่อนขึ้นแผนที่ในรอบถัดไป ทีมบรรยายจะพาผ่านหกช่วงชีวิตของดาวมวลใกล้ดวงอาทิตย์ ตั้งแต่เมฆฝุ่นเย็นจนถึงแกนร้อนที่เหลืออยู่</p>
+          </div>
+          <div class="tabpanel" id="panel-backup" role="tabpanel" aria-labelledby="tab-backup" hidden>
+            <div class="empty-slot">
+              <svg viewBox="0 0 360 80" aria-hidden="true"><path d="M10 28C64 8 112 62 174 42C236 22 288 60 350 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 7" opacity=".72"/><path d="M10 54C74 36 126 72 190 56C252 40 298 66 350 50" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 8" opacity=".45"/><circle cx="86" cy="25" r="4" fill="#7cc0d8"/><circle cx="238" cy="34" r="3" fill="#c9a24b"/></svg>
+              <h3>ยังไม่มีรอบสำรองฝน</h3>
+              <p>เมื่อห้องประชุมปิดหรือท้องฟ้ามีเมฆหนา ทีมจะเพิ่มรอบทดแทนในช่องนี้และแจ้งคนที่ลงทะเบียนไว้ก่อน</p>
+              <button class="btn" id="notifyBackup" type="button">แจ้งเตือนเมื่อเพิ่มรอบ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking" id="book" aria-labelledby="booking-title">
+    <div class="wrap">
+      <div class="booking-strip">
+        <div class="booking-head">
+          <p class="eyebrow">จองที่นั่งคืนฟ้ามืด</p>
+          <h2 id="booking-title">ส่งใบจองตามเดือนที่เลือก</h2>
+          <p class="booking-lead">เราจะสงวนที่นั่งไว้ 24 ชั่วโมงหลังส่งคำขอ และจะยืนยันเวลาอีกครั้งก่อนวันจัดงาน ข้อมูลด้านล่างเป็นตัวอย่างสำหรับสาธิต</p>
+          <p class="booking-summary" id="bookingSummary" aria-live="polite">มกราคม · 18:30 · 1 คน · ฿520</p>
+        </div>
+        <form id="bookingForm" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="guestName">ชื่อผู้จอง</label>
+              <input id="guestName" type="text" value="คุณนภัส" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="guestEmail">อีเมลยืนยันที่นั่ง</label>
+              <input id="guestEmail" type="email" value="owner@" autocomplete="email" aria-invalid="true" aria-describedby="emailError emailHelp">
+              <p class="help" id="emailHelp">ใช้ส่งรหัสที่นั่งและข้อความเลื่อนรอบเมื่ออากาศเปลี่ยน</p>
+              <p class="field-error" id="emailError">ไม่ผ่าน · อีเมลยังไม่ครบ</p>
+            </div>
+            <div class="field">
+              <label for="guestCount">จำนวนคน</label>
+              <select id="guestCount">
+                <option value="1">1 คน</option>
+                <option value="2">2 คน</option>
+                <option value="3">3 คน</option>
+                <option value="4">4 คน</option>
+              </select>
+            </div>
+          </div>
+          <label class="weather-row"><input type="checkbox" id="weatherOk" checked><span>ข้าพเจ้ารับทราบว่ารอบอาจเลื่อนเมื่อเมฆหนาหรือฝนตก และจะได้รับการแจ้งทางอีเมล</span></label>
+          <div class="form-actions">
+            <button class="btn primary" id="bookingSubmit" type="submit" disabled>ส่งคำขอจอง</button>
+            <small id="formHint">ตรวจอีเมลอีกครั้ง</small>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>สมาคมดูดาวเหนือ · ข้อมูลและรอบจัดงานเป็นตัวอย่างสำหรับสาธิต</span>
+  <span id="footerMonth">มกราคม 2569 · แผนที่ดาวรายเดือน</span>
+</footer>
+
+<dialog id="guideDialog" aria-labelledby="guide-title">
+  <div class="dialog-in">
+    <button class="dialog-close" id="guideClose" type="button" aria-label="ปิดคู่มือ">×</button>
+    <p class="eyebrow">คู่มือสั้น · อ่านแผนที่ก่อนออกไปข้างนอก</p>
+    <h2 id="guide-title">หนึ่งเดือน หนึ่งกลุ่มดาว</h2>
+    <p class="dialog-lead">ขอบวงกลมคือเดือนตามลำดับ 1 ถึง 12 ด้านในคือดาวที่เด่นในคืนนั้น สีทองคือเส้นเชื่อมกลุ่มดาว และเส้นประสีฟ้าคือแนวสุริยวิถีที่รายการสังเกตทางขวาเดินตาม</p>
+    <div class="dialog-media"><img src="assets/canvas-03-s3.webp" alt="ดาวเจ็ดดวงของหมีใหญ่บนแผนที่ดาว"></div>
+    <p class="dialog-caption">ภาพนี้เป็นแผนที่ดาวหมีใหญ่สำหรับฝึกอ่านเส้นเชื่อม ไม่ใช่ภาพถ่ายท้องฟ้า</p>
+    <div class="dialog-actions">
+      <button class="btn" id="guideLater" type="button">กลับไปดูเดือน</button>
+      <button class="btn primary" id="guideOk" type="button">เข้าใจแล้ว</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const months = [
+  {short:'ม.ค.', name:'มกราคม', sky:'orion', constellation:'นายพราน', note:'เข็มขัดสามดวงเด่น ซีริอุสอยู่ซ้ายล่าง', time:'18:30', price:520, available:true, objects:[['ซิริอุส','ดาวสว่างที่สุดในท้องฟ้าคืนนั้น'],['เข็มขัดนายพราน','สามดาวเรียงกลางกลุ่ม'],['M42','เนบิวลานายพราน'],['ดาวลูกไก่','กระจุกดาวเปิดในกลุ่มวัว']]},
+  {short:'ก.พ.', name:'กุมภาพันธ์', sky:'orion', constellation:'นายพราน', note:'นายพรานยังอยู่กลางท้องฟ้าหัวค่ำ เข็มขัดชี้ลงทางซีริอุส', time:'18:30', price:520, available:true, objects:[['ซิริอุส','ขึ้นสูงทางทิศใต้ตอนหัวค่ำ'],['โปรซิออน','ดาวสว่างในสุนัขเล็ก'],['M42','เนบิวลานายพราน'],['คาเพลลา','ดาวสว่างในสารถี']]},
+  {short:'มี.ค.', name:'มีนาคม', sky:'leo', constellation:'สิงโต', note:'รูปสิงโตหันไปทางตะวันตก ดาวเรกูลัสส่องอยู่ที่อก', time:'18:30', price:440, available:true, objects:[['เรกูลัส','หัวใจสิงโต'],['เดเนโบลา','หางสิงโต'],['M65/M66','ดาราจักรคู่ในสิงโต'],['อัลกีบา','ดาวคู่สีทอง']]},
+  {short:'เม.ย.', name:'เมษายน', sky:'leo', constellation:'สิงโต', note:'สิงโตขึ้นสูงตอนหัวค่ำ หลังดาวเรกูลัสคือแนวหลังโค้ง', time:'19:00', price:440, available:true, objects:[['เรกูลัส','อยู่สูงเหนือทิศตะวันตก'],['M95/M96','ดาราจักรในสิงโต'],['อัลกีบา','ยังเห็นได้ก่อนเที่ยงคืน'],['เดเนโบลา','ปิดแนวหลังสิงโต']]},
+  {short:'พ.ค.', name:'พฤษภาคม', sky:'virgo', constellation:'หญิงพรหมจารี', note:'หญิงพรหมจารีถือรวงข้าว ดาวสปิกาอยู่ปลายมือ', time:'19:00', price:440, available:true, objects:[['สปิกา','ดาวสว่างของหญิงพรหมจารี'],['M104','ดาราจักรหมวกปีก'],['โพร์ริมา','ดาวคู่ใกล้สปิกา'],['วินเดเมียทริกซ์','ปลายแขนหญิงพรหมจารี']]},
+  {short:'มิ.ย.', name:'มิถุนายน', sky:'scorpio', constellation:'แมงป่อง', note:'แอนทาเรสสีแดงอยู่กลางลำตัว แมงป่องทอดยาวริมขอบฟ้า', time:null, price:null, available:false, objects:[]},
+  {short:'ก.ค.', name:'กรกฎาคม', sky:'scorpio', constellation:'แมงป่อง', note:'แมงป่องอยู่สูงเหนือทิศใต้ แอนทาเรสยังเป็นดาวเด่น', time:null, price:null, available:false, objects:[]},
+  {short:'ส.ค.', name:'สิงหาคม', sky:'sagittarius', constellation:'คนยิงธนู', note:'ฝาชีน้ำชาของคนยิงธนูชี้ไปใจกลางทางช้างเผือก', time:null, price:null, available:false, objects:[]},
+  {short:'ก.ย.', name:'กันยายน', sky:'pegasus', constellation:'ม้าบิน', note:'สี่เหลี่ยมม้าบินอยู่สูง แคสซิโอเปียอยู่ทางเหนือ', time:null, price:null, available:false, objects:[]},
+  {short:'ต.ค.', name:'ตุลาคม', sky:'pegasus', constellation:'ม้าบิน', note:'ม้าบินทอดปีกไปทางทิศใต้ ดาวสว่างอยู่ปลายปีก', time:'18:30', price:440, available:true, objects:[['สี่เหลี่ยมม้าบิน','กรอบดาวสี่ดวง'],['M31','ดาราจักรแอนดรอมิดา'],['M33','ดาราจักรสามเหลี่ยม'],['แคสซิโอเปีย','อยู่เหนือม้าบิน']]},
+  {short:'พ.ย.', name:'พฤศจิกายน', sky:'taurus', constellation:'วัว', note:'ลูกไก่กระจุกเล็กอยู่เหนือหัววัว ดาวอัลเดบารันสีส้มเด่น', time:'18:30', price:520, available:true, objects:[['อัลเดบารัน','ตาวัวสีส้ม'],['ดาวลูกไก่','กระจุกดาวเปิด'],['ไฮอาดีส','รูปตัว V ในวัว'],['M1','เนบิวลาปู']]},
+  {short:'ธ.ค.', name:'ธันวาคม', sky:'orion', constellation:'นายพราน', note:'นายพรานกลับมาทางตะวันออกเฉียงใต้ พร้อมซีริอุสที่สว่างที่สุด', time:'18:30', price:520, available:true, objects:[['ซิริอุส','อยู่ต่ำทางตะวันออกเฉียงใต้'],['M42','เนบิวลานายพราน'],['เข็มขัดนายพราน','ชี้ไปยังซิริอุส'],['ดาวลูกไก่','อยู่เหนือหัวนายพราน']]}
+];
+let selectedMonth = 0;
+let monthTimer;
+const toast = $('toast');
+let toastTimer;
+function showToast(message) {
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 5000);
+}
+toast.addEventListener('mouseenter', () => clearTimeout(toastTimer));
+toast.addEventListener('mouseleave', () => { toastTimer = setTimeout(() => { toast.hidden = true; }, 2500); });
+function money(n) { return '฿' + Math.round(n).toLocaleString('en-US'); }
+
+const monthButtons = [...document.querySelectorAll('.month')];
+const constellationGroups = [...document.querySelectorAll('.constellation')];
+const planisphere = $('planisphere');
+const chartLoading = $('chartLoading');
+const skyObjects = $('skyObjects');
+const ribbonEmpty = $('ribbonEmpty');
+const bookingEmail = $('guestEmail');
+const bookingError = $('emailError');
+const bookingConsent = $('weatherOk');
+const bookingSubmit = $('bookingSubmit');
+const guestCount = $('guestCount');
+
+function validEmail(value) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()); }
+
+function renderObjects(list) {
+  skyObjects.textContent = '';
+  list.forEach((item, i) => {
+    const li = document.createElement('li');
+    li.style.setProperty('--i', i);
+    const dot = document.createElement('span');
+    dot.className = 'sky-object-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    const copy = document.createElement('div');
+    const b = document.createElement('b');
+    b.textContent = item[0];
+    const span = document.createElement('span');
+    span.textContent = item[1];
+    copy.append(b, span);
+    li.append(dot, copy);
+    skyObjects.append(li);
+  });
+}
+
+function updateBooking() {
+  const m = months[selectedMonth];
+  const guests = Number(guestCount.value) || 1;
+  const emailOk = validEmail(bookingEmail.value);
+  const total = m.available ? m.price * guests : null;
+  bookingEmail.setAttribute('aria-invalid', String(!emailOk));
+  bookingError.hidden = emailOk;
+  const available = m.available && emailOk && bookingConsent.checked;
+  bookingSubmit.disabled = !available;
+  if (!m.available) {
+    bookingSubmit.textContent = 'งดรับจองเดือนนี้';
+    $('formHint').textContent = 'เดือนนี้ยังไม่มีรอบเปิดจอง';
+  } else if (!emailOk) {
+    bookingSubmit.textContent = 'ส่งคำขอจอง';
+    $('formHint').textContent = 'ตรวจอีเมลอีกครั้ง';
+  } else if (!bookingConsent.checked) {
+    bookingSubmit.textContent = 'ส่งคำขอจอง';
+    $('formHint').textContent = 'กรุณายืนยันเงื่อนไขสภาพอากาศ';
+  } else {
+    bookingSubmit.textContent = 'ส่งคำขอจอง ' + money(total);
+    $('formHint').textContent = 'พร้อมส่งคำขอจอง';
+  }
+  $('bookingSummary').textContent = m.available
+    ? m.name + ' · ' + m.time + ' · ' + guests + ' คน · ' + money(total)
+    : m.name + ' · งดรอบ';
+}
+
+function renderMonth(index, announce = true) {
+  selectedMonth = index;
+  const m = months[index];
+  monthButtons.forEach((button, i) => {
+    const on = i === index;
+    button.setAttribute('aria-pressed', String(on));
+    button.tabIndex = on ? 0 : -1;
+  });
+  constellationGroups.forEach((group) => group.classList.toggle('active', group.dataset.sky === m.sky));
+  $('selectedMonth').textContent = m.name;
+  $('selectedConstellation').textContent = m.constellation;
+  $('selectedNote').textContent = m.note;
+  $('sessionTime').textContent = m.available ? m.time : 'งดรอบ';
+  $('sessionPrice').textContent = m.available ? money(m.price) + ' / คน' : '—';
+  const status = $('sessionStatus');
+  status.textContent = m.available ? 'เปิดจอง' : 'งดรอบ';
+  status.classList.toggle('closed', !m.available);
+  $('ribbonMonth').textContent = m.name;
+  $('ribbonCount').textContent = m.available ? m.objects.length + ' เป้าหมาย' : 'ยังไม่เปิดรอบ';
+  $('topStatus').textContent = 'รอบ' + m.name + ' · ' + (m.available ? 'เปิดจอง' : 'งดรอบ');
+  $('heroMonth').textContent = m.name;
+  $('footerMonth').textContent = m.name + ' 2569 · แผนที่ดาวรายเดือน';
+  skyObjects.hidden = !m.available;
+  ribbonEmpty.hidden = m.available;
+  if (m.available) renderObjects(m.objects);
+  updateBooking();
+  if (announce) $('topStatus').setAttribute('aria-label', 'เปลี่ยนเป็นรอบ' + m.name);
+}
+
+function requestMonth(index) {
+  const next = (index + 12) % 12;
+  clearTimeout(monthTimer);
+  chartLoading.hidden = false;
+  planisphere.setAttribute('aria-busy', 'true');
+  monthTimer = setTimeout(() => {
+    renderMonth(next);
+    chartLoading.hidden = true;
+    planisphere.setAttribute('aria-busy', 'false');
+  }, 320);
+}
+
+monthButtons.forEach((button, i) => {
+  button.addEventListener('click', () => requestMonth(i));
+  button.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    let next = i;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (i - 1 + months.length) % months.length;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (i + 1) % months.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = months.length - 1;
+    monthButtons[next].focus();
+    requestMonth(next);
+  });
+});
+
+$('notifyMonth').addEventListener('click', () => {
+  showToast('จะแจ้งเตือนเมื่อรอบ' + months[selectedMonth].name + 'เปิดจอง');
+});
+
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function selectTab(index, focus) {
+  tabs.forEach((tab, i) => {
+    const selected = i === index;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    $(tab.getAttribute('aria-controls')).hidden = !selected;
+    if (selected && focus) tab.focus();
+  });
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => selectTab(i, false));
+  tab.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    let next = i;
+    if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+    if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = tabs.length - 1;
+    selectTab(next, true);
+  });
+});
+
+bookingEmail.addEventListener('input', updateBooking);
+guestCount.addEventListener('change', updateBooking);
+bookingConsent.addEventListener('change', updateBooking);
+$('bookingForm').addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (bookingSubmit.disabled) return;
+  const m = months[selectedMonth];
+  const guests = Number(guestCount.value) || 1;
+  showToast('บันทึกคำขอจองรอบ' + m.name + ' · ' + m.time + ' · ' + guests + ' คน · ' + money(m.price * guests) + ' แล้ว');
+});
+$('notifyBackup').addEventListener('click', () => showToast('บันทึกความประสงค์รับแจ้งรอบสำรองฝนแล้ว'));
+
+const guide = $('guideDialog');
+$('openGuide').addEventListener('click', () => guide.showModal());
+$('guideClose').addEventListener('click', () => guide.close());
+$('guideLater').addEventListener('click', () => guide.close());
+$('guideOk').addEventListener('click', () => { guide.close(); showToast('เปิดคู่มืออ่านแผนที่ดาวแล้ว'); });
+guide.addEventListener('click', (event) => { if (event.target === guide) guide.close(); });
+
+renderMonth(0, false);
+</script>
+</body>
+</html>

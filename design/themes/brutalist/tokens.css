@@ -1,0 +1,16 @@
+/* Brutalist Manifesto: tokens for any UI. Generated from implement/assets/templates/brutalist.html */
+:root {
+  --a1: #e32b22;
+  --a2: #111;
+  --a3: #1557ff;
+  --grad: linear-gradient(90deg,#e32b22,#e32b22);
+  --bg0: #f0e62c;
+  --bg1: #f0e62c;
+  --ink: #111;
+  --muted: #292929;
+  --line: #111;
+  --glass: #fff;
+  --soft: #d7cf25;
+  --sans: "Archivo","Mitr","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Archivo","Mitr","Arial Black",Impact,sans-serif;
+}

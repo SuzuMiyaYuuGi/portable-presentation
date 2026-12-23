@@ -1,0 +1,19 @@
+/* Festival Poster: tokens for any UI. Generated from implement/assets/templates/festivalposter.html */
+:root {
+  --a1: #f97316;
+  --a2: #be185d;
+  --a3: #facc15;
+  --grad: linear-gradient(#f97316,#f97316);
+  --bg0: #fff1e6;
+  --bg1: #fffaf0;
+  --ink: #3b1624;
+  --muted: #6b3b41;
+  --line: rgba(59,22,36,.2);
+  --glass: #fffaf0;
+  --soft: #ffe0b2;
+  --slide-bg: #fff1e6;
+  --hdr-ink: #3b1624;
+  --hdr-muted: #6b3b41;
+  --sans: "Mali","Kanit",sans-serif;
+  --display: "Kanit",sans-serif;
+}

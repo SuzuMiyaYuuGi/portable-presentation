@@ -1,0 +1,19 @@
+/* Fireworks Night: tokens for any UI. Generated from implement/assets/templates/fireworks.html */
+:root {
+  --a1: #ff5a5f;
+  --a2: #ffd166;
+  --a3: #4cc9f0;
+  --grad: linear-gradient(#ff5a5f,#ff5a5f);
+  --bg0: #070b1e;
+  --bg1: #131a3f;
+  --ink: #f8f4ff;
+  --muted: #b9c1e7;
+  --line: rgba(76,201,240,.32);
+  --glass: #131a3f;
+  --soft: #202859;
+  --slide-bg: #070b1e;
+  --hdr-ink: #f8f4ff;
+  --hdr-muted: #b9c1e7;
+  --sans: "Kanit","Leelawadee UI",sans-serif;
+  --display: "Sriracha","Kanit",sans-serif;
+}

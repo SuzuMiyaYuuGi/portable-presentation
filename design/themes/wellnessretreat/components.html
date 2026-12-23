@@ -1,0 +1,175 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สโลว์ เคอร์เรนท์ · จองวันพัก</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Anuphan:wght@300;400;500&display=swap">
+<style>
+:root{--a1:#52796f;--a2:#7f5539;--a3:#d9ed92;--grad:linear-gradient(#52796f,#52796f);--bg0:#eef5eb;--bg1:#fbfdf7;--ink:#2e443a;--muted:#4b5e54;--line:rgba(46,68,58,.18);--glass:#fbfdf7;--soft:#dce9d2;--slide-bg:#eef5eb;--hdr-ink:#2e443a;--hdr-muted:#4b5e54;--sans:"Anuphan",sans-serif;--display:"Cormorant","Anuphan",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 17px/1.65 var(--sans)}
+.scene{position:relative;isolation:isolate;padding:80px 22px;text-align:center;overflow-x:clip}
+.scene::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:min(600px,110vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgb(217 237 146/.62) 0,rgb(217 237 146/.38) 52%,rgb(217 237 146/0) 71%)}
+.scene h1,.scene h2{font:400 34px/1.45 var(--sans);margin:0 0 12px}
+.scene h1{font-size:50px;line-height:1.4;letter-spacing:.01em}
+.scene p{max-width:560px;margin:0 auto 12px;color:var(--muted)}
+.it{font:italic 500 20px/1.4 var(--display);letter-spacing:.06em}
+header{text-align:center;padding:28px 22px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font:600 15px/1.5 var(--display);letter-spacing:.2em}
+.nav{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-top:6px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px 18px;color:var(--ink);text-decoration:none;background:radial-gradient(circle at 50% calc(100% - 7px),var(--dot,transparent) 3px,transparent 3.5px)}
+.nav a:hover{background:radial-gradient(circle at 50% calc(100% - 7px),transparent 2px,var(--a1) 2.5px,var(--a1) 3.5px,transparent 4px)}
+.nav a[aria-current=page]{--dot:#3f6359}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[role=tab]:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.btn{min-height:52px;padding:0 32px;border:0;border-radius:26px;background:#3f6359;color:#fbfdf7;font:500 17px/1.5 var(--sans);cursor:pointer}
+.btn:hover{background:var(--ink)}
+.btn:active{background:var(--ink);box-shadow:inset 0 0 0 3px var(--a3)}
+.btn.alt{background:none;color:var(--ink);border:1.5px solid var(--a1)}
+.btn.alt:hover{background:var(--soft)}
+.btn.txt{background:none;color:#3f6359;text-decoration:underline dotted 2px;text-underline-offset:6px;padding:0 16px}
+.btn.txt:hover{text-decoration-style:solid}
+.btn:disabled{background:var(--soft);color:var(--muted);cursor:not-allowed}
+.btn.alt:disabled{border:1.5px dotted var(--muted);background:none}
+.row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.sec{max-width:1080px;margin:0 auto;padding:80px 22px 0}
+.lengths{list-style:none;margin:32px auto 0;padding:0;text-align:left;max-width:800px}
+.lengths li{display:grid;grid-template-columns:360px 1fr;align-items:center;min-height:88px;padding:6px 0}
+.lengths h3{font:500 19px/1.45 var(--sans);margin:0}
+.lengths h3 small{font:italic 500 19px var(--display);color:var(--a2)}
+.lengths p{margin:0;font-size:15px;color:var(--muted)}
+.m{display:flex;align-items:center}
+.len{position:relative;height:2px;width:calc(var(--m)*5px);background:var(--a1);margin-left:6px}
+.len::before,.len::after{content:"";position:absolute;top:-6px;width:14px;height:14px;border-radius:50%;box-sizing:border-box;background:var(--a1)}
+.len::before{left:-6px;background:var(--bg0);border:2px solid var(--a1)}
+.len::after{right:-6px}
+.m b{font:600 24px/1.3 var(--display);margin-left:24px;white-space:nowrap}
+.tabs{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+[role=tab]{min-height:48px;padding:6px 20px 16px;border:0;background:radial-gradient(circle at 50% calc(100% - 7px),var(--dot,transparent) 3px,transparent 3.5px);color:var(--ink);font:400 17px/1.5 var(--sans);cursor:pointer;border-radius:24px}
+[role=tab]:hover{background-color:var(--soft)}
+[role=tab][aria-selected=true]{--dot:#3f6359;font-weight:500}
+[role=tabpanel]{animation:in .3s ease-out}
+.form{max-width:560px;margin:28px auto 0;display:grid;gap:22px;text-align:left}
+.f label{display:block;font-weight:500;margin-bottom:4px}
+.input,select{width:100%;min-height:52px;padding:0 22px;border:1.5px solid var(--a1);border-radius:26px;background:var(--bg1);color:var(--ink);font:400 17px/1.5 var(--sans)}
+.input:focus,select:focus{border-color:var(--ink)}
+.help{font-size:15px;color:var(--muted);margin:4px 0 0 22px}
+[aria-invalid=true]{border-color:#9c3d2e}
+.err{font-size:15px;color:#9c3d2e;margin:4px 0 0 22px}
+.chk{display:flex;gap:14px;align-items:center;min-height:48px}
+.chk input{width:24px;height:24px;accent-color:#3f6359}
+.tw{overflow-x:auto;max-width:800px;margin:28px auto 0;text-align:left}
+table{border-collapse:collapse;width:100%;min-width:520px;font-variant-numeric:lining-nums tabular-nums}
+th{font-weight:500;color:var(--muted);font-size:15px;padding:10px 12px;text-align:left;border-bottom:2px dotted #a9cbbf}
+td{height:60px;padding:6px 12px;border-bottom:2px dotted #a9cbbf}
+td:first-child{font-weight:500}
+td.r,th.r{text-align:right}
+.mk{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--a1);margin-right:10px;vertical-align:-2px}
+.mk.h{background:linear-gradient(90deg,var(--a1) 50%,transparent 50%)}.mk.f{background:var(--a1)}.mk.b{border-color:var(--a2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:32px}
+.small-glow{position:relative;isolation:isolate;padding:40px 10px}
+.small-glow::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:320px;max-width:100%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgb(217 237 146/.62) 0,rgb(217 237 146/.38) 52%,rgb(217 237 146/0) 71%)}
+.ring{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;border:2px dotted var(--a1);animation:turn 4s linear infinite}
+footer{margin-top:80px;height:200px;position:relative;overflow:hidden}
+footer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+@keyframes in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes turn{to{transform:rotate(360deg)}}
+dialog{border:1.5px solid var(--a1);border-radius:30px;background:var(--bg1);color:var(--ink);max-width:480px;width:calc(100% - 32px);padding:40px;text-align:center}
+dialog::backdrop{background:rgba(238,245,235,.88)}
+dialog .rim{width:18px;height:18px;border-radius:50%;background:var(--a3);border:2.5px solid var(--a2);margin:0 auto 12px}
+dialog h2{font:400 26px/1.45 var(--sans);margin:0 0 8px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);min-height:52px;padding:0 26px 0 20px;border-radius:26px;background:var(--ink);color:var(--bg1);display:none;align-items:center;gap:12px;z-index:9;white-space:nowrap}
+#toast.on{display:flex}
+#toast::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--a3)}
+@media(max-width:720px){
+.scene{padding:48px 22px}.scene h1{font-size:36px}.scene h2{font-size:27px}
+.lengths li{grid-template-columns:1fr;gap:10px;padding:12px 0}.len{width:calc(var(--m)*1.6px)}
+.two{grid-template-columns:1fr;gap:40px}.sec{padding-top:64px}
+header{padding-bottom:0}.nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg0);gap:0;justify-content:space-around;margin:0;z-index:5;border-top:1px solid var(--line)}
+.nav a{padding:8px 8px 16px;font-size:15px}footer{margin-top:40px;margin-bottom:70px}
+#toast{bottom:84px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="28" height="28" viewBox="0 0 256 256" fill="none" stroke="#52796f" stroke-width="8" stroke-linecap="round" aria-hidden="true"><path d="M128 216c-40 0-72-28-72-60 24 0 48 12 72 60 24-48 48-60 72-60 0 32-32 60-72 60zM128 156c-20-24-20-64 0-96 20 32 20 72 0 96z"/></svg>SLOW CURRENT</div>
+<nav class="nav" aria-label="เมนูหลัก"><a href="#" aria-current="page">จองวันพัก</a><a href="#">โปรแกรม</a><a href="#">ห้องพัก</a><a href="#">ติดต่อ</a></nav>
+</header>
+
+<section class="scene" style="--y:46%">
+<p class="it">Slow Current Retreat</p>
+<h1>พักให้พอ<br>แล้วค่อยกลับ</h1>
+<p>สามคืนริมน้ำ รับ 12 คน วันที่ 13–16 พฤษภาคม 2570 ตัวอย่างสมมติ</p>
+<div class="row"><button class="btn" type="button" id="open">จองที่พัก</button><button class="btn alt" type="button" id="note">ดูโปรแกรม</button></div>
+</section>
+
+<section class="sec" style="text-align:center">
+<h2 style="font:400 34px/1.45 var(--sans);margin:0 0 8px">โปรแกรมของวัน</h2>
+<p style="max-width:560px;margin:0 auto;color:var(--muted)">ความยาวเส้นเท่ากับเวลา</p>
+<div class="tabs" role="tablist" aria-label="วันที่พัก">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0">วันแรก</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">วันที่สอง</button>
+<button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">วันที่สาม</button>
+</div>
+<div id="p1" role="tabpanel" aria-labelledby="t1">
+<ul class="lengths">
+<li><div><h3>ประคบสมุนไพรอุ่น <small>480 บาท</small></h3><p>คอ บ่า และหลังส่วนบน</p></div><div class="m"><span class="len" style="--m:20"></span><b>20 นาที</b></div></li>
+<li><div><h3>แช่น้ำแร่ <small>650 บาท</small></h3><p>น้ำ 38 องศา พร้อมชาอุ่น</p></div><div class="m"><span class="len" style="--m:15"></span><b>15 นาที</b></div></li>
+<li><div><h3>เดินรอบบ่อ <small>รวมในแพ็กเกจ</small></h3><p>ช้า ๆ ตามทางไม้ไผ่</p></div><div class="m"><span class="len" style="--m:40"></span><b>40 นาที</b></div></li>
+</ul>
+</div>
+<div id="p2" role="tabpanel" aria-labelledby="t2" hidden><p style="margin-top:32px">วันที่สอง เน้นการนอนและการหายใจ เริ่ม 06:00 น.</p></div>
+<div id="p3" role="tabpanel" aria-labelledby="t3" hidden><p style="margin-top:32px">วันที่สาม เช็กเอาต์ 11:00 น. หลังอาหารเช้า</p></div>
+</section>
+
+<section class="sec scene" style="--x:20%;--y:30%;padding-top:80px">
+<h2>บอกเราสั้น ๆ ก่อนเข้าพัก</h2>
+<form class="form" onsubmit="return false">
+<div class="f"><label for="nm">ชื่อผู้เข้าพัก</label><input class="input" id="nm" type="text" placeholder="ชื่อและนามสกุล" aria-describedby="nmh"><p class="help" id="nmh">ใช้ตามที่อยากให้เราเรียก</p></div>
+<div class="f"><label for="rm">ห้อง</label><select id="rm"><option>ห้องริมไผ่ · 28 ตร.ม.</option><option>ห้องริมน้ำ · 36 ตร.ม.</option></select></div>
+<div class="f"><label for="dt">วันเข้าพัก</label><input class="input" id="dt" type="text" value="30 เมษายน 2570" aria-invalid="true" aria-describedby="dte"><p class="err" id="dte">เลือกวันเข้าพักก่อน 30 เมษายน</p></div>
+<div class="chk"><input id="ack" type="checkbox"><label for="ack">ฉันมีโรคประจำตัวและจะแจ้งทีมงานก่อนเข้าพัก</label></div>
+</form>
+<div class="row"><button class="btn" type="button">ส่งคำขอ</button><button class="btn alt" type="button">บันทึกไว้ก่อน</button><button class="btn txt" type="button">ล้างข้อมูล</button><button class="btn alt" type="button" disabled>ยืนยันการจอง</button></div>
+</section>
+
+<section class="sec" style="text-align:center">
+<h2 style="font:400 34px/1.45 var(--sans);margin:0 0 8px">ห้องว่างรอบนี้</h2>
+<div class="tw"><table>
+<thead><tr><th>ห้อง</th><th>ขนาด</th><th class="r">ราคาต่อคืน</th><th>สถานะ</th></tr></thead>
+<tbody>
+<tr><td>ห้องริมไผ่</td><td>28 ตร.ม.</td><td class="r">4,200</td><td><span class="mk"></span>ว่าง</td></tr>
+<tr><td>ห้องริมน้ำ</td><td>36 ตร.ม.</td><td class="r">5,600</td><td><span class="mk h"></span>เหลือ 2 ห้อง</td></tr>
+<tr><td>ห้องสวนใน</td><td>24 ตร.ม.</td><td class="r">3,800</td><td><span class="mk f"></span>เต็มแล้ว</td></tr>
+<tr><td>ห้องใต้ร่มไม้</td><td>30 ตร.ม.</td><td class="r">4,500</td><td><span class="mk b"></span>รอยืนยัน</td></tr>
+</tbody></table></div>
+<div class="two">
+<div class="small-glow"><img src="assets/art-04-s4.svg" alt="" width="180" height="96" style="object-fit:cover;object-position:center;margin-bottom:8px"><h3 style="font:500 19px/1.45 var(--sans);margin:0 0 4px">ยังไม่มีวันพักที่จองไว้</h3><p style="margin:0 auto 16px">เลือกวันที่สบายใจแล้วเริ่มจากหนึ่งคืน</p><button class="btn alt" type="button">เลือกวัน</button></div>
+<div class="small-glow" role="status"><div class="ring"></div><h3 style="font:500 19px/1.45 var(--sans);margin:0 0 4px">กำลังเตรียมห้องของคุณ</h3><p style="margin:0 auto">โปรดรอสักครู่</p></div>
+</div>
+</section>
+
+<footer aria-hidden="true"><img src="assets/art-01-s1.svg" alt=""></footer>
+
+<dialog id="dlg" aria-labelledby="dh">
+<div class="rim"></div>
+<h2 id="dh">ยืนยันการจองห้องริมไผ่</h2>
+<p>วันที่ 13–16 พฤษภาคม 2570 สามคืน รวมอาหารสามมื้อ</p>
+<div class="row"><button class="btn" type="button" id="ok">ยืนยัน</button><button class="btn txt" type="button" id="cancel">ยกเลิก</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),toast=$('#toast');
+function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),8000)}
+$('#open').onclick=()=>dlg.showModal();
+$('#cancel').onclick=()=>dlg.close();
+$('#ok').onclick=()=>{dlg.close();say('บันทึกการจองของคุณแล้ว')};
+$('#note').onclick=()=>say('ส่งโปรแกรมไปที่อีเมลแล้ว');
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length])}}});
+</script>
+</body>
+</html>

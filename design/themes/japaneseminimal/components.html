@@ -1,0 +1,221 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>จองรอบชา · ห้องชาและโรงไม้</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+Thai:wght@400;500;600&display=swap">
+<style>
+:root{--a1:#b8352f;--a2:#263238;--bg0:#f6f4ef;--bg1:#fffefa;--ink:#263238;--muted:#4a5053;--line:rgba(38,50,56,.18);--soft:#e7e3d9;--sans:"Noto Serif Thai","Zen Kaku Gothic New",serif;--zen:"Zen Kaku Gothic New","Noto Serif Thai",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 17px/1.7 var(--sans)}
+h1,h2,h3,p{margin:0}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:26px 40px 0;max-width:1200px;margin:auto}
+.brand{font:500 13px/1.6 var(--zen);letter-spacing:.24em}
+.top ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
+.top a{position:relative;display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:16px}
+.top a:hover{text-decoration:underline;text-underline-offset:6px}
+.top a[aria-current=page]::after{content:"";position:absolute;left:50%;bottom:2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--a1)}
+.room{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:40px;max-width:1200px;min-height:680px;margin:auto;padding:100px 40px}
+.words{position:relative;padding-right:40px;color:var(--muted)}
+.words::after{content:"";position:absolute;right:0;top:-44px;bottom:-44px;width:1px;background:rgba(38,50,56,.4)}
+.label{color:var(--a1);font:500 13px/1.6 var(--zen);letter-spacing:.24em;margin-bottom:10px;text-transform:uppercase;color:#7a241f}
+h1{font:500 42px/1.5 var(--sans);color:var(--ink);margin-bottom:14px}
+h2{font:500 32px/1.5 var(--sans);color:var(--ink);margin-bottom:14px}
+.words p+p{margin-top:14px}
+.row{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border:1px solid var(--ink);border-radius:0;background:var(--ink);color:var(--bg0);font:500 17px/1.5 var(--sans);cursor:pointer;transition:background .2s}
+.btn:hover{border-color:#2b3a55;background:#2b3a55}
+.btn:active{background:#1a2327}
+.btn.alt{background:none;color:var(--ink)}
+.btn.alt:hover{background:#ebe6da}
+.btn.alt:active{border-width:2px}
+.btn.txt{border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:6px;padding:0 4px}
+.btn.txt:hover{background:none;color:var(--a1)}
+.btn:disabled{border-color:var(--soft);background:var(--soft);color:var(--muted);cursor:not-allowed}
+.btn.txt:disabled{background:none;text-decoration:none}
+.object{align-self:start;animation:down 1s both}
+@keyframes down{from{opacity:0;transform:translateY(-10px)}}
+.object img{display:block;width:100%;max-width:640px;margin-left:auto;max-height:440px;object-fit:contain}
+.mats{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:6px;background:#8f8661;padding:6px}
+.mat{padding:18px 20px;border-block:12px solid #2b3a55;background:repeating-linear-gradient(#d8cfa4 0 6px,#c6bb8c 6px 7px);color:var(--ink);text-align:left;font:inherit;cursor:pointer;overflow:hidden;border-inline:0;position:relative}
+.mat:hover{filter:brightness(1.05);outline:2px solid var(--ink);outline-offset:-8px}
+.mat b{display:block;font:500 14px/1.5 var(--zen);letter-spacing:.16em;color:#7a241f}
+.mat h3{font:600 22px/1.4 var(--sans)}
+.mat p{font-size:16px;color:#3f4548}
+.mat.full{background:var(--soft);cursor:not-allowed}
+.mat.full:hover{outline:0;filter:none}
+.mat.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.mat .seal{position:absolute;right:12px;bottom:6px;width:36px;height:36px}
+.m1{grid-column:1/3}.m2{grid-column:3/5}.m3{grid-row:2/4}.m4{grid-column:2/4;grid-row:2}.m5{grid-column:4;grid-row:2/4}.m6{grid-column:2/4;grid-row:3}
+.note{max-width:340px;padding-top:12px;border-top:1px solid var(--ink);color:var(--muted);font-size:15px;line-height:1.6;margin-top:24px}
+.note b{display:block;color:var(--ink);font:500 30px/1.3 var(--zen)}
+.note b small{font-size:15px;margin-left:4px}
+.object .notes{display:flex;gap:48px;flex-wrap:wrap}
+form{display:grid;gap:26px;max-width:460px}
+label{display:block;font-size:15px;color:var(--muted)}
+.in{width:100%;min-height:48px;padding:0;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:400 17px/1.7 var(--sans)}
+.in:focus{border-bottom-width:2px}
+.help{font-size:15px;color:var(--muted)}
+.err .in{border-bottom-color:var(--ink)}
+.err .help{color:#7a241f;font-weight:500}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;font-size:17px;color:var(--ink)}
+.chk input{width:22px;height:22px;accent-color:var(--ink);margin:0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th{font:400 13px/1.5 var(--sans);color:var(--muted);text-align:left;padding:8px 12px}
+td{height:56px;padding:0 12px;border-top:1px solid var(--line)}
+td.n{font:500 17px var(--zen);text-align:right}
+th.n{text-align:right}
+tbody tr:hover,tr.sel{background:#ebe6da}
+.sg{display:inline-flex;align-items:center;gap:10px}
+.sg i{width:14px;height:14px;border:1px solid var(--ink);border-radius:50%;display:inline-block}
+.sg i.h{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.sg i.f{background:var(--ink)}
+[role=tablist]{display:flex;gap:32px;margin-bottom:12px}
+[role=tab]{position:relative;min-height:44px;padding:0;border:0;background:none;color:var(--muted);font:400 17px/1.7 var(--sans);cursor:pointer}
+[role=tab]:hover{color:var(--ink)}
+[role=tab][aria-selected=true]{color:var(--ink);font-weight:600}
+[role=tab][aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:-2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--a1)}
+[role=tabpanel]{max-width:34em}
+dialog{width:min(480px,calc(100% - 32px));padding:48px;border:1px solid var(--ink);background:var(--bg1);color:var(--ink)}
+dialog::backdrop{background:rgba(246,244,239,.92)}
+dialog h2{font-size:26px}
+dialog .close{position:absolute;top:8px;right:12px}
+.toast{position:fixed;left:40px;bottom:24px;display:none;align-items:center;min-height:56px;padding:0 24px;background:#ebe6da;color:var(--ink)}
+.toast.on{display:flex}
+.empty,.load{max-width:340px}
+.rake{height:28px;margin-bottom:12px;background:repeating-linear-gradient(0deg,#cbc1aa 0 2px,transparent 2px 14px)}
+.load svg{width:64px;height:64px;display:block;margin-bottom:8px}
+.load circle{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-dasharray:300;animation:ink 1.6s ease-out 1 both}
+@keyframes ink{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+.sec-states{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+footer{max-width:1200px;margin:0 auto;padding:0 40px 48px;font-size:13px;color:var(--muted)}
+@media(max-width:720px){
+.top{padding:20px 22px 0;flex-wrap:wrap}
+.top ul{gap:18px}
+.room{grid-template-columns:minmax(0,1fr);min-height:0;padding:48px 22px;gap:28px}.room>*{min-width:0}
+.words{padding:0}.words::after{display:none}
+h1{font-size:34px}h2{font-size:27px}
+.object{overflow-x:visible;min-width:0}.object img{max-width:100%;height:auto}
+.mats{display:flex;flex-direction:column;gap:6px;background:none;padding:0;width:100%;min-width:0}
+.mat{width:100%;min-width:0;border-block:0;border-top:10px solid #2b3a55;min-height:110px;grid-area:auto}
+.sec-states{grid-template-columns:1fr}
+.toast{left:22px;right:22px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="brand">KASUMI WORKS</div>
+<nav aria-label="เมนูหลัก"><ul>
+<li><a href="#">ห้องชา</a></li>
+<li><a href="#" aria-current="page">จองรอบ</a></li>
+<li><a href="#">โรงไม้</a></li>
+</ul></nav>
+</header>
+<main>
+<section class="room">
+<div class="words">
+<p class="label">Tea room · 2570</p>
+<h1>ชาหนึ่งถ้วย<br>ไม้หนึ่งชิ้น</h1>
+<p>ห้องชารับรอบละ 6 คน นั่งพื้น เปิดทุกเสาร์ในซอยตัวอย่าง เชียงใหม่</p>
+<div class="row"><button class="btn" id="open">จองรอบชา</button><button class="btn alt" id="tbtn">บันทึกไว้ก่อน</button><button class="btn txt">ดูแผนที่</button><button class="btn" disabled>ปิดรับแล้ว</button></div>
+</div>
+<div class="object"><img src="assets/art-04-s2.svg" alt="ผ้าสามผืนแขวนบนคาน"></div>
+</section>
+
+<section class="room">
+<div class="words">
+<p class="label">Calendar</p>
+<h2>หกเสื่อ<br>หกรอบเดือนนี้</h2>
+<p>แต่ละเสื่อคือหนึ่งรอบ เลือกวันที่ว่างแล้วกดจอง</p>
+<div class="note"><b>6<small>คน</small></b>ต่อหนึ่งรอบ</div>
+</div>
+<div class="object"><div class="mats" role="group" aria-label="ปฏิทินรอบชา">
+<button class="mat m1"><b>6 มี.ค.</b><h3>เดินสวน ล้างมือ นั่งให้นิ่ง</h3><p>ฝึกเข้าห้องและวางตัวบนเสื่อ</p></button>
+<button class="mat m2 on" aria-pressed="true"><b>13 มี.ค.</b><h3>ต้มน้ำ ตีชา</h3><p>จองแล้ว</p><img class="seal" src="assets/art-06-s8.svg" alt=""></button>
+<button class="mat m3 full" disabled><b>20 มี.ค.</b><h3>เต็ม</h3></button>
+<button class="mat m4"><b>27 มี.ค.</b><h3>ชาเย็นยามบ่าย</h3><p>เหลือ 2 ที่</p></button>
+<button class="mat m5"><b>3 เม.ย.</b><h3>รินชาให้ผู้อื่น</h3><p>ว่าง</p></button>
+<button class="mat m6 full" disabled><b>10 เม.ย.</b><h3>เต็ม</h3></button>
+</div></div>
+</section>
+
+<section class="room">
+<div class="words">
+<p class="label">Booking</p>
+<h2>ฝากชื่อ<br>ไว้หนึ่งที่</h2>
+<p>เราจะส่งข้อความยืนยันภายในหนึ่งวัน</p>
+</div>
+<div class="object">
+<form novalidate>
+<div><label for="n">ชื่อผู้จอง</label><input class="in" id="n" value="คุณมินตรา" aria-describedby="nh"><p class="help" id="nh">ใช้ชื่อที่ให้เรียกหน้าห้อง</p></div>
+<div><label for="s">จำนวนผู้เข้าร่วม</label><select class="in" id="s"><option>1 คน</option><option>2 คน</option><option>3 คน</option></select></div>
+<div class="err"><label for="d">วันที่ต้องการ</label><input class="in" id="d" aria-invalid="true" aria-describedby="dh"><p class="help" id="dh">ใส่วันที่ เช่น 6 มีนาคม 2570</p></div>
+<label class="chk"><input type="checkbox" checked>รับข้อความเตือนก่อนถึงวัน</label>
+</form>
+</div>
+</section>
+
+<section class="room">
+<div class="words">
+<p class="label">Schedule</p>
+<h2>ตารางรอบ<br>ของสองเดือน</h2>
+<p>จำนวนที่ว่างอัปเดตทุกเช้า</p>
+</div>
+<div class="object">
+<div class="tw" tabindex="0" role="region" aria-label="ตารางรอบ"><table>
+<thead><tr><th>วันที่</th><th>เรื่อง</th><th class="n">ที่ว่าง</th><th>สถานะ</th></tr></thead>
+<tbody>
+<tr><td>6 มี.ค. 2570</td><td>เดินสวน ล้างมือ</td><td class="n">4</td><td><span class="sg"><i></i>ว่าง</span></td></tr>
+<tr class="sel"><td>13 มี.ค. 2570</td><td>ต้มน้ำ ตีชา</td><td class="n">0</td><td><span class="sg"><i style="border-style:double;border-width:4px"></i>จองแล้ว</span></td></tr>
+<tr><td>27 มี.ค. 2570</td><td>ชาเย็นยามบ่าย</td><td class="n">2</td><td><span class="sg"><i class="h"></i>เหลือ 2 ที่</span></td></tr>
+<tr><td>20 มี.ค. 2570</td><td>รินชาให้ผู้อื่น</td><td class="n">0</td><td><span class="sg"><i class="f"></i>เต็ม</span></td></tr>
+</tbody></table></div>
+<p class="label" style="margin-top:48px">Notes</p>
+<div role="tablist" aria-label="หัวข้อ">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0">การเตรียมตัว</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">ข้อควรรู้</button>
+<button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">การเดินทาง</button>
+</div>
+<div role="tabpanel" id="p1" aria-labelledby="t1"><p>มาถึงก่อนเวลา 10 นาที ล้างมือที่ลานหน้าห้อง แล้วนั่งรอบนเสื่อ</p></div>
+<div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>ไม่มีโทรศัพท์บนเสื่อ ถ้วยชาเป็นไม้ ยกด้วยสองมือ</p></div>
+<div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>จอดรถหน้าซอยได้ห้าคัน เดินต่ออีกสองร้อยเมตรตามทางกรวด</p></div>
+</div>
+</section>
+
+<section class="room">
+<div class="words">
+<p class="label">States</p>
+<h2>หน้าที่ยัง<br>ว่างอยู่</h2>
+</div>
+<div class="object"><div class="sec-states">
+<div class="empty"><div class="rake" aria-hidden="true"></div><p>ยังไม่มีรอบเรียนเดือนนี้</p><button class="btn txt" style="padding-left:0">ฝากอีเมลไว้</button></div>
+<div class="load" role="status"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" transform="rotate(-110 32 32)"/></svg><p>กำลังเตรียมห้อง</p></div>
+</div></div>
+</section>
+</main>
+<footer>ห้องชาและโรงไม้ · เชียงใหม่ 2570 · ชื่อและข้อมูลทั้งหมดเป็นตัวอย่างสมมติ</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+<button class="btn txt close" id="x">ปิด</button>
+<h2 id="dt">จองรอบวันที่ 13 มีนาคม</h2>
+<p>รับรอบละ 6 คน ใช้เวลาประมาณสองชั่วโมง ยืนยันการจองหรือไม่</p>
+<div class="row"><button class="btn" id="ok">ยืนยัน</button><button class="btn alt" id="no">ยังก่อน</button></div>
+</dialog>
+<div class="toast" id="toast" role="status">บันทึกรอบวันที่ 13 มีนาคมไว้แล้ว</div>
+<script>
+const $=s=>document.querySelector(s),d=$('#dlg'),t=$('#toast');
+$('#open').onclick=()=>d.showModal();$('#ok').onclick=$('#no').onclick=$('#x').onclick=()=>d.close();
+$('#tbtn').onclick=()=>{t.classList.add('on');setTimeout(()=>t.classList.remove('on'),6000)};
+document.querySelectorAll('.mat:not(.full)').forEach(m=>m.onclick=()=>{m.classList.toggle('on');m.setAttribute('aria-pressed',m.classList.contains('on'))});
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(x){tabs.forEach(y=>{const on=y===x;y.setAttribute('aria-selected',on);y.tabIndex=on?0:-1;document.getElementById(y.getAttribute('aria-controls')).hidden=!on});x.focus()}
+tabs.forEach((x,i)=>{x.onclick=()=>sel(x);x.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel(tabs[(i+k+tabs.length)%tabs.length])}}});
+</script>
+</body>
+</html>

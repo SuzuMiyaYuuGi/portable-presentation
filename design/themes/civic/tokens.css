@@ -1,0 +1,19 @@
+/* Civic Dossier: tokens for any UI. Generated from implement/assets/templates/civic.html */
+:root {
+  --a1: #1f3f72;
+  --a2: #8b1e2d;
+  --a3: #c5a15a;
+  --grad: linear-gradient(90deg,#1f3f72,#1f3f72);
+  --bg0: #eee9db;
+  --bg1: #faf7ee;
+  --ink: #19283c;
+  --muted: #5c6270;
+  --line: #8992a0;
+  --glass: #faf7ee;
+  --soft: #ded7c6;
+  --sans: "Public Sans","Sarabun","Leelawadee UI",sans-serif;
+  --display: "Public Sans","Sarabun","Leelawadee UI",sans-serif;
+  --raster-hero: .32;
+  --raster-rest: .04;
+  --raster-saturation: .78;
+}

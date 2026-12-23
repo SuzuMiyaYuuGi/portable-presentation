@@ -1,0 +1,19 @@
+/* Brass Orrery: tokens for any UI. Generated from implement/assets/templates/orrery.html */
+:root {
+  --a1: #8fb7d9;
+  --a2: #d9b36a;
+  --a3: #f3e8cf;
+  --grad: linear-gradient(#8fb7d9,#8fb7d9);
+  --bg0: #0a1024;
+  --bg1: #141d3d;
+  --ink: #f3e8cf;
+  --muted: #c8c2b7;
+  --line: rgba(217,179,106,.38);
+  --glass: #141d3d;
+  --soft: #1a264d;
+  --slide-bg: #0a1024;
+  --hdr-ink: #f3e8cf;
+  --hdr-muted: #c8c2b7;
+  --sans: "Fahkwang","Leelawadee UI",sans-serif;
+  --display: "Cormorant SC","Fahkwang",serif;
+}

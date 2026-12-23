@@ -1,0 +1,19 @@
+/* Temple Mural: tokens for any UI. Generated from implement/assets/templates/thaimural.html */
+:root {
+  --a1: #d9a93a;
+  --a2: #a63d2f;
+  --a3: #3f6f8c;
+  --grad: linear-gradient(#d9a93a,#d9a93a);
+  --bg0: #2d4a3e;
+  --bg1: #365a4c;
+  --ink: #f0e0bd;
+  --muted: #b6c4b0;
+  --line: rgba(240,224,189,.28);
+  --glass: #365a4c;
+  --soft: #244137;
+  --slide-bg: #2d4a3e;
+  --hdr-ink: #f0e0bd;
+  --hdr-muted: #b6c4b0;
+  --sans: "Trirong","Leelawadee UI",serif;
+  --display: "Chonburi","Trade Winds",serif;
+}

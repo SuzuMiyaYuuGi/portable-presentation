@@ -1,0 +1,19 @@
+/* Mediterranean Tile: tokens for any UI. Generated from implement/assets/templates/mediterraneantile.html */
+:root {
+  --a1: #d95d39;
+  --a2: #087e8b;
+  --a3: #f0c808;
+  --grad: linear-gradient(#d95d39,#d95d39);
+  --bg0: #fdf6ec;
+  --bg1: #fffaf3;
+  --ink: #24313a;
+  --muted: #4f5b63;
+  --line: rgba(36,49,58,.2);
+  --glass: #fffaf3;
+  --soft: #f5dfc5;
+  --slide-bg: #fdf6ec;
+  --hdr-ink: #24313a;
+  --hdr-muted: #4f5b63;
+  --sans: "Sarabun","Leelawadee UI",sans-serif;
+  --display: "Fraunces","Sarabun",serif;
+}

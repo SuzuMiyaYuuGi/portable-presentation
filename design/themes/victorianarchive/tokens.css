@@ -1,0 +1,19 @@
+/* Victorian Archive: tokens for any UI. Generated from implement/assets/templates/victorianarchive.html */
+:root {
+  --a1: #6b1f2a;
+  --a2: #2f3b35;
+  --a3: #b08d57;
+  --grad: linear-gradient(#6b1f2a,#6b1f2a);
+  --bg0: #2f3b35;
+  --bg1: #f7f0df;
+  --ink: #2f2a24;
+  --muted: #5c5347;
+  --line: rgba(47,42,36,.25);
+  --glass: #f7f0df;
+  --soft: #dacbb2;
+  --slide-bg: #2f3b35;
+  --hdr-ink: #2f2a24;
+  --hdr-muted: #5c5347;
+  --sans: "Pridi",serif;
+  --display: "Pridi","IM Fell English",serif;
+}

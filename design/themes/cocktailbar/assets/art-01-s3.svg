@@ -1,0 +1,12 @@
+<svg viewBox="0 0 280 270" role="img" style="fill:rgb(0, 0, 0)" xmlns="http://www.w3.org/2000/svg" width="260" height="260">
+          <g fill="none" stroke="#7d694c" stroke-width="1.2" style="fill:none;stroke:rgb(125, 105, 76);stroke-width:1.2px">
+            <polygon points="140,63 208,110 182,190 98,190 72,110" style="fill:none;stroke:rgb(125, 105, 76);stroke-width:1.2px"/>
+            <polygon points="140,99 174,123 161,163 119,163 106,123" style="fill:none;stroke:rgb(125, 105, 76);stroke-width:1.2px"/>
+            <polygon points="140,135 140,63 208,110 182,190 98,190 72,110" opacity=".32" style="fill:none;stroke:rgb(125, 105, 76);stroke-width:1.2px;opacity:0.32"/>
+            <line x1="140" y1="135" x2="140" y2="63" style="fill:none;stroke:rgb(125, 105, 76);stroke-width:1.2px"/><line x1="140" y1="135" x2="208" y2="110" style="fill:none;stroke:rgb(125, 105, 76);stroke-width:1.2px"/><line x1="140" y1="135" x2="182" y2="190" style="fill:none;stroke:rgb(125, 105, 76);stroke-width:1.2px"/><line x1="140" y1="135" x2="98" y2="190" style="fill:none;stroke:rgb(125, 105, 76);stroke-width:1.2px"/><line x1="140" y1="135" x2="72" y2="110" style="fill:none;stroke:rgb(125, 105, 76);stroke-width:1.2px"/>
+          </g>
+          <polygon id="cbRadarShape" points="140.0,113.7 153.0,130.8 150.0,148.7 115.4,168.9 95.3,120.5" fill="rgba(200,150,62,.46)" stroke="#f1d79c" stroke-width="2.4" style="fill:rgba(200, 150, 62, 0.46);stroke:rgb(241, 215, 156);stroke-width:2.4px"/>
+          <g fill="#ead7b8" font-size="17" text-anchor="middle" style="fill:rgb(234, 215, 184)">
+            <text x="140" y="24" style="fill:rgb(234, 215, 184);font-family:Fahkwang, sans-serif;font-size:17px;font-weight:500;text-anchor:middle">หวาน</text><text x="246" y="103" style="fill:rgb(234, 215, 184);font-family:Fahkwang, sans-serif;font-size:17px;font-weight:500;text-anchor:middle">เปรี้ยว</text><text x="205" y="221" style="fill:rgb(234, 215, 184);font-family:Fahkwang, sans-serif;font-size:17px;font-weight:500;text-anchor:middle">ขม</text><text x="77" y="221" style="fill:rgb(234, 215, 184);font-family:Fahkwang, sans-serif;font-size:17px;font-weight:500;text-anchor:middle">หอม</text><text x="34" y="103" style="fill:rgb(234, 215, 184);font-family:Fahkwang, sans-serif;font-size:17px;font-weight:500;text-anchor:middle">เนื้อ</text>
+          </g>
+        </svg>

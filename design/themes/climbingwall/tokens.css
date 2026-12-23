@@ -1,0 +1,19 @@
+/* Climbing Wall: tokens for any UI. Generated from implement/assets/templates/climbingwall.html */
+:root {
+  --a1: #ff6b35;
+  --a2: #00a896;
+  --a3: #f9c80e;
+  --grad: linear-gradient(#ff6b35,#ff6b35);
+  --bg0: #e8e4dc;
+  --bg1: #d7d0c4;
+  --ink: #2e3440;
+  --muted: #505761;
+  --line: rgba(46,52,64,.28);
+  --glass: #d7d0c4;
+  --soft: #d2cbbf;
+  --slide-bg: #e8e4dc;
+  --hdr-ink: #2e3440;
+  --hdr-muted: #505761;
+  --sans: "Athiti","Leelawadee UI",sans-serif;
+  --display: "Bowlby One","Athiti",sans-serif;
+}

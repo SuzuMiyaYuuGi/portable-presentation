@@ -1,0 +1,163 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตรวจสายส่งมอบ — Tipping Point PMO</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=K2D:wght@500;700&family=Rammetto+One&display=swap">
+<style>
+:root{--a1:#3557ff;--a2:#ff5a36;--a3:#ffd23f;--bg0:#f2efe9;--bg1:#fff;--ink:#1b1b1b;--muted:#55514b;--line:rgba(27,27,27,.16);--soft:#fffaf0;--sans:"K2D","Leelawadee UI",sans-serif;--display:"Rammetto One","K2D",sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{background:var(--bg0);scroll-behavior:smooth}
+body{margin:0;background:var(--bg0);color:var(--ink);font:500 17px/1.58 var(--sans);overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+:is(a,button,input,select):focus-visible{outline:3px solid var(--a1);outline-offset:3px}
+h1,h2,h3,p{margin-top:0}h1,h2,h3{font-weight:500;line-height:1.34;letter-spacing:-.01em}h2{font-size:48px}h3{font-size:27px;line-height:1.4;margin-bottom:10px}
+.site{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px 36px;background:#fff;border-bottom:2px solid var(--ink)}
+.brand{display:block;font:400 16px/1.3 var(--display);letter-spacing:.05em;text-decoration:none;color:var(--ink);white-space:nowrap}.brand small{display:block;font:500 13px/1.4 var(--sans);letter-spacing:0;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px}nav a{min-height:48px;display:inline-flex;align-items:center;padding:0 16px;background:#fff;border:2px solid var(--ink);border-radius:8px;text-decoration:none;color:var(--ink);font-weight:700}nav a:hover{background:var(--a3)}nav a[aria-current=page]{background:var(--a1);color:#fff;border-color:var(--a1)}
+.hero{position:relative;height:560px;overflow:hidden;background:var(--bg0);isolation:isolate}
+.hero>img{width:100%;height:100%;display:block;object-fit:cover;object-position:center top}
+.hero-copy{position:absolute;left:56px;top:78px;width:min(500px,44vw);text-shadow:0 1px 0 rgba(255,255,255,.85),0 0 14px rgba(242,239,233,.9)}
+.kicker{display:block;margin-bottom:14px;color:#2542cf;font:400 17px/1.4 var(--display);letter-spacing:.08em}.hero h1{font-size:62px;line-height:1.34;margin-bottom:16px}.hero p{max-width:460px;font-size:19px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{min-height:48px;padding:0 20px;border:2px solid var(--ink);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:var(--a1);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;transition:background .12s linear;white-space:nowrap}.btn:hover{background:#2542cf}.btn:active{background:var(--ink);transform:translateY(1px)}.btn.alt{background:#fff;color:var(--ink)}.btn.alt:hover{background:var(--a3)}.btn.text{border-color:transparent;background:transparent;color:#2542cf;text-decoration:underline;text-underline-offset:4px}.btn.text:hover{color:var(--ink)}.btn:disabled{background:var(--soft);color:var(--muted);border-color:#b8b1a8;pointer-events:none}
+main>section{padding:70px 40px}
+.simulator{max-width:1200px;margin:auto}.sim-title{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:20px}.sim-title h2{font-size:44px;margin:0}.sim-title p{max-width:470px;margin:0;color:var(--muted)}
+.sim-stage{border:2px solid var(--ink);border-radius:18px;background:#fff;padding:10px;box-shadow:0 6px 16px rgba(44,36,27,.14)}
+.sim-stage img{display:block;width:100%;height:330px;object-fit:cover;border-radius:12px}.sim-readout{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:1px;margin-top:1px;background:var(--ink);border:2px solid var(--ink);border-top:0;border-radius:0 0 14px 14px;overflow:hidden}.sim-readout>div{background:#fff;padding:20px 22px;min-width:0}.sim-readout span{display:block;color:var(--muted);font-size:14px}.sim-readout b{display:block;font:400 42px/1.2 var(--display);color:#2542cf;white-space:nowrap}.sim-readout .warn b{color:#a7351f}
+.pick-shelf{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center;margin-top:20px;padding:18px 22px;background:#fff;border:2px solid var(--ink);border-radius:14px}
+.pick-group{display:flex;align-items:center;gap:10px}.pick-group>span{font-size:14px;color:var(--muted);margin-right:6px;white-space:nowrap}.pick{width:48px;height:48px;border:2px solid #b8b1a8;border-radius:50%;background:#fff;color:var(--ink);font:400 16px/1 var(--display);cursor:pointer;box-shadow:0 5px 12px rgba(44,36,27,.12);transition:transform .12s,background .12s}.pick:hover{background:var(--soft)}.pick[aria-pressed=true]{border-color:var(--a1);background:var(--a1);color:#fff;transform:translateY(-2px)}#cutPick .pick[aria-pressed=true]{border-color:#a7351f;background:#a7351f}.pick-arrow{color:var(--muted);font:400 24px/1 var(--display)}
+.loading{display:flex;align-items:center;gap:12px;margin-top:16px;min-height:34px;color:var(--muted);font-size:15px}.loading[hidden]{display:none}.loading i{width:12px;height:20px;border:2px solid var(--a1);border-radius:4px;background:#fff;display:inline-block;animation:tips 1s steps(3,end) infinite}.loading i:nth-child(2){animation-delay:.14s}.loading i:nth-child(3){animation-delay:.28s}@keyframes tips{0%{transform:rotate(0)}50%{transform:rotate(12deg)}100%{transform:rotate(0)}}
+.shelf-section{max-width:1200px;margin:auto}.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:end;margin-top:26px;padding:10px 24px 26px;border-bottom:12px solid #c7beb3;background:linear-gradient(to top,transparent 10px,#fff 10px 14px,transparent 14px)}
+.scenario{position:relative;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:22px;min-height:330px;box-shadow:0 5px 12px rgba(44,36,27,.12);transform:rotate(-1deg)}.scenario:nth-child(2){transform:translateY(-24px)}.scenario:nth-child(3){transform:rotate(1.2deg)}.scenario::after{content:"";position:absolute;left:50%;bottom:-15px;width:34px;height:10px;background:#c7beb3;border:2px solid var(--ink);border-radius:50%;transform:translateX(-50%)}
+.pips{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);border-radius:8px;margin:14px 0 18px;overflow:hidden}.pips>span{display:grid;grid-template-columns:repeat(2,10px);justify-content:center;align-content:center;gap:8px;aspect-ratio:1;border-right:2px solid var(--ink)}.pips>span:last-child{border:0;border-left:2px solid var(--ink)}.pips i{width:10px;height:10px;border-radius:50%;background:var(--a1)}.pips>span:last-child i{background:var(--a2)}.scenario b{display:block;font:400 24px/1.2 var(--display);color:#2542cf}.scenario p{font-size:16px;margin:8px 0 0}
+.map-section{max-width:1200px;margin:auto;background:#fff;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}.map-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:34px;align-items:center}.map-split img{display:block;width:100%;border:2px solid var(--ink);border-radius:8px}.tabs{display:flex;gap:4px;border-bottom:2px solid var(--ink);margin-bottom:18px;overflow-x:auto}[role=tab]{min-height:48px;padding:0 16px;border:2px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0;background:var(--bg0);color:var(--ink);white-space:nowrap;cursor:pointer}[role=tab][aria-selected=true]{background:var(--a3);font-weight:700}[role=tabpanel] p{margin:0}.big-stat{font:400 60px/1.1 var(--display);color:#2542cf;display:block;margin-bottom:8px}
+.register{max-width:1200px;margin:auto}.table-wrap{overflow-x:auto;border:2px solid var(--ink);border-radius:8px;background:#fff;box-shadow:0 5px 12px rgba(44,36,27,.12)}table{width:100%;min-width:650px;border-collapse:collapse}caption{text-align:left;padding:14px 16px;color:var(--muted);font-size:14px}th{padding:12px 16px;background:var(--ink);color:#fff;text-align:left}td{padding:13px 16px;border-bottom:1px solid var(--line);font-size:16px}tbody tr:hover{background:var(--soft)}th.num,td.num{text-align:right;font-family:var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}.status{display:inline-flex;align-items:center;gap:8px}.status::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--a1)}.status.done::before{border-radius:2px;background:var(--ink)}.status.gap::before{border-radius:2px;background:#fff;border:3px solid var(--a2)}.status.wait::before{background:#fff;border:2px solid var(--a1)}
+.intake{max-width:1200px;margin:auto;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:0 5px 12px rgba(44,36,27,.12);padding:30px}.intake-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:22px}.intake-head h2{font-size:40px;margin:0}.intake-head p{margin:0;max-width:470px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.field label{display:block;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;min-height:48px;padding:0 13px;border:2px solid var(--ink);border-radius:4px;background:#fff}.field small{display:block;margin-top:5px;color:var(--muted);font-size:14px;line-height:1.5}.field .error{color:#a7351f}.field input[aria-invalid=true]{border-color:var(--a2);box-shadow:inset 5px 0 0 var(--a2)}
+.check-row{display:flex;align-items:flex-start;gap:11px;margin-top:20px;color:var(--muted);font-size:15px}.check-row input{width:24px;height:24px;accent-color:var(--a1);margin:2px 0 0;flex:none}
+.form-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px;padding-top:0}.form-note{margin:20px 0 0;color:var(--muted);font-size:14px}
+.empty-shelf{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:130px 1fr auto;gap:22px;align-items:center;padding:24px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}.zero-tile{height:150px;border:2px solid var(--ink);border-radius:12px;background:repeating-linear-gradient(12deg,#fff 0 12px,#f7f6f0 12px 13px);display:grid;place-items:center;font:400 50px/1 var(--display);color:var(--muted);box-shadow:0 5px 12px rgba(44,36,27,.12);position:relative}.zero-tile::after{content:"";position:absolute;left:12px;right:12px;top:50%;height:2px;background:var(--ink)}.empty-shelf p{margin:4px 0 0;color:var(--muted)}
+.toast{position:fixed;left:24px;bottom:24px;z-index:20;width:min(340px,calc(100vw - 48px));background:#fff;border:2px solid var(--ink);border-left:6px solid var(--a1);border-radius:8px;padding:16px;box-shadow:0 8px 18px rgba(44,36,27,.22);display:flex;gap:12px;align-items:center}.toast[hidden]{display:none}.toast p{margin:0;flex:1}.toast button{min-height:44px}
+dialog{position:relative;width:min(580px,calc(100vw - 24px));border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);padding:28px;box-shadow:0 16px 34px rgba(44,36,27,.28)}dialog::backdrop{background:rgba(27,27,27,.62)}dialog h2{font-size:36px}.dialog-x{position:absolute;right:0;top:0;width:54px;height:54px;border:0;border-radius:0 6px 0 0;background:var(--a1);color:#fff;font:400 26px/1 var(--sans);}.dialog-x:focus-visible{outline:3px solid var(--ink);outline-offset:2px}dialog p{color:var(--muted)}.dialog-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+footer{padding:28px 40px 36px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line)}
+@media(max-width:900px){.sim-title,.intake-head{align-items:flex-start;flex-direction:column}.sim-readout{grid-template-columns:1fr 1fr}.sim-readout>div:first-child{grid-column:1/-1}.pick-shelf{grid-template-columns:1fr}.pick-arrow{display:none}.map-split{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.site{padding:10px 18px;align-items:flex-start;flex-direction:column}.brand small{display:block}.hero{height:520px}.hero>img{object-position:center top}.hero-copy{left:18px;right:18px;top:auto;bottom:22px;width:auto;padding:16px;background:var(--bg0);text-shadow:none}.hero h1{font-size:40px}.hero p{font-size:16px}main>section{padding:48px 18px}.shelf{grid-template-columns:1fr;padding-inline:10px}.scenario:nth-child(2){transform:none}.sim-readout{grid-template-columns:1fr}.sim-readout>div:first-child{grid-column:auto}.sim-stage img{height:230px}.sim-readout b{font-size:32px;white-space:normal}.form-grid{grid-template-columns:1fr}.intake{padding:24px 18px}.empty-shelf{grid-template-columns:90px 1fr}.empty-shelf .btn{grid-column:1/-1}.zero-tile{height:110px}.toast{left:12px;bottom:12px;width:calc(100vw - 24px)}footer{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.loading i{transform:none}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="#top">TIPPING POINT PMO<small>ตรวจสายส่งมอบก่อนลงมือ</small></a>
+  <nav aria-label="เมนูหลัก"><a href="#sim">แผงทดลอง</a><a href="#scenarios">สถานการณ์</a><a href="#register">ทะเบียนตรวจ</a><a href="#book" aria-current="page">นัดตรวจ</a></nav>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <img src="assets/canvas-01-s1.webp" alt="ไทล์โดมิโนสิบห้าตัวเรียงเป็นเส้นโค้ง S บนโต๊ะสีอ่อน">
+    <div class="hero-copy">
+      <span class="kicker">DELIVERY RISK / TABLE 01</span>
+      <h1 id="hero-title">เห็นจุดที่งานจะหยุด<br>ก่อนถึงวันส่งมอบ</h1>
+      <p>ลองเลือกจุดเริ่มและไทล์ที่ถอดออก ดูว่าความล่าช้ากับงบที่เสี่ยงจะไปหยุดที่ใด แล้วนัดทีมตรวจสายส่งมอบจริง</p>
+      <div class="actions"><a class="btn" href="#sim">เปิดแผงทดลอง</a><button class="btn alt" type="button" id="openDialog">ดูวิธีอ่านผล</button></div>
+    </div>
+  </section>
+
+  <section id="sim" aria-labelledby="sim-title">
+    <div class="simulator">
+      <div class="sim-title"><h2 id="sim-title">ผลักหนึ่งไทล์ ถอดหนึ่งช่อง</h2><p>ทุกตัวเลขคำนวณจากจุดเริ่มและไทล์ที่ถอด ไม่มีค่าที่ซ่อนอยู่นอกแผง</p></div>
+      <div class="sim-stage"><img id="simImage" src="assets/canvas-03-s3.webp" alt="ไทล์หกตัวบนรางทดสอบพร้อมช่องที่สี่ถูกถอด"></div>
+      <div class="sim-readout" aria-live="polite">
+        <div><span>จุดหยุดล่าสุด</span><b id="stopResult">ล้ม 3 ไทล์ก่อนถึง 04</b></div>
+        <div class="warn"><span>งบที่เสี่ยง</span><b id="costResult">0.54 ล้านบาท</b></div>
+        <div><span>เวลาที่ช้าเพิ่ม</span><b id="hourResult">9 ชั่วโมง</b></div>
+      </div>
+      <div class="pick-shelf">
+        <div class="pick-group" id="startPick" aria-label="เลือกจุดเริ่ม"><span>จุดเริ่ม</span><button class="pick" type="button" aria-label="เริ่มที่ไทล์ 01" aria-pressed="true">01</button><button class="pick" type="button" aria-label="เริ่มที่ไทล์ 02" aria-pressed="false">02</button><button class="pick" type="button" aria-label="เริ่มที่ไทล์ 03" aria-pressed="false">03</button></div>
+        <span class="pick-arrow" aria-hidden="true">→</span>
+        <div class="pick-group" id="cutPick" aria-label="เลือกไทล์ที่ถอด"><span>ไทล์ที่ถอด</span><button class="pick" type="button" aria-label="ถอดไทล์ 04" aria-pressed="true">04</button><button class="pick" type="button" aria-label="ถอดไทล์ 05" aria-pressed="false">05</button><button class="pick" type="button" aria-label="ถอดไทล์ 06" aria-pressed="false">06</button></div>
+      </div>
+      <div class="loading" id="calcLoading" aria-live="polite"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>กำลังคำนวณผลกระทบ</span></div>
+      <div class="loading" id="calcReady" hidden><span>คำนวณจากแบบสมมติแล้ว · ยังไม่ใช่การพยากรณ์จริง</span><button class="btn text" type="button" id="recalc">คำนวณอีกครั้ง</button></div>
+    </div>
+  </section>
+
+  <section id="scenarios" aria-labelledby="scenario-title">
+    <div class="shelf-section">
+      <span class="kicker">THREE HAND-OFFS</span>
+      <h2 id="scenario-title">สามจุดที่มักหลุดจากมือ</h2>
+      <div class="shelf">
+        <article class="scenario"><div class="pips" aria-label="น้ำหนัก 1 และ 6"><span><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span></div><b>งานเปิดตัว</b><p>ฝ่ายการตลาดส่งข้อความชุดสุดท้ายช้ากว่ากำหนด ทำให้หน้าสื่อต้องแก้ซ้ำ</p></article>
+        <article class="scenario"><div class="pips" aria-label="น้ำหนัก 3 และ 4"><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span></div><b>ย้ายคลังสินค้า</b><p>ข้อมูลที่อยู่ลูกค้าต้องผ่านการตรวจก่อน จึงจะเริ่มจัดเส้นทางใหม่ได้</p></article>
+        <article class="scenario"><div class="pips" aria-label="น้ำหนัก 2 และ 5"><span><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i></span></div><b>ส่งต่อระบบชำระเงิน</b><p>กันชนหนึ่งวันช่วยให้ทีมสนับสนุนตอบคำถามได้ก่อนเปิดใช้จริง</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="map-section" aria-labelledby="map-title">
+    <div class="map-split">
+      <img src="assets/canvas-04-s4.webp" alt="ไทล์โดมิโนหกตัววางราบและเชื่อมกันเป็นแผนที่เส้นเชื่อม">
+      <div>
+        <span class="kicker">READ THE LINK MAP</span>
+        <h2 id="map-title">พอไทล์นอนลง แผนก็ขยายเป็นเส้นเชื่อม</h2>
+        <div class="tabs" role="tablist" aria-label="วิธีอ่านผล"><button role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true">จุดเริ่ม</button><button role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false" tabindex="-1">กันชน</button><button role="tab" id="tab-c" aria-controls="panel-c" aria-selected="false" tabindex="-1">ผลทวีคูณ</button></div>
+        <div role="tabpanel" id="panel-a" aria-labelledby="tab-a"><span class="big-stat">01</span><p>เริ่มจากไทล์ที่ยังยืนอยู่ เลือกจุดที่ทีมต้องรับส่งก่อน แล้วดูว่าทุกไทล์ที่ตามมาจะล้มต่อหรือไม่</p></div>
+        <div role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden><span class="big-stat">+1</span><p>กันชนหนึ่งช่องไม่ทำให้ปัญหาหาย แต่หยุดให้ทีมมีเวลาตอบกลับก่อนส่งต่อไป</p></div>
+        <div role="tabpanel" id="panel-c" aria-labelledby="tab-c" hidden><span class="big-stat">1.5×</span><p>ผลทวีคูณใช้แสดงว่าจุดท้ายอาจโตกว่าจุดแรก ไม่ได้แปลว่าทุกแผนจะโตเท่านี้</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="register" aria-labelledby="register-title">
+    <div class="register">
+      <div class="sim-title"><h2 id="register-title">ทะเบียนงานที่กำลังตรวจ</h2><p>สี่รายการล่าสุดจากห้องควบคุม แสดงจุดที่ยังยึดเวลาไว้</p></div>
+      <div class="table-wrap"><table><caption>ทะเบียนงานส่งต่อ · ข้อมูลสมมติ</caption><thead><tr><th>รหัสงาน</th><th>จุดส่งต่อ</th><th>เจ้าของ</th><th class="num">ช้าเพิ่ม</th><th class="num">งบเสี่ยง</th><th>สถานะ</th></tr></thead><tbody>
+        <tr><td>P-206</td><td>ตรวจข้อมูลลูกค้า</td><td>ฝ่ายข้อมูล</td><td class="num">9 ชม.</td><td class="num">฿540,000</td><td><span class="status gap">หยุดที่ช่อง</span></td></tr>
+        <tr><td>P-205</td><td>จัดส่งแบบสุดท้าย</td><td>ฝ่ายออกแบบ</td><td class="num">3 ชม.</td><td class="num">฿180,000</td><td><span class="status">กำลังส่งต่อ</span></td></tr>
+        <tr><td>P-204</td><td>ยืนยันรอบทดสอบ</td><td>ฝ่ายผลิตภัณฑ์</td><td class="num">0 ชม.</td><td class="num">฿0</td><td><span class="status done">เสร็จแล้ว</span></td></tr>
+        <tr><td>P-203</td><td>รอผู้รับช่วง</td><td>ฝ่ายปฏิบัติการ</td><td class="num">—</td><td class="num">—</td><td><span class="status wait">รอเริ่ม</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </section>
+
+  <section id="book" aria-labelledby="book-title">
+    <div class="intake">
+      <div class="intake-head"><h2 id="book-title">นัดตรวจสายส่งมอบ</h2><p>ฝากข้อมูลสั้น ๆ ทีมจะส่งตารางประชุมกลับพร้อมแบบจำลองที่ปรับตามงานจริง</p></div>
+      <form id="bookForm">
+        <div class="form-grid">
+          <div class="field"><label for="name">ชื่อผู้ติดต่อ</label><input id="name" type="text" value="คุณนภา" placeholder="ชื่อและนามสกุล"><small>ใช้ในหัวข้อนัดหมาย</small></div>
+          <div class="field"><label for="project">ประเภทงาน</label><select id="project"><option>เปิดตัวผลิตภัณฑ์</option><option>ย้ายคลังสินค้า</option><option>ส่งต่อระบบชำระเงิน</option></select><small>เลือกได้หนึ่งประเภท</small></div>
+          <div class="field"><label for="phone">เบอร์ติดต่อ</label><input id="phone" type="tel" value="081-23" aria-invalid="true" aria-describedby="phoneHelp phoneError"><small id="phoneHelp">ใช้ยืนยันเวลาประชุม</small><small class="error" id="phoneError">กรุณากรอกเบอร์โทร 10 หลัก</small></div>
+          <div class="field"><label for="day">วันที่สะดวก</label><input id="day" type="text" placeholder="เช่น อังคารหรือพฤหัสบดี"><small>ทีมจะเสนอสองช่วงเวลา</small></div>
+        </div>
+        <label class="check-row"><input type="checkbox" id="sendPlan"><span>ส่งแบบจำลองบนหน้าเว็บไปพร้อมคำขอ</span></label>
+        <div class="form-actions"><button class="btn" type="submit">ส่งคำขอนัดตรวจ</button><button class="btn alt" type="button" id="saveDraft">บันทึกแผนนี้</button><button class="btn text" type="button" id="resetForm">ล้างแบบฟอร์ม</button><button class="btn" type="button" disabled title="ต้องยืนยันข้อมูลก่อน">ยืนยันวันประชุม</button></div>
+        <p class="form-note">แบบจำลองใช้เพื่อคุยเบื้องต้นเท่านั้น ทีมจะตรวจข้อมูลจริงอีกครั้ง</p>
+      </form>
+    </div>
+  </section>
+
+  <section aria-labelledby="empty-title">
+    <div class="empty-shelf" id="savedEmpty"><div class="zero-tile" aria-hidden="true">0</div><div><h3 id="empty-title">ยังไม่มีแผนที่บันทึก</h3><p>เลือกจุดเริ่มและไทล์ที่ถอดจากแผงทดลอง แล้วบันทึกเพื่อกลับมาเปรียบเทียบ</p></div><button class="btn alt" type="button" id="startFirst">เริ่มจากจุดแรก</button></div>
+  </section>
+</main>
+<footer><span>Tipping Point PMO · สถานการณ์และตัวเลขทั้งหมดเป็นตัวอย่างสมมติ</span><span>เวลาให้บริการจันทร์–ศุกร์ 09:00–18:00</span></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><p>บันทึกแผนไว้แล้ว</p><button class="btn alt" type="button" id="closeToast">ปิด</button></div>
+<dialog id="howDialog" aria-labelledby="dialog-title"><button class="dialog-x" type="button" id="dialogX" aria-label="ปิด">×</button><span class="kicker">READ THE CHAIN</span><h2 id="dialog-title">อ่านผลจากจุดหยุด</h2><p>เริ่มจากไทล์ที่เลือกแล้วเดินไปทางขวาจนถึงไทล์ที่ถอดออก จำนวนไทล์ที่ล้มก่อนถึงช่องว่างคูณด้วย 3 ชั่วโมงและ 0.18 ล้านบาท</p><div class="dialog-actions"><button class="btn" type="button" id="acceptDialog">เข้าใจแล้ว</button><button class="btn alt" type="button" id="backDialog">กลับไปดูแผง</button><button class="btn text" type="button" id="closeDialog">ปิด</button></div></dialog>
+<script>
+const starts=[1,2,3],cuts=[4,5,6],state={start:1,cut:4};const startPick=document.getElementById('startPick'),cutPick=document.getElementById('cutPick'),simImage=document.getElementById('simImage');
+function choose(box,index){const b=[...box.querySelectorAll('.pick')];b.forEach((n,i)=>n.setAttribute('aria-pressed',i===index));return b}
+function render(){const fallen=Math.max(0,state.cut-state.start),hours=fallen*3,cost=(fallen*.18).toFixed(2);document.getElementById('stopResult').textContent='ล้ม '+fallen+' ไทล์ก่อนถึง '+String(state.cut).padStart(2,'0');document.getElementById('costResult').textContent=cost+' ล้านบาท';document.getElementById('hourResult').textContent=hours+' ชั่วโมง';const band=fallen<=2?'assets/canvas-02-s2.webp':fallen<=4?'assets/canvas-03-s3.webp':'assets/canvas-05-s5.webp';simImage.src=band;simImage.alt=fallen<=2?'ไทล์โดมิโนหกตัวบนราง':'ไทล์บนรางทดสอบกับการล้มต่อเนื่อง'}
+function setup(box,values,key){const bs=[...box.querySelectorAll('.pick')];let idx=values.indexOf(state[key]);choose(box,idx);bs.forEach((b,i)=>{b.addEventListener('click',()=>{state[key]=values[i];if(state.cut-state.start<2)state.cut=Math.min(6,state.start+2);choose(startPick,Math.max(0,starts.indexOf(state.start)));choose(cutPick,Math.max(0,cuts.indexOf(state.cut)));render()});b.addEventListener('keydown',e=>{let n=i;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%bs.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i-1+bs.length)%bs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=bs.length-1;else return;e.preventDefault();bs[n].focus();bs[n].click()})})}
+setup(startPick,starts,'start');setup(cutPick,cuts,'cut');render();
+const tabs=[...document.querySelectorAll('[role=tab]')];function chooseTab(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}tabs.forEach((t,i)=>{t.addEventListener('click',()=>chooseTab(t));t.addEventListener('keydown',e=>{let n=i;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();chooseTab(tabs[n]);tabs[n].focus()})});
+const dialog=document.getElementById('howDialog');document.getElementById('openDialog').addEventListener('click',()=>dialog.showModal());document.getElementById('closeDialog').addEventListener('click',()=>dialog.close());document.getElementById('backDialog').addEventListener('click',()=>dialog.close());document.getElementById('acceptDialog').addEventListener('click',()=>{dialog.close();document.getElementById('sim').scrollIntoView({block:'start'})});dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const toast=document.getElementById('toast'),toastText=toast.querySelector('p');let timer;function showToast(t){toastText.textContent=t;toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,6000)}toast.querySelector('button').addEventListener('click',()=>toast.hidden=true);toast.addEventListener('mouseenter',()=>clearTimeout(timer));toast.addEventListener('mouseleave',()=>timer=setTimeout(()=>toast.hidden=true,6000));toast.addEventListener('focusin',()=>clearTimeout(timer));toast.addEventListener('focusout',()=>timer=setTimeout(()=>toast.hidden=true,6000));
+const phone=document.getElementById('phone'),phoneError=document.getElementById('phoneError');function phoneOk(){const ok=phone.value.replace(/\D/g,'').length===10;phone.setAttribute('aria-invalid',ok?'false':'true');phoneError.hidden=ok;return ok}phone.addEventListener('input',phoneOk);document.getElementById('saveDraft').addEventListener('click',()=>showToast('บันทึกแผน '+state.start+' ถึง '+state.cut+' แล้ว'));document.getElementById('startFirst').addEventListener('click',()=>{state.start=1;state.cut=4;choose(startPick,0);choose(cutPick,0);render();document.getElementById('sim').scrollIntoView({block:'start'})});document.getElementById('dialogX').addEventListener('click',()=>dialog.close());document.getElementById('resetForm').addEventListener('click',()=>{document.getElementById('bookForm').reset();phoneOk()});document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault();if(!phoneOk()){phone.focus();return}showToast('ส่งคำขอนัดตรวจแล้ว')});
+const loading=document.getElementById('calcLoading'),ready=document.getElementById('calcReady');let calcTimer;function calculate(){ready.hidden=true;loading.hidden=false;clearTimeout(calcTimer);calcTimer=setTimeout(()=>{loading.hidden=true;ready.hidden=false},1400)}document.getElementById('recalc').addEventListener('click',calculate);calculate();
+</script>
+</body>
+</html>

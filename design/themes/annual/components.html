@@ -1,0 +1,190 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>รายงานประจำปี 2569 · ศูนย์ผู้ถือหุ้น</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&family=Noto+Serif+Thai:wght@400;500;600;700&display=swap">
+<style>
+:root{--a1:#8a6812;--a2:#0d3028;--a3:#799489;--bg0:#f3eee2;--bg1:#f7f1e5;--ink:#10251f;--muted:#4c5a54;--line:#cfc6b0;--soft:#e9e2d2;--th-ink:#f4eddc;--ar-gold:#7d5e10;--ar-rule:#c8a447;--ar-zebra:#ebe4d3;--sans:"Source Sans 3","Noto Serif Thai","Leelawadee UI",Tahoma,sans-serif;--display:"Libre Caslon Text","Noto Serif Thai","Leelawadee UI",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.55 var(--sans)}
+.m{max-width:1152px;margin:0 auto;padding:0 64px}
+.night{background:var(--a2);--ink:#f4eddc;--muted:#cdd3c6;--line:#3b5a50;--ar-gold:#e2c66e;color:var(--ink)}
+.masthead{display:flex;align-items:center;justify-content:space-between;min-height:72px;border-bottom:3px double var(--ar-rule);gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font:700 17.5px/1.4 var(--display)}
+.ring{width:34px;height:34px;border:1px solid var(--ar-gold);border-radius:50%;display:grid;place-items:center;font:400 13px/1 var(--display);color:var(--ar-gold)}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{display:flex;align-items:center;min-height:48px;color:var(--ink);font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+nav a[aria-current=page]{border-bottom:3px double var(--ar-rule)}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:2px solid #10251f;outline-offset:3px}
+.night :is(a,button,input,select):focus-visible{outline-color:#e2c66e}
+.run{font:400 13px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ar-gold);padding-top:14px}
+h1{font:700 40px/1.34 var(--display);margin:8px 0 6px}
+.lead{margin:0 0 26px;max-width:62ch;color:var(--muted);font-size:17.5px}
+h2{font:700 21px/1.4 var(--display);margin:0 0 12px}
+section{padding:36px 0}
+.figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.figures>*{padding:0 24px;border-left:1px solid var(--line);padding-bottom:32px}
+.figures>:first-child{padding-left:0;border-left:0}
+.figures b{display:block;font:400 56px/1.1 var(--display)}
+.figures small{display:block;margin-top:6px;font-size:16px;font-weight:700;color:var(--ar-gold)}
+.figures h3{margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--line);font:700 21px/1.4 var(--display)}
+.figures p{margin:0;font-size:16px}
+.takeaway{padding:2px 0 2px 18px;border-left:3px solid var(--ar-rule);font-weight:700;margin:24px 0 0;max-width:70ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.btn{min-height:48px;padding:0 24px;border:1px solid transparent;border-bottom:3px double var(--ar-rule);border-radius:0;background:var(--a2);color:var(--th-ink);font:600 16px/1.5 var(--sans);cursor:pointer}
+.btn:hover{background:#081f1a}.btn:active{background:#10251f;border-bottom-style:solid}
+.night .btn:not(:disabled){background:var(--ar-rule);color:#10251f;border-color:#10251f}
+.btn.sec{background:none;color:var(--ink);border:1px solid var(--ink)}
+.btn.sec:hover{background:var(--ar-zebra)}.btn.sec:active{background:var(--line)}
+.btn.txt{background:none;border:0;color:var(--ink);text-decoration:underline;text-decoration-color:var(--ar-rule);text-underline-offset:5px;padding:0 8px}
+.btn.txt:hover{text-decoration-color:var(--ink);text-decoration-thickness:2px}
+.btn:disabled{background:var(--soft);color:var(--muted);border-color:transparent;cursor:not-allowed}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 32px}
+label{display:block;font-size:14px;font-weight:600}
+.inp{width:100%;min-height:48px;border:0;border-bottom:1px solid var(--muted);border-radius:0;background:none;color:var(--ink);font:400 16px/1.5 var(--sans);padding:0}
+.inp:hover{border-bottom-color:var(--ink)}.inp:focus{border-bottom:2px solid var(--ink)}
+.help{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.field[data-error]{padding-left:14px;border-left:3px solid var(--ink)}
+.field[data-error] .help{color:var(--ink);font-weight:700}
+.chk{display:flex;align-items:center;gap:10px;min-height:48px;font-size:16px;font-weight:400}
+.chk input{width:22px;height:22px;accent-color:var(--a2)}
+.rows{border-top:1px solid var(--line)}
+.rw{display:grid;grid-template-columns:22% 26% 1fr 16px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.rw:hover{background:var(--ar-zebra)}
+.rw b{font:400 34px/1.2 var(--display);color:var(--ar-gold)}
+.rw h3{margin:0;font:700 21px/1.4 var(--display)}
+.rw img{width:44px;height:44px;vertical-align:middle;margin-right:8px}
+.tw{overflow-x:auto}
+.ledger{width:100%;min-width:560px;border-collapse:collapse}
+.ledger th{padding:11px 16px;background:#081f1a;color:var(--th-ink);text-align:left;border-bottom:3px double var(--ar-rule)}
+.ledger td{padding:10px 16px;border-bottom:1px solid var(--line)}
+.ledger tbody tr:nth-child(even){background:var(--ar-zebra)}
+.ledger td:nth-child(2),.ledger td:nth-child(3){text-align:right;font:400 17.5px/1.55 var(--display);font-variant-numeric:tabular-nums}
+.ledger th:nth-child(2),.ledger th:nth-child(3){text-align:right}
+.ledger td:first-child{font-weight:700}
+.st i{display:inline-block;width:18px;margin-right:8px;vertical-align:middle;border-top:3px double var(--ar-rule)}
+.st.s i{border-top:2px solid var(--ink)}.st.d i{border-top:2px dashed var(--ink)}
+.st{font-size:14px;font-weight:700}
+[role=tablist]{display:flex;gap:32px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+[role=tab]{min-height:48px;padding:0;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--ink);font:600 16px/1.5 var(--sans);cursor:pointer}
+[role=tab]:hover{text-decoration:underline;text-underline-offset:6px}
+[role=tab][aria-selected=true]{border-bottom-color:var(--ar-gold)}
+[role=tabpanel]{padding:20px 0}
+.bars{display:flex;align-items:flex-end;gap:16px;height:240px;padding-top:0;border-bottom:1px solid var(--ink);max-width:520px}
+.bars .col{flex:1;height:var(--h);display:flex;flex-direction:column}
+.bars i{flex:1;background:#c9b78a}
+.bars i.cur{background:var(--a2)}
+.bars span{text-align:center;font:400 17.5px/1.4 var(--display);color:var(--ink)}
+.yrs{display:flex;gap:16px;max-width:520px;font-weight:700;margin-top:4px}.yrs span{flex:1;text-align:center}
+dialog{width:min(600px,calc(100% - 32px));padding:32px;border:0;border-radius:0;background:var(--bg0);color:var(--ink)}
+dialog::backdrop{background:rgba(8,31,26,.7)}
+dialog h2{font-size:28px;padding-bottom:12px;border-bottom:3px double var(--ar-rule)}
+.toast{position:fixed;left:16px;bottom:16px;width:min(360px,calc(100% - 32px));background:var(--a2);color:var(--th-ink);border-left:3px solid var(--ar-rule);padding:14px 18px;opacity:0;pointer-events:none;transition:opacity .12s linear}
+.toast.on{opacity:1}
+.empty td{height:48px;color:var(--muted)}
+.load{font-size:14px;color:var(--muted)}
+footer{border-top:3px double var(--ar-rule);padding:14px 0 96px;display:flex;justify-content:space-between;font-size:14px;color:var(--muted);gap:12px;flex-wrap:wrap}
+@media(max-width:720px){.m{padding:0 22px}.figures{grid-template-columns:1fr}.figures>*{padding:16px 0;border-left:0}.figures b{font-size:46px}h1{font-size:30px}.rw{grid-template-columns:1fr;gap:4px}.rw span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="m">
+<header class="masthead">
+<div class="brand"><span class="ring" aria-hidden="true">ธว</span>บริษัท ธัญวัฒน์ โฮลดิ้งส์ (สมมติ)</div>
+<nav aria-label="หลัก"><ul>
+<li><a href="#">จดหมายถึงผู้ถือหุ้น</a></li>
+<li><a href="#key" aria-current="page">ตัวเลขสำคัญ</a></li>
+<li><a href="#fin">งบการเงิน</a></li>
+<li><a href="#ir">ติดต่อนักลงทุน</a></li>
+</ul></nav>
+</header>
+<p class="run">Annual report FY2026</p>
+<h1>สี่ตัวเลขที่บอกคุณภาพของการเติบโต</h1>
+<p class="lead">รายได้รวมรายปี หน่วยพันล้านบาท เทียบปี 2568 ข้อมูลทั้งหมดเป็นตัวอย่างสมมติ</p>
+<div class="btns">
+<button class="btn" id="openDlg">ลงทะเบียนประชุมสามัญ</button>
+<button class="btn sec" id="toastBtn">บันทึกปฏิทินนัดประชุม</button>
+<button class="btn txt">ดาวน์โหลดรายงาน PDF</button>
+<button class="btn" disabled>ส่งคำถามล่วงหน้า</button>
+</div>
+</div>
+
+<section class="night" id="key"><div class="m">
+<div class="figures">
+<div><b>36.8</b><small>พันล้านบาท</small><h3>รายได้รวม</h3><p>เพิ่มขึ้น 12.6% จากปี 2568</p></div>
+<div><b>4.2</b><small>พันล้านบาท</small><h3>กำไรสุทธิ</h3><p>อัตรากำไร 11.4%</p></div>
+<div><b>0.62</b><small>บาทต่อหุ้น</small><h3>เงินปันผล</h3><p>จ่ายแล้ว 0.30 บาท</p></div>
+<div><b>1.4</b><small>เท่า</small><h3>หนี้สินต่อทุน</h3><p>ลดลงจาก 1.7 เท่า</p></div>
+</div>
+<p class="takeaway">ทุกการลงทุนผ่านกรอบความเสี่ยงที่คณะกรรมการอนุมัติไว้</p>
+</div></section>
+
+<div class="m">
+<section id="fin">
+<h2>รายการเอกสารสำหรับผู้ถือหุ้น</h2>
+<div class="rows">
+<a class="rw" href="#"><b>01</b><h3>หนังสือเชิญประชุม</h3><span>ประชุมสามัญประจำปี 24 เมษายน 2570</span><span aria-hidden="true">→</span></a>
+<a class="rw" href="#"><b>02</b><h3>รายงานผู้สอบบัญชี</h3><span>ความเห็นไม่มีเงื่อนไข ลงนาม 12 กุมภาพันธ์ 2570</span><span aria-hidden="true">→</span></a>
+<a class="rw" href="#"><b>03</b><h3>นโยบายเงินปันผล</h3><span>ไม่น้อยกว่า 40% ของกำไรสุทธิ</span><span aria-hidden="true">→</span></a>
+</div>
+</section>
+
+<section>
+<h2>ฟอร์มลงทะเบียน</h2>
+<div class="row">
+<div class="field"><label for="n">ชื่อผู้ถือหุ้น</label><input class="inp" id="n" type="text" value="สมศรี ทดสอบ"><p class="help">ตามที่ปรากฏในทะเบียน</p></div>
+<div class="field"><label for="m">วิธีเข้าร่วม</label><select class="inp" id="m"><option>ด้วยตนเอง</option><option>ผ่านระบบออนไลน์</option><option>มอบฉันทะ</option></select></div>
+<div class="field" data-error><label for="s">จำนวนหุ้นที่ถือ</label><input class="inp" id="s" type="text" aria-invalid="true" aria-describedby="sh" value="12,5oo"><p class="help" id="sh">ต้องแก้ไข: กรอกเป็นตัวเลขเท่านั้น</p></div>
+<div class="field"><label class="chk"><input type="checkbox"> ยินยอมรับเอกสารทางอีเมล</label></div>
+</div>
+</section>
+
+<section>
+<h2>งวดการเงิน</h2>
+<div role="tablist" aria-label="งวด">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1">ปี</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">ครึ่งปี</button>
+<button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">ไตรมาส</button>
+</div>
+<div role="tabpanel" id="p1" aria-labelledby="t1">
+<div class="bars" role="img" aria-label="รายได้รวมห้าปี"><div class="col" style="--h:55%"><span>20.4</span><i></i></div><div class="col" style="--h:68%"><span>25.1</span><i></i></div><div class="col" style="--h:88%"><span>32.7</span><i></i></div><div class="col" style="--h:90%"><span>34.0</span><i></i></div><div class="col" style="--h:100%"><span>36.8</span><i class="cur"></i></div></div>
+<div class="yrs"><span>2565</span><span>2566</span><span>2567</span><span>2568</span><span>2569</span></div>
+<div class="tw" style="margin-top:28px"><table class="ledger">
+<thead><tr><th>รายการ</th><th>ปี 2569</th><th>ปี 2568</th><th>สถานะ</th></tr></thead>
+<tbody>
+<tr><td>รายได้จากการขาย</td><td>34.9</td><td>31.0</td><td class="st"><i></i>ตรวจสอบแล้ว</td></tr>
+<tr><td>ต้นทุนขาย</td><td>−24.1</td><td>−21.8</td><td class="st s"><i></i>อนุมัติแล้ว</td></tr>
+<tr><td>ค่าใช้จ่ายบริหาร</td><td>−5.3</td><td>−5.0</td><td class="st d"><i></i>รออนุมัติ</td></tr>
+<tr><td>กำไรก่อนภาษี</td><td>5.5</td><td>4.2</td><td class="st"><i></i>ตรวจสอบแล้ว</td></tr>
+</tbody></table></div>
+</div>
+<div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+<p class="load" role="status">กำลังโหลดตัวเลข</p>
+<div class="tw"><table class="ledger"><thead><tr><th>รายการ</th><th>ครึ่งแรก</th><th>ครึ่งหลัง</th></tr></thead><tbody><tr><td>รายได้</td><td>–</td><td>–</td></tr><tr><td>กำไรสุทธิ</td><td>–</td><td>–</td></tr></tbody></table></div>
+</div>
+<div role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+<div class="tw"><table class="ledger"><thead><tr><th>รายการ</th><th>ไตรมาส 4</th><th>ไตรมาส 3</th></tr></thead><tbody class="empty"><tr><td>ยังไม่มีรายการในงวดนี้</td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table></div>
+<button class="btn txt">เลือกงวดอื่น</button>
+</div>
+</section>
+<footer id="ir"><span>แหล่งที่มา: งบการเงินรวม สมมติ หน่วยพันล้านบาท</span><span>หน้า 03 / 10</span></footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">ยืนยันการลงทะเบียน</h2><p>ระบบจะส่งรหัสเข้าประชุมไปยังอีเมลที่ลงทะเบียนไว้ภายใน 24 ชั่วโมง</p><div class="btns"><button class="btn" id="ok">ยืนยัน</button><button class="btn sec" id="cancel">ปิด</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),op=$('#openDlg');let tm;
+function say(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+op.onclick=()=>dlg.showModal();$('#cancel').onclick=()=>dlg.close();$('#ok').onclick=()=>{dlg.close();say('ลงทะเบียนแล้ว')};dlg.onclose=()=>op.focus();
+$('#toastBtn').onclick=()=>say('บันทึกนัดประชุมลงปฏิทินแล้ว');
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel(tabs[(i+k+tabs.length)%tabs.length])}}});
+</script>
+</body>
+</html>

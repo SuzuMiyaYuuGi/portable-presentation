@@ -1,0 +1,19 @@
+/* Night Train: tokens for any UI. Generated from implement/assets/templates/nighttrain.html */
+:root {
+  --a1: #f3c77a;
+  --a2: #f7efe1;
+  --a3: #5f7a8a;
+  --grad: linear-gradient(#f3c77a,#f3c77a);
+  --bg0: #101733;
+  --bg1: #27305e;
+  --ink: #f7efe1;
+  --muted: #b7c1cf;
+  --line: rgba(243,199,122,.24);
+  --glass: #27305e;
+  --soft: #1d274e;
+  --slide-bg: #101733;
+  --hdr-ink: #f7efe1;
+  --hdr-muted: #b7c1cf;
+  --sans: "Prompt","Leelawadee UI",sans-serif;
+  --display: "Federo","Prompt",sans-serif;
+}

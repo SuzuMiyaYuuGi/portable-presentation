@@ -1,0 +1,19 @@
+/* Magnetic Mesh: tokens for any UI. Generated from implement/assets/templates/kineticmesh.html */
+:root {
+  --a1: #c6ff3d;
+  --a2: #f5fff0;
+  --a3: #5d6b61;
+  --grad: linear-gradient(#c6ff3d,#c6ff3d);
+  --bg0: #0b0d0c;
+  --bg1: #151a17;
+  --ink: #f5fff0;
+  --muted: #a7b5a5;
+  --line: rgba(198,255,61,.3);
+  --glass: #151a17;
+  --soft: #1e2620;
+  --slide-bg: #0b0d0c;
+  --hdr-ink: #f5fff0;
+  --hdr-muted: #a7b5a5;
+  --sans: "Bai Jamjuree","Leelawadee UI",sans-serif;
+  --display: "Familjen Grotesk","Bai Jamjuree",sans-serif;
+}

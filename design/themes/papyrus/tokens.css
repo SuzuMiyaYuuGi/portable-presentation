@@ -1,0 +1,19 @@
+/* Papyrus Scroll: tokens for any UI. Generated from implement/assets/templates/papyrus.html */
+:root {
+  --a1: #1f6f78;
+  --a2: #b5452c;
+  --a3: #c9962b;
+  --grad: linear-gradient(#1f6f78,#1f6f78);
+  --bg0: #e8d3a2;
+  --bg1: #d3b377;
+  --ink: #2b2118;
+  --muted: #5b452f;
+  --line: rgba(43,33,24,.28);
+  --glass: #d3b377;
+  --soft: #dcc38c;
+  --slide-bg: #e8d3a2;
+  --hdr-ink: #2b2118;
+  --hdr-muted: #5b452f;
+  --sans: "KoHo","Leelawadee UI",sans-serif;
+  --display: "Caesar Dressing","KoHo",sans-serif;
+}

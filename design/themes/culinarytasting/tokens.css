@@ -1,0 +1,19 @@
+/* Culinary Tasting: tokens for any UI. Generated from implement/assets/templates/culinarytasting.html */
+:root {
+  --a1: #b45309;
+  --a2: #3f1d1d;
+  --a3: #eab308;
+  --grad: linear-gradient(#b45309,#b45309);
+  --bg0: #3f1d1d;
+  --bg1: #4a2424;
+  --ink: #f6e9d8;
+  --muted: #e2cdb4;
+  --line: rgba(246,233,216,.25);
+  --glass: #4a2424;
+  --soft: #5a2a2a;
+  --slide-bg: #3f1d1d;
+  --hdr-ink: #f6e9d8;
+  --hdr-muted: #e2cdb4;
+  --sans: "Pridi","Leelawadee UI",serif;
+  --display: "Fraunces","Pridi",serif;
+}

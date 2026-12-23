@@ -1,0 +1,19 @@
+/* Lighthouse: tokens for any UI. Generated from implement/assets/templates/lighthouse.html */
+:root {
+  --a1: #ffe8a3;
+  --a2: #c44536;
+  --a3: #f4f1ea;
+  --grad: linear-gradient(#ffe8a3,#ffe8a3);
+  --bg0: #0d1b2a;
+  --bg1: #1b3a4b;
+  --ink: #f4f1ea;
+  --muted: #cbc3ad;
+  --line: rgba(255,232,163,.3);
+  --glass: #1b3a4b;
+  --soft: #17303f;
+  --slide-bg: #0d1b2a;
+  --hdr-ink: #f4f1ea;
+  --hdr-muted: #cbc3ad;
+  --sans: "Anuphan","Leelawadee UI",sans-serif;
+  --display: "Oranienbaum","Anuphan",serif;
+}

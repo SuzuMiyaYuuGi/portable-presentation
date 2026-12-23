@@ -1,0 +1,216 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คืนเปิดโรง · โรงมหรสพจันทร์เพ็ญ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap">
+<style>
+:root{--a1:#d4af37;--a2:#241b35;--a3:#f5e6c8;--grad:linear-gradient(#d4af37,#d4af37);--bg0:#17131f;--bg1:#241b35;--ink:#f5e6c8;--muted:#d5c7b2;--line:rgba(212,175,55,.35);--glass:#241b35;--soft:#3a2b4d;--slide-bg:#17131f;--hdr-ink:#f5e6c8;--hdr-muted:#d5c7b2;--sans:"Prompt","Leelawadee UI",sans-serif;--display:"Bodoni Moda","Prompt",serif;--oldgold:#6d5512}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:300 17px/1.55 var(--sans)}
+a{color:inherit}
+:is(a,button,input,select,summary):focus-visible,[role=tab]:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.top{position:relative;height:72px;border-bottom:1px solid var(--line)}
+.plinth{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(400px,calc(100% - 32px));height:64px;display:grid;place-content:center;text-align:center;background:var(--bg1);border:solid var(--a1);border-width:0 1px;border-bottom:4px double var(--a1);text-decoration:none;line-height:1.3}
+.plinth b{font:600 15px/1.4 var(--display);letter-spacing:.3em;text-transform:uppercase;color:var(--a1)}
+.plinth span{font-size:14px;color:var(--muted)}
+nav ul{list-style:none;margin:0 auto;padding:0 24px;max-width:1100px;height:72px;display:flex;align-items:center;gap:8px}
+nav li:nth-child(2){margin-right:auto}.sp{flex:0 0 min(400px,40%);margin:0 auto}
+nav a{display:flex;align-items:center;min-height:48px;padding:0 16px;font-size:16px;font-weight:400;text-decoration:none;position:relative}
+nav a:hover{color:var(--a1)}
+nav a[aria-current=page]{color:var(--a1)}nav a[aria-current=page]::after{content:"";position:absolute;left:50%;bottom:4px;width:24px;height:2px;margin-left:-12px;background:var(--a1)}
+main{width:min(940px,100% - 44px);margin:0 auto;padding:40px 0 96px}
+section{margin-top:72px;text-align:center}
+.crown{display:block;width:200px;height:80px;margin:0 auto 24px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.34;margin:0}
+h1{font-size:clamp(32px,5vw,62px)}h2{font-size:clamp(26px,3.4vw,42px);max-width:800px;margin:0 auto 16px}h3{font-size:22px;font-weight:500}
+.lab{font:600 15px/1.4 var(--display);letter-spacing:.3em;text-transform:uppercase;color:var(--a1);margin:0 0 10px}
+.sub{max-width:620px;margin:0 auto 24px;color:var(--muted)}
+.hero{container-type:inline-size;position:relative;aspect-ratio:1280/656;margin-top:0;background:var(--bg0)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .in{position:absolute;left:29.7%;top:38%;width:40.6%;text-align:center}
+.hero h1{font-size:4.2cqw}.hero .lab{font-size:max(13px,1.2cqw);letter-spacing:.3em}.hero p.sub{font-size:max(14px,1.5cqw);margin:1cqw auto 1.4cqw}
+.row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{min-height:48px;padding:0 32px;border:0;border-radius:0;background:var(--a1);color:var(--bg0);font:500 16px/1.5 var(--sans);box-shadow:inset 0 0 0 3px var(--a1),inset 0 0 0 4px var(--bg0);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{background:var(--a3);box-shadow:inset 0 0 0 3px var(--a3),inset 0 0 0 4px var(--bg0)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--soft);color:var(--muted);box-shadow:none;cursor:not-allowed}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--a1)}
+.btn.alt:hover{background:var(--soft)}.btn.alt:active{background:var(--a2);color:var(--a1)}
+.btn.txt{background:none;box-shadow:none;color:var(--a1);text-decoration:underline dotted;text-underline-offset:6px;padding:0 12px}
+.btn.txt:hover{color:var(--ink)}
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;text-align:center}
+.zone{padding:14px 0;border-top:1px solid rgba(212,175,55,.5);text-decoration:none;display:block;transition:background .16s}
+.zone:hover{background:var(--soft)}
+.zone i{display:block;width:14px;height:14px;border-radius:50%;margin:8px auto;background:var(--a1)}
+.zone i.b{background:#b99ad6}.zone i.c{background:#8c7aa3}
+.zone b{display:block;font:600 28px/1.3 var(--display);color:var(--a1)}
+.zone span{display:block;font-size:17px}.zone small{display:block;font-size:14px;color:var(--muted)}
+form{max-width:640px;margin:0 auto;text-align:left;display:grid;gap:22px}
+.f{display:grid;gap:6px}
+.f label{font-weight:500;font-size:16px}
+.f small{font-size:14px;color:var(--muted)}
+.inp{width:100%;min-height:52px;padding:0 16px;border:0;border-top:1px solid var(--a1);border-bottom:3px double var(--a1);border-radius:0;background:var(--bg1);color:var(--ink);font:400 16px/1.5 var(--sans);color-scheme:dark}
+.inp:hover{background:var(--soft)}
+.f.err small{color:var(--ink);display:flex;gap:10px;align-items:flex-start}
+.dia{flex:0 0 16px;height:16px;margin-top:5px;background:var(--a1);color:var(--bg0);transform:rotate(45deg);display:grid;place-items:center}
+.dia span{transform:rotate(-45deg);font:700 11px/1 var(--sans)}
+.chk{display:flex;gap:14px;align-items:center;min-height:48px;cursor:pointer}
+.chk input{appearance:none;width:24px;height:24px;margin:0;border:1px solid var(--a1);background:none;display:grid;place-items:center;flex:none}
+.chk input:checked{background:var(--a1)}.chk input:checked::after{content:"";width:6px;height:12px;border:solid var(--bg0);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.tabs{display:flex;justify-content:center;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+[role=tab]{background:none;border:0;color:var(--ink);font:400 14px/1.5 var(--sans);cursor:pointer;display:grid;justify-items:center;gap:4px;padding:4px 8px;min-height:44px}
+[role=tab] span{width:56px;height:56px;border:2px solid var(--a1);border-radius:50%;display:grid;place-items:center;font:600 22px/1 var(--display);background:var(--bg1)}
+[role=tab]:hover span{background:var(--soft)}
+[role=tab][aria-selected=true] span{background:var(--a1);color:var(--bg0)}
+.scroll{overflow-x:auto;text-align:left}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th{font:600 13px/1.5 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--a1);text-align:left;padding:12px 14px;border-bottom:1px solid var(--a1)}
+td{padding:0 14px;height:52px;border-bottom:1px solid rgba(212,175,55,.5)}
+td:first-child{font:600 20px/1.3 var(--display);color:var(--a1);white-space:nowrap}td.m{color:var(--muted)}
+tr:hover td{background:var(--soft)}
+.st{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.st svg{width:16px;height:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.empty,.load{padding:32px 24px;border:1px solid var(--a1);outline:1px solid var(--a1);outline-offset:-10px;background:var(--bg1)}
+.empty svg{width:240px;height:auto;display:block;margin:0 auto 16px}
+.load{position:relative;min-height:240px;display:grid;place-content:center}
+.load svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lamps rect{fill:none;stroke-linecap:round}
+.bright{animation:run 2s linear infinite}
+@keyframes run{to{stroke-dashoffset:-100}}
+dialog{padding:0;border:0;width:min(620px,calc(100% - 24px));background:var(--a3);color:var(--bg0);box-shadow:0 20px 40px rgba(0,0,0,.45);overflow:visible}
+dialog::backdrop{background:rgba(14,11,20,.8)}
+.inv{display:grid;grid-template-columns:300px 1fr}
+.cover{background:var(--bg1);display:grid;place-content:center;padding:24px;min-height:340px}.cover img{width:100%}
+.leaf{padding:36px 28px 28px;background:linear-gradient(90deg,rgba(23,19,31,.12),rgba(23,19,31,0) 30px),var(--a3);text-align:left}
+.leaf h2{font-size:28px;margin:0 0 10px;text-align:left}.leaf .lab{color:var(--oldgold)}
+.leaf p{margin:0 0 10px;font-weight:400}
+.rsvp{margin-top:18px;padding-top:14px;border-top:3px double var(--oldgold);font-weight:500}
+.leaf :focus-visible{outline-color:var(--bg0)}
+.leaf .btn{background:var(--bg0);color:var(--a3);box-shadow:inset 0 0 0 3px var(--bg0),inset 0 0 0 4px var(--a3)}
+.leaf .btn.alt{background:none;color:var(--bg0);box-shadow:inset 0 0 0 1px var(--bg0)}
+.x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:1px solid var(--bg0);background:none;color:var(--bg0);font:400 24px/1 var(--sans);cursor:pointer}
+#toast{position:fixed;left:50%;bottom:24px;width:min(400px,calc(100% - 32px));min-height:64px;padding:16px 20px;background:var(--bg1);border-top:4px double var(--a1);text-align:center;z-index:50;transform:translate(-50%,24px);opacity:0;visibility:hidden;transition:.3s}
+#toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 22px 48px}
+footer .plinth{position:static;transform:none;margin:0 auto 20px;border-bottom:0;border-top:4px double var(--a1)}
+@media(max-width:860px){.zones,.two{grid-template-columns:1fr}.inv{grid-template-columns:1fr}.cover{min-height:0;padding:12px;height:96px}.cover img{height:100%;object-fit:contain}}
+@media(max-width:720px){
+ body{padding-bottom:72px}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg1);border-top:1px solid var(--a1);height:64px}
+ nav ul{height:64px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}.sp{display:none}nav li:nth-child(2){margin:0}
+ nav a{justify-content:center;padding:0 4px;font-size:14px;height:64px}nav a[aria-current=page]::after{bottom:8px}
+ .hero{aspect-ratio:auto;padding:24px 0}.hero img{display:none}
+ .hero .in{position:static;width:auto;padding:28px 16px;border:4px double var(--a1)}
+ .hero h1{font-size:32px}.hero .lab{font-size:13px;letter-spacing:.2em}.hero p.sub{font-size:16px}
+ #toast{bottom:80px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><g id="ad-fan">
+ <path d="M30 76a70 70 0 0 1 140 0z" fill="#241b35"/>
+ <path d="M48 76a52 52 0 0 1 104 0M66 76a34 34 0 0 1 68 0" fill="none" stroke="#d4af37" stroke-width="2"/>
+ <path d="M100 76L170 76M100 76L167.61 57.88M100 76L160.62 41M100 76L149.5 26.5M100 76L135 15.38M100 76L118.12 8.39M100 76L100 6M100 76L81.88 8.39M100 76L65 15.38M100 76L50.5 26.5M100 76L39.38 41M100 76L32.39 57.88M100 76L30 76" fill="none" stroke="#d4af37" stroke-width="1.4"/>
+ <path d="M14 76h172M24 70h152" fill="none" stroke="#d4af37" stroke-width="1.4"/>
+</g></defs></svg>
+<header class="top">
+ <a class="plinth" href="#top"><b>Gilded Hour</b><span>โรงมหรสพจันทร์เพ็ญ</span></a>
+ <nav aria-label="เมนูหลัก"><ul>
+  <li><a href="#top" aria-current="page">โปรแกรม</a></li><li><a href="#seats">ที่นั่ง</a></li>
+  <li class="sp" aria-hidden="true"></li>
+  <li><a href="#rsvp">ตอบรับ</a></li><li><a href="#nights">สมาชิก</a></li>
+ </ul></nav>
+</header>
+<main id="top">
+<section class="hero" style="margin-top:0">
+ <img src="assets/art-01-s1.svg" alt="">
+ <div class="in">
+  <p class="lab">Gala Night</p>
+  <h1>หนึ่งคืน หกช่วงเวลา</h1>
+  <p class="sub">เปิดม่านโรงมหรสพอีกครั้ง ศุกร์ที่ 20 กุมภาพันธ์ 2570 ประตูเปิด 18:30</p>
+  <div class="row"><button class="btn" type="button" id="open">ขอเชิญร่วมงาน</button><a class="btn alt" href="#nights">ดูโปรแกรม</a></div>
+ </div>
+</section>
+
+<section id="btns">
+ <svg class="crown" viewBox="0 0 200 80" aria-hidden="true"><use href="#ad-fan"/></svg>
+ <h2>ปุ่มและการเลือก</h2>
+ <p class="sub">ปุ่มหลักหนึ่งปุ่มอยู่กลางแกน ปุ่มรองอยู่ด้านล่าง</p>
+ <div class="row"><button class="btn" type="button">จองที่นั่ง</button><button class="btn alt" type="button">ดูผังโรง</button><button class="btn txt" type="button">เงื่อนไขการยกเลิก</button><button class="btn" type="button" disabled>บัตรหมดแล้ว</button></div>
+</section>
+
+<section id="seats">
+ <svg class="crown" viewBox="0 0 200 80" aria-hidden="true"><use href="#ad-fan"/></svg>
+ <h2>สามโซนที่นั่ง</h2>
+ <p class="sub">ราคารวมเครื่องดื่มต้อนรับหนึ่งแก้ว ที่นั่งรวม 1,200 ที่</p>
+ <div class="zones">
+  <a class="zone" href="#rsvp"><i></i><b>3,200</b><span>ชั้นล่างกลางโรง</span><small>480 ที่นั่ง · ว่าง 36</small></a>
+  <a class="zone" href="#rsvp"><i class="b"></i><b>2,400</b><span>ชั้นลอยด้านหน้า</span><small>420 ที่นั่ง · ว่าง 112</small></a>
+  <a class="zone" href="#rsvp"><i class="c"></i><b>1,500</b><span>ระเบียงชั้นบน</span><small>300 ที่นั่ง · ว่าง 208</small></a>
+ </div>
+</section>
+
+<section id="rsvp">
+ <svg class="crown" viewBox="0 0 200 80" aria-hidden="true"><use href="#ad-fan"/></svg>
+ <h2>ตอบรับคำเชิญ</h2>
+ <form onsubmit="return false" novalidate>
+  <div class="f"><label for="nm">ชื่อผู้ได้รับเชิญ</label><input class="inp" id="nm" type="text" value="คุณวรรณา สมมติสกุล" aria-describedby="nm-h"><small id="nm-h">ใช้ชื่อตามที่ระบุบนซองเชิญ</small></div>
+  <div class="f"><label for="zn">โซนที่นั่ง</label><select class="inp" id="zn"><option>ชั้นล่างกลางโรง</option><option>ชั้นลอยด้านหน้า</option><option>ระเบียงชั้นบน</option></select></div>
+  <div class="f err"><label for="ph">เบอร์โทรสำหรับยืนยัน</label><input class="inp" id="ph" type="text" value="08-1234" aria-invalid="true" aria-describedby="ph-h"><small id="ph-h"><span class="dia" aria-hidden="true"><span>!</span></span>เบอร์โทรไม่ครบ 10 หลัก กรุณาตรวจสอบอีกครั้ง</small></div>
+  <label class="chk"><input type="checkbox" checked> รับจดหมายข่าวโปรแกรมประจำฤดูกาล</label>
+  <div class="row"><button class="btn" type="button" id="send">ส่งคำตอบรับ</button></div>
+ </form>
+</section>
+
+<section id="nights">
+ <svg class="crown" viewBox="0 0 200 80" aria-hidden="true"><use href="#ad-fan"/></svg>
+ <h2>โปรแกรมสามคืน</h2>
+ <div class="tabs" role="tablist" aria-label="เลือกคืน">
+  <button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0" type="button"><span>1</span>คืนเปิดโรง</button>
+  <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1" type="button"><span>2</span>คืนดนตรี</button>
+  <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1" type="button"><span>3</span>คืนปิดม่าน</button>
+ </div>
+ <div id="p1" role="tabpanel" aria-labelledby="t1"><div class="scroll"><table><thead><tr><th>เวลา</th><th>การแสดง</th><th>สถานที่</th><th>สถานะ</th></tr></thead><tbody>
+  <tr><td>18:30</td><td>องก์ 1 · ระบำพัดขนนก</td><td class="m">เวทีใหญ่</td><td><span class="st"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 14a7 7 0 0 1 14 0z" fill="#241b35" stroke="#d4af37"/><path d="M8 14L3 11" stroke="#d4af37" stroke-width="1.6"/></svg>รอดำเนินการ</span></td></tr>
+  <tr><td>19:15</td><td>องก์ 2 · วงสวิงสิบสองชิ้น</td><td class="m">เวทีใหญ่</td><td><span class="st"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 14a7 7 0 0 1 14 0z" fill="#241b35" stroke="#d4af37"/><path d="M8 14V6" stroke="#d4af37" stroke-width="1.6"/></svg>กำลังเตรียม</span></td></tr>
+  <tr><td>20:30</td><td>เลี้ยงรับรองบนระเบียง</td><td class="m">ห้องโถงชั้น 2</td><td><span class="st"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 14a7 7 0 0 1 14 0z" fill="#241b35" stroke="#d4af37"/><path d="M8 14L13 11" stroke="#d4af37" stroke-width="1.6"/></svg>พร้อมแล้ว</span></td></tr>
+  <tr><td>22:00</td><td>ปิดคืนด้วยเปียโนเดี่ยว</td><td class="m">เวทีเล็ก</td><td><span class="st"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" stroke="#d4af37" stroke-width="2"/></svg>ยกเลิก</span></td></tr>
+ </tbody></table></div></div>
+ <div id="p2" role="tabpanel" aria-labelledby="t2" hidden><p class="sub">ศุกร์ 27 กุมภาพันธ์ 2570 · วงดนตรีสามวง บนเวทีใหญ่ 19:00 น. โปรแกรมละเอียดจะประกาศสัปดาห์หน้า</p></div>
+ <div id="p3" role="tabpanel" aria-labelledby="t3" hidden><p class="sub">เสาร์ 28 กุมภาพันธ์ 2570 · พิธีปิดม่านและเลี้ยงส่งผู้อุปถัมภ์ 20:00 น.</p></div>
+</section>
+
+<section>
+ <div class="two">
+  <div class="empty"><svg viewBox="0 0 240 150" role="img" aria-label="ซุ้มโค้งซ้อนกันสองชั้น ช่องกลางว่าง"><g stroke="#d4af37" fill="#3a2b4d" stroke-width="1.5"><path d="M10 150V30h22v-14h22v-14h132v14h22v14h22v120z"/><path fill="#241b35" d="M45 150V52h22v-14h106v14h22v98z"/><path fill="#0e0b14" stroke-width="3" d="M80 150V70h80v80z"/></g></svg>
+   <h3>ยังไม่มีการแสดงในคืนนี้</h3><p class="sub" style="margin-bottom:16px">คืนถัดไปเปิดม่านเวลา 19:00 น.</p><button class="btn alt" type="button" id="next">ดูโปรแกรมคืนถัดไป</button></div>
+  <div class="load" role="group" aria-label="สถานะการโหลด"><svg class="lamps" aria-hidden="true"><rect x="4" y="4" width="calc(100% - 8px)" height="calc(100% - 8px)" stroke="#d4af37" stroke-width="8" stroke-dasharray="0 23" opacity=".6"/><rect class="bright" x="4" y="4" width="calc(100% - 8px)" height="calc(100% - 8px)" pathLength="100" stroke="#f5e6c8" stroke-width="8" stroke-dasharray="0.6 99.4" stroke-linecap="round" opacity="0"/></svg>
+   <h3>กำลังเตรียมเวที</h3><p class="sub" style="margin:8px 0 0">โปรแกรมคืนปิดม่านกำลังโหลด</p></div>
+ </div>
+</section>
+</main>
+<footer><a class="plinth" href="#top"><b>Gilded Hour</b><span>โรงมหรสพจันทร์เพ็ญ</span></a>โรงมหรสพ ชื่อบุคคล และวันที่ทั้งหมดเป็นข้อมูลสมมติ</footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="inv"><div class="cover"><img src="assets/art-07-s8.svg" alt="ใบเชิญสีเข้มประดับพัดและกรอบทอง"></div>
+ <div class="leaf"><button class="x" type="button" id="cl" aria-label="ปิดหน้าต่าง">×</button>
+  <p class="lab">RSVP</p><h2 id="dt">ขอเชิญร่วมคืนเปิดโรง</h2>
+  <p>ศุกร์ 20 กุมภาพันธ์ 2570 · ประตูเปิด 18:30 น. ขอความกรุณาแต่งกายสุภาพ</p>
+  <p class="rsvp">ตอบรับภายในวันที่ 10 กุมภาพันธ์ 2570</p>
+  <div class="row" style="justify-content:flex-start;margin-top:18px"><button class="btn" type="button" id="ok">ตอบรับ</button><button class="btn alt" type="button" id="no">ไว้ภายหลัง</button></div></div></div></dialog>
+<div id="toast" role="status" aria-live="polite">บันทึกคำตอบรับแล้ว</div>
+<script>
+const $=s=>document.querySelector(s),tabs=[...document.querySelectorAll('[role=tab]')],dlg=$('#dlg');let tm;
+function sel(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{const n=tabs.length,k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:n-1}[e.key];if(k!==undefined){e.preventDefault();sel((k+n)%n)}}});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+$('#open').onclick=()=>dlg.showModal();$('#cl').onclick=$('#no').onclick=()=>dlg.close();
+$('#ok').onclick=()=>{dlg.close();toast('บันทึกคำตอบรับแล้ว')};
+$('#send').onclick=()=>toast('กรุณาแก้เบอร์โทรก่อนส่ง');$('#next').onclick=()=>sel(1);
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>กิจกรรมวันเสาร์ที่สวนชุมชน</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Mali:wght@400;600;700&display=swap">
+<style>
+:root{--a1:#ff5b62;--a2:#7457ff;--a3:#14b8a6;--grad:linear-gradient(90deg,#ff5b62,#7457ff);--bg0:#fff9ed;--bg1:#fff;--ink:#27233f;--muted:#5d5873;--line:rgba(39,35,63,.25);--glass:#fff;--soft:#ece6ff;--sans:"Fredoka","Mali","Leelawadee UI",sans-serif;--display:"Fredoka","Mali","Leelawadee UI",sans-serif;--deep:#a93e4b;--berry:#8f3240;--butter:#fff4c9;--gold:#ffcf4a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 17px/1.6 var(--sans);background:radial-gradient(circle at 6% 88%,#ffcf4a 0 5vw,transparent 5.1vw),radial-gradient(circle at 92% 78%,var(--a3) 0 8vw,transparent 8.1vw),radial-gradient(circle at 78% 12%,var(--a2) 0 3vw,transparent 3.1vw),var(--bg0);background-attachment:fixed}
+button,input,select{font:inherit;color:inherit}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.bar{min-height:76px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 24px;max-width:1160px;margin:0 auto}
+.pebble{display:grid;place-items:center;width:48px;height:48px;border-radius:34% 66% 54% 46%;background:var(--gold);color:var(--ink);box-shadow:5px 7px 0 var(--a2);font:700 22px/1.4 var(--display);flex:none;position:relative}
+.brand{display:flex;align-items:center;gap:14px;font-weight:700;font-size:19px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:2px solid transparent;border-radius:999px;font-weight:700;color:var(--ink);text-decoration:none}
+nav a:hover{background:var(--soft)}
+nav a[aria-current=page]{background:var(--butter);border-color:var(--ink)}
+main{max-width:1160px;margin:0 auto;padding:16px 24px 120px}
+h1{font:700 48px/1.34 var(--sans);margin:8px 0 12px;max-width:16ch}
+h1 em{font-style:normal;color:var(--deep)}
+h2{font:700 32px/1.36 var(--sans);margin:0 0 16px}
+h3{font:700 21px/1.4 var(--sans);margin:0 0 4px}
+.lead{font-size:22px;line-height:1.55;max-width:34ch;margin:0 0 20px}
+.dash{display:block;width:70px;height:10px;border-radius:20px;background:var(--a1);margin-bottom:12px}
+section{margin-top:72px}
+.pill{display:inline-flex;align-items:center;min-height:32px;padding:3px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:700 14px/1.5 var(--sans);margin:2px 6px 2px 0}
+.pill.t{background:var(--a3)}.pill.g{background:var(--gold)}.pill.c{background:var(--deep);color:#fff}
+.cuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.cut{display:block;padding:22px 24px;border:2px solid var(--ink);border-radius:28px 14px 30px 18px;background:#fff;color:inherit;box-shadow:6px 7px 0 rgba(116,87,255,.28);text-decoration:none}
+.cuts>.cut:nth-child(2n){background:var(--butter);rotate:.65deg}
+a.cut:hover{background:var(--butter);box-shadow:6px 7px 0 var(--a2)}
+.cut .n{color:var(--deep);font:700 52px/1.3 var(--display)}
+.cut p{margin:4px 0 8px}
+.cut svg{width:100%;height:auto;max-height:96px;display:block;margin-bottom:8px}
+.banner{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:24px 28px;border:2px solid var(--ink);border-radius:30px 12px;background:var(--a2);color:#fff;box-shadow:8px 8px 0 var(--a1)}
+.banner .sign{font:700 52px/1.3 var(--display)}
+.banner p{margin:0 0 12px;font-size:17px}
+.banner h3{color:#fff}
+.btn{min-height:52px;padding:0 26px;border:2px solid var(--ink);border-radius:30px 14px 28px 16px;background:var(--a2);color:#fff;box-shadow:4px 5px 0 var(--a1);font:700 17px/1.5 var(--sans);cursor:pointer}
+.btn:hover{background:var(--ink)}
+.btn:active{translate:4px 5px;box-shadow:none}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:4px 5px 0 rgba(116,87,255,.28)}.btn.alt:hover{background:var(--gold)}
+.btn.txt{border:0;background:none;box-shadow:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--a1);text-decoration-thickness:3px;text-underline-offset:5px}.btn.txt:hover{color:var(--berry);background:none}.btn.txt:active{translate:none;text-decoration-color:var(--a2)}
+.btn:disabled{background:var(--soft);border-color:var(--muted);color:var(--muted);box-shadow:none;cursor:not-allowed;pointer-events:none}
+.banner .btn{background:var(--gold);color:var(--ink);box-shadow:none}.banner .btn:hover{background:#fff}.banner .btn.txt{background:none;color:#fff;border-color:transparent;box-shadow:none;text-decoration-color:var(--gold)}.banner .btn.txt:hover{color:var(--gold);background:none}.banner :focus-visible{outline-color:#fff;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;align-items:start}
+label.t{display:block;font-weight:700;margin-bottom:4px}
+.input{width:100%;min-height:52px;padding:0 16px;border:2px solid var(--ink);border-radius:16px 10px 18px 12px;background:#fff;font:400 17px/1.5 var(--sans)}
+.input:focus{background:var(--butter)}
+.input[aria-invalid=true]{border:3px solid var(--deep)}
+.help{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}.help.bad{color:var(--deep);font-weight:700}
+.chk{display:flex;gap:12px;align-items:center;min-height:52px}
+.chk input{width:26px;height:26px;accent-color:var(--a2)}
+.frame{border:2px solid var(--ink);border-radius:28px 14px 30px 18px;background:#fff;box-shadow:6px 7px 0 rgba(116,87,255,.28);overflow:hidden}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th{background:var(--soft);font:700 14px/1.5 var(--sans);text-align:left;padding:10px 16px}
+td{height:48px;padding:4px 16px;border-top:1px solid var(--line)}
+td:first-child{font-weight:700}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+[role=tab]{min-height:48px;padding:0 24px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:700 17px/1.5 var(--sans);cursor:pointer}
+[role=tab]:hover{background:var(--soft)}
+[role=tab][aria-selected=true]{background:var(--ink);color:#fff}
+[role=tabpanel] .cut{rotate:none}
+dialog{width:min(520px,calc(100% - 28px));padding:44px 32px 32px;border:2px solid var(--ink);border-radius:28px 14px 30px 18px;background:#fff;color:var(--ink);box-shadow:8px 8px 0 var(--a1);overflow:visible}
+dialog::backdrop{background:rgba(39,35,63,.6)}
+dialog .pebble{position:absolute;left:28px;top:-24px}
+dialog h2{font-size:28px}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;display:none;align-items:center;gap:12px;min-height:56px;padding:0 20px 0 8px;border:2px solid var(--ink);border-radius:999px;background:#fff;box-shadow:5px 6px 0 var(--a2);z-index:9;max-width:calc(100% - 28px)}
+#toast.on{display:flex}#toast .pebble{width:40px;height:40px;font-size:18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.empty{text-align:center}
+.kite{width:140px;height:auto;margin:0 auto 8px;display:block}
+.dots{display:flex;gap:10px;justify-content:center;margin-bottom:8px}
+.dots i{width:18px;height:18px;border-radius:50%;animation:up 900ms ease-in-out infinite}
+.dots i:nth-child(1){background:var(--gold)}.dots i:nth-child(2){background:var(--a2);animation-delay:.15s}.dots i:nth-child(3){background:var(--a3);animation-delay:.3s}
+@keyframes up{50%{translate:0 -8px}}
+.bot{display:none}
+@media(max-width:720px){body{background:radial-gradient(circle at 98% 0,var(--a2) 0 40px,transparent 41px),var(--bg0)}
+ .bar{padding:8px 16px}nav{display:none}main{padding:8px 16px 120px}h1{font-size:32px}h2{font-size:26px}.lead{font-size:19px}section{margin-top:56px}.cuts{gap:18px}.cuts>.cut:nth-child(2n){rotate:none}.banner{grid-template-columns:1fr;gap:4px}
+ .bot{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--bg0);border-top:2px solid var(--ink);padding:8px;z-index:6}
+ .bot a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;color:var(--ink);text-decoration:none;font:700 14px/1.3 var(--sans)}
+ .bot .pebble{width:32px;height:32px;font-size:15px;box-shadow:none}.bot a[aria-current=page] .pebble{box-shadow:3px 4px 0 var(--a2)}
+ #toast{bottom:90px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="pebble" aria-hidden="true">ส</span>สวนชุมชนบ้านเรา</div>
+  <nav aria-label="หลัก"><a href="#top" aria-current="page">กิจกรรม</a><a href="#reg">ลงทะเบียน</a><a href="#list">รายชื่อ</a><a href="#faq">ถามตอบ</a></nav>
+</header>
+<main id="top">
+  <span class="dash"></span>
+  <h1>วันเสาร์นี้ มาปลูกผัก <em>กับครอบครัว</em></h1>
+  <p class="lead">กิจกรรมสำหรับเด็กอายุ 5 ถึง 12 ปี และผู้ใหญ่ที่พามา ข้อมูลทั้งหมดเป็นตัวอย่างสมมติ</p>
+  <div><span class="pill">เสาร์ 14 มี.ค.</span><span class="pill">09:00 น.</span><span class="pill g">เหลือ 3 ที่</span></div>
+
+  <section style="margin-top:40px">
+    <div class="banner"><div class="sign">!</div><div><h3>ปิดรับสมัครวันพฤหัสบดีนี้</h3><p>ใส่รองเท้าที่เปื้อนดินได้ แล้วมาถึงก่อนเก้าโมงสิบห้านาที</p><div class="row"><button class="btn" id="openDlg">ลงชื่อเข้าร่วม</button><button class="btn txt">ดูแผนที่สวน</button></div></div></div>
+  </section>
+
+  <section id="list">
+    <h2>กิจกรรมที่เปิดอยู่</h2>
+    <div class="cuts">
+      <a class="cut" href="#reg"><span class="n">1</span><h3>ปลูกถั่วงอกในขวด</h3><p>เก็บผลได้ใน 5 วัน เด็กเล็กทำเองได้</p><span class="pill">5 ถึง 8 ปี</span><span class="pill">45 นาที</span></a>
+      <a class="cut" href="#reg"><span class="n">2</span><h3>เพ้นท์กระถางดินเผา</h3><p>เลือกสีได้สามสี เอากลับบ้านได้เลย</p><span class="pill">6 ถึง 12 ปี</span><span class="pill">60 นาที</span></a>
+      <a class="cut" href="#reg"><svg viewBox="0 0 120 70" role="img" aria-label="ภาพแสดงแนวร่องผักห้าแถว"><path d="M6 60Q30 40 60 56T114 44" fill="none" stroke="#27233f" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="26" r="9" fill="#14b8a6" stroke="#27233f" stroke-width="3"/><circle cx="64" cy="20" r="9" fill="#7457ff" stroke="#27233f" stroke-width="3"/><circle cx="96" cy="28" r="9" fill="#ffcf4a" stroke="#27233f" stroke-width="3"/></svg><h3>เดินสำรวจแปลงผัก</h3><p>ทายชื่อผักจากใบและกลิ่น</p><span class="pill">ทุกวัย</span><span class="pill">30 นาที</span></a>
+    </div>
+  </section>
+
+  <section id="reg">
+    <h2>ลงชื่อเข้าร่วม</h2>
+    <div class="row" style="margin-bottom:24px"><button class="btn">ส่งใบสมัคร</button><button class="btn alt" id="toastBtn">เก็บไว้ดูทีหลัง</button><button class="btn txt">อ่านกติกาของสวน</button><button class="btn" disabled>ส่งใบสมัคร (ยังไม่ครบ)</button></div>
+    <form class="form" onsubmit="return false">
+      <div><label class="t" for="nm">ชื่อผู้ปกครอง</label><input class="input" id="nm" value="คุณสมหญิง ตัวอย่าง"><p class="help">ใช้ชื่อที่เรียกตอนรับของที่หน้าสวน</p></div>
+      <div><label class="t" for="ac">กิจกรรมที่สนใจ</label><select class="input" id="ac"><option>ปลูกถั่วงอกในขวด</option><option>เพ้นท์กระถางดินเผา</option><option>เดินสำรวจแปลงผัก</option></select></div>
+      <div><label class="t" for="ph">เบอร์โทร</label><input class="input" id="ph" value="08123" aria-invalid="true" aria-describedby="pe"><p class="help bad" id="pe">ใส่เบอร์โทรอีกครั้งนะ ต้องมี 10 ตัว</p></div>
+      <div><label class="chk"><input type="checkbox" checked>ขอให้โทรเตือนก่อนวันงาน 1 วัน</label></div>
+    </form>
+  </section>
+
+  <section>
+    <h2>รายชื่อที่ลงแล้ว</h2>
+    <div class="frame"><div class="scroll" tabindex="0" aria-label="ตารางรายชื่อ"><table>
+      <thead><tr><th>ผู้ปกครอง</th><th>กิจกรรม</th><th>เด็ก</th><th>สถานะ</th></tr></thead>
+      <tbody>
+        <tr><td>คุณสมหญิง</td><td>ปลูกถั่วงอก</td><td>2 คน</td><td><span class="pill t">ลงทะเบียนแล้ว</span></td></tr>
+        <tr><td>คุณวิชัย</td><td>เพ้นท์กระถาง</td><td>1 คน</td><td><span class="pill g">เหลือ 3 ที่</span></td></tr>
+        <tr><td>คุณมาลี</td><td>เดินสำรวจ</td><td>3 คน</td><td><span class="pill">ยังไม่เปิด</span></td></tr>
+        <tr><td>คุณประสิทธิ์</td><td>ปลูกถั่วงอก</td><td>2 คน</td><td><span class="pill c">เต็มแล้ว</span></td></tr>
+      </tbody></table></div></div>
+  </section>
+
+  <section id="faq">
+    <h2>ช่วงเวลา</h2>
+    <div class="tabs" role="tablist" aria-label="ช่วงเวลา">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true">เช้า</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">บ่าย</button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">ทั้งวัน</button>
+    </div>
+    <div role="tabpanel" id="p1" aria-labelledby="t1"><div class="cut"><h3>รอบเช้า 09:00</h3><p>ปลูกถั่วงอกและเดินสำรวจแปลงผัก เหมาะกับเด็กเล็ก</p></div></div>
+    <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="cut"><h3>รอบบ่าย 13:30</h3><p>เพ้นท์กระถางดินเผา มีร่มเงาให้นั่ง</p></div></div>
+    <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="cut"><h3>ทั้งวัน 09:00 ถึง 15:00</h3><p>ครบทุกกิจกรรม มีพักกลางวันและน้ำดื่ม</p></div></div>
+  </section>
+
+  <section class="two">
+    <div class="cut empty"><svg class="kite" viewBox="0 0 140 150" role="img" aria-label="ว่าวกระดาษสีขาว"><path d="M70 6L128 60L70 112L12 60Z" fill="#fff" stroke="#27233f" stroke-width="4" stroke-linejoin="round"/><path d="M70 6V112M12 60H128" stroke="#27233f" stroke-width="3"/><path d="M70 112Q60 130 74 146" fill="none" stroke="#27233f" stroke-width="3"/></svg><h3>ยังไม่ได้เลือกกิจกรรม</h3><p>เลือกอย่างน้อยหนึ่งอย่างก่อนส่งใบสมัคร</p><button class="btn alt">ดูกิจกรรมทั้งหมด</button></div>
+    <div class="cut empty" role="status"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><h3>กำลังเตรียมกิจกรรม</h3><p>รอสักครู่นะ</p></div>
+  </section>
+</main>
+<nav class="bot" aria-label="เมนูล่าง"><a href="#top" aria-current="page"><span class="pebble">ก</span>กิจกรรม</a><a href="#reg"><span class="pebble">ล</span>ลงชื่อ</a><a href="#list"><span class="pebble">ร</span>รายชื่อ</a><a href="#faq"><span class="pebble">ถ</span>ถามตอบ</a></nav>
+<dialog id="dlg" aria-labelledby="dt">
+  <span class="pebble" aria-hidden="true">?</span>
+  <h2 id="dt">ลงชื่อเข้าร่วมวันเสาร์นี้ไหม</h2>
+  <p>เราจะเก็บที่ไว้ให้ 2 ที่ และโทรเตือนวันศุกร์ ยกเลิกได้ถึงเที่ยงวันพฤหัสบดี</p>
+  <div class="row" style="justify-content:flex-end;margin-top:20px"><button class="btn alt" id="no">ปิด</button><button class="btn" id="yes">ลงชื่อเลย</button></div>
+</dialog>
+<div id="toast" role="status"><span class="pebble" aria-hidden="true">ด</span><span id="tm">เก็บไว้ให้แล้ว</span></div>
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),toast=$('#toast');
+function say(m){$('#tm').textContent=m;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),6000)}
+$('#openDlg').onclick=()=>dlg.showModal();$('#no').onclick=()=>dlg.close();
+$('#yes').onclick=()=>{dlg.close();say('ลงชื่อเรียบร้อยแล้ว')};$('#toastBtn').onclick=()=>say('เก็บไว้ให้แล้ว');
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=!on});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();pick((i+k+tabs.length)%tabs.length)}}});
+</script>
+</body>
+</html>

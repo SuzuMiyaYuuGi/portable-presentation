@@ -1,0 +1,19 @@
+/* Cube Space: tokens for any UI. Generated from implement/assets/templates/cubespace.html */
+:root {
+  --a1: #ff3d2e;
+  --a2: #2b59ff;
+  --a3: #ffc400;
+  --grad: linear-gradient(#ff3d2e,#ff3d2e);
+  --bg0: #e9ecf2;
+  --bg1: #ffffff;
+  --ink: #15171c;
+  --muted: #596273;
+  --line: rgba(21,23,28,.2);
+  --glass: #ffffff;
+  --soft: #dce2ec;
+  --slide-bg: #e9ecf2;
+  --hdr-ink: #15171c;
+  --hdr-muted: #596273;
+  --sans: "IBM Plex Sans Thai","Leelawadee UI",sans-serif;
+  --display: "Gabarito","IBM Plex Sans Thai",sans-serif;
+}

@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>รายงานผลการใช้จ่ายงบประมาณ ปีงบประมาณ ๒๕๗๐</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Krub:wght@400;500;600;700&display=swap">
+<style>
+:root{--a1:#0a625b;--a2:#173c38;--a3:#8ea9a4;--grad:linear-gradient(90deg,#0a625b,#0a625b);--bg0:#f8fbf9;--bg1:#ffffff;--ink:#102321;--muted:#465855;--line:#cfdcd8;--glass:#ffffff;--soft:#e3ece9;--ok:#2d7b58;--warn:#8a5d0f;--bad:#a73c3c;--on-a1:#ffffff;--slide-bg:#f8fbf9;--th-ink:#ffffff;--media-r:0px;--bd-rule:#0a625b;--bd-acc:#0a625b;--bd-zebra:#e8f0ed;--sans:"Figtree","Krub","Leelawadee UI",Tahoma,sans-serif;--display:"Figtree","Krub","Leelawadee UI",sans-serif;--mint:#7fd3c4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--slide-bg);color:var(--ink);border-top:4px solid var(--a1);font:400 17px/1.55 var(--sans)}
+:is(a,button,input,select):focus-visible,[role=tab]:focus-visible{outline:3px solid var(--bd-rule);outline-offset:2px}
+.dark :is(a,button,input,select):focus-visible,.bar :is(a,button):focus-visible{outline-color:var(--mint)}
+.wrap{max-width:1148px;margin:auto;padding:0 22px}
+header .wrap{height:72px;display:flex;align-items:center;gap:14px}
+.seal{width:38px;height:38px;border:1px solid var(--a1);border-radius:6px;display:grid;place-items:center;color:var(--a1)}
+.seal svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+header b{font-weight:700;font-size:16px}
+.yr{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:15px}
+.input{min-height:48px;padding:0 14px;border:1px solid var(--muted);border-radius:0;background:#fff;color:var(--ink);font:400 16px/1.5 var(--sans)}
+.input[type=text]{width:100%}
+.bar{background:var(--a2)}
+.bar nav{display:flex}
+.bar a{display:flex;align-items:center;min-height:48px;padding:0 20px;color:#fff;text-decoration:none;font-weight:500}
+.bar a:hover{background:var(--a1)}
+.bar a[aria-current=page]{box-shadow:inset 0 -4px var(--mint);font-weight:700}
+#menu{display:none;min-height:48px;width:100%;background:none;border:0;color:#fff;font:700 16px/1.5 var(--sans);text-align:left;padding:0 22px;cursor:pointer}
+h1,h2,h3{margin:0;font-weight:700}
+h1{font-size:clamp(29px,4.6vw,56px);line-height:1.34;overflow-wrap:anywhere;word-break:break-word}h2{font-size:clamp(24px,3vw,28px);line-height:1.36}h3{font-size:22px;line-height:1.4}
+.label{display:flex;align-items:center;gap:12px;font:600 14px/1.5 var(--sans);color:var(--a1);margin:0 0 14px}.label::before{content:"";width:36px;height:3px;background:var(--a1)}
+.ctx{font-size:20px;line-height:1.5;color:var(--muted);max-width:720px;margin:12px 0 0;overflow-wrap:anywhere;word-break:break-word}
+.top{padding:48px 22px 40px}
+section{padding:36px 0;border-top:1px solid var(--line);margin-top:36px}
+section.first{border:0;margin-top:0}
+.dark{--ink:#f3f8f6;--muted:#c2d6d1;--line:#3d625c;--bd-rule:#7fd3c4;--bd-acc:#7fd3c4;background:#173c38;color:var(--ink);padding:48px 0 40px;margin-top:0}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px 56px;margin-top:28px}
+.score>*{border-top:1px solid var(--bd-rule);padding-top:20px}
+.score b{display:flex;align-items:baseline;flex-wrap:nowrap;min-width:0;font:700 clamp(48px,6vw,68px)/1.3 var(--sans);color:var(--bd-acc)}
+.score small{margin-left:6px;font-size:clamp(16px,1.5vw,22px);font-weight:700;color:var(--bd-acc);white-space:nowrap}
+.score h3{margin-top:2px}.score p{margin:0;color:var(--muted)}.score .tg{margin-top:4px;font-size:16px;font-weight:600;color:var(--ink)}
+.st{font-weight:700}
+.st::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:currentColor;vertical-align:1px}
+.ok{color:#22603f}.near{color:#7a520c}.low{color:#962f2f}.na{color:var(--muted)}.na::before{background:none;border:2px solid currentColor;width:6px;height:6px}
+.dark .ok{color:#8fe0b4}.dark .near{color:#f0c46a}.dark .low{color:#ff9d92}
+.take{padding:2px 0 2px 18px;border-left:4px solid var(--bd-rule);font:700 18px/1.5 var(--sans);margin-top:28px}
+.money{display:grid;grid-template-columns:16% 40% 1fr;gap:0 22px;align-items:center;padding:12px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.money:last-child{border-bottom:1px solid var(--line)}
+.money:hover{background:var(--bd-zebra)}.money:hover b.n{text-decoration:underline}
+.money em{font:700 28px/1.4 var(--sans);font-style:normal;color:var(--a1)}.money b.n{font-size:19px;line-height:1.45}
+.money p{margin:0;color:var(--muted)}
+.share{display:block;height:4px;margin-top:10px;background:var(--line)}.share i{display:block;height:100%;width:var(--w);background:var(--bd-rule)}
+.btns{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:22px}
+.btn{min-height:48px;padding:0 20px;border:1px solid var(--a1);border-radius:0;background:var(--a1);color:#fff;font:700 16px/1.5 var(--sans);cursor:pointer;display:inline-flex;align-items:center;transition:background .15s}
+.btn:hover{background:var(--a2)}.btn:active{background:var(--ink)}
+.btn.alt{background:#fff;color:var(--a1)}.btn.alt:hover{background:var(--bd-zebra)}.btn.alt:active{background:var(--line);color:var(--ink)}
+.btn.txt{background:none;border-color:transparent;color:var(--a1);text-decoration:underline;text-underline-offset:4px}.btn.txt:hover{color:var(--ink);background:none;text-decoration-thickness:2px}
+.btn:disabled{background:var(--bd-zebra);color:var(--muted);border-color:var(--bd-zebra);pointer-events:none}
+.btn.alt:disabled{background:#fff;border:1px dashed var(--muted)}
+form{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 40px;max-width:900px}
+.f{display:flex;flex-direction:column;gap:4px}.f label{font-weight:700}.f small{font-size:14px;color:var(--muted)}
+.f.err .input{border:2px solid #962f2f}.f.err small{color:#962f2f;font-weight:700;font-size:15px}.f.err small::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:currentColor}
+.amt{text-align:right}
+.chk{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--a1)}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:20px;flex-wrap:wrap}
+[role=tab]{min-height:48px;padding:0 20px;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-1px;font:400 16px/1.5 var(--sans);color:var(--muted);cursor:pointer}
+[role=tab]:hover{color:var(--ink)}[role=tab][aria-selected=true]{color:var(--a1);font-weight:700;border-bottom-color:var(--a1)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th{background:var(--a2);color:#fff;text-align:left;padding:11px 16px;font-weight:700;font-size:16px}
+td{padding:10px 16px;border-bottom:1px solid var(--line);font-size:17.5px}
+tbody tr:nth-child(odd){background:var(--bd-zebra)}tbody tr:hover{background:#d9e6e1}
+td:first-child{font-weight:700}.num{text-align:right}th.num{text-align:right}
+tfoot td{border-top:2px solid var(--a1);font-weight:700}
+.empty{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}.empty h3{margin-bottom:4px}.empty p{margin:0 0 12px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.ld{position:relative;padding-top:20px}.ld .line{position:absolute;left:0;right:0;top:0;height:4px;background:var(--line);overflow:hidden}
+.ld .line::after{content:"";position:absolute;inset:0;background:var(--a1);animation:cr 1.2s linear infinite}
+@keyframes cr{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.ld .fg{font:700 48px/1.3 var(--sans);color:var(--muted)}
+dialog{width:min(600px,calc(100% - 24px));padding:32px;border:0;border-top:4px solid var(--a1);border-radius:0;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(16,35,33,.6)}
+dialog h2{margin-right:48px}dialog .fig{font:700 48px/1.3 var(--sans);color:var(--a1);margin:12px 0 0}dialog .fig small{font-size:24px;margin-left:8px}
+dialog menu{display:flex;gap:14px;margin:22px 0 0;padding:0;flex-wrap:wrap}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:1px solid var(--a1);background:#fff;color:var(--a1);font:700 20px/1 var(--sans);cursor:pointer}
+#toast{position:fixed;right:24px;bottom:24px;width:360px;max-width:calc(100% - 32px);padding:14px 18px;background:var(--a2);color:#fff;border-left:4px solid var(--mint);z-index:50;opacity:0;visibility:hidden;transition:opacity .15s}
+#toast.on{opacity:1;visibility:visible}
+footer{border-top:1px solid var(--line);padding:10px 0 32px;font:600 13.5px/1.5 var(--sans);color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.two,form{grid-template-columns:1fr}.money{grid-template-columns:1fr;gap:4px;padding:16px 0}.score b{font-size:48px}}
+@media(max-width:720px){#menu{display:block}.bar nav{display:none;flex-direction:column}.bar nav.open{display:flex}.yr label{display:none}header .wrap{height:auto;min-height:72px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}.top{padding:32px 22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 15a9 9 0 0 1 18 0M12 15l4-5M5 18h14"/></svg></span><b>สำนักแผนงานและงบประมาณจังหวัดตัวอย่าง</b>
+ <div class="yr"><label for="fy">ปีงบประมาณ</label><select class="input" id="fy"><option>พ.ศ. ๒๕๗๐</option><option>พ.ศ. ๒๕๖๙</option></select></div>
+</div></header>
+<div class="bar"><div class="wrap" style="padding:0"><button id="menu" type="button" aria-expanded="false" aria-controls="nv">เมนู</button>
+ <nav id="nv" class="wrap" aria-label="เมนูหลัก"><a href="#top" aria-current="page">สรุปผล</a><a href="#money">การใช้จ่าย</a><a href="#entry">บันทึกยอด</a><a href="#ledger">ตารางตัวชี้วัด</a></nav></div></div>
+
+<main id="top">
+<div class="wrap top">
+ <p class="label">รายงานผลปีงบประมาณ พ.ศ. ๒๕๗๐</p>
+ <h1>ต่ำกว่าแผนในไตรมาสแรก แล้วนำแผนจนปิดปี</h1>
+ <p class="ctx">เบิกจ่ายสะสมถึงเดือนกันยายน ๒๕๗๐ เทียบกับแผนที่คณะกรรมการอนุมัติเมื่อเดือนตุลาคม ๒๕๖๙</p>
+ <div class="btns"><button class="btn" type="button" id="open">อนุมัติรายงานฉบับนี้</button><button class="btn alt" type="button">ดาวน์โหลดตาราง (XLSX, ๔๒ กิโลไบต์)</button><button class="btn txt" type="button">ดูวิธีคำนวณ</button><button class="btn" type="button" disabled>ส่งออกเมื่อครบทุกไตรมาส</button></div>
+</div>
+<div class="dark"><div class="wrap"><p class="label" style="color:var(--mint)">สรุปตัวชี้วัดหลัก</p><h2>สี่ตัวชี้วัด สามบรรลุเป้า</h2>
+ <div class="score">
+  <div><b>๘๖.๘<small>%</small></b><h3>เบิกจ่ายสะสม</h3><p>ร้อยละของวงเงินที่ได้รับจัดสรร</p><p class="tg">เป้าหมาย ๘๕.๐ · <span class="st ok">บรรลุเป้า</span></p></div>
+  <div><b>๑๔๘.๒<small>ล้านบาท</small></b><h3>งบลงทุนที่เบิกแล้ว</h3><p>รวมโครงการต่อเนื่อง</p><p class="tg">เป้าหมาย ๑๔๐.๐ · <span class="st ok">บรรลุเป้า</span></p></div>
+  <div><b>๒๔.๐<small>วัน</small></b><h3>เวลาอนุมัติเฉลี่ย</h3><p>นับจากวันรับเรื่อง</p><p class="tg">เป้าหมาย ๒๒.๐ · <span class="st near">ใกล้เป้า</span></p></div>
+  <div><b>๖๑<small>%</small></b><h3>โครงการเสร็จตรงเวลา</h3><p>จากโครงการสิ้นสุดในปี</p><p class="tg">เป้าหมาย ๗๐.๐ · <span class="st low">ต่ำกว่าเป้า</span></p></div>
+ </div><p class="take">ตัวชี้วัดความตรงเวลาของโครงการยังต้องเร่งรัดในปีถัดไป</p></div></div>
+
+<div class="wrap">
+<section id="money" class="first"><p class="label">การใช้จ่ายรายแผนงาน</p><h2>เบิกจ่ายรวม ๓๗๙.๖ ล้านบาท</h2>
+ <p class="ctx" style="margin-bottom:22px">แถบใต้ชื่อเทียบกับแผนงานที่ใหญ่ที่สุด ส่วนร้อยละพิมพ์ไว้ตามจริง</p>
+ <a class="money" href="#ledger"><em>๑๔๘.๒</em><div><b class="n">ถนนและสะพาน</b><span class="share"><i style="--w:100%"></i></span></div><p>ร้อยละ ๓๙.๐ ของยอดรวม</p></a>
+ <a class="money" href="#ledger"><em>๑๐๒.๕</em><div><b class="n">ระบบน้ำประปา</b><span class="share"><i style="--w:69%"></i></span></div><p>ร้อยละ ๒๗.๐ ของยอดรวม</p></a>
+ <a class="money" href="#ledger"><em>๖๘.๓</em><div><b class="n">โรงเรียนและห้องสมุด</b><span class="share"><i style="--w:46%"></i></span></div><p>ร้อยละ ๑๘.๐ ของยอดรวม</p></a>
+</section>
+
+<section id="entry"><p class="label">บันทึกยอดเบิกจ่าย</p><h2>เพิ่มรายการเบิกจ่ายใหม่</h2>
+ <form style="margin-top:20px" onsubmit="return false" novalidate>
+  <div class="f"><label for="p">ชื่อแผนงาน</label><select class="input" id="p"><option>ถนนและสะพาน</option><option>ระบบน้ำประปา</option></select></div>
+  <div class="f"><label for="c">รหัสโครงการ</label><input class="input" id="c" type="text" value="ค-๒๕๗๐-๐๑๔" aria-describedby="ch"><small id="ch">ใช้รหัสตามสัญญา</small></div>
+  <div class="f err"><label for="a">วงเงิน (ล้านบาท)</label><input class="input amt" id="a" type="text" value="๔๘๐" aria-invalid="true" aria-describedby="ah"><small id="ah">เกินกรอบ ๒.๐ ล้านบาท</small></div>
+  <div class="f"><label for="d">วันที่เบิกจ่าย</label><input class="input" id="d" type="text" value="๑๔ กันยายน ๒๕๗๐" aria-describedby="dh"><small id="dh">รับทั้งเลขไทยและเลขอารบิก</small></div>
+  <label class="chk" style="grid-column:1/-1"><input type="checkbox" checked> แนบใบสำคัญจ่ายแล้ว</label>
+  <div class="btns" style="grid-column:1/-1;margin:0"><button class="btn" type="button" id="send">บันทึกยอด</button></div>
+ </form></section>
+
+<section id="ledger"><p class="label">ตัวชี้วัดรายไตรมาส</p><h2>ผลตามแผนรายไตรมาส</h2>
+ <div class="tabs" role="tablist" aria-label="เลือกไตรมาส" style="margin-top:20px">
+  <button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0" type="button">ไตรมาส ๑</button>
+  <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1" type="button">ไตรมาส ๒</button>
+  <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1" type="button">ไตรมาส ๔</button></div>
+ <div id="p1" role="tabpanel" aria-labelledby="t1"><div class="scroll"><table><thead><tr><th>ตัวชี้วัด</th><th class="num">ผลจริง</th><th class="num">เป้าหมาย</th><th>สถานะ</th></tr></thead><tbody>
+  <tr><td>เบิกจ่ายสะสม (ร้อยละ)</td><td class="num">๒๑.๔</td><td class="num">๒๕.๐</td><td><span class="st low">ต่ำกว่าเป้า</span></td></tr>
+  <tr><td>งบลงทุน (ล้านบาท)</td><td class="num">๓๒.๖</td><td class="num">๓๓.๐</td><td><span class="st near">ใกล้เป้า</span></td></tr>
+  <tr><td>เวลาอนุมัติ (วัน)</td><td class="num">๒๖.๐</td><td class="num">๓๐.๐</td><td><span class="st ok">บรรลุเป้า</span></td></tr>
+  <tr><td>โครงการเสร็จตรงเวลา</td><td class="num">—</td><td class="num">๗๐.๐</td><td><span class="st na">ยังไม่ถึงรอบรายงาน</span></td></tr></tbody></table></div></div>
+ <div id="p2" role="tabpanel" aria-labelledby="t2" hidden><div class="empty"><h3>ยังไม่มีข้อมูลไตรมาส ๒</h3><p>สำนักงานคลังจังหวัดส่งข้อมูลภายในวันที่ ๑๕ ของเดือนถัดไป</p><button class="btn alt" type="button" id="rq">ขอข้อมูลจากหน่วยงาน</button></div></div>
+ <div id="p3" role="tabpanel" aria-labelledby="t3" hidden><div class="ld" role="group" aria-label="สถานะการโหลด"><div class="line" aria-hidden="true"></div><div class="fg" aria-hidden="true">—</div><p style="margin:0;color:var(--muted)">กำลังคำนวณยอดสะสม</p></div></div>
+</section></div>
+</main>
+<footer><div class="wrap"><span>ข้อมูลสมมติ · หน่วย: ล้านบาท ยกเว้นระบุไว้</span><span>หน้า ๑ / ๑๒</span></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><button class="x" type="button" id="cl" aria-label="ปิดหน้าต่าง">×</button>
+ <h2 id="dt">อนุมัติรายงานผลการใช้จ่าย</h2><p>ยอดเบิกจ่ายสะสมที่จะบันทึกพร้อมการอนุมัติ</p><div class="fig">๓๗๙.๖<small>ล้านบาท</small></div>
+ <menu><button class="btn" type="button" id="ok">อนุมัติ</button><button class="btn alt" type="button" id="no">ยกเลิก</button></menu></dialog>
+<div id="toast" role="status" aria-live="polite">บันทึกแล้ว ๑๔:๓๕ น.</div>
+<script>
+const $=s=>document.querySelector(s),tabs=[...document.querySelectorAll('[role=tab]')],dlg=$('#dlg');let tm;
+function sel(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{const n=tabs.length,k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:n-1}[e.key];if(k!==undefined){e.preventDefault();sel((k+n)%n)}}});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+$('#menu').onclick=e=>{const o=$('#nv').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+$('#open').onclick=()=>dlg.showModal();$('#cl').onclick=$('#no').onclick=()=>dlg.close();
+$('#ok').onclick=()=>{dlg.close();toast('บันทึกแล้ว ๑๔:๓๕ น.')};
+$('#send').onclick=()=>toast('แก้วงเงินก่อนบันทึก');$('#rq').onclick=()=>toast('ส่งคำขอข้อมูลแล้ว ๑๔:๓๖ น.');
+</script>
+</body>
+</html>

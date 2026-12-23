@@ -1,0 +1,200 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บันทึกต้นฉบับ · สำนักแผนที่ลมหายใจ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700;800&family=Mitr:wght@400;600;700&display=swap">
+<style>
+:root{--a1:#d8b75b;--a2:#4ab08a;--a3:#9d4edd;--grad:linear-gradient(90deg,#d8b75b,#4ab08a);--bg0:#071b17;--bg1:#102c24;--ink:#f7edcf;--muted:#c7bfa8;--line:rgba(216,183,91,.34);--glass:#15382d;--soft:#23483c;--sans:"Alegreya","Mitr","Leelawadee UI",serif;--display:"Alegreya","Mitr","Noto Serif Thai",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--sans);min-height:100vh}
+h1,h2,h3,p{margin:0}
+:is(a,button,input,select,textarea,[role=tab]):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.rail{background:var(--bg0);padding:24px 16px;position:sticky;top:0;height:100vh;border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:28px;font:700 15px/1.4 var(--sans)}
+.seal{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50% 50% 46% 54%;background:var(--a1);color:#071b17;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.seal svg{width:24px;height:24px}
+.rail ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rail a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;color:var(--ink);text-decoration:none;border:1px solid transparent;border-radius:2px 22px 2px 22px}
+.rail a:hover{border-color:var(--a1)}
+.rail a[aria-current=page]{background:var(--glass);border-color:#6f6135;border-top-color:var(--a1);color:var(--a1);font-weight:700;box-shadow:8px 10px 0 rgba(0,0,0,.22)}
+.rail a[aria-current=page]::after{content:"";width:8px;height:6px;margin-left:auto;background:var(--a1);border-radius:50% 45% 52% 48%}
+main{background:radial-gradient(circle at 50% 12%,#19483a,#071b17 70%);padding:48px 56px 72px;position:relative}
+.frame{position:relative;padding:32px 40px}
+.frame::before{content:"";position:absolute;inset:0;border:1px solid var(--a1);pointer-events:none;clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% calc(100% - 20px),calc(100% - 20px) 100%,20px 100%,0 calc(100% - 20px),0 20px)}
+.kick{font:800 13px/1.5 var(--sans);letter-spacing:.06em;color:#7fd6a8;text-transform:uppercase}
+h1{font:700 51px/1.34 var(--sans);margin:6px 0 10px}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font:700 28px/1.34 var(--sans);margin:48px 0 16px}
+.lead{font-size:20px;line-height:1.55;color:var(--muted);max-width:58ch}
+.fig{color:var(--a1);font:700 52px/1.3 var(--display);letter-spacing:-.03em}
+.leaf{padding:22px 24px;background:var(--glass);border:1px solid #6f6135;border-top-color:var(--a1);border-radius:2px 22px 2px 22px;box-shadow:8px 10px 0 rgba(0,0,0,.22);animation:rise .7s cubic-bezier(.16,1,.3,1) both}
+.leaf:nth-child(2){animation-delay:.1s}.leaf:nth-child(3){animation-delay:.2s}
+.leaf:has(a:hover){border-color:var(--a1)}
+.leaf h3{font:700 18px/1.4 var(--sans)}
+.leaf p{color:var(--muted);font-size:16px}
+.leaf a{color:var(--ink);text-decoration:none}
+.leaf a::after{content:"";position:absolute;inset:0}
+.leaf{position:relative}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cards img{width:56px;height:56px;margin-bottom:8px}
+.oval{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:50% 45% 52% 48%;background:var(--glass);color:var(--ink);font:700 14px/1.5 var(--sans)}
+.oval.ok{color:var(--a2)}.oval.w{color:var(--a1)}.oval.hold{border-color:#6f6135;color:var(--muted)}.oval.dec{background:#3a2249;border-color:var(--a1);color:var(--a1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:0;border-radius:2px 16px;background:var(--a1);color:#071b17;font:600 16px/1.5 var(--sans);box-shadow:4px 5px 0 rgba(0,0,0,.3);cursor:pointer}
+.btn:hover{background:#ecd48c}
+.btn:active{background:#b8963f;box-shadow:none;transform:translate(4px,5px)}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--a1);box-shadow:none}
+.btn.alt:hover{background:var(--soft)}
+.btn.txt{background:none;box-shadow:none;color:var(--a1);text-decoration:underline;text-underline-offset:5px;padding:0 12px}
+.btn.txt:hover{color:var(--ink)}
+.btn:disabled{background:#23483c;color:var(--ink);box-shadow:none;cursor:not-allowed;opacity:.9}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.turn{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:22px 28px;background:#3a2249;border:1px solid var(--a1);border-radius:22px 2px 22px 2px;box-shadow:8px 10px 0 rgba(0,0,0,.25);margin-top:40px}
+.turn .fig{font-size:52px}
+.turn p{color:#b9c3e6;font-size:15.5px}
+.turn strong{font:700 21px/1.5 var(--sans);color:var(--ink);display:block}
+form{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:820px}
+.f label{display:block;font:600 15px/1.5 var(--sans);margin-bottom:6px}
+.input{width:100%;min-height:48px;padding:0 16px;border:1px solid #9a8544;border-radius:2px 14px 2px 14px;background:var(--bg1);color:var(--ink);font:400 16px/1.5 var(--sans)}
+.input::placeholder{color:var(--muted)}
+.input:focus{border-color:var(--a1)}
+.help{font-size:14px;color:var(--muted);margin-top:6px}
+.f.bad .input{border-color:#e58a7b}.f.bad .help{color:#e58a7b}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;grid-column:1/-1}
+.chk input{width:22px;height:22px;accent-color:var(--a1)}
+.tw{overflow-x:auto;border-radius:2px 22px 2px 22px;border:1px solid #6f6135;border-top-color:var(--a1)}
+table{border-collapse:collapse;width:100%;min-width:620px;background:var(--glass)}
+th{background:var(--soft);font:700 14px/1.5 var(--sans);text-align:left;padding:12px 16px}
+td{padding:0 16px;height:48px;border-top:1px solid var(--line);font-variant-numeric:lining-nums tabular-nums}
+td:first-child{font-weight:700}
+tbody tr:hover{background:#1b4235}
+tbody tr.sel td:first-child{box-shadow:inset 3px 0 var(--a1)}
+[role=tablist]{display:flex;gap:24px;border-bottom:1px solid #6f6135;overflow-x:auto}
+[role=tab]{position:relative;min-height:44px;padding:0 4px;background:none;border:0;color:var(--ink);font:600 16px/1.5 var(--sans);cursor:pointer;white-space:nowrap}
+[role=tab]:hover{color:var(--a1)}
+[role=tab][aria-selected=true]{color:var(--a1)}
+[role=tab][aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:6px;margin-left:-4px;background:var(--a1);border-radius:50% 45% 52% 48%}
+[role=tabpanel]{padding:20px 0;max-width:62ch;animation:fade .18s}
+dialog{width:min(560px,calc(100% - 32px));padding:36px;background:var(--glass);color:var(--ink);border:1px solid #6f6135;border-top-color:var(--a1);border-radius:2px 22px 2px 22px}
+dialog::backdrop{background:rgba(3,12,10,.78)}
+dialog h2{margin:0 0 12px}
+dialog .turn{margin:20px 0}
+.toast{position:fixed;left:276px;bottom:24px;width:min(360px,calc(100% - 32px));display:none;align-items:center;gap:12px;padding:12px 16px;background:var(--glass);border:1px solid #6f6135;border-top-color:var(--a1);border-radius:2px 22px 2px 22px;box-shadow:8px 10px 0 rgba(0,0,0,.22)}
+.toast.on{display:flex}.toast .seal{width:32px;height:32px}.toast .seal svg{width:18px;height:18px}
+.states{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.empty{position:relative;min-height:200px;padding:28px;display:grid;align-content:center;justify-items:start;gap:14px}
+.empty::before,.load::before{content:"";position:absolute;inset:0;border:1px solid var(--a1);clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% calc(100% - 20px),calc(100% - 20px) 100%,20px 100%,0 calc(100% - 20px),0 20px)}
+.empty h3{font:700 24px/1.4 var(--sans)}
+.load{position:relative;min-height:200px;display:grid;place-items:center;align-content:center;gap:14px;text-align:center}
+.load::before{animation:pulse 1.4s steps(2) infinite}
+.bar{width:200px;height:12px;background:var(--soft);border-radius:2px 6px}
+.bar i{display:block;height:100%;width:64%;background:var(--grad);border-radius:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(18px) rotate(-.35deg)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pulse{50%{opacity:.25}}
+@media(max-width:860px){
+.shell{display:block}
+.rail{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;z-index:5;padding:6px 8px;border:0;border-top:1px solid var(--line)}
+.rail .brand{display:none}
+.rail ul{grid-template-columns:repeat(4,1fr);gap:4px}
+.rail a{padding:0 4px;justify-content:center;font-size:14px;border-radius:2px 12px}
+.rail a[aria-current=page]::after{display:none}
+main{padding:24px 18px 110px}
+.frame{padding:8px 0}.frame::before{display:none}
+h1{font-size:30px}h2{font-size:24px}
+.cards,form,.states{grid-template-columns:1fr}
+.fig{font-size:44px}
+.toast{left:16px;bottom:90px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="rail">
+<div class="brand"><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/></svg></span>สำนักแผนที่ลมหายใจ</div>
+<nav aria-label="บทของเรื่อง"><ul>
+<li><a href="#">ทะเลทรายเงา</a></li>
+<li><a href="#" aria-current="page">สภาลมเหนือ</a></li>
+<li><a href="#">ดินแดนหนาวเหนือ</a></li>
+<li><a href="#">ท่าเรือไร้นาม</a></li>
+</ul></nav>
+</aside>
+<main>
+<div class="frame">
+<div class="kick">เรื่องต้นฉบับ · สภาลมเหนือ</div>
+<h1>ฝ่ายในเรื่องและ <span>สิ่งที่แต่ละฝ่ายต้องการ</span></h1>
+<p class="lead">ต้นฉบับร่างที่สองเสร็จแล้ว 18 บทจาก 24 บท ที่เหลือคือบทของดินแดนที่กำลังลืมชื่อตัวเอง</p>
+<div class="row" style="margin-top:24px">
+<button class="btn" id="save">บันทึกบทที่ 18</button>
+<button class="btn alt">ดูแผนที่</button>
+<button class="btn txt">ย้อนกลับ</button>
+<button class="btn" disabled>ยังไม่เปิด</button>
+</div>
+
+<h2>สามฝ่ายในสภา</h2>
+<div class="cards">
+<article class="leaf"><div class="fig">18</div><h3><a href="#">ฝ่ายคนเขียนแผนที่</a></h3><p>คืนชื่อเดิมให้ทุกดินแดน</p><p style="margin-top:10px"><span class="oval w">กำลังเขียน</span></p></article>
+<article class="leaf"><div class="fig">6</div><h3><a href="#">ฝ่ายผู้พิทักษ์ลม</a></h3><p>ปิดทางผ่านภูเขาก่อนฤดูหนาว</p><p style="margin-top:10px"><span class="oval ok">เสร็จแล้ว</span></p></article>
+<article class="leaf"><div class="fig">3</div><h3><a href="#">ฝ่ายพ่อค้าเงา</a></h3><p>ซื้อความทรงจำของเมืองที่ถูกลืม</p><p style="margin-top:10px"><span class="oval hold">ค้างไว้</span></p></article>
+</div>
+
+<h2>แก้ไขข้อมูลบท</h2>
+<form novalidate>
+<div class="f"><label for="t">ชื่อบท</label><input class="input" id="t" value="ลมที่จำชื่อไม่ได้" aria-describedby="th"><p class="help" id="th">ใช้ชื่อเดียวกับที่ปรากฏบนแผนที่</p></div>
+<div class="f"><label for="r">ดินแดน</label><select class="input" id="r"><option>ทะเลทรายเงา</option><option>สภาลมเหนือ</option><option>ท่าเรือไร้นาม</option></select><p class="help">เลือกได้ดินแดนเดียวต่อบท</p></div>
+<div class="f bad"><label for="w">ความปรารถนาของฝ่าย</label><input class="input" id="w" aria-invalid="true" aria-describedby="wh"><p class="help" id="wh">ยังไม่ได้เขียนความปรารถนา ขึ้นต้นด้วยกริยา เช่น คืนชื่อเดิม</p></div>
+<label class="chk"><input type="checkbox" checked>ส่งบทนี้ให้บรรณาธิการอ่านด้วย</label>
+</form>
+
+<h2>ตารางบท</h2>
+<div class="tw" tabindex="0" role="region" aria-label="ตารางบท"><table>
+<thead><tr><th>บท</th><th>ดินแดน</th><th>หน้า</th><th>สถานะ</th></tr></thead>
+<tbody>
+<tr class="sel"><td>บทที่ 16</td><td>สภาลมเหนือ</td><td>212</td><td><span class="oval ok">เสร็จแล้ว</span></td></tr>
+<tr><td>บทที่ 17</td><td>ทะเลทรายเงา</td><td>228</td><td><span class="oval w">กำลังเขียน</span></td></tr>
+<tr><td>บทที่ 18</td><td>ท่าเรือไร้นาม</td><td>241</td><td><span class="oval hold">ค้างไว้</span></td></tr>
+<tr><td>บทที่ 19</td><td>ดินแดนหนาวเหนือ</td><td>255</td><td><span class="oval dec">ต้องตัดสินใจ</span></td></tr>
+</tbody></table></div>
+
+<h2>บันทึกของบรรณาธิการ</h2>
+<div role="tablist" aria-label="หัวข้อบันทึก">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0">โครงเรื่อง</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">ตัวละคร</button>
+<button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">ภาษา</button>
+</div>
+<div role="tabpanel" id="p1" aria-labelledby="t1"><p>เรื่องเล่าสลับระหว่างสองรุ่นของแผนที่ ผู้อ่านควรรู้ก่อนบทที่ 10 ว่าใครขโมยแผนที่ฉบับแรก</p></div>
+<div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>ฝ่ายพ่อค้าเงามีเสียงเด่นที่สุด แต่ยังขาดเหตุผลว่าทำไมต้องซื้อความทรงจำ</p></div>
+<div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>ชื่อดินแดนใช้พยางค์สั้นและคงที่ทั้งเล่ม หลีกเลี่ยงคำคุณศัพท์ยิ่งใหญ่</p></div>
+
+<div class="turn"><div class="fig">!</div><div><strong>เปิดเผยชื่อผู้ขโมยแผนที่ในบทที่ 19</strong><p>การเลือกนี้ย้อนคืนไม่ได้หลังส่งโรงพิมพ์</p><div class="row" style="margin-top:12px"><button class="btn" id="open">ตัดสินใจ</button></div></div></div>
+
+<h2>สถานะของหน้า</h2>
+<div class="states">
+<div class="empty"><h3>หน้านี้ยังไม่มีชื่อ</h3><button class="btn alt">ตั้งชื่อดินแดนแรก</button></div>
+<div class="load" role="status"><p>กำลังเปิดบันทึก</p><div class="bar" aria-hidden="true"><i></i></div></div>
+</div>
+</div>
+</main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt">
+<h2 id="dt">ยืนยันการเปิดเผยชื่อ</h2>
+<p>ชื่อผู้ขโมยจะปรากฏในบทที่ 19 และแก้ไม่ได้หลังส่งต้นฉบับ</p>
+<div class="turn"><div class="fig">!</div><p>ตรวจกับบรรณาธิการอีกครั้งก่อนกดตกลง</p></div>
+<div class="row"><button class="btn" id="ok">ตกลง</button><button class="btn alt" id="no">ยกเลิก</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg></span><span>บันทึกบทที่ 18 แล้ว</span></div>
+<script>
+const $=s=>document.querySelector(s),d=$('#dlg'),t=$('#toast');
+$('#open').onclick=()=>d.showModal();$('#ok').onclick=$('#no').onclick=()=>d.close();
+$('#save').onclick=()=>{t.classList.add('on');setTimeout(()=>t.classList.remove('on'),6000)};
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(x){tabs.forEach(y=>{const on=y===x;y.setAttribute('aria-selected',on);y.tabIndex=on?0:-1;document.getElementById(y.getAttribute('aria-controls')).hidden=!on});x.focus()}
+tabs.forEach((x,i)=>{x.onclick=()=>sel(x);x.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel(tabs[(i+k+tabs.length)%tabs.length])}}});
+</script>
+</body>
+</html>

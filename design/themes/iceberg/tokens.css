@@ -1,0 +1,19 @@
+/* Iceberg: tokens for any UI. Generated from implement/assets/templates/iceberg.html */
+:root {
+  --a1: #0f6b8a;
+  --a2: #ff7a45;
+  --a3: #f7fcfe;
+  --grad: linear-gradient(#0f6b8a,#0f6b8a);
+  --bg0: #dff1f7;
+  --bg1: #f7fcfe;
+  --ink: #0b3a53;
+  --muted: #1d546d;
+  --line: rgba(11,58,83,.25);
+  --glass: #f7fcfe;
+  --soft: #cfe8f1;
+  --slide-bg: #dff1f7;
+  --hdr-ink: #0b3a53;
+  --hdr-muted: #1d546d;
+  --sans: "Prompt","Leelawadee UI",sans-serif;
+  --display: "Aboreto","Prompt",sans-serif;
+}

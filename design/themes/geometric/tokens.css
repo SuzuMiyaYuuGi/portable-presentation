@@ -1,0 +1,16 @@
+/* Bold Geometric: tokens for any UI. Generated from implement/assets/templates/geometric.html */
+:root {
+  --a1: #d62839;
+  --a2: #0b1f3a;
+  --a3: #f4a3ab;
+  --grad: linear-gradient(90deg,#d62839,#d62839);
+  --bg0: #ffffff;
+  --bg1: #f3f4f7;
+  --ink: #0b1f3a;
+  --muted: #4a5568;
+  --line: rgba(11,31,58,.16);
+  --glass: #fff;
+  --soft: #e8ebf1;
+  --sans: "Red Hat Display","IBM Plex Sans Thai","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Red Hat Display","IBM Plex Sans Thai","Leelawadee UI",sans-serif;
+}

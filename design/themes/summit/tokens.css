@@ -1,0 +1,26 @@
+/* Summit Event: tokens for any UI. Generated from implement/assets/templates/summit.html */
+:root {
+  --a1: #5a2a8c;
+  --a2: #d61d78;
+  --a3: #c7ff3f;
+  --grad: linear-gradient(90deg,#5a2a8c,#5a2a8c);
+  --bg0: #f6f3fb;
+  --bg1: #ffffff;
+  --ink: #13081d;
+  --muted: #4a3f57;
+  --line: #d8cfe5;
+  --glass: #ffffff;
+  --soft: #ece6f5;
+  --on-a1: #ffffff;
+  --slide-bg: #f6f3fb;
+  --hdr-ink: #13081d;
+  --hdr-muted: #4a3f57;
+  --hdr-accent: #5a2a8c;
+  --th-ink: #fff;
+  --su-acc: #5a2a8c;
+  --su-rule: #5a2a8c;
+  --su-hot: #d61d78;
+  --su-zebra: #ece6f5;
+  --sans: "Prompt","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Syne","Prompt","Leelawadee UI",sans-serif;
+}

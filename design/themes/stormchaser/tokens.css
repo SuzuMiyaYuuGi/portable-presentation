@@ -1,0 +1,19 @@
+/* Storm Watch: tokens for any UI. Generated from implement/assets/templates/stormchaser.html */
+:root {
+  --a1: #ffb703;
+  --a2: #6fb1d6;
+  --a3: #e63946;
+  --grad: linear-gradient(#ffb703,#ffb703);
+  --bg0: #16202b;
+  --bg1: #24384a;
+  --ink: #e8eef2;
+  --muted: #b8c6d0;
+  --line: rgba(111,177,214,.34);
+  --glass: #24384a;
+  --soft: #1f3242;
+  --slide-bg: #16202b;
+  --hdr-ink: #e8eef2;
+  --hdr-muted: #b8c6d0;
+  --sans: "Bai Jamjuree","Leelawadee UI",sans-serif;
+  --display: "Sofia Sans Condensed","Bai Jamjuree",sans-serif;
+}

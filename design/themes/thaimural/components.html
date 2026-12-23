@@ -1,0 +1,417 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>กลุ่มอนุรักษ์ผนังเก่า · เส้นทางชมจิตรกรรมฝาผนัง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Trade+Winds&family=Trirong:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#2d4a3e;--bg1:#365a4c;--soft:#244137;--ink:#f0e0bd;--muted:#b6c4b0;--a1:#d9a93a;--a2:#a63d2f;--a3:#3f6f8c;--line:rgba(240,224,189,.28);--display:"Chonburi","Trade Winds",serif;--sans:"Trirong","Leelawadee UI",serif}
+*{box-sizing:border-box}
+html{background:var(--bg0)}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--sans)}
+img{display:block;max-width:100%}
+a{color:var(--ink);text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:min(1240px,calc(100% - 48px));margin:auto}
+.site-head{background:var(--soft);border-bottom:2px solid var(--a1)}
+.head-in{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:8px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.brand svg{width:31px;height:31px;color:var(--a1);flex:none}
+.brand b{display:block;font:500 14px/1.35 var(--sans);letter-spacing:.03em}
+.brand small{display:block;font:400 13px/1.4 var(--sans);color:var(--muted)}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+nav a{min-height:48px;display:inline-flex;align-items:center;padding:0 14px;color:var(--ink);text-decoration:none;font:500 15px/1.4 var(--sans)}
+nav a:hover{background:var(--bg0)}
+nav a[aria-current=page]{font-weight:600;box-shadow:inset 0 -3px 0 var(--a1)}
+.hero{position:relative;min-height:560px;overflow:hidden;background:var(--bg0)}
+.hero>img{position:absolute;left:0;right:0;top:-160px;width:100%;height:640px;object-fit:cover;object-position:50% 100%}
+.hero-caption{position:absolute;left:0;right:0;bottom:0;z-index:2;background:var(--soft);border-top:2px solid var(--a1)}
+.hero-caption .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:20px 0 22px}
+.kicker{display:block;font:400 14px/1.45 var(--display);letter-spacing:.14em;color:#e8d7ae;text-transform:uppercase}
+h1{font:400 64px/1.34 var(--display);letter-spacing:-.02em;margin:6px 0 0;color:var(--ink)}
+.lead{margin:0;max-width:560px;font-size:18px;line-height:1.55;color:var(--ink)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0}
+.btn{min-height:48px;padding:0 20px;border:1.5px solid var(--ink);border-radius:3px;background:transparent;color:var(--ink);font:500 16px/1.4 var(--sans);display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{background:rgba(240,224,189,.12)}
+.btn.primary{background:var(--a1);border-color:var(--a1);color:#1f1a17}
+.btn.primary:hover{background:#e8bd52;border-color:#e8bd52}
+.btn.secondary{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn.text{border:0;background:transparent;min-height:48px;padding:0 6px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--a1);text-decoration-thickness:1px;text-underline-offset:4px}
+.btn.text:hover{color:var(--a1);background:transparent}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--bg0);border-color:var(--bg0);color:var(--muted);cursor:not-allowed;transform:none}
+.zigzag-band{height:30px;background-color:var(--bg0);background-image:linear-gradient(135deg,transparent 11px,var(--a1) 11px,var(--a1) 14px,transparent 14px),linear-gradient(45deg,transparent 11px,var(--a2) 11px,var(--a2) 14px,transparent 14px);background-size:32px 30px;border-top:2px solid var(--a1);border-bottom:2px solid var(--a1)}
+.storey{background:var(--bg0);padding:0 0 6px}
+.storey-figure{margin:0}
+.storey-figure>img{width:100%;height:auto;display:block}
+.storey-caption{background:var(--soft);border-top:2px solid var(--a1);border-bottom:2px solid var(--a1);padding:16px 0 18px}
+.storey-caption .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 26px;align-items:end}
+.folio{display:block;font:400 14px/1.45 var(--display);letter-spacing:.12em;color:var(--ink);text-transform:uppercase}
+.storey-caption h2{font:400 38px/1.34 var(--display);margin:4px 0 0;color:var(--ink)}
+.storey-caption p{margin:0;max-width:760px;font-size:16px;line-height:1.55;color:var(--ink)}
+.storey-note{font:400 18px/1.35 var(--display);color:var(--a1);white-space:nowrap;text-align:right}
+.route-wrap{position:relative}
+.stop-btn{position:absolute;transform:translate(-50%,-50%);min-width:48px;min-height:48px;padding:0;border:3px solid var(--soft);border-radius:50%;background:var(--a1);color:#1f1a17;font:600 17px/1 var(--sans);box-shadow:0 4px 10px rgba(15,24,19,.35)}
+.stop-btn:hover{background:var(--ink)}
+.stop-btn[data-included=false]{border-style:dashed;border-color:var(--ink);background:var(--soft);color:var(--ink)}
+.route-controls{margin-top:22px;padding:18px 0 0}
+.route-controls h2{font:400 34px/1.34 var(--display);margin:6px 0 8px}
+.route-controls p{margin:0 0 12px;max-width:760px;color:var(--muted);font-size:16px;line-height:1.55}
+.route-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 10px}
+.route-tab{min-height:56px;padding:8px 12px;border:1px solid var(--line);border-top:3px solid transparent;border-radius:3px;background:var(--soft);color:var(--ink);font:500 15px/1.35 var(--sans);text-align:left}
+.route-tab:hover{background:var(--bg1)}
+.route-tab[aria-selected=true]{border-top-color:var(--a1);background:var(--bg1);color:var(--ink);font-weight:600}
+.route-panel{border-left:4px solid var(--a1);background:var(--soft);padding:12px 14px;font-size:16px;line-height:1.55;color:var(--ink)}
+.route-panel p{margin:0;color:var(--ink)}
+.route-status{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:10px}
+.route-status b{font:400 26px/1.2 var(--display);color:var(--a1);white-space:nowrap}
+.route-loading{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1.4;color:var(--muted)}
+.route-loading i{display:block;width:18px;height:11px;border-radius:50%;background:var(--muted);opacity:.8}
+.route-loading i:nth-child(2){width:26px;height:14px;background:var(--a1);opacity:.9}
+.route-loading i:nth-child(3){width:16px;height:10px}
+.restore-section{padding:34px 0 22px}
+.restore-head h2{font:400 42px/1.34 var(--display);margin:6px 0 8px}
+.restore-head p{margin:0 0 16px;max-width:760px;color:var(--muted);font-size:17px;line-height:1.55}
+.restore-stage{position:relative;width:100%;aspect-ratio:16/7;overflow:hidden;background:var(--soft);border:2px solid var(--a1)}
+.restore-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.restore-color{position:absolute;inset:0;z-index:1;clip-path:inset(0 calc(100% - var(--pct,60%)) 0 0)}
+.restore-color img{filter:none}
+.restore-faded{filter:saturate(.18) brightness(1.18) contrast(.86)}
+.restore-faded+ .plaster-veil{position:absolute;inset:0;z-index:0;background:rgba(201,189,166,.42);pointer-events:none}
+.restore-window{position:absolute;top:50%;left:var(--pct,60%);width:176px;height:128px;transform:translate(-50%,-50%);z-index:3;border:5px solid var(--a1);box-shadow:0 0 0 1px var(--ink),0 0 0 9999px rgba(31,26,23,.08);pointer-events:none}
+.restore-readout{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:14px}
+.restore-readout b{font:400 58px/1.25 var(--display);color:var(--a1);white-space:nowrap}
+.restore-readout span{color:var(--ink);font-size:16px;line-height:1.5}
+.restore-rail{position:relative;height:56px;max-width:520px;margin-top:10px;touch-action:pan-y;cursor:ew-resize}
+.restore-rail::before{content:"";position:absolute;left:12px;right:12px;top:27px;height:3px;background:linear-gradient(90deg,var(--a2),var(--a1),var(--ink))}
+.restore-knob{position:absolute;left:clamp(22px,var(--pct,60%),calc(100% - 22px));top:6px;width:44px;height:44px;transform:translateX(-50%);border-radius:50%;background:var(--a1);border:4px solid var(--bg0);box-shadow:0 0 0 2px var(--a1),0 4px 10px rgba(15,24,19,.4);cursor:grab}
+.restore-knob::after{content:"";position:absolute;left:12px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--a2)}
+.restore-knob.is-dragging{cursor:grabbing;transform:translateX(-50%) scale(.96)}
+.restore-labels{display:flex;justify-content:space-between;max-width:520px;color:var(--muted);font-size:14px;line-height:1.5}
+.visit-section{padding:28px 0 20px}
+.visit-head h2{font:400 42px/1.34 var(--display);margin:6px 0 8px}
+.visit-head p{margin:0 0 16px;max-width:760px;color:var(--muted);font-size:17px;line-height:1.55}
+.visit-table-wrap{overflow-x:auto;border-top:2px solid var(--a1);background:var(--soft)}
+.mural-table{width:100%;min-width:520px;border-collapse:collapse}
+.mural-table th,.mural-table td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+.mural-table th{font:400 14px/1.4 var(--display);letter-spacing:.12em;text-transform:uppercase;background:var(--soft);color:var(--ink)}
+.mural-table th.num,.mural-table td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mural-table td.num{font-family:var(--display);font-size:18px}
+.mural-table tbody tr:hover{background:rgba(240,224,189,.06)}
+.mural-status{display:inline-flex;align-items:center;gap:7px;font-weight:600;white-space:nowrap}
+.mural-status::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--ink);flex:none}
+.mural-status[data-state=open]::before{background:var(--a1);border-color:var(--a1)}
+.mural-status[data-state=few]::before{background:var(--a3);border-color:var(--a3)}
+.mural-status[data-state=full]::before{background:var(--muted);border-color:var(--muted)}
+.visitor-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;align-items:start;margin-top:24px}
+.visitor-form{background:var(--soft);border-top:2px solid var(--a1);border-left:6px solid var(--a2);padding:22px 24px}
+.visitor-form h3{font:400 30px/1.34 var(--display);margin:0 0 8px}
+.visitor-form p{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.5}
+.field label{display:block;font:600 15px/1.4 var(--sans);margin-bottom:5px}
+.input{width:100%;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:3px;background:var(--soft);color:var(--ink);font:400 16px/1.5 var(--sans)}
+.input:hover{border-color:var(--ink)}
+.input::placeholder{color:var(--muted)}
+.input:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+.input[aria-invalid=true]{border:2px solid var(--ink);border-left:6px solid var(--a2);padding-left:12px}
+.help{font-size:14px;line-height:1.5;color:var(--muted);margin:4px 0 0}
+.error{font-size:14px;line-height:1.5;color:var(--ink);font-weight:600;margin:4px 0 0;padding-left:10px;border-left:4px solid var(--a2)}
+.success{font-size:14px;line-height:1.5;color:var(--ink);font-weight:600;margin:4px 0 0}
+.check-row{display:flex;align-items:center;gap:10px;min-height:48px;font-size:16px;line-height:1.5}
+.check-row input{width:24px;height:24px;accent-color:var(--a1);flex:none}
+.visitor-form .actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.guestbook{background:#243f35;border-top:2px solid var(--a1);padding:20px 22px}
+.guestbook h3{font:400 26px/1.34 var(--display);margin:0 0 6px}
+.guestbook>p{margin:0 0 12px;color:var(--muted);font-size:15px;line-height:1.5}
+.guest-empty{display:flex;gap:16px;align-items:flex-start;padding:10px 0}
+.plaster-patch{position:relative;width:68px;height:68px;flex:none;background:#3c5d4d;border:1px solid var(--a1);clip-path:polygon(15% 0,80% 5%,100% 35%,88% 88%,45% 100%,4% 78%,0 30%)}
+.plaster-patch::after{content:"";position:absolute;left:14px;top:24px;width:36px;height:13px;border:2px solid var(--ink);border-radius:50% 50% 45% 45%;transform:rotate(-12deg)}
+.guest-empty b{display:block;font:400 22px/1.35 var(--display);margin-bottom:4px}
+.guest-empty p{margin:0 0 10px;color:var(--muted);font-size:15px;line-height:1.5}
+.guest-list{list-style:none;margin:0;padding:0}
+.guest-list li{padding:11px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5}
+.guest-list b{display:block;font-weight:600}
+.guest-list span{display:block;color:var(--muted);font-size:14px}
+dialog{border:2px solid var(--a1);border-radius:3px;padding:0;width:calc(100% - 32px);max-width:520px;background:var(--soft);color:var(--ink);box-shadow:0 16px 38px rgba(15,24,19,.5)}
+dialog::backdrop{background:rgba(15,24,19,.62)}
+.dialog-in{padding:26px 28px 24px;border-top:4px solid var(--a1)}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.dialog-close{min-width:44px;min-height:44px;border:1.5px solid var(--ink);border-radius:3px;background:var(--soft);color:var(--ink);font:600 22px/1 var(--sans)}
+dialog h2{font:400 34px/1.34 var(--display);margin:8px 0 8px}
+.dialog-note{margin:0 0 14px;color:var(--muted);font-size:16px;line-height:1.55}
+.dialog-time{display:inline-block;padding:6px 10px;border-left:3px solid var(--a1);background:rgba(31,26,23,.25);font-weight:600}
+.toast{position:fixed;left:24px;bottom:24px;z-index:30;max-width:380px;padding:12px 16px;background:#243f35;border:1px solid var(--a1);border-left:4px solid var(--a1);color:var(--ink);font-size:15px;line-height:1.5;box-shadow:0 10px 24px rgba(15,24,19,.45)}
+.site-foot{margin-top:34px;padding:22px 0 36px;background:var(--soft);border-top:2px solid var(--a1)}
+.site-foot p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+@media(max-width:900px){.visitor-grid{grid-template-columns:1fr}.storey-caption .wrap{grid-template-columns:1fr}.storey-note{text-align:left}}
+@media(max-width:720px){.wrap{width:min(1240px,calc(100% - 32px))}.head-in{min-height:56px}nav a{padding:0 10px}.hero{min-height:0;display:flex;flex-direction:column}.hero>img{position:relative;inset:auto;height:250px;object-position:50% 76%}.hero-caption{position:relative}.hero-caption .wrap{padding:16px 0 18px}h1{font-size:42px}.lead{font-size:16px}.storey-caption h2{font-size:30px}.route-tabs{grid-template-columns:1fr}.route-tab{text-align:left}.restore-head h2,.visit-head h2{font-size:32px}.restore-stage{aspect-ratio:16/9}.visitor-form{padding:18px 16px}.toast{left:12px;right:12px;bottom:12px;max-width:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="กลุ่มอนุรักษ์ผนังเก่า หน้าแรก">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 20h20v2H2v-2Zm1-2h18v-1.4H3V18Zm2-2.4h14V14H5v1.6ZM4 12.4h16v-1.2H4v1.2Zm2-2.5h12V8.6H6v1.3Zm2-2.6h8V6H8v1.3Zm2-2.6h4V3.6h-4v1.1Z"/></svg>
+      <span><b>กลุ่มอนุรักษ์ผนังเก่า</b><small>เส้นทางชมจิตรกรรมฝาผนัง · เรื่องเล่าบนผืนผนัง</small></span>
+    </a>
+    <nav aria-label="เมนูหลัก">
+      <a href="#wall" aria-current="page">ชมผนัง</a>
+      <a href="#restore">คืนสีผนัง</a>
+      <a href="#visit">จองรอบชม</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <img src="assets/canvas-01-s1.webp" width="1280" height="720" alt="จิตรกรรมฝาผนังสีเขียวเข้มแสดงกำแพงเมือง ศาลาสองหลัง แม่น้ำ และเรือสี่ลำ">
+    <div class="hero-caption">
+      <div class="wrap">
+        <div><span class="kicker">จิตรกรรมฝาผนัง / WALK-THROUGH</span><h1 id="hero-title">เมืองหนึ่ง<br>ในลวดลายเดียว</h1><p class="lead">เดินผ่านผนังสี่ชั้นจากกำแพงเมืองถึงตลาด แล้วเลื่อนหน้าต่างคืนสีเพื่อดูสีเดิมใต้ฝุ่น</p></div>
+        <div class="hero-actions"><a class="btn primary" href="#wall">เริ่มเดินชมผนัง</a><a class="btn secondary" href="#visit">จองรอบชม</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="zigzag-band" aria-hidden="true"></div>
+
+  <section class="storey" id="wall" aria-label="ผนังชั้นที่หนึ่ง ขบวนเรือสิบสองเดือน">
+    <figure class="storey-figure">
+      <img src="assets/canvas-02-s2.webp" width="1280" height="720" alt="เรือสิบสองลำเรียงตามเส้นทางทองบนแม่น้ำ แต่ละลำมีขนาดต่างกันตามเดือน">
+      <figcaption class="storey-caption"><div class="wrap"><div><span class="folio">ชั้นบน · 01</span><h2>หนึ่งปีผ่านขบวนเรือสิบสองลำ</h2><p>เรือแต่ละลำใหญ่ตามจำนวนผู้มาเยือนของเดือนนั้น ขบวนเดียวจึงอ่านจังหวะทั้งปีได้ในสายตาเดียว</p></div><span class="storey-note">12 ลำ · 12 เดือน</span></div></figcaption>
+    </figure>
+  </section>
+
+  <div class="zigzag-band" aria-hidden="true"></div>
+
+  <section class="storey" aria-label="ผนังชั้นที่สอง ตลาดและผู้คน">
+    <figure class="storey-figure">
+      <img src="assets/canvas-05-s5.webp" width="1280" height="720" alt="ตลาดบนผนังแปดเพิง มีข้าวของและชาวบ้านแปดคนอยู่หน้าแผง">
+      <figcaption class="storey-caption"><div class="wrap"><div><span class="folio">ชั้นกลาง · 02</span><h2>แปดคนในตลาดเดียว</h2><p>พ่อค้าข้าว แม่ค้าผ้า ช่างปั้นหม้อ คนขายปลา และเด็กส่งน้ำ ต่างพาข้าวของของตัวเองเข้ามาในภาพเดียวกัน</p></div><span class="storey-note">8 แผง · 8 เรื่อง</span></div></figcaption>
+    </figure>
+  </section>
+
+  <div class="zigzag-band" aria-hidden="true"></div>
+
+  <section class="storey" aria-labelledby="route-title">
+    <figure class="storey-figure route-wrap" id="routeWall">
+      <img src="assets/canvas-07-s7.webp" width="1280" height="720" alt="เส้นทางสีทองซิกแซกผ่านศาลาห้าหลังบนผนังเขียว พร้อมผู้คนเดินบนเส้นทาง">
+      <button class="stop-btn" type="button" data-stop="0" style="left:11.72%;top:46.67%" aria-label="จุดชม 01 ประตูเมือง">01</button>
+      <button class="stop-btn" type="button" data-stop="1" style="left:29.06%;top:28.89%" aria-label="จุดชม 02 ศาลาริมน้ำ">02</button>
+      <button class="stop-btn" type="button" data-stop="2" style="left:46.25%;top:47.22%" aria-label="จุดชม 03 โรงช่างสี">03</button>
+      <button class="stop-btn" type="button" data-stop="3" style="left:63.59%;top:28.33%" aria-label="จุดชม 04 ตลาดเก่า">04</button>
+      <button class="stop-btn" type="button" data-stop="4" style="left:81.56%;top:39.72%" aria-label="จุดชม 05 หอชมภาพ">05</button>
+    </figure>
+    <div class="wrap route-controls">
+      <span class="folio">ชั้นล่าง · 03</span>
+      <h2 id="route-title">เดินผ่านผนังห้าศาลา</h2>
+      <p>คลิกหมายเลขบนศาลาเพื่อเปิดเรื่องของจุดนั้น หรือเลือกรูปแบบการเดินชมเพื่อดูว่าควรแวะจุดใดและใช้เวลากี่นาที</p>
+      <div class="route-tabs" role="tablist" aria-label="เลือกรูปแบบการเดินชม">
+        <button class="route-tab" type="button" role="tab" id="route-tab-1" aria-selected="true" aria-controls="route-panel-1" tabindex="0">ชมสั้น 20 นาที</button>
+        <button class="route-tab" type="button" role="tab" id="route-tab-2" aria-selected="false" aria-controls="route-panel-2" tabindex="-1">ชมกลาง 40 นาที</button>
+        <button class="route-tab" type="button" role="tab" id="route-tab-3" aria-selected="false" aria-controls="route-panel-3" tabindex="-1">สายช่างสี 60 นาที</button>
+      </div>
+      <div class="route-panel" id="route-panel-1" role="tabpanel" aria-labelledby="route-tab-1"><p>แวะ 3 จุด: 01 ประตูเมือง · 02 ศาลาริมน้ำ · 04 ตลาดเก่า เหมาะกับการเดินชมครั้งแรก</p></div>
+      <div class="route-panel" id="route-panel-2" role="tabpanel" aria-labelledby="route-tab-2" hidden><p>แวะ 4 จุด: 01 ประตูเมือง · 02 ศาลาริมน้ำ · 04 ตลาดเก่า · 05 หอชมภาพ เพิ่มเวลาอ่านรายละเอียดบนผนัง</p></div>
+      <div class="route-panel" id="route-panel-3" role="tabpanel" aria-labelledby="route-tab-3" hidden><p>แวะครบ 5 จุด รวมโรงช่างสีและหกแร่ เหมาะกับผู้สนใจวัสดุและการอนุรักษ์</p></div>
+      <div class="route-status" aria-live="polite">
+        <b id="routeTime">20 นาที</b>
+        <span id="routeStops">แวะ 3 จุด · 01 · 02 · 04</span>
+        <span class="route-loading" id="routeLoading" hidden aria-live="polite"><i></i><i></i><i></i>กำลังจัดเส้นทาง</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="zigzag-band" aria-hidden="true"></div>
+
+  <section class="restore-section" id="restore" aria-labelledby="restore-title">
+    <div class="wrap">
+      <div class="restore-head"><span class="folio">ชั้นอนุรักษ์ · 04</span><h2 id="restore-title">หน้าต่างเดียวคืนสีผนัง</h2><p>ลากปุ่มทองบนรางหรือใช้ปุ่มลูกศร หน้าต่างจะเลื่อนไปตามผนัง สีเดิมค่อย ๆ กลับมา และตัวเลขการคืนสีจะขยับตามจริง</p></div>
+      <div class="restore-stage" id="restoreStage">
+        <img class="restore-faded" src="assets/canvas-08-s8.webp" width="1280" height="720" alt="ผนังท้องฟ้าทองและนกตัวเดียวในสภาพสีซีด">
+        <div class="plaster-veil" aria-hidden="true"></div>
+        <div class="restore-color" id="restoreColor"><img src="assets/canvas-08-s8.webp" width="1280" height="720" alt="ผนังท้องฟ้าทองและนกตัวเดียวในสภาพสีเดิม"></div>
+        <div class="restore-window" id="restoreWindow" aria-hidden="true"></div>
+      </div>
+      <div class="restore-readout"><b id="restoredPct">60%</b><span id="restoredText">ผนังที่คืนสีแล้ว · พบเส้นทองใต้ฝุ่นหนา 2 ชั้น</span></div>
+      <div class="restore-rail" id="restoreRail"><div class="restore-knob" id="restoreKnob" role="slider" tabindex="0" aria-label="หน้าต่างคืนสีผนัง" aria-valuemin="18" aria-valuemax="90" aria-valuenow="58" aria-valuetext="คืนสีแล้ว 60 เปอร์เซ็นต์"></div></div>
+      <div class="restore-labels" aria-hidden="true"><span>ยังซีด · 18%</span><span>สีกลับมาครบ · 90%</span></div>
+    </div>
+  </section>
+
+  <div class="zigzag-band" aria-hidden="true"></div>
+
+  <section class="visit-section wrap" id="visit" aria-labelledby="visit-title">
+    <div class="visit-head"><span class="folio">VISITOR ROUNDS · 04</span><h2 id="visit-title">จองรอบชมและบันทึกผู้มาเยือน</h2><p>เลือกเวลาชมที่เหลืออยู่ กรอกชื่อและเบอร์ติดต่อ แล้วบันทึกผู้มาเยือนลงสมุดของผนัง</p></div>
+    <div class="visit-table-wrap">
+      <table class="mural-table">
+        <caption class="sr-only">ตารางรอบชมจิตรกรรมฝาผนังประจำวัน</caption>
+        <thead><tr><th>รอบชม</th><th>เวลา</th><th class="num">ที่นั่งว่าง</th><th>สถานะ</th></tr></thead>
+        <tbody>
+          <tr><td>รอบเช้า</td><td>09:00</td><td class="num">6</td><td><span class="mural-status" data-state="open">เปิดรับ</span></td></tr>
+          <tr><td>รอบสาย</td><td>11:00</td><td class="num">2</td><td><span class="mural-status" data-state="few">ใกล้เต็ม</span></td></tr>
+          <tr><td>รอบบ่าย</td><td>14:00</td><td class="num">8</td><td><span class="mural-status" data-state="open">เปิดรับ</span></td></tr>
+          <tr><td>รอบเย็น</td><td>16:00</td><td class="num">0</td><td><span class="mural-status" data-state="full">เต็ม</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="visitor-grid">
+      <form class="visitor-form" id="visitorForm" novalidate>
+        <h3>บันทึกผู้มาเยือน</h3>
+        <p>ชื่อและเบอร์จะถูกจดไว้กับรอบชมที่เลือก</p>
+        <div class="field">
+          <label for="visitorName">ชื่อผู้มาเยือน</label>
+          <input class="input" id="visitorName" type="text" placeholder="เช่น คุณน้ำ" aria-describedby="visitorNameHelp">
+          <p class="help" id="visitorNameHelp">ใช้ชื่อที่ต้องการให้ปรากฏบนสมุดผนัง</p>
+        </div>
+        <div class="field">
+          <label for="visitorPhone">เบอร์ติดต่อ</label>
+          <input class="input" id="visitorPhone" type="text" value="08" aria-invalid="true" aria-describedby="visitorPhoneError">
+          <p class="error" id="visitorPhoneError">ไม่ผ่าน · ต้องกรอกเบอร์ให้ครบ 10 หลักก่อนบันทึก</p>
+        </div>
+        <div class="field">
+          <label for="visitorRound">รอบชม</label>
+          <select class="input" id="visitorRound">
+            <option>รอบเช้า · 09:00</option>
+            <option>รอบสาย · 11:00</option>
+            <option>รอบบ่าย · 14:00</option>
+            <option>รอบเย็น · 16:00</option>
+          </select>
+        </div>
+        <label class="check-row" for="needGuide"><input type="checkbox" id="needGuide"><span>ต้องการผู้บรรยายนำชม</span></label>
+        <div class="actions">
+          <button class="btn primary" id="submitVisitor" type="submit" disabled>บันทึกการเข้าชม</button>
+          <button class="btn secondary" id="checkVisitor" type="button">ตรวจข้อมูล</button>
+          <button class="btn text" id="clearVisitor" type="button">ล้างฟอร์ม</button>
+        </div>
+        <p class="help" id="visitorHint">ตรวจชื่อและเบอร์โทรก่อนบันทึก</p>
+      </form>
+      <div class="guestbook">
+        <h3>สมุดผู้มาเยือน</h3>
+        <p>บันทึกการเข้าชมวันนี้จะอยู่ตรงนี้</p>
+        <div class="guest-empty" id="guestEmpty">
+          <div class="plaster-patch" aria-hidden="true"></div>
+          <div><b>ยังไม่มีบันทึกการเยี่ยมชมวันนี้</b><p>เมื่อกรอกแบบฟอร์ม ชื่อและรอบชมจะถูกเขียนลงสมุดของผนัง</p><button class="btn secondary" type="button" id="goVisitorForm">ไปที่แบบฟอร์ม</button></div>
+        </div>
+        <ul class="guest-list" id="guestList"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="stopDialog" aria-labelledby="stopTitle">
+  <div class="dialog-in">
+    <div class="dialog-head"><span class="folio">WALL STOP</span><button class="dialog-close" id="closeStop" type="button" aria-label="ปิดรายละเอียดจุดชม">×</button></div>
+    <h2 id="stopTitle">จุดชม 01</h2>
+    <p class="dialog-note" id="stopNote">รายละเอียดของศาลาบนผนัง</p>
+    <p class="dialog-time" id="stopTime">ใช้เวลา 4 นาที</p>
+    <div class="actions"><button class="btn primary" id="closeStop2" type="button">เข้าใจแล้ว</button></div>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<p id="liveAnnounce" class="sr-only" role="status" aria-live="polite"></p>
+
+<footer class="site-foot">
+  <div class="wrap"><p>กลุ่มอนุรักษ์ผนังเก่า · เรื่องและตัวเลขทั้งหมดเป็นตัวอย่างสำหรับสาธิต · ไม่มีภาพบุคคลสำคัญหรือสัญลักษณ์ทางการ</p></div>
+</footer>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const STOPS=[
+    {name:'ประตูเมือง',note:'กำแพงเมืองและธงบนผนังบอกทางเข้าของเมืองเก่า ผู้มาเยือนเริ่มเดินชมจากจุดนี้',min:4},
+    {name:'ศาลาริมน้ำ',note:'ศาลาทรงสูงสามชั้นริมน้ำ เรือด้านล่างบรรทุกสินค้าและผู้มาเยือนผ่านเมือง',min:5},
+    {name:'โรงช่างสี',note:'มุมของช่างที่บดแร่เป็นสีและผสมกับน้ำก่อนลงบนปูน',min:7},
+    {name:'ตลาดเก่า',note:'แปดแผงในตลาดเดียวกัน แต่ละแผงมีข้าวของและคนของตัวเอง',min:8},
+    {name:'หอชมภาพ',note:'จุดสูงสุดของการเดินชม มองเห็นผนังทั้งหมดและนกตัวเดียวบนท้องฟ้าทอง',min:6}
+  ];
+  let activeStop=0;
+  function openStop(i){
+    activeStop=i;const s=STOPS[i];
+    $('stopTitle').textContent='จุดชม '+String(i+1).padStart(2,'0')+' · '+s.name;
+    $('stopNote').textContent=s.note;
+    $('stopTime').textContent='ใช้เวลา '+s.min+' นาที';
+    $('stopDialog').showModal();
+  }
+  document.querySelectorAll('.stop-btn').forEach(b=>b.addEventListener('click',()=>openStop(+b.dataset.stop)));
+  $('closeStop').addEventListener('click',()=>$('stopDialog').close());
+  $('closeStop2').addEventListener('click',()=>$('stopDialog').close());
+  const ROUTES=[
+    {time:'20 นาที',stops:[0,1,3],text:'แวะ 3 จุด: 01 ประตูเมือง · 02 ศาลาริมน้ำ · 04 ตลาดเก่า เหมาะกับการเดินชมครั้งแรก'},
+    {time:'40 นาที',stops:[0,1,3,4],text:'แวะ 4 จุด: 01 ประตูเมือง · 02 ศาลาริมน้ำ · 04 ตลาดเก่า · 05 หอชมภาพ เพิ่มเวลาอ่านรายละเอียดบนผนัง'},
+    {time:'60 นาที',stops:[0,1,2,3,4],text:'แวะครบ 5 จุด รวมโรงช่างสีและหกแร่ เหมาะกับผู้สนใจวัสดุและการอนุรักษ์'}
+  ];
+  const tabs=[...document.querySelectorAll('[role=tab]')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+  function setRoute(i,showLoading){
+    tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1;panels[j].hidden=j!==i});
+    document.querySelectorAll('.stop-btn').forEach(b=>b.setAttribute('data-included',String(ROUTES[i].stops.includes(+b.dataset.stop))));
+    $('routeTime').textContent=ROUTES[i].time;
+    $('routeStops').textContent='แวะ '+ROUTES[i].stops.length+' จุด · '+ROUTES[i].stops.map(n=>String(n+1).padStart(2,'0')).join(' · ');
+    $('liveAnnounce').textContent='เลือกเส้นทาง '+ROUTES[i].time+' แวะ '+ROUTES[i].stops.length+' จุด';
+    if(showLoading){$('routeLoading').hidden=false;setTimeout(()=>{$('routeLoading').hidden=true},520)}
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>setRoute(i,true));
+    t.addEventListener('keydown',e=>{
+      let j=-1;if(e.key==='ArrowRight')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft')j=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;
+      if(j>=0){e.preventDefault();tabs[j].focus();setRoute(j,true)}
+    });
+  });
+  setRoute(0,false);
+  // restoration window
+  const knob=$('restoreKnob'),rail=$('restoreRail'),stage=$('restoreStage');
+  let rv=58;
+  function paintRestore(){
+    const pct=Math.round(18+rv*.72);
+    stage.style.setProperty('--pct',pct+'%');
+    knob.style.setProperty('--pct',pct+'%');
+    knob.setAttribute('aria-valuenow',String(rv));
+    knob.setAttribute('aria-valuetext','คืนสีแล้ว '+pct+' เปอร์เซ็นต์');
+    $('restoredPct').textContent=pct+'%';
+    $('restoredText').textContent='ผนังที่คืนสีแล้ว · '+(pct<32?'ยังไม่พบรอยสีใต้ฝุ่นหนา':pct<55?'พบโทนแดงจากดินแดงที่ขอบภาพ':pct<78?'พบเส้นทองใต้ฝุ่นหนา 2 ชั้น':'พบคราบน้ำเงินจากแร่อะซูไรต์');
+  }
+  function setRestore(v){rv=Math.max(18,Math.min(90,Math.round(v)));paintRestore()}
+  function valFromX(e){const r=rail.getBoundingClientRect();return 18+((e.clientX-r.left)/Math.max(1,r.width))*72}
+  rail.addEventListener('pointerdown',e=>{e.preventDefault();rail.setPointerCapture(e.pointerId);knob.classList.add('is-dragging');setRestore(valFromX(e));knob.focus({preventScroll:true})});
+  rail.addEventListener('pointermove',e=>{if(rail.hasPointerCapture(e.pointerId))setRestore(valFromX(e))});
+  ['pointerup','pointercancel'].forEach(n=>rail.addEventListener(n,e=>{if(rail.hasPointerCapture(e.pointerId))rail.releasePointerCapture(e.pointerId);knob.classList.remove('is-dragging')}));
+  knob.addEventListener('keydown',e=>{
+    let d=0;if(e.key==='ArrowRight'||e.key==='ArrowUp')d=1;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')d=-1;else if(e.key==='PageUp')d=10;else if(e.key==='PageDown')d=-10;else if(e.key==='Home'){e.preventDefault();setRestore(18);return}else if(e.key==='End'){e.preventDefault();setRestore(90);return}
+    if(d){e.preventDefault();e.stopPropagation();setRestore(rv+d)}
+  });
+  paintRestore();
+  // visitor form
+  const phone=$('visitorPhone'),phoneError=$('visitorPhoneError'),name=$('visitorName'),submitBtn=$('submitVisitor'),hint=$('visitorHint');
+  function validateVisitor(show){
+    const phoneOk=/^0\d{9}$/.test(phone.value.trim()),nameOk=name.value.trim().length>0;
+    if(phoneOk){phone.removeAttribute('aria-invalid');phoneError.className='success';phoneError.textContent='ผ่าน · เบอร์ติดต่อพร้อมบันทึก'}
+    else if(show){phone.setAttribute('aria-invalid','true');phoneError.className='error';phoneError.textContent='ไม่ผ่าน · ต้องกรอกเบอร์ให้ครบ 10 หลักก่อนบันทึก'}
+    submitBtn.disabled=!(phoneOk&&nameOk);
+    hint.textContent=(phoneOk&&nameOk)?'ข้อมูลพร้อมบันทึกแล้ว':'ตรวจชื่อและเบอร์โทรก่อนบันทึก';
+    return phoneOk&&nameOk;
+  }
+  $('checkVisitor').addEventListener('click',()=>{if(validateVisitor(true)){showToast('ข้อมูลพร้อมบันทึกแล้ว')}});
+  phone.addEventListener('input',()=>validateVisitor(false));
+  name.addEventListener('input',()=>validateVisitor(false));
+  $('clearVisitor').addEventListener('click',()=>{name.value='';phone.value='08';phone.setAttribute('aria-invalid','true');phoneError.className='error';phoneError.textContent='ไม่ผ่าน · ต้องกรอกเบอร์ให้ครบ 10 หลักก่อนบันทึก';$('needGuide').checked=false;validateVisitor(true)});
+  $('visitorForm').addEventListener('submit',e=>{
+    e.preventDefault();if(!validateVisitor(true))return;
+    const li=document.createElement('li');li.innerHTML='<b>'+name.value.trim()+'</b><span>'+$('visitorRound').value+($('needGuide').checked?' · ต้องการผู้บรรยายนำชม':'')+'</span>';
+    $('guestList').appendChild(li);$('guestEmpty').hidden=true;
+    showToast('บันทึก '+name.value.trim()+' ลงสมุดผู้มาเยือนแล้ว');
+  });
+  $('goVisitorForm').addEventListener('click',()=>name.focus());
+  function showToast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(showToast.t);showToast.t=setTimeout(()=>t.hidden=true,4800)}
+})();
+</script>
+</body>
+</html>

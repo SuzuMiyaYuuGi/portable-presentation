@@ -1,0 +1,18 @@
+/* Playful Parade: tokens for any UI. Generated from implement/assets/templates/playful.html */
+:root {
+  --a1: #ff5b62;
+  --a2: #7457ff;
+  --a3: #14b8a6;
+  --grad: linear-gradient(90deg,#ff5b62,#7457ff);
+  --bg0: #fff9ed;
+  --bg1: #fff;
+  --ink: #27233f;
+  --muted: #5d5873;
+  --line: rgba(39,35,63,.25);
+  --glass: #fff;
+  --soft: #ece6ff;
+  --sans: "Fredoka","Mali","Leelawadee UI",sans-serif;
+  --display: "Fredoka","Mali","Leelawadee UI",sans-serif;
+  --raster-hero: .52;
+  --raster-rest: .06;
+}

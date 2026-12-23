@@ -1,0 +1,648 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ศูนย์บริการเมืองลานน้ำ · แผนที่ปักป้ายเรื่อง</title>
+<meta name="description" content="หน้าบริการตัวอย่างของเทศบาลเมืองลานน้ำ เลือกย่าน ดูรายงาน และปักป้ายแจ้งเรื่องบนแผนที่เมือง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&family=Red+Rose:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#dfeee9;--bg1:#eef5f1;--paper:#f7faf8;--ink:#1f4b5b;--muted:#557078;--a1:#f28f3b;--a2:#2a9d8f;--a3:#c8553d;--soft:#d5e8e3;--line:rgba(31,75,91,.22);--deep:#15343c;--display:"IBM Plex Sans Thai Looped",sans-serif;--num:"Red Rose",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg0)}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--display)}
+img{display:block;max-width:100%}
+a{color:var(--ink);text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--a1);outline-offset:3px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:min(1240px,calc(100% - 48px));margin-inline:auto}
+.site-head{background:var(--bg1);border-bottom:1.5px solid var(--ink)}
+.head-in{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:32px;height:32px;flex:none;color:var(--a1)}
+.brand b{display:block;font:600 15px/1.35 var(--display);letter-spacing:.01em}
+.brand small{display:block;font:400 13px/1.5 var(--display);color:var(--muted)}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+nav a{min-height:48px;display:inline-flex;align-items:center;padding:0 14px;color:var(--ink);text-decoration:none;font:500 15px/1.4 var(--display)}
+nav a:hover{background:var(--bg0)}
+nav a[aria-current=page]{font-weight:600;box-shadow:inset 0 -3px 0 var(--a1)}
+.hero{position:relative;min-height:560px;overflow:hidden;background:var(--bg0)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 52%}
+.hero-dock{position:absolute;left:24px;bottom:24px;width:min(390px,calc(100% - 48px));background:var(--paper);border:1.5px solid var(--ink);border-top:4px solid var(--a1);border-radius:4px;padding:22px;box-shadow:0 3px 0 rgba(31,75,91,.16)}
+.kicker,.eyebrow{display:block;font:500 14px/1.5 var(--display);letter-spacing:.06em;color:var(--ink)}
+h1{font:600 54px/1.34 var(--display);letter-spacing:-.025em;margin:6px 0 10px}
+.lead{margin:0;font-size:17px;line-height:1.6;color:var(--ink)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{min-height:48px;padding:0 18px;border:1.5px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);font:500 16px/1.4 var(--display);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--deep);border-color:var(--deep)}
+.btn.text{border-color:transparent;background:transparent;padding:0 6px;text-decoration:underline;text-decoration-color:var(--a1);text-underline-offset:4px}
+.btn.text:hover{background:var(--soft)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled,.btn.primary:disabled{background:var(--bg1);border-color:var(--bg1);color:var(--muted);cursor:not-allowed;transform:none}
+.map-world{background:var(--bg0);padding:28px 0 34px}
+.map-frame{background:var(--paper);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.map-visual{position:relative;min-height:640px;overflow:hidden;background:var(--bg0)}
+.map-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;transition:filter .25s}
+.map-wash{position:absolute;inset:0;pointer-events:none;transition:background .25s}
+.map-visual[data-state=day] .map-wash{background:linear-gradient(180deg,rgba(247,250,248,.07),rgba(247,250,248,0))}
+.map-visual[data-state=rush] .map-wash{background:linear-gradient(180deg,rgba(242,143,59,.14),rgba(242,143,59,.02))}
+.map-visual[data-state=rush] #districtMap{filter:saturate(1.1) contrast(1.03)}
+.map-visual[data-state=night] .map-wash{background:radial-gradient(circle at 38% 42%,rgba(255,216,136,.8) 0 3px,transparent 4px),radial-gradient(circle at 57% 24%,rgba(255,216,136,.8) 0 3px,transparent 4px),radial-gradient(circle at 68% 56%,rgba(255,216,136,.8) 0 3px,transparent 4px),linear-gradient(rgba(21,52,60,.52),rgba(21,52,60,.38))}
+.map-visual[data-state=night] #districtMap{filter:brightness(.62) saturate(.82)}
+.map-visual[data-state=flood] .map-wash{background:linear-gradient(180deg,rgba(42,157,143,0),rgba(42,157,143,.26) 55%,rgba(42,157,143,.46))}
+.map-visual[data-state=flood] #districtMap{filter:saturate(.92) brightness(1.03)}
+.map-signs{position:absolute;inset:0;z-index:3;pointer-events:none}
+.sign-pin{position:absolute;min-width:136px;min-height:48px;padding:8px 12px;border:1.5px solid var(--ink);border-top:4px solid var(--a1);border-radius:4px;background:var(--paper);color:var(--ink);box-shadow:0 3px 0 rgba(31,75,91,.16);text-align:left;font:500 14px/1.35 var(--display);pointer-events:auto}
+.sign-pin b{display:block;font:600 15px/1.35 var(--display)}
+.sign-pin::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:22px;margin-left:-1px;background:var(--ink)}
+.sign-pin::before{content:"";position:absolute;left:50%;top:calc(100% + 19px);width:9px;height:9px;margin-left:-4.5px;background:var(--a1);border:1.5px solid var(--ink);transform:rotate(45deg)}
+.sign-pin:hover{background:var(--soft)}
+.sign-pin.is-on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sign-pin.is-on:hover{background:var(--deep);border-color:var(--deep)}
+.sign-pin.is-on::after{background:var(--paper)}
+.sign-pin.s1{left:36%;top:42%}.sign-pin.s2{left:50%;top:22%}.sign-pin.s3{left:57%;top:60%}.sign-pin.s4{left:65%;top:36%}
+.dock-row{display:grid;grid-template-columns:minmax(320px,.78fr) minmax(0,1.22fr);gap:24px;margin-top:-52px;padding-bottom:8px;position:relative;z-index:4;align-items:start}
+.district-dock,.request-dock{background:var(--paper);border:1.5px solid var(--ink);border-top:4px solid var(--a1);border-radius:4px;padding:20px;box-shadow:0 3px 0 rgba(31,75,91,.16)}
+.district-dock h2{font:600 32px/1.34 var(--display);margin:5px 0 8px;letter-spacing:-.02em}
+.district-dock>p{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.6}
+.district-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.district-tab{min-height:54px;padding:8px 10px;border:1.5px solid rgba(31,75,91,.38);border-radius:4px;background:var(--paper);color:var(--ink);font:500 15px/1.35 var(--display);text-align:left}
+.district-tab:hover{background:var(--soft)}
+.district-tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--paper);transform:translateY(-3px)}
+.district-dock>p.district-note{margin:12px 0 0;padding-left:12px;border-left:4px solid var(--a2);font-size:15px;line-height:1.55}
+.request-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.request-head h2{font:600 30px/1.34 var(--display);margin:4px 0 0;letter-spacing:-.02em}
+.status{display:inline-flex;align-items:center;gap:8px;min-height:28px;font:500 14px/1.4 var(--display);white-space:nowrap}
+.status::before{content:"";width:9px;height:9px;flex:none;background:var(--a1);border:1.5px solid var(--ink);transform:rotate(45deg)}
+.status[data-state=work]::before{background:var(--a2)}
+.status[data-state=done]::before{background:var(--ink)}
+.report-body{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;align-items:start;margin-top:14px}
+.report-preview{margin:0;background:var(--bg1);border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.report-preview img{width:100%;height:140px;object-fit:cover;object-position:50% 50%}
+.report-problem{margin:0 0 10px;font-size:16px;line-height:1.55}
+.report-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:0}
+.report-meta div{border-top:1px solid var(--line);padding-top:6px}
+.report-meta dt{font-size:13px;line-height:1.5;color:var(--muted)}
+.report-meta dd{margin:0;font-size:15px;line-height:1.5;font-weight:500}
+.readings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:14px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
+.reading{padding:10px 10px 9px;border-right:1px solid var(--line)}
+.reading:first-child{padding-left:0}.reading:last-child{border-right:0}
+.reading span{display:block;font-size:13px;line-height:1.5;color:var(--muted)}
+.reading b{display:block;font:500 25px/1.25 var(--num);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.state-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:12px}
+.state-row h3{margin:8px 0 0;font:600 16px/1.4 var(--display)}
+.state-switch{display:flex;flex-wrap:wrap;gap:6px}
+.state-btn{min-height:44px;padding:0 12px;border:1.5px solid rgba(31,75,91,.38);border-radius:4px;background:var(--paper);color:var(--ink);font:500 14px/1.3 var(--display)}
+.state-btn:hover{background:var(--soft)}
+.state-btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper);transform:translateY(-2px)}
+.estimate{display:flex;gap:28px;flex-wrap:wrap;margin-top:12px;padding-left:14px;border-left:5px solid var(--a1)}
+.estimate span{display:block;font-size:13px;line-height:1.5;color:var(--muted)}
+.estimate b{display:block;font:600 24px/1.35 var(--display);color:var(--ink);white-space:nowrap}
+.estimate-note{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.request-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.shelf-band{background:var(--bg1);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:28px 0 32px}
+.shelf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.shelf-head h2{font:600 38px/1.34 var(--display);margin:5px 0 6px;letter-spacing:-.02em}
+.shelf-head p{margin:0;max-width:720px;color:var(--muted);font-size:16px;line-height:1.6}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.filter{min-height:46px;padding:0 14px;border:1.5px solid rgba(31,75,91,.38);border-radius:4px;background:var(--paper);color:var(--ink);font:500 15px/1.35 var(--display)}
+.filter:hover{background:var(--soft)}
+.filter[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.sign-loading{display:flex;align-items:center;gap:8px;min-height:64px;padding:12px 16px;margin-top:12px;background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;color:var(--ink);font-size:15px;line-height:1.5}
+.sign-loading i{display:block;height:9px;border-radius:2px;background:var(--ink);flex:none}
+.sign-loading i:nth-child(1){width:12px}.sign-loading i:nth-child(2){width:22px;background:var(--a1)}.sign-loading i:nth-child(3){width:32px}
+.shelf-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.sign-card{background:var(--paper);border:1.5px solid var(--ink);border-top:4px solid var(--a1);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.sign-card:hover{border-color:var(--a2);border-top-color:var(--a1)}
+.sign-id{font:500 14px/1.5 var(--num);letter-spacing:.03em;color:var(--ink)}
+.sign-card h3{font:600 20px/1.34 var(--display);margin:0}
+.sign-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.sign-card .status{margin-top:auto;padding-top:8px}
+.sign-card .btn.text{align-self:flex-start;padding:0;margin-top:4px}
+.sign-empty{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;align-items:center;margin-top:14px;padding:18px;background:var(--paper);border:1.5px solid var(--ink);border-radius:4px}
+.empty-sign{position:relative;width:104px;height:64px;background:var(--bg1);border:1.5px solid var(--ink);border-top:4px solid var(--a1);border-radius:4px}
+.empty-sign::after{content:"";position:absolute;left:50%;top:100%;width:3px;height:34px;margin-left:-1.5px;background:var(--ink)}
+.empty-sign::before{content:"";position:absolute;left:20px;top:23px;width:48px;height:7px;background:var(--ink);border-radius:2px}
+.sign-empty h3{font:600 22px/1.35 var(--display);margin:0 0 4px}
+.sign-empty p{margin:0 0 10px;color:var(--muted);font-size:15px;line-height:1.55}
+.road-band{height:26px;background-color:var(--ink);background-image:repeating-linear-gradient(90deg,var(--a1) 0 42px,transparent 42px 90px);background-position:center;background-size:auto 4px;background-repeat:repeat-x;background-clip:content-box;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:11px 0}
+.ledger{background:var(--bg1);padding:26px 0 34px}
+.ledger-head h2{font:600 36px/1.34 var(--display);margin:5px 0 6px;letter-spacing:-.02em}
+.ledger-head p{max-width:760px;margin:0 0 16px;font-size:16px;line-height:1.6;color:var(--muted)}
+.table-wrap{overflow-x:auto;background:var(--paper);border:1.5px solid var(--ink);border-top:4px solid var(--a1);border-radius:4px}
+.ledger-table{width:100%;min-width:760px;border-collapse:collapse}
+.ledger-table th,.ledger-table td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.ledger-table th{font:500 14px/1.4 var(--display);letter-spacing:.04em;background:var(--bg1);color:var(--ink)}
+.ledger-table tbody tr:last-child td{border-bottom:0}
+.ledger-table tbody tr:hover{background:var(--soft)}
+.ledger-table th.num,.ledger-table td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ledger-table td{font-size:16px;line-height:1.5}
+.ledger-table td.num{font-family:var(--num);font-size:17px}
+.ledger-table .status::before{width:8px;height:8px}
+.desk-band{background:var(--bg0);padding:34px 0 40px}
+.desk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.hall-figure{position:relative;min-height:620px;margin:0;overflow:hidden;background:var(--paper);border:1.5px solid var(--ink);border-top:4px solid var(--a1);border-radius:4px}
+.hall-figure>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.hall-caption{position:absolute;left:16px;bottom:16px;width:min(292px,calc(100% - 32px));padding:14px 16px;background:var(--paper);border:1.5px solid var(--ink);border-left:5px solid var(--a1);border-radius:4px;box-shadow:0 3px 0 rgba(31,75,91,.16)}
+.hall-caption b{display:block;font:600 21px/1.35 var(--display);margin:3px 0 4px}
+.hall-caption p{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
+.desk-slip{background:var(--paper);border:1.5px solid var(--ink);border-top:4px solid var(--a1);border-radius:4px;padding:24px;box-shadow:0 3px 0 rgba(31,75,91,.16)}
+.desk-slip h2{font:600 34px/1.34 var(--display);margin:5px 0 6px;letter-spacing:-.02em}
+.desk-slip>p{margin:0 0 4px;color:var(--muted);font-size:15px;line-height:1.6}
+.field-label{display:block;font:600 15px/1.4 var(--display);margin:14px 0 5px}
+.field-input,.select-input{width:100%;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--display)}
+.field-input:hover,.select-input:hover{border-color:var(--ink)}
+.field-input::placeholder{color:var(--muted)}
+.field-input:focus-visible,.select-input:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+.field-input[aria-invalid=true]{border:2px solid var(--ink);border-left:6px solid var(--a1);padding-left:12px}
+.help{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.error{margin:4px 0 0;padding-left:10px;border-left:4px solid var(--a1);font-size:14px;line-height:1.5;font-weight:600;color:var(--ink)}
+.check-row{display:flex;align-items:flex-start;gap:10px;min-height:48px;margin-top:12px;font-size:15px;line-height:1.5}
+.check-row input{width:24px;height:24px;flex:none;margin:3px 0 0;accent-color:var(--a1)}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.form-status{margin:10px 0 0;min-height:22px;font-size:14px;line-height:1.5;font-weight:600;color:var(--ink)}
+.sample-note{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.55;color:var(--muted)}
+dialog{border:1.5px solid var(--ink);border-top:4px solid var(--a1);border-radius:4px;padding:0;width:calc(100% - 24px);max-width:560px;background:var(--paper);color:var(--ink);box-shadow:0 18px 44px rgba(21,52,60,.28)}
+dialog::backdrop{background:rgba(21,52,60,.58)}
+.dialog-in{padding:24px 28px 26px}
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.dialog-head h2{font:600 32px/1.34 var(--display);margin:4px 0 0;letter-spacing:-.02em}
+.close-btn{min-width:48px;min-height:48px;padding:0 12px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink);font:500 15px/1.4 var(--display)}
+.close-btn:hover{background:var(--soft)}
+.dialog-problem{margin:12px 0 14px;font-size:16px;line-height:1.6}
+.dialog-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.dialog-grid dt{font-size:13px;line-height:1.5;color:var(--muted)}
+.dialog-grid dd{margin:2px 0 0;font-size:15px;line-height:1.5;font-weight:500}
+.toast{position:fixed;left:24px;bottom:24px;z-index:50;max-width:410px;padding:12px 16px;background:var(--ink);color:var(--paper);border-left:4px solid var(--a1);border-radius:4px;font-size:15px;line-height:1.5;box-shadow:0 10px 24px rgba(21,52,60,.3)}
+.site-foot{margin-top:0;padding:22px 0 36px;background:var(--bg1);border-top:1.5px solid var(--ink)}
+.site-foot p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.site-foot a{font-weight:500}
+@media(max-width:960px){.dock-row{grid-template-columns:1fr;margin-top:-34px}.shelf-list{grid-template-columns:repeat(2,minmax(0,1fr))}.desk-grid{grid-template-columns:1fr}.hall-figure{min-height:460px}}
+@media(max-width:720px){
+  .wrap{width:min(1240px,calc(100% - 32px))}
+  .hero{min-height:0;display:flex;flex-direction:column}.hero>img{position:relative;inset:auto;width:100%;height:235px;object-fit:cover;object-position:58% 52%}.hero-dock{position:relative;left:auto;right:auto;bottom:auto;width:auto;margin:12px 16px 16px;padding:18px}h1{font-size:36px}.lead{font-size:16px}
+  .map-world{padding:20px 0 26px}.map-visual{min-height:380px}.map-signs{inset:auto 10px 10px 10px;display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}
+  .sign-pin{position:relative!important;left:auto!important;top:auto!important;flex:0 0 auto;min-width:112px;min-height:44px;padding:7px 9px}
+  .sign-pin::after,.sign-pin::before{display:none}
+  .dock-row{margin-top:0;padding-bottom:4px}.district-tabs{grid-template-columns:1fr}
+  .district-dock h2,.request-head h2,.shelf-head h2,.ledger-head h2,.desk-slip h2{font-size:30px}
+  .request-head{flex-direction:column;gap:6px}.report-body{grid-template-columns:1fr}.report-preview img{height:170px}
+  .report-meta{grid-template-columns:1fr}.readings{grid-template-columns:1fr 1fr}.reading{padding:10px 8px}.reading:nth-child(2){border-right:0}
+  .state-row{display:block}.state-switch{margin-top:8px}.estimate{gap:18px}.estimate b{font-size:22px}
+  .shelf-list{grid-template-columns:1fr}.sign-empty{grid-template-columns:96px minmax(0,1fr);gap:12px}
+  .table-wrap{overflow-x:auto}.desk-band{padding:24px 0 30px}.desk-slip{padding:18px}.hall-figure{min-height:390px}
+  .hall-caption{left:12px;right:12px;bottom:12px;width:auto}.dialog-in{padding:20px 18px 22px}.dialog-head h2{font-size:28px}
+  .dialog-grid{grid-template-columns:1fr}.toast{left:12px;right:12px;bottom:12px;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="เทศบาลเมืองลานน้ำ หน้าแรก">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M4 26h24v2H4v-2Zm2-3h8V10h5v13h8V7h-2V5h-3v2h-3V10h-5V7H9v2H6v14Z"/></svg>
+      <span><b>เทศบาลเมืองลานน้ำ</b><small>ศูนย์บริการเมือง · ข้อมูลตัวอย่างเพื่อสาธิต</small></span>
+    </a>
+    <nav aria-label="เมนูหลัก">
+      <a href="#map" aria-current="page">แผนที่บริการ</a>
+      <a href="#shelf">ป้ายวันนี้</a>
+      <a href="#desk">แจ้งเรื่องใหม่</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <img src="assets/canvas-01-s1.webp" width="1280" height="720" alt="เมืองไอโซเมตริกบนฐานลอย มีแม่น้ำ สะพาน อาคาร ถนน และเรือ">
+    <div class="hero-dock">
+      <span class="kicker">ศูนย์บริการเมือง · เขต 3</span>
+      <h1 id="hero-title">ปักป้ายเรื่อง<br>ให้เมืองตอบกลับ</h1>
+      <p class="lead">เลือกย่านบนแผนที่เพื่อดูงานซ่อมที่กำลังเกิดขึ้น หรือเริ่มปักป้ายแจ้งเรื่องใหม่ให้ทีมเทศบาลตรวจถึงจุดนั้น</p>
+      <div class="hero-actions"><a class="btn primary" href="#map">เลือกย่านบนแผนที่</a><a class="btn" href="#shelf">ดูป้ายวันนี้</a></div>
+    </div>
+  </section>
+
+  <section class="map-world" id="map" aria-label="แผนที่บริการย่านต่าง ๆ">
+    <div class="map-frame">
+      <div class="map-visual" id="mapVisual" data-state="day" role="group" aria-label="แผนที่บริการ">
+        <img id="districtMap" src="assets/canvas-03-s3.webp" width="1280" height="720" alt="ย่านไอโซเมตริกที่มีอาคารห้าชั้น ถนน ต้นไม้ และทางแยก">
+        <div class="map-wash" aria-hidden="true"></div>
+        <div class="map-signs" id="mapSigns" aria-label="ป้ายเรื่องบนแผนที่">
+          <button class="sign-pin s1 is-on" type="button" data-index="0" aria-label="เปิดรายละเอียดป้าย 03-12 ซ่อมท่อระบายน้ำ"><b>ป้าย 03-12</b>ท่อระบายน้ำ</button>
+          <button class="sign-pin s2" type="button" data-index="1" aria-label="เปิดรายละเอียดป้าย 03-18 ซ่อมทางเท้า"><b>ป้าย 03-18</b>ทางเท้า</button>
+          <button class="sign-pin s3" type="button" data-index="2" aria-label="เปิดรายละเอียดป้าย 03-21 ปรับทางเชื่อมสวน"><b>ป้าย 03-21</b>ทางเชื่อมสวน</button>
+          <button class="sign-pin s4" type="button" data-index="3" aria-label="เปิดรายละเอียดป้าย 03-27 เพิ่มไฟส่องทาง"><b>ป้าย 03-27</b>ไฟส่องทาง</button>
+        </div>
+      </div>
+
+      <div class="wrap dock-row">
+        <section class="district-dock" aria-labelledby="district-title">
+          <span class="eyebrow"> DISTRICT / REPORT</span>
+          <h2 id="district-title">เลือกย่านเพื่อดูรายงาน</h2>
+          <p>แต่ละย่านมีงานคนละแบบ ป้ายบนแผนที่จะเปลี่ยนตามย่านที่เลือก</p>
+          <div class="district-tabs" role="tablist" aria-label="เลือกย่าน">
+            <button class="district-tab" type="button" role="tab" id="district-tab-0" aria-selected="true" aria-controls="requestDock" tabindex="0">ตลาดริมคลอง</button>
+            <button class="district-tab" type="button" role="tab" id="district-tab-1" aria-selected="false" aria-controls="requestDock" tabindex="-1">สถานีเหนือ</button>
+            <button class="district-tab" type="button" role="tab" id="district-tab-2" aria-selected="false" aria-controls="requestDock" tabindex="-1">ชุมชนสวน</button>
+            <button class="district-tab" type="button" role="tab" id="district-tab-3" aria-selected="false" aria-controls="requestDock" tabindex="-1">ย่านโรงงาน</button>
+          </div>
+          <p class="district-note" id="districtNote">ตลาดริมคลองเป็นย่านที่คนเดินและรถจักรยานใช้ทางร่วมกันมากที่สุด</p>
+        </section>
+
+        <section class="request-dock" id="requestDock" role="tabpanel" aria-labelledby="district-tab-0">
+          <div class="request-head">
+            <div><span class="eyebrow">รายงานที่เลือก</span><h2 id="reportTitle">ซ่อมท่อระบายน้ำ</h2></div>
+            <span class="status" id="reportStatus" data-state="wait">รอรับเรื่อง</span>
+          </div>
+          <div class="report-body">
+            <figure class="report-preview"><img id="reportPreview" src="assets/canvas-02-s2.webp" width="1280" height="720" alt="ถนนตัดเปิดเห็นท่อน้ำ ไฟฟ้า ท่อระบายน้ำ และรถไฟใต้ดิน"></figure>
+            <div>
+              <p class="report-problem" id="reportProblem">น้ำขังหน้าร้านช่วงฝนตกและไหลย้อนเข้าทางเท้า</p>
+              <dl class="report-meta">
+                <div><dt>จุดสังเกต</dt><dd id="reportPlace">หน้าตลาด ฝั่งคลอง</dd></div>
+                <div><dt>ทีมรับผิดชอบ</dt><dd id="reportCrew">ทีมระบายน้ำ 2</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="readings" aria-label="ค่าสภาวะของย่าน">
+            <div class="reading"><span>การจราจร</span><b id="readingTraffic">46%</b></div>
+            <div class="reading"><span>ไฟที่เปิด</span><b id="readingLights">28%</b></div>
+            <div class="reading"><span>น้ำท่วมขัง</span><b id="readingWater">0%</b></div>
+            <div class="reading"><span>คนบนถนน</span><b id="readingPeople">8,400</b></div>
+          </div>
+          <div class="state-row">
+            <h3>สภาพหน้างาน</h3>
+            <div class="state-switch" role="group" aria-label="เลือกสภาพหน้างาน">
+              <button class="state-btn" type="button" data-state="day" aria-pressed="true">กลางวัน</button>
+              <button class="state-btn" type="button" data-state="rush" aria-pressed="false">ชั่วโมงเร่งด่วน</button>
+              <button class="state-btn" type="button" data-state="night" aria-pressed="false">กลางคืน</button>
+              <button class="state-btn" type="button" data-state="flood" aria-pressed="false">น้ำท่วมขัง</button>
+            </div>
+          </div>
+          <div class="estimate" aria-live="polite">
+            <div><span>คาดใช้เวลา</span><b id="estimateDays">3 วัน</b></div>
+            <div><span>งบประมาณเบื้องต้น</span><b id="estimateCost">18,400 บาท</b></div>
+          </div>
+          <p class="estimate-note" id="estimateNote">กลางวัน · ทีมระบายน้ำ 2 · ประเมินจากป้าย 03-12</p>
+          <div class="request-actions">
+            <button class="btn primary" type="button" id="useReport">ส่งเรื่องนี้ไปที่แบบฟอร์ม</button>
+            <button class="btn" type="button" id="reportDetails">ดูรายละเอียดป้าย</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="shelf-band" id="shelf" aria-labelledby="shelf-title">
+    <div class="wrap">
+      <div class="shelf-head">
+        <div><span class="eyebrow">REQUEST SIGNS / TODAY</span><h2 id="shelf-title">ป้ายเล็ก ๆ ที่บอกว่าเมืองกำลังทำอะไร</h2><p>กรองตามสถานะของป้าย แต่ละป้ายยืนอยู่บนแผนที่และเปิดรายละเอียดได้จากที่นี่</p></div>
+        <button class="btn" type="button" id="notifyBtn">รับแจ้งเตือนป้ายใหม่</button>
+      </div>
+      <div class="filter-row" role="group" aria-label="กรองป้ายตามสถานะ">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">ทุกป้าย 4</button>
+        <button class="filter" type="button" data-filter="wait" aria-pressed="false">รอรับเรื่อง 2</button>
+        <button class="filter" type="button" data-filter="work" aria-pressed="false">กำลังซ่อม 1</button>
+        <button class="filter" type="button" data-filter="none" aria-pressed="false">ยังไม่ได้มอบหมาย</button>
+      </div>
+      <div class="sign-loading" id="signLoading" hidden aria-live="polite" aria-busy="true"><i></i><i></i><i></i><span>กำลังตรวจป้ายในเขต</span></div>
+      <div class="shelf-list" id="shelfList"></div>
+      <div class="sign-empty" id="signEmpty" hidden>
+        <div class="empty-sign" aria-hidden="true"></div>
+        <div><h3 id="emptyTitle">ยังไม่มีป้ายในย่านนี้</h3><p>เลือกดูทุกป้ายอีกครั้ง หรือเริ่มเรื่องใหม่ที่ศูนย์บริการด้านล่าง</p><button class="btn" type="button" id="emptyAll">ดูทุกป้าย</button></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="road-band" aria-hidden="true"></div>
+
+  <section class="ledger" aria-labelledby="ledger-title">
+    <div class="wrap">
+      <div class="ledger-head"><span class="eyebrow">WORK ORDER LEDGER</span><h2 id="ledger-title">รายการงานบนถนนวันนี้</h2><p>ทุกป้ายมีเจ้าของงาน วันกำหนด และงบประมาณเบื้องต้น อ่านเทียบกันได้จากแถวเดียวกัน</p></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="ตารางงานบริการเมือง">
+        <table class="ledger-table">
+          <thead><tr><th>ป้าย</th><th>จุด</th><th>งาน</th><th class="num">กำหนด</th><th class="num">งบประมาณ</th><th>สถานะ</th></tr></thead>
+          <tbody>
+            <tr><td>03-12</td><td>ตลาดริมคลอง</td><td>ซ่อมท่อระบายน้ำ</td><td class="num"><span>24 ธ.ค.</span></td><td class="num"><span>18,400 บาท</span></td><td><span class="status" data-state="wait">รอรับเรื่อง</span></td></tr>
+            <tr><td>03-18</td><td>สถานีเหนือ</td><td>ซ่อมทางเท้า</td><td class="num"><span>25 ธ.ค.</span></td><td class="num"><span>12,400 บาท</span></td><td><span class="status" data-state="work">กำลังซ่อม</span></td></tr>
+            <tr><td>03-21</td><td>ชุมชนสวน</td><td>ปรับทางเชื่อมสวน</td><td class="num"><span>27 ธ.ค.</span></td><td class="num"><span>21,600 บาท</span></td><td><span class="status" data-state="wait">รอรับเรื่อง</span></td></tr>
+            <tr><td>03-27</td><td>ย่านโรงงาน</td><td>เพิ่มไฟส่องทาง</td><td class="num"><span>28 ธ.ค.</span></td><td class="num"><span>15,800 บาท</span></td><td><span class="status" data-state="done">ตรวจแล้ว</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="desk-band" id="desk" aria-labelledby="desk-title">
+    <div class="wrap desk-grid">
+      <figure class="hall-figure">
+        <img src="assets/canvas-06-s6.webp" width="1280" height="720" alt="อาคารเทศบาลห้าชั้นแยกออกจากแกนลิฟต์กลาง">
+        <figcaption class="hall-caption"><span class="eyebrow">ศูนย์บริการประชาชน</span><b>อาคารห้าชั้นของเมือง</b><p>ชั้น 1 รับเรื่อง · ชั้น 2 ตรวจเอกสาร · ชั้น 3 วางแผนเมือง · ชั้น 4 ควบคุมงาน · ชั้น 5 ศูนย์ข้อมูลกลาง</p></figcaption>
+      </figure>
+      <form class="desk-slip" id="requestForm" novalidate>
+        <span class="eyebrow">NEW SIGN / SERVICE DESK</span>
+        <h2 id="desk-title">ปักป้ายเรื่องใหม่ที่ศูนย์บริการ</h2>
+        <p>กรอกจุดสังเกตและประเภทงาน เจ้าหน้าที่จะตรวจป้ายก่อนมอบหมายทีมเข้าพื้นที่</p>
+        <label class="field-label" for="landmark">จุดสังเกต</label>
+        <input class="field-input" id="landmark" name="landmark" type="text" value="หน้าร้านกาแฟ ฝั่งคลอง" aria-describedby="landmarkHelp">
+        <p class="help" id="landmarkHelp">เขียนชื่อร้าน อาคาร หรือจุดที่มองเห็นได้จากถนน เช่น หน้าร้านกาแฟ ฝั่งคลอง</p>
+        <label class="field-label" for="reportSelect">ประเภทงาน</label>
+        <select class="select-input" id="reportSelect" name="reportSelect">
+          <option value="drain">ซ่อมท่อระบายน้ำ</option>
+          <option value="walk">ซ่อมทางเท้า</option>
+          <option value="garden">ปรับทางเชื่อมสวน</option>
+          <option value="light">เพิ่มไฟส่องทาง</option>
+        </select>
+        <label class="field-label" for="phone">เบอร์ติดต่อ</label>
+        <input class="field-input" id="phone" name="phone" type="text" inputmode="tel" value="0812" aria-invalid="true" aria-describedby="phoneHelp phoneError">
+        <p class="help" id="phoneHelp">ใช้เฉพาะเพื่อแจ้งกำหนดเข้าพื้นที่</p>
+        <p class="error" id="phoneError">ยังไม่ครบ · ต้องกรอกเบอร์ 9–10 หลัก ขึ้นต้นด้วย 0</p>
+        <label class="check-row"><input type="checkbox" id="consent" name="consent"><span>ยินยอมให้ช่างโทรยืนยันก่อนเข้าพื้นที่</span></label>
+        <div class="form-actions">
+          <button class="btn primary" type="submit" id="submitBtn" disabled>ปักป้ายเรื่องนี้</button>
+          <button class="btn" type="button" id="draftBtn">บันทึกแบบร่าง</button>
+          <button class="btn text" type="button" id="clearBtn">ล้างแบบฟอร์ม</button>
+        </div>
+        <p class="form-status" id="formStatus" aria-live="polite"></p>
+        <p class="sample-note">เทศบาลสมมติ · ข้อมูลตัวอย่างเพื่อสาธิต ไม่ใช่ช่องทางรับเรื่องจริง</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap"><p>ศูนย์บริการเมืองลานน้ำ · เปิดทำการ 08:30–16:30 · ข้อมูลตัวอย่างเพื่อสาธิต · <a href="#map">กลับไปแผนที่บริการ</a></p></div>
+</footer>
+
+<dialog id="signDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-in">
+    <div class="dialog-head"><div><span class="eyebrow">รายละเอียดป้าย</span><h2 id="dialogTitle">ป้าย 03-12</h2></div><button class="close-btn" type="button" id="dialogClose">ปิด</button></div>
+    <p class="dialog-problem" id="dialogProblem">น้ำขังหน้าร้านช่วงฝนตก</p>
+    <dl class="dialog-grid">
+      <div><dt>จุดสังเกต</dt><dd id="dialogPlace">หน้าตลาด ฝั่งคลอง</dd></div>
+      <div><dt>สถานะ</dt><dd id="dialogStatus">รอรับเรื่อง</dd></div>
+      <div><dt>ทีมรับผิดชอบ</dt><dd id="dialogCrew">ทีมระบายน้ำ 2</dd></div>
+      <div><dt>กำหนดตรวจ</dt><dd id="dialogDate">24 ธ.ค. 2569</dd></div>
+      <div><dt>งบประมาณเบื้องต้น</dt><dd id="dialogCost">18,400 บาท</dd></div>
+      <div><dt>สภาพหน้างาน</dt><dd id="dialogState">กลางวัน</dd></div>
+    </dl>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+  const reports = [
+    {id:'03-12',district:'ตลาดริมคลอง',report:'ซ่อมท่อระบายน้ำ',typeKey:'drain',problem:'น้ำขังหน้าร้านช่วงฝนตกและไหลย้อนเข้าทางเท้า',place:'หน้าตลาด ฝั่งคลอง',crew:'ทีมระบายน้ำ 2',baseDays:3,baseCost:18400,status:'รอรับเรื่อง',date:'24 ธ.ค. 2569',preview:'assets/canvas-02-s2.webp',alt:'ถนนตัดเปิดเห็นท่อน้ำ ไฟฟ้า ท่อระบายน้ำ และรถไฟใต้ดิน',note:'ตลาดริมคลองเป็นย่านที่คนเดินและรถจักรยานใช้ทางร่วมกันมากที่สุด'},
+    {id:'03-18',district:'สถานีเหนือ',report:'ซ่อมทางเท้า',typeKey:'walk',problem:'แผ่นทางเท้าหน้าสถานียกตัวและมีขอบต่างระดับ',place:'หน้าสถานีเหนือ ฝั่งขาออก',crew:'ทีมผิวทาง 1',baseDays:4,baseCost:12400,status:'กำลังซ่อม',date:'25 ธ.ค. 2569',preview:'assets/canvas-05-s5.webp',alt:'เส้นทางรถเมล์วงกลมผ่านห้าป้ายและผู้โดยสารข้างทาง',note:'สถานีเหนือเป็นจุดต่อรถเมล์สองสายและมีผู้โดยสารข้ามถนนตลอดวัน'},
+    {id:'03-21',district:'ชุมชนสวน',report:'ปรับทางเชื่อมสวน',typeKey:'garden',problem:'ทางลาดเชื่อมสวนแคบและลื่นเมื่อฝนตก',place:'ประตูสวนด้านทิศใต้',crew:'ทีมสวนเมือง 2',baseDays:5,baseCost:21600,status:'รอรับเรื่อง',date:'27 ธ.ค. 2569',preview:'assets/canvas-07-s7.webp',alt:'แปลงเดียวกันสองอนาคต ลานจอดรถก่อนปรับและสวนหลังปรับ',note:'ชุมชนสวนใช้ทางเชื่อมนี้ไปโรงเรียนและลานออกกำลังกายทุกเช้า'},
+    {id:'03-27',district:'ย่านโรงงาน',report:'เพิ่มไฟส่องทาง',typeKey:'light',problem:'ช่วงหลังเลิกงานมืดและมีรถตัดผ่านทางแยก',place:'ปากซอยโรงงาน 2 ฝั่งเหนือ',crew:'ทีมไฟฟ้า 1',baseDays:3,baseCost:15800,status:'ตรวจแล้ว',date:'28 ธ.ค. 2569',preview:'assets/canvas-04-s4.webp',alt:'ห้าตึกบริการเรียงตามความสูงข้างถนนเดียวกัน',note:'ย่านโรงงานมีรถบรรทุกเลี้ยวเข้าออกช่วง 17:00–19:00'}
+  ];
+  const states = [
+    {key:'day',name:'กลางวัน',traffic:'46%',lights:'28%',water:'0%',people:'8,400',days:1,cost:1},
+    {key:'rush',name:'ชั่วโมงเร่งด่วน',traffic:'88%',lights:'32%',water:'0%',people:'14,200',days:1.1,cost:1.08},
+    {key:'night',name:'กลางคืน',traffic:'31%',lights:'92%',water:'0%',people:'3,900',days:1.25,cost:1.24},
+    {key:'flood',name:'น้ำท่วมขัง',traffic:'22%',lights:'61%',water:'38%',people:'2,600',days:1.55,cost:1.45}
+  ];
+  const $ = (id) => document.getElementById(id);
+  const tabs = [...document.querySelectorAll('.district-tab')];
+  const signs = [...document.querySelectorAll('.sign-pin')];
+  const stateBtns = [...document.querySelectorAll('.state-btn')];
+  const filterBtns = [...document.querySelectorAll('.filter')];
+  let district = 0;
+  let state = 0;
+  let filter = 'all';
+  let submitted = false;
+  let loadTimer = 0;
+  let toastTimer = 0;
+  const money = (n) => n.toLocaleString('en-US') + ' บาท';
+  const statusKey = (s) => s === 'กำลังซ่อม' ? 'work' : s === 'ตรวจแล้ว' ? 'done' : 'wait';
+
+  function updateEstimate() {
+    const r = reports[district];
+    const s = states[state];
+    const days = Math.ceil(r.baseDays * s.days) + (state === 3 ? 2 : 0);
+    const cost = Math.round(r.baseCost * s.cost / 100) * 100;
+    $('estimateDays').textContent = days + ' วัน';
+    $('estimateCost').textContent = money(cost);
+    $('estimateNote').textContent = s.name + ' · ' + r.crew + ' · ประเมินจากป้าย ' + r.id;
+    return {days, cost};
+  }
+
+  function updateState(next) {
+    state = next;
+    const s = states[state];
+    stateBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === state)));
+    $('mapVisual').dataset.state = s.key;
+    $('readingTraffic').textContent = s.traffic;
+    $('readingLights').textContent = s.lights;
+    $('readingWater').textContent = s.water;
+    $('readingPeople').textContent = s.people;
+    updateEstimate();
+    $('mapVisual').setAttribute('aria-label', 'แผนที่บริการ สภาพหน้างาน ' + s.name);
+  }
+
+  function renderShelf() {
+    const indexed = reports.map((r, i) => ({r, i})).filter(({r}) => {
+      if (filter === 'all') return true;
+      if (filter === 'wait') return r.status === 'รอรับเรื่อง';
+      if (filter === 'work') return r.status === 'กำลังซ่อม';
+      return false;
+    });
+    const list = $('shelfList');
+    list.innerHTML = indexed.map(({r, i}) =>
+      '<article class="sign-card" data-sign="' + i + '">' +
+        '<span class="sign-id">ป้าย ' + r.id + '</span>' +
+        '<h3>' + r.report + '</h3>' +
+        '<p>' + r.place + '</p>' +
+        '<span class="status" data-state="' + statusKey(r.status) + '">' + r.status + '</span>' +
+        '<button class="btn text" type="button" data-detail="' + i + '">ดูรายละเอียดป้าย</button>' +
+      '</article>'
+    ).join('');
+    list.hidden = indexed.length === 0;
+    $('signEmpty').hidden = !(filter === 'none' || indexed.length === 0);
+    $('emptyTitle').textContent = filter === 'none' ? 'ยังไม่มีป้ายที่ยังไม่ได้มอบหมาย' : 'ยังไม่มีป้ายในย่านนี้';
+    signs.forEach((b) => {
+      const i = Number(b.dataset.index);
+      const r = reports[i];
+      const show = filter === 'all' || (filter === 'wait' && r.status === 'รอรับเรื่อง') || (filter === 'work' && r.status === 'กำลังซ่อม');
+      b.hidden = !show;
+      b.classList.toggle('is-on', i === district);
+    });
+  }
+
+  function showLoading() {
+    clearTimeout(loadTimer);
+    $('shelfList').hidden = true;
+    $('signEmpty').hidden = true;
+    $('signLoading').hidden = false;
+    loadTimer = setTimeout(() => {
+      $('signLoading').hidden = true;
+      renderShelf();
+    }, 420);
+  }
+
+  function setDistrict(next, showLoad = true) {
+    district = next;
+    const r = reports[district];
+    tabs.forEach((tab, i) => {
+      const on = i === district;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+    });
+    $('requestDock').setAttribute('aria-labelledby', 'district-tab-' + district);
+    $('reportTitle').textContent = r.report;
+    $('reportProblem').textContent = r.problem;
+    $('reportPlace').textContent = r.place;
+    $('reportCrew').textContent = r.crew;
+    $('reportStatus').textContent = r.status;
+    $('reportStatus').dataset.state = statusKey(r.status);
+    $('reportPreview').src = r.preview;
+    $('reportPreview').alt = r.alt;
+    $('districtNote').textContent = r.note;
+    signs.forEach((b, i) => b.classList.toggle('is-on', i === district));
+    updateEstimate();
+    if (showLoad) showLoading(); else { renderShelf(); }
+  }
+
+  function openDialog(i) {
+    const r = reports[i];
+    const s = states[state];
+    const cost = Math.round(r.baseCost * s.cost / 100) * 100;
+    $('dialogTitle').textContent = 'ป้าย ' + r.id + ' · ' + r.report;
+    $('dialogProblem').textContent = r.problem;
+    $('dialogPlace').textContent = r.place;
+    $('dialogStatus').textContent = r.status;
+    $('dialogCrew').textContent = r.crew;
+    $('dialogDate').textContent = r.date;
+    $('dialogCost').textContent = money(cost);
+    $('dialogState').textContent = states[state].name;
+    const d = $('signDialog');
+    if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+    $('dialogClose').focus();
+  }
+
+  function showToast(text) {
+    const t = $('toast');
+    t.textContent = text;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, 4800);
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => setDistrict(i));
+    tab.addEventListener('keydown', (e) => {
+      const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      const next = (i + step + tabs.length) % tabs.length;
+      tabs[next].focus();
+      setDistrict(next);
+    });
+  });
+
+  stateBtns.forEach((btn, i) => {
+    btn.addEventListener('click', () => updateState(i));
+    btn.addEventListener('keydown', (e) => {
+      const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      const next = (i + step + stateBtns.length) % stateBtns.length;
+      stateBtns[next].focus();
+      updateState(next);
+    });
+  });
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filter = btn.dataset.filter;
+      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      renderShelf();
+    });
+  });
+
+  signs.forEach((b) => b.addEventListener('click', () => openDialog(Number(b.dataset.index))));
+  $('shelfList').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-detail]');
+    if (btn) openDialog(Number(btn.dataset.detail));
+  });
+  $('reportDetails').addEventListener('click', () => openDialog(district));
+  $('dialogClose').addEventListener('click', () => $('signDialog').close());
+  $('signDialog').addEventListener('click', (e) => { if (e.target === $('signDialog')) $('signDialog').close(); });
+  $('emptyAll').addEventListener('click', () => {
+    filter = 'all';
+    filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === 'all')));
+    renderShelf();
+  });
+  $('notifyBtn').addEventListener('click', () => showToast('รับการแจ้งเตือนแล้ว · จะมีข้อความเมื่อมีป้ายใหม่ในย่านที่เลือก'));
+  $('useReport').addEventListener('click', () => {
+    const r = reports[district];
+    $('reportSelect').value = r.typeKey;
+    $('landmark').value = r.district + ' · ' + r.place;
+    validateForm();
+    $('landmark').focus();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('desk').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+    showToast('ย้ายรายละเอียดไปที่แบบฟอร์มแล้ว · กรอกเบอร์และยืนยันก่อนส่ง');
+  });
+
+  function validateForm() {
+    const landmarkOk = $('landmark').value.trim().length >= 6;
+    const digits = $('phone').value.replace(/\D/g, '');
+    const phoneOk = /^0\d{8,9}$/.test(digits);
+    $('phone').setAttribute('aria-invalid', String(!phoneOk));
+    $('phoneError').hidden = phoneOk;
+    const ok = landmarkOk && phoneOk && $('consent').checked && !submitted;
+    $('submitBtn').disabled = !ok;
+    return {ok, phoneOk};
+  }
+
+  ['input', 'change'].forEach((ev) => {
+    $('landmark').addEventListener(ev, validateForm);
+    $('phone').addEventListener(ev, validateForm);
+    $('consent').addEventListener(ev, validateForm);
+    $('reportSelect').addEventListener(ev, validateForm);
+  });
+
+  $('requestForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const result = validateForm();
+    if (!result.ok) return;
+    submitted = true;
+    $('submitBtn').disabled = true;
+    $('submitBtn').textContent = 'ส่งแล้ว';
+    $('formStatus').textContent = 'บันทึกป้ายเรื่องแล้ว · เจ้าหน้าที่จะตรวจก่อนมอบหมายทีม';
+    const r = reports[district];
+    showToast('ปักป้ายเรื่อง ' + r.id + ' แล้ว · ทีมจะตรวจความถูกต้องก่อนเข้าพื้นที่');
+  });
+
+  $('clearBtn').addEventListener('click', () => {
+    submitted = false;
+    $('requestForm').reset();
+    $('landmark').value = 'หน้าร้านกาแฟ ฝั่งคลอง';
+    $('submitBtn').textContent = 'ปักป้ายเรื่องนี้';
+    $('formStatus').textContent = '';
+    validateForm();
+    $('landmark').focus();
+  });
+
+  $('draftBtn').addEventListener('click', () => showToast('แบบร่างยังอยู่ในหน้านี้ · กรอกให้ครบแล้วกดปักป้ายเรื่องนี้'));
+
+  setDistrict(0, false);
+  updateState(0);
+  validateForm();
+})();
+</script>
+</body>
+</html>

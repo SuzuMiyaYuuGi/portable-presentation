@@ -1,0 +1,24 @@
+/* Estate Gallery: tokens for any UI. Generated from implement/assets/templates/estate.html */
+:root {
+  --a1: #6f5128;
+  --a2: #202826;
+  --a3: #73837c;
+  --grad: linear-gradient(90deg,#a88651,#a88651);
+  --bg0: #e6e9e4;
+  --bg1: #eef0ec;
+  --ink: #1b2421;
+  --muted: #46554f;
+  --line: #bfc6bf;
+  --glass: #eef0ec;
+  --soft: #dde1db;
+  --on-a1: #ffffff;
+  --slide-bg: #e6e9e4;
+  --th-ink: #eef0ec;
+  --media-r: 0px;
+  --es-brass: #6f5128;
+  --es-rule: #a88651;
+  --es-zebra: #dde1db;
+  --sans: "Space Grotesk","IBM Plex Sans Thai","Leelawadee UI",Tahoma,sans-serif;
+  --display: var(--sans);
+  --mono: "IBM Plex Mono","IBM Plex Sans Thai",monospace;
+}

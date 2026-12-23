@@ -1,0 +1,19 @@
+/* Heritage Ledger: tokens for any UI. Generated from implement/assets/templates/heritage.html */
+:root {
+  --a1: #7d3948;
+  --a2: #35493f;
+  --a3: #9a743e;
+  --grad: linear-gradient(90deg,#7d3948,#7d3948);
+  --bg0: #d8c7a5;
+  --bg1: #eadfc8;
+  --ink: #302b25;
+  --muted: #655b4e;
+  --line: rgba(48,43,37,.34);
+  --glass: #eadfc8;
+  --soft: #cbb994;
+  --sans: "Old Standard TT","Pridi","Noto Serif Thai",serif;
+  --display: "Old Standard TT","Pridi","Noto Serif Thai",serif;
+  --raster-hero: .24;
+  --raster-rest: .06;
+  --raster-saturation: .75;
+}

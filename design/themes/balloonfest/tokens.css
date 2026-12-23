@@ -1,0 +1,19 @@
+/* Balloon Fiesta: tokens for any UI. Generated from implement/assets/templates/balloonfest.html */
+:root {
+  --a1: #e4572e;
+  --a2: #f3a712;
+  --a3: #669bbc;
+  --grad: linear-gradient(#e4572e,#e4572e);
+  --bg0: #bfe3f2;
+  --bg1: #fef4dc;
+  --ink: #29335c;
+  --muted: #425574;
+  --line: rgba(41,51,92,.3);
+  --glass: #fef4dc;
+  --soft: #d9edf4;
+  --slide-bg: #bfe3f2;
+  --hdr-ink: #29335c;
+  --hdr-muted: #425574;
+  --sans: "Mitr","Leelawadee UI",sans-serif;
+  --display: "Mitr","Chango",sans-serif;
+}

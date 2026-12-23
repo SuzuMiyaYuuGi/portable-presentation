@@ -1,0 +1,19 @@
+/* Forest Canopy: tokens for any UI. Generated from implement/assets/templates/forest.html */
+:root {
+  --a1: #9bc53d;
+  --a2: #1f5d42;
+  --a3: #d2a84a;
+  --grad: linear-gradient(90deg,#9bc53d,#1f5d42);
+  --bg0: #102d22;
+  --bg1: #173c2c;
+  --ink: #f1f5d7;
+  --muted: #c0c9a8;
+  --line: rgba(155,197,61,.35);
+  --glass: #1b4633;
+  --soft: #2a5842;
+  --sans: "Bree Serif","Mitr","Leelawadee UI",serif;
+  --display: "Bree Serif","Mitr","Leelawadee UI",serif;
+  --raster-hero: .5;
+  --raster-rest: .1;
+  --raster-saturation: .85;
+}

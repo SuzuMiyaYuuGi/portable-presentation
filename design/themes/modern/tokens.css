@@ -1,0 +1,16 @@
+/* Modern Studio: tokens for any UI. Generated from implement/assets/templates/modern.html */
+:root {
+  --a1: #185adb;
+  --a2: #111827;
+  --a3: #e94f37;
+  --grad: linear-gradient(90deg,#185adb,#185adb);
+  --bg0: #eef2f7;
+  --bg1: #ffffff;
+  --ink: #111827;
+  --muted: #566070;
+  --line: rgba(17,24,39,.20);
+  --glass: #fff;
+  --soft: #e3e7ed;
+  --sans: "Manrope","Prompt","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Manrope","Prompt","Leelawadee UI",sans-serif;
+}

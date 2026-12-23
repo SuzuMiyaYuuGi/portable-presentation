@@ -1,0 +1,19 @@
+/* Watercolor Bloom: tokens for any UI. Generated from implement/assets/templates/watercolor.html */
+:root {
+  --a1: #e6a4b4;
+  --a2: #7fa7c7;
+  --a3: #9fbf9a;
+  --grad: linear-gradient(#e6a4b4,#e6a4b4);
+  --bg0: #fffdf8;
+  --bg1: #f0c987;
+  --ink: #4b4453;
+  --muted: #655a68;
+  --line: rgba(75,68,83,.22);
+  --glass: #f0c987;
+  --soft: #f5eee3;
+  --slide-bg: #fffdf8;
+  --hdr-ink: #4b4453;
+  --hdr-muted: #655a68;
+  --sans: "Thasadith","Leelawadee UI",sans-serif;
+  --display: "Charmonman","Thasadith",sans-serif;
+}

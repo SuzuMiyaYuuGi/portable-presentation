@@ -1,0 +1,235 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PINFIELD LAB · ตั้งค่าผนังเข็ม PF-576</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&family=Bai+Jamjuree:wght@400;600;700&display=swap">
+<style>
+:root{--a1:#c6ff3d;--a2:#f5fff0;--a3:#5d6b61;--grad:linear-gradient(#c6ff3d,#c6ff3d);--bg0:#0b0d0c;--bg1:#151a17;--ink:#f5fff0;--muted:#a7b5a5;--line:rgba(198,255,61,.3);--glass:#151a17;--soft:#1e2620;--sans:"Bai Jamjuree","Leelawadee UI",sans-serif;--display:"Familjen Grotesk","Bai Jamjuree",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--sans)}img{display:block;max-width:100%}a{color:var(--a1)}button,input,select{font:inherit}.skip{position:absolute;left:-9999px;top:8px;z-index:20;padding:10px 14px;background:var(--a1);color:var(--bg0)}.skip:focus{left:12px}
+.topbar{position:sticky;top:0;z-index:10;min-height:64px;padding:0 48px;display:flex;align-items:center;gap:28px;background:#111713;border-bottom:1px solid rgba(198,255,61,.25)}.brand{display:flex;align-items:center;gap:11px;min-width:220px;color:var(--ink);text-decoration:none}.brand-mark{width:32px;height:32px;flex:0 0 32px}.brand b{display:block;font:700 16px/1.35 var(--display);letter-spacing:.12em}.brand small{display:block;color:var(--muted);font:600 13px/1.4 var(--sans)}.nav{display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{min-height:64px;display:flex;align-items:center;padding:0 14px;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}.nav a:hover{color:var(--ink);background:rgba(198,255,61,.07)}.nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--a1)}
+:where(a,button,input,select,[role=tab],[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:3px}.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border:1px solid var(--a1);border-radius:5px;background:var(--bg1);color:var(--ink);text-decoration:none;cursor:pointer;font:700 16px/1.5 var(--sans)}.btn:hover{background:rgba(198,255,61,.1)}.btn.primary{background:var(--a1);color:var(--bg0)}.btn.primary:hover{box-shadow:inset 0 0 0 1px var(--bg0);background:#d3ff65}.btn:active{transform:translateY(1px)}.btn.text{border-color:transparent;background:transparent;color:var(--a1);padding:0 6px;text-decoration:underline;text-underline-offset:5px}.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed;transform:none}
+.hero{position:relative;min-height:560px;overflow:hidden;background:#070908}.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,12,.05) 0%,rgba(11,13,12,.08) 42%,rgba(11,13,12,.52) 100%)}.hero-console{position:absolute;z-index:1;left:0;bottom:0;width:min(690px,100%);padding:30px 48px 34px;background:var(--bg0);border-top:2px solid var(--a1);border-right:1px solid var(--line)}.kicker{margin:0 0 8px;color:var(--a1);font:700 15px/1.4 var(--display);letter-spacing:.14em;text-transform:uppercase}.hero h1{margin:0;font:700 clamp(44px,5vw,66px)/1.34 var(--display);letter-spacing:-.02em}.hero .lead{max-width:540px;margin:12px 0 22px;color:#e2eee1;font-size:18px;line-height:1.6}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.hero .meta{margin:18px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.section{max-width:1320px;margin:0 auto;padding:56px 48px}.section+.section{border-top:1px solid var(--line)}.section-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:end;margin-bottom:24px}.section-head h2,.ops h2{margin:0;font:700 clamp(32px,4vw,46px)/1.34 var(--display);letter-spacing:-.02em}.section-head p,.ops p{margin:0;color:var(--muted);line-height:1.6}.bench{border:1px solid var(--line);background:var(--bg1)}.bench-bar{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;padding:12px 18px;background:#111713;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px}.bench-bar strong{color:var(--ink)}.bench-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.75fr);align-items:stretch}.pin-panel{min-width:0;padding:0;display:flex;flex-direction:column}.pin-stage{position:relative;flex:1;min-height:320px;overflow:hidden;background:#070908;touch-action:pan-y}.pin-stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%}.magnet{position:absolute;left:64%;top:47.5%;width:72px;height:72px;transform:translate(-50%,-50%);border:3px solid var(--a1);border-radius:50%;background:radial-gradient(circle at 40% 35%,#f5fff0 0 10%,#748577 12% 27%,#172019 29% 63%,#080a09 65% 100%);box-shadow:0 0 0 8px rgba(198,255,61,.12),0 14px 26px rgba(0,0,0,.55);cursor:grab;touch-action:none;z-index:2}.magnet:active{cursor:grabbing}.magnet i{position:absolute;left:50%;top:50%;width:24px;height:4px;margin:-2px 0 0 -12px;border-radius:2px;background:var(--ink);box-shadow:0 -10px 0 -1px var(--a1),0 10px 0 -1px var(--a1)}.field-readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}.field-readout div{padding:14px 18px;border-right:1px solid var(--line)}.field-readout div:last-child{border-right:0}.field-readout span{display:block;color:var(--muted);font-size:13px;line-height:1.5}.field-readout b{display:block;margin-top:2px;font:700 22px/1.35 var(--display)}.bench-control{min-width:0;padding:20px;border-left:1px solid var(--line);display:grid;align-content:start;gap:16px}.mode-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mode-btn{min-height:48px;border:1px solid rgba(198,255,61,.44);border-radius:5px;background:var(--bg1);color:var(--ink);cursor:pointer;font:700 16px/1.3 var(--sans)}.mode-btn:hover{border-color:var(--a1)}.mode-btn[aria-pressed=true]{background:var(--a1);border-color:var(--a1);color:var(--bg0)}.bench-control h3{margin:0;font:700 22px/1.35 var(--display)}.bench-control p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}.result-preview{margin:0;border-top:1px solid var(--line);padding-top:12px}.result-preview img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#070908}.result-preview figcaption{margin-top:8px;color:var(--muted);font-size:14px;line-height:1.5}.quote{margin:0;padding:14px 16px;border-left:3px solid var(--a1);background:var(--bg0)}.quote span{display:block;color:var(--muted);font-size:14px;line-height:1.5}.quote b{display:block;font:700 34px/1.2 var(--display)}.quote small{display:block;margin-top:4px;color:var(--muted);font-size:14px;line-height:1.5}
+.evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.spec{border-top:1px solid var(--a1);background:var(--bg0)}.spec img{width:100%;aspect-ratio:16/9;object-fit:cover}.spec-copy{padding:16px 2px 0}.spec-copy span{display:block;color:var(--muted);font-size:14px;line-height:1.5}.spec-copy b{display:block;margin:2px 0;font:700 34px/1.2 var(--display)}.spec-copy p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.ops-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:36px;align-items:start}.form{display:grid;gap:16px;margin-top:22px}.field label{display:block;margin-bottom:6px;font-weight:600}.field small,.field .err{display:block;margin-top:5px;font-size:14px;line-height:1.5}.field small{color:var(--muted)}.field .err{color:var(--a1)}input,select{width:100%;min-height:48px;border:1px solid rgba(198,255,61,.44);border-radius:5px;background:var(--bg1);color:var(--ink);padding:0 14px;font:400 16px/1.5 var(--sans)}input::placeholder{color:var(--muted)}[aria-invalid=true]{border-color:var(--a1);box-shadow:inset 3px 0 var(--a1)}.check{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:10px}.check input{width:20px;height:20px;min-height:20px;flex:0 0 20px;accent-color:var(--a1)}.form-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:12px;border-top:1px solid var(--line)}
+.ledger{min-width:0;max-width:100%;background:var(--bg1);border:1px solid var(--line);padding:20px}.ledger-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.ledger-head h3{margin:0;font:700 24px/1.35 var(--display)}.sync{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;line-height:1.5}.spin{width:18px;height:18px;border:2px solid rgba(198,255,61,.28);border-top-color:var(--a1);border-radius:50%;animation:spin 1.08s linear infinite}.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:16px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}[role=tab]{min-height:48px;padding:0 14px;border:1px solid rgba(198,255,61,.44);border-radius:5px;background:transparent;color:var(--muted);white-space:nowrap;cursor:pointer;font:700 15px/1.4 var(--sans)}[role=tab]:hover{border-color:var(--a1);color:var(--ink)}[role=tab][aria-selected=true]{background:var(--a1);border-color:var(--a1);color:var(--bg0)}.panel{padding-top:18px}.table-wrap{max-width:100%;overflow-x:auto}table{width:100%;min-width:640px;border-collapse:collapse}th,td{padding:10px 12px;border-bottom:1px solid rgba(93,107,97,.34);text-align:left;font-size:15px;line-height:1.55}th{color:var(--muted);font-weight:600}td.num{text-align:right;font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums}.status{display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:0 10px;border:1px solid var(--line);white-space:nowrap;font-size:14px}.pin-dot{width:12px;height:5px;border-radius:50%;background:var(--a3);display:inline-block}.pin-dot.ok{background:var(--a1)}.pin-dot.warn{background:var(--a2);transform:rotate(-35deg)}.empty,.loading-box{display:grid;justify-items:center;gap:10px;padding:44px 18px;text-align:center}.empty h4,.loading-box h4{margin:0;font:700 25px/1.35 var(--display)}.empty p,.loading-box p{max-width:480px;margin:0;color:var(--muted);font-size:15px}.pin-empty{width:150px;height:84px;background:radial-gradient(ellipse 9px 3px at center,var(--a3) 0 90%,transparent 100%) 0 0/30px 28px;border-block:1px solid var(--line);position:relative}.pin-empty:after{content:"";position:absolute;left:60px;top:28px;width:30px;height:28px;background:radial-gradient(ellipse 10px 3.5px at center,var(--a1) 0 90%,transparent 100%)}.pinload{display:grid;grid-template-columns:repeat(3,12px);gap:8px;justify-items:center;align-items:center;height:44px}.pinload i{width:12px;height:5px;border-radius:50%;background:var(--a3);animation:tilt 1.08s linear infinite}.pinload i:nth-child(2),.pinload i:nth-child(5){animation-delay:.12s}.pinload i:nth-child(3),.pinload i:nth-child(6){animation-delay:.24s}.pinload i:nth-child(4),.pinload i:nth-child(7),.pinload i:nth-child(8){animation-delay:.36s}.pinload i:nth-child(5),.pinload i:nth-child(9){animation-delay:.48s}@keyframes tilt{0%,100%{background:var(--a3);transform:none}40%,60%{background:var(--a1);transform:rotate(-90deg)}}@keyframes spin{to{transform:rotate(360deg)}}
+footer{max-width:1320px;margin:0 auto;padding:24px 48px 40px;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line)}dialog{width:min(560px,calc(100vw - 32px));padding:24px;border:1px solid var(--a1);border-left-width:3px;border-radius:5px;background:var(--bg1);color:var(--ink)}dialog::backdrop{background:rgba(3,6,4,.74)}dialog h2{margin:0 42px 10px 0;font:700 32px/1.34 var(--display)}dialog p{color:var(--muted);line-height:1.6}.dialog-top{display:flex;justify-content:flex-end}.dialog-close{width:44px;height:44px;padding:0;border:1px solid var(--a1);background:transparent;color:var(--ink);cursor:pointer;font-size:22px}.dialog-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.toast{position:fixed;left:24px;bottom:24px;z-index:16;max-width:360px;padding:14px 16px;background:var(--bg1);border:1px solid var(--a1);border-left-width:3px;color:var(--ink);font-size:15px;line-height:1.55}[hidden]{display:none!important}
+@media(max-width:920px){.topbar{padding:0 20px;gap:12px}.brand{min-width:0}.brand small{display:none}.section{padding:46px 22px}.section-head,.bench-grid,.ops-grid{grid-template-columns:minmax(0,1fr)}.pin-stage{min-height:300px}.bench-control{border-left:0;border-top:1px solid var(--line)}.evidence{grid-template-columns:1fr}.ops-grid{gap:28px}}
+@media(max-width:720px){.topbar{padding:0 14px;align-items:stretch;min-height:60px}.brand{padding:10px 0}.brand b{font-size:14px;letter-spacing:.06em}.brand-mark{width:26px;height:26px;flex-basis:26px}.nav{margin-left:auto}.nav a{min-height:60px;padding:0 8px;font-size:14px}.hero{min-height:460px}.hero-console{position:absolute;padding:22px 20px 26px}.hero h1{font-size:42px}.hero .lead{font-size:16px}.hero-actions{gap:8px}.section{padding:42px 18px}.field-readout{grid-template-columns:1fr}.field-readout div{border-right:0;border-bottom:1px solid var(--line)}.field-readout div:last-child{border-bottom:0}.magnet{width:62px;height:62px}.bench-control{padding:16px}.evidence{gap:24px}.ledger{padding:16px}.ops-grid{grid-template-columns:minmax(0,1fr)}.toast{left:16px;right:16px;bottom:16px;max-width:none}footer{padding:22px 18px 34px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหาหลัก</a>
+<header class="topbar">
+  <a class="brand" href="#main"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#c6ff3d"/><circle cx="20" cy="20" r="8" fill="#0b0d0c"/><circle cx="20" cy="20" r="3" fill="#f5fff0"/></svg><span><b>PINFIELD LAB</b><small>แผงเข็มแม่เหล็กเพื่อการทดสอบ</small></span></a>
+  <nav class="nav" aria-label="หน้าหลัก">
+    <a href="#main" aria-current="page">ตั้งค่า PF-576</a>
+    <a href="#readings">ผลตรวจวัด</a>
+    <a href="#jobs">บันทึกงาน</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <img class="hero-img" src="assets/canvas-01-s1.webp" alt="ผนังเข็มแม่เหล็ก 32 คูณ 18 แสดงคลื่นที่เคลื่อนผ่าน">
+    <div class="hero-console">
+      <p class="kicker">PINFIELD LAB · PF-576</p>
+      <h1 id="page-title">ตั้งค่าผนังเข็มทดสอบ</h1>
+      <p class="lead">วางแม่เหล็กบนผนัง 576 เข็ม เลือกโหมดสนาม แล้วดูเวลาตั้งค่าและราคาประเมินเปลี่ยนตามตำแหน่งจริง</p>
+      <div class="hero-actions">
+        <button class="btn primary" type="button" data-open-dialog>ตรวจชุดทดสอบ</button>
+        <button class="btn" type="button" id="toBench">ไปที่ห้องทดสอบ</button>
+      </div>
+      <p class="meta">ข้อมูลค่าทดสอบเป็นชุดสาธิตสำหรับอบรม · ไม่ใช่ผลรับรองอุปกรณ์</p>
+    </div>
+  </section>
+
+  <section class="section" id="bench" aria-labelledby="bench-title">
+    <div class="section-head">
+      <div><p class="kicker">CALIBRATION BENCH</p><h2 id="bench-title">ขยับแม่เหล็กหนึ่งจุด ดูทั้งสนามตอบ</h2></div>
+      <p>ลากแม่เหล็กด้วยเมาส์หรือนิ้ว แล้วเลือกโหมด ดึง ผลัก หรือวน ค่าด้านขวาคำนวณจากตำแหน่ง แรง และโหมดเดียวกัน</p>
+    </div>
+    <div class="bench">
+      <div class="bench-bar"><span>แผงเข็ม <strong>32 × 18</strong> · 576 ทิศทาง</span><span id="modeStatus">โหมดปัจจุบัน: ดึง</span></div>
+      <div class="bench-grid">
+        <div class="pin-panel">
+          <div class="pin-stage" id="pinStage">
+            <canvas id="pinCanvas" width="1280" height="400" aria-hidden="true"></canvas>
+            <button class="magnet" id="magnet" type="button" aria-label="แม่เหล็กทดสอบ แรง 72 เปอร์เซ็นต์ ที่ x 820 y 190 โหมดดึง"><i></i></button>
+          </div>
+          <div class="field-readout" aria-live="polite">
+            <div><span>ตำแหน่งแม่เหล็ก</span><b id="coordOut">x 0820 · y 0190</b></div>
+            <div><span>แรงสนาม</span><b id="strengthOut">72%</b></div>
+            <div><span>เข็มที่มีปฏิกิริยา</span><b id="activeOut">388</b></div>
+          </div>
+        </div>
+        <aside class="bench-control" aria-label="ตัวควบคุมการตั้งค่าสนาม">
+          <div class="mode-row" aria-label="โหมดสนาม">
+            <button class="mode-btn" type="button" data-mode="0" aria-pressed="true">ดึง</button>
+            <button class="mode-btn" type="button" data-mode="1" aria-pressed="false">ผลัก</button>
+            <button class="mode-btn" type="button" data-mode="2" aria-pressed="false">วน</button>
+          </div>
+          <div><h3 id="modeTitle">ดึง · รวมเข็มเข้าจุดเดียว</h3><p id="modeNote">ทุกเข็มหันหาแม่เหล็กตามระยะทางจริง</p></div>
+          <figure class="result-preview"><img id="resultImg" src="assets/canvas-03-s3.webp" alt="ผนังเข็มในโหมดดึง"><figcaption id="resultCap">ภาพอ้างอิงของโหมดดึง: แม่เหล็กอยู่เหนือผนังและดึงทิศของเข็มทั้งหมด</figcaption></figure>
+          <div class="quote"><span>เวลาตั้งค่าประมาณ</span><b id="timeOut">34 นาที</b><small id="priceOut">งบประมาณ 50,300 บาท · ราคาสำหรับชุดสาธิต</small></div>
+          <button class="btn primary" type="button" id="applyBtn">ยืนยันการตั้งค่านี้</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="readings" aria-labelledby="readings-title">
+    <div class="section-head">
+      <div><p class="kicker">FIELD CONSTANTS</p><h2 id="readings-title">ค่าที่อ่านได้จากผนังเดียวกัน</h2></div>
+      <p>ทุกภาพใช้เข็ม 576 ตัวและกฎเดียวกัน เปลี่ยนเพียงการเข้ารหัสข้อมูลบนสนาม</p>
+    </div>
+    <div class="evidence">
+      <article class="spec"><img src="assets/canvas-02-s2.webp" alt="เข็มจัดรูปเป็นตัวเลข 576"><div class="spec-copy"><span>ความละเอียดของสนาม</span><b>576</b><p>32 คอลัมน์ × 18 แถว · หนึ่งเข็มให้หนึ่งทิศทางและหนึ่งระดับประกาย</p></div></article>
+      <article class="spec"><img src="assets/canvas-04-s4.webp" alt="แผนที่การใช้งานเจ็ดวันยี่สิบสี่ชั่วโมง"><div class="spec-copy"><span>อัตราการใช้งาน</span><b>43%</b><p>72 จาก 168 ชั่วโมง · แถวคือเจ็ดวัน คอลัมน์คือยี่สิบสี่ชั่วโมง</p></div></article>
+      <article class="spec"><img src="assets/canvas-06-s6.webp" alt="แท่งข้อมูลหกกลุ่มจากเข็ม"><div class="spec-copy"><span>การแบ่งภาระงาน</span><b>100%</b><p>หกกลุ่มรวมกันพอดี · หนึ่งแถบสว่างคือหนึ่งส่วนของงานทั้งหมด</p></div></article>
+    </div>
+  </section>
+
+  <section class="section ops" id="jobs" aria-labelledby="jobs-title">
+    <div class="section-head">
+      <div><p class="kicker">TEST RECORD</p><h2 id="jobs-title">บันทึกชุดทดสอบและทะเบียนงาน</h2></div>
+      <p>กรอกชื่อชุดงานและโหมดที่ใช้ ระบบจะตรวจค่าเบื้องต้นก่อนเปิดหน้าสรุป</p>
+    </div>
+    <div class="ops-grid">
+      <div>
+        <h2 id="form-title" style="font-size:28px">รายละเอียดชุดทดสอบ</h2>
+        <p>ใช้เพื่อให้ช่างคนถัดไปเปิดการตั้งค่าเดิมได้ตรงกัน</p>
+        <form class="form" id="testForm" novalidate aria-labelledby="form-title">
+          <div class="field"><label for="jobName">ชื่องานทดสอบ</label><input id="jobName" name="jobName" type="text" placeholder="เช่น PF-576 / แม่เหล็กศูนย์กลาง 820"><small>ตั้งชื่อให้ระบุตำแหน่งหรือรอบการทดสอบได้</small></div>
+          <div class="field"><label for="jobMode">โหมดที่จะบันทึก</label><select id="jobMode" name="jobMode"><option>ดึง · รวมเข็มเข้าจุดเดียว</option><option>ผลัก · แยกทิศออกจากแรงกด</option><option>วน · เปลี่ยนทิศทั้งสนาม</option></select></div>
+          <div class="field"><label for="operator">รหัสผู้ควบคุม</label><input id="operator" name="operator" type="text" aria-invalid="true" aria-describedby="operatorErr"><p class="err" id="operatorErr">ไม่ผ่าน · ต้องมีตัวอักษรหรือตัวเลขอย่างน้อย 6 ตัว</p></div>
+          <label class="check"><input type="checkbox" id="fullPower"><span>ใช้แรงสนามเต็มกำลัง 100% ในรอบทดสอบ</span></label>
+          <div class="form-actions">
+            <button class="btn primary" type="submit">ตรวจสอบก่อนบันทึก</button>
+            <button class="btn text" type="button" id="draftBtn">บันทึกฉบับร่าง</button>
+            <button class="btn" type="button" disabled>ส่งผลแล้ว</button>
+          </div>
+        </form>
+      </div>
+      <div class="ledger" aria-labelledby="ledger-title">
+        <div class="ledger-head">
+          <h3 id="ledger-title">ทะเบียนค่าที่อ่านล่าสุด</h3>
+          <span class="sync" aria-busy="true"><span class="spin" aria-hidden="true"></span>กำลังอ่านข้อมูลจากแผง</span>
+        </div>
+        <div class="tabs" role="tablist" aria-label="กรองทะเบียนงานทดสอบ">
+          <button role="tab" id="tab-all" aria-controls="panel-all" aria-selected="true" tabindex="0">งานทั้งหมด</button>
+          <button role="tab" id="tab-pending" aria-controls="panel-pending" aria-selected="false" tabindex="-1">รอตรวจสอบ</button>
+          <button role="tab" id="tab-loading" aria-controls="panel-loading" aria-selected="false" tabindex="-1">กำลังอ่านค่า</button>
+        </div>
+        <section class="panel" id="panel-all" role="tabpanel" aria-labelledby="tab-all">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>รหัส</th><th>ชุดงาน</th><th>โหมด</th><th>เวลา</th><th>สถานะ</th></tr></thead>
+              <tbody>
+                <tr><td>PF-104</td><td>แม่เหล็กกลาง 820</td><td>ดึง</td><td class="num">34 นาที</td><td><span class="status"><i class="pin-dot ok"></i>พร้อม</span></td></tr>
+                <tr><td>PF-105</td><td>ทดสอบแรงเต็ม</td><td>ผลัก</td><td class="num">48 นาที</td><td><span class="status"><i class="pin-dot warn"></i>รอตรวจ</span></td></tr>
+                <tr><td>PF-106</td><td>แนววนรอบนอก</td><td>วน</td><td class="num">42 นาที</td><td><span class="status"><i class="pin-dot"></i>ต้องดูแล</span></td></tr>
+                <tr><td>PF-107</td><td>อ่านค่าหลังปรับ</td><td>ดึง</td><td class="num">31 นาที</td><td><span class="status"><i class="pin-dot ok"></i>พร้อม</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel" id="panel-pending" role="tabpanel" aria-labelledby="tab-pending" hidden>
+          <div class="empty"><div class="pin-empty" aria-hidden="true"></div><h4>ยังไม่มีงานที่รอตรวจ</h4><p>เมื่อช่างบันทึกการตั้งค่าใหม่ รายการจะปรากฏที่นี่ก่อนผ่านการยืนยัน</p><button class="btn" type="button" id="emptyBack">กลับไปดูงานทั้งหมด</button></div>
+        </section>
+        <section class="panel" id="panel-loading" role="tabpanel" aria-labelledby="tab-loading" hidden>
+          <div class="loading-box" aria-busy="true"><div class="pinload" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h4>กำลังอ่านค่าจากผนังเข็ม</h4><p>ตารางงานเดิมจะยังอยู่ระหว่างอ่านค่าใหม่ และจะไม่ถูกล้างจนกว่าจะได้คำตอบ</p></div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>PINFIELD LAB · แผงเข็ม PF-576 · ข้อมูลค่าทดสอบและราคาเป็นชุดสาธิตสำหรับอบรม</footer>
+<dialog id="confirmDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-top"><button class="dialog-close" type="button" id="closeDialog" aria-label="ปิดหน้าสรุป">×</button></div>
+  <h2 id="dialogTitle">ตรวจสอบชุดทดสอบ</h2>
+  <p id="dialogText">ตรวจสอบตำแหน่งแม่เหล็ก โหมด และเวลาตั้งค่าก่อนนำไปใช้กับงานจริง การยืนยันในหน้านี้จะบันทึกเฉพาะฉบับร่างสำหรับการอบรม</p>
+  <p><strong>ชุดงาน:</strong> <span id="dialogJob">แม่เหล็กกลาง 820</span><br><strong>โหมด:</strong> <span id="dialogMode">ดึง</span><br><strong>เวลาตั้งค่า:</strong> <span id="dialogTime">34 นาที</span><br><strong>งบประมาณ:</strong> <span id="dialogPrice">50,300 บาท</span></p>
+  <div class="dialog-actions"><button class="btn primary" type="button" id="confirmDialogBtn">ยืนยันชุดทดสอบ</button><button class="btn" type="button" id="cancelDialog">กลับไปแก้ไข</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>บันทึกฉบับร่างแล้ว ระบบยังไม่ส่งให้ช่างอีกคน</div>
+<script>
+(()=>{
+  const bg='#0b0d0c', lime='#c6ff3d', ink='#f5fff0', mute='#a7b5a5';
+  const canvas=document.getElementById('pinCanvas'), ctx=canvas.getContext('2d'), stage=document.getElementById('pinStage'), magnet=document.getElementById('magnet');
+  let W=1280, H=400;
+  const modes=[{t:'ดึง',title:'ดึง · รวมเข็มเข้าจุดเดียว',note:'ทุกเข็มหันหาแม่เหล็กตามระยะทางจริง',img:'assets/canvas-03-s3.webp',cap:'ภาพอ้างอิงของโหมดดึง: แม่เหล็กอยู่เหนือผนังและดึงทิศของเข็มทั้งหมด'},{t:'ผลัก',title:'ผลัก · แยกทิศออกจากแรงกด',note:'ทุกเข็มหมุนออกจากจุดกดดันตามระยะทาง',img:'assets/canvas-05-s5.webp',cap:'ภาพอ้างอิงของโหมดผลัก: จุดแรงเดียวกันทำให้เข็มแยกตัวออกจากศูนย์กลาง'},{t:'วน',title:'วน · เปลี่ยนทิศทั้งสนาม',note:'แต่ละเข็มหมุนตามแนวโค้งรอบแม่เหล็ก',img:'assets/canvas-07-s7.webp',cap:'ภาพอ้างอิงของโหมดวน: ความต่างของมุมทำให้เห็นแนวโค้งของสนาม'}];
+  let mode=0, strength=72, mx=820, my=190, drag=false, moved=false;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function sizeCanvas(){
+    const r=stage.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1);
+    W=Math.max(320,Math.round(r.width)); H=Math.max(300,Math.round(r.height));
+    canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0); draw();
+  }
+  function draw(){
+    ctx.setTransform(Math.min(2,window.devicePixelRatio||1),0,0,Math.min(2,window.devicePixelRatio||1),0,0);
+    const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#121713'); g.addColorStop(.55,'#0b0d0c'); g.addColorStop(1,'#070908'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    const rg=ctx.createRadialGradient(W*.12,0,10,W*.12,0,W*.52); rg.addColorStop(0,'rgba(198,255,61,.11)'); rg.addColorStop(1,'rgba(198,255,61,0)'); ctx.fillStyle=rg; ctx.fillRect(0,0,W,H);
+    let active=0; const ps=Math.min(W/1280,H/400)*1.25;
+    for(let r=0;r<18;r++) for(let c=0;c<32;c++){
+      const x=W*.025+c*(W*.95/31), y=H*.07+r*(H*.84/17);
+      const wx=c/31*1280, wy=88+r/17*326, dx=mx-wx, dy=my-wy, gd=Math.hypot(dx,dy)||1;
+      let a=Math.atan2(dy,dx)+.035*Math.sin(c*.2+r*.13);
+      if(mode===1) a+=Math.PI; else if(mode===2) a+=Math.PI/2+.32*Math.sin(gd*.02);
+      const scale=1/(1+gd/(104+strength*.62));
+      const bright=clamp(.06+(.66+strength*.0034)*scale+.07*Math.sin(c*.25+r*.18),0,1);
+      if(gd<260) active++;
+      ctx.save(); ctx.translate(x,y); ctx.rotate(a);
+      ctx.fillStyle='rgba(0,0,0,.58)'; ctx.beginPath(); ctx.ellipse(1.5*ps,2.2*ps,8.5*ps,3*ps,0,0,Math.PI*2); ctx.fill();
+      if(bright>.54){ctx.globalAlpha=Math.min(.65,(bright-.54)*1.1);ctx.fillStyle=lime;ctx.beginPath();ctx.ellipse(0,0,(12+bright*2.5)*ps,5.6*ps,0,0,Math.PI*2);ctx.fill();}
+      ctx.globalAlpha=.24+bright*.76; ctx.fillStyle=bright>.78?ink:bright>.35?lime:'#8da291'; ctx.beginPath(); ctx.ellipse(0,0,8.7*ps,2.8*ps,0,0,Math.PI*2); ctx.fill();
+      ctx.globalAlpha=1; ctx.fillStyle=ink; ctx.beginPath(); ctx.ellipse(7.2*ps,0,1.9*ps,1.9*ps,0,0,Math.PI*2); ctx.fill(); ctx.restore();
+    }
+    document.getElementById('activeOut').textContent=String(Math.max(96,active));
+  }
+  function update(){
+    const pctX=(mx/1280*100).toFixed(2), pctY=(my/720*100).toFixed(2); magnet.style.left=pctX+'%'; magnet.style.top=pctY+'%';
+    const oldStrength=strength;
+    const time=22+Math.round((mx-44)/(1236-44)*16)+(strength===100?8:0)+mode*5;
+    const price=18000+time*950;
+    document.getElementById('coordOut').textContent='x '+String(Math.round(mx)).padStart(4,'0')+' · y '+String(Math.round(my)).padStart(4,'0');
+    document.getElementById('strengthOut').textContent=strength+'%';
+    document.getElementById('modeStatus').textContent='โหมดปัจจุบัน: '+modes[mode].t;
+    document.getElementById('modeTitle').textContent=modes[mode].title; document.getElementById('modeNote').textContent=modes[mode].note;
+    document.getElementById('resultImg').src=modes[mode].img; document.getElementById('resultImg').alt='ผนังเข็มในโหมด'+modes[mode].t; document.getElementById('resultCap').textContent=modes[mode].cap;
+    document.getElementById('timeOut').textContent=time+' นาที'; document.getElementById('priceOut').textContent='งบประมาณ '+price.toLocaleString('en-US')+' บาท · ราคาสำหรับชุดสาธิต';
+    document.getElementById('dialogMode').textContent=modes[mode].t; document.getElementById('dialogTime').textContent=time+' นาที'; document.getElementById('dialogPrice').textContent=price.toLocaleString('en-US')+' บาท';
+    magnet.setAttribute('aria-label','แม่เหล็กทดสอบ แรง '+strength+' เปอร์เซ็นต์ ที่ x '+Math.round(mx)+' y '+Math.round(my)+' โหมด'+modes[mode].t);
+    draw();
+    if(oldStrength!==72 && strength===100) document.getElementById('dialogText').textContent='ใช้แรงสนาม 100% แล้ว ตรวจสอบตำแหน่งแม่เหล็กและโหมดก่อนยืนยันชุดทดสอบ';
+  }
+  function fromPointer(e){const r=stage.getBoundingClientRect(); mx=clamp((e.clientX-r.left)/r.width*1280,44,1236); my=clamp((e.clientY-r.top)/r.height*720,88,414); update();}
+  magnet.addEventListener('pointerdown',e=>{drag=true;moved=false;magnet.setPointerCapture(e.pointerId);fromPointer(e);});
+  magnet.addEventListener('pointermove',e=>{if(drag){moved=true;fromPointer(e);}});
+  magnet.addEventListener('pointerup',()=>{drag=false;});
+  magnet.addEventListener('click',e=>{if(moved){moved=false;return;}strength=strength===72?100:72;update();});
+  magnet.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?34:e.key==='ArrowLeft'?-34:e.key==='ArrowDown'?34:e.key==='ArrowUp'?-34:0;if(d){e.preventDefault();if(e.key==='ArrowLeft'||e.key==='ArrowRight')mx=clamp(mx+d,44,1236);else my=clamp(my+d,88,414);update();}else if(e.key==='Enter'||e.key===' '){e.preventDefault();strength=strength===72?100:72;update();}});
+  const modeBtns=[...document.querySelectorAll('.mode-btn')];modeBtns.forEach((b,i)=>b.addEventListener('click',()=>{mode=i;modeBtns.forEach((x,j)=>x.setAttribute('aria-pressed',j===i?'true':'false'));document.getElementById('jobMode').selectedIndex=i;update();}));
+  document.getElementById('toBench').addEventListener('click',()=>document.getElementById('bench').scrollIntoView({behavior:'smooth'}));
+  const tabs=[...document.querySelectorAll('[role=tab]')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+  function selectTab(i,focus=true){tabs.forEach((t,j)=>{const on=j===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[j].hidden=!on;});if(focus)tabs[i].focus();}
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>selectTab(i,false));t.addEventListener('keydown',e=>{let n=i;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();selectTab(n);});});
+  document.getElementById('emptyBack').addEventListener('click',()=>selectTab(0));
+  const dialog=document.getElementById('confirmDialog');let opener=null;
+  function openDialog(trigger){opener=trigger;dialog.showModal();}
+  document.querySelectorAll('[data-open-dialog],#applyBtn').forEach(b=>b.addEventListener('click',()=>openDialog(b)));
+  dialog.addEventListener('close',()=>opener?.focus());document.getElementById('closeDialog').addEventListener('click',()=>dialog.close());document.getElementById('cancelDialog').addEventListener('click',()=>dialog.close());document.getElementById('confirmDialogBtn').addEventListener('click',()=>{dialog.close();showToast('ยืนยันชุดทดสอบ '+modes[mode].t+' แล้ว');});
+  const toast=document.getElementById('toast');let timer;function showToast(text){toast.textContent=text;toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,4000);}
+  document.getElementById('draftBtn').addEventListener('click',()=>showToast('บันทึกฉบับร่างแล้ว ระบบยังไม่ส่งให้ช่างอีกคน'));
+  const operator=document.getElementById('operator'),operatorErr=document.getElementById('operatorErr');operator.addEventListener('input',()=>{const ok=operator.value.trim().length>=6;operator.setAttribute('aria-invalid',ok?'false':'true');operatorErr.hidden=ok;});
+  document.getElementById('testForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('jobName');if(!name.value.trim()){name.focus();showToast('กรุณากรอกชื่องานทดสอบก่อนตรวจสอบ');return;}if(operator.value.trim().length<6){operator.focus();showToast('รหัสผู้ควบคุมต้องมีอย่างน้อย 6 ตัว');return;}document.getElementById('dialogJob').textContent=name.value.trim();document.getElementById('jobMode').selectedIndex=mode;openDialog(e.submitter||document.getElementById('testForm'));});
+  new ResizeObserver(()=>sizeCanvas()).observe(stage);
+  update(); sizeCanvas();
+})();
+</script>
+</body>
+</html>

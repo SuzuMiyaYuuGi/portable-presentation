@@ -1,0 +1,10 @@
+{
+  "canvas-01-s1.webp": "Four-colour network atlas: red, blue, green and orange 18px trunk lines at 0, 45 and 90 degrees, 64 named stations, a 54px blue river, three shaded city zones, a chamfered 600×430 interchange ring and moving trains.",
+  "canvas-02-s2.webp": "Single red line 40px wide with two 0° runs and one 45° climb, eight station names rotated 45°, five milestone markers, six local-dimension labels, a pale rail yard and a 150px red train.",
+  "canvas-03-s3.webp": "Route-finder map: the whole network at 10px in muted colour, one chosen 30px route drawn in its line colours with dashed centre marks, six lettered nodes A–F, 44px white casing and a moving 130px orange train.",
+  "canvas-04-s4.webp": "500px diameter transfer ring at (770,345) where four 34px full-bleed lines cross at 0, 45 and 90 degrees, with 32 engraved ticks, eight gate nodes, 12 moving transfer beads and four trains on the arms.",
+  "canvas-05-s5.webp": "Construction zone: a dashed 42px future extension climbing at 45°, an exposed steel deck with eight track ties, a gantry lifting a beam, six warm work lamps, 4 barriers, stacked steel and a 100px work trolley.",
+  "canvas-06-s6.webp": "Axonometric station cutaway: 660×220 slab with two platforms, two 34px track beds, four-car red and blue trains, three eight-step stairs, eight columns, 24 passengers, 16 roof lights, a clock and four exits A1, A2, B1, B2 with an orange path to the chosen exit.",
+  "canvas-07-s7.webp": "Four full-width 34px lines at y=250, 350, 450 and 550 with 112–140px cars spaced 160, 256, 320 and 384px apart, white calibration ticks in the gaps and looped service markers between cars.",
+  "canvas-08-s8.webp": "Terminus hall with four colour-coded 34px tracks ending in heavy orange chevron buffers at x=1090, three island platforms, a 528px red four-car train easing in, 22 passengers, columns, stairs, canopy ribs and a clock."
+}

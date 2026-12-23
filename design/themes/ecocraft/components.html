@@ -1,0 +1,161 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>กล่องผักตบ ท่าน้ำใส · คืนกล่อง</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Anuphan:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--a1:#3f6212;--a2:#854d0e;--a3:#65a30d;--bg0:#d9bb8c;--bg1:#fbf7ea;--ink:#29352a;--muted:#3d4a3e;--line:rgba(41,53,42,.3);--soft:#dfe8cc;--brown:#6b3d0a;--pk:#ecdcbc;--sans:"Anuphan","Leelawadee UI",sans-serif;--display:"Newsreader","Anuphan",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#d9bb8c repeating-linear-gradient(97deg,rgba(107,61,10,.05) 0 2px,transparent 2px 9px);color:var(--ink);font:400 17px/1.55 var(--sans)}
+.m{max-width:1160px;margin:0 auto;padding:0 22px}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:72px;border-bottom:1.6px dashed var(--brown);gap:12px;flex-wrap:wrap}
+.plate{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;background:var(--pk);border:1.6px dashed var(--brown);border-radius:4px;font:700 17px/1.4 var(--sans)}
+.plate i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--a1)}.plate svg{width:16px;height:16px;fill:var(--bg1)}
+.top nav{display:flex;gap:8px;align-items:flex-end;align-self:flex-end}
+.top nav a{display:flex;align-items:center;min-height:44px;padding:0 16px;color:var(--ink);text-decoration:none;border-top:2.2px solid transparent}
+.top nav a:hover{text-decoration:underline;text-decoration-thickness:2.2px;text-decoration-color:var(--brown)}
+.top nav a[aria-current=page]{background:var(--pk);border:2.2px solid var(--brown);border-bottom:0;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%,0 12px);font-weight:700}
+.menu{display:none}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero{padding:40px 0 24px}
+.en{font:italic 500 17px/1.5 var(--display);margin:0 0 10px}
+h1{margin:0 0 10px;font:700 38px/1.34 var(--sans);max-width:20ch}
+h2{margin:0 0 14px;font:700 28px/1.34 var(--sans)}
+h3{margin:0;font:700 22px/1.4 var(--sans)}
+.lead{max-width:52ch;margin:0 0 6px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.btn{min-height:48px;padding:0 22px;border:2.2px solid var(--a1);border-radius:4px;background:var(--a1);color:var(--bg1);font:700 17px/1.5 var(--sans);cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink)}.btn:active{background:var(--brown);border-color:var(--brown)}
+.btn.alt{background:var(--bg1);border-color:var(--brown);color:var(--ink)}.btn.alt:hover{background:var(--pk)}.btn.alt:active{background:var(--bg0)}
+.btn.txt{background:none;border:0;color:var(--ink);text-decoration:underline dashed var(--brown) 1.6px;text-underline-offset:5px;padding:0 10px}.btn.txt:hover{text-decoration-style:solid}.btn.txt:active{color:var(--brown)}
+.btn:disabled{background:var(--pk);border:2.2px dashed var(--brown);color:var(--muted);cursor:not-allowed}
+.obj{width:100%;height:auto;display:block;margin:8px 0}
+.cord{position:relative;height:6px;border-radius:3px;background:var(--a2);margin:40px 0 0}.cord::after{content:"";position:absolute;inset:2px 0;border-top:2px dashed #c9975e}
+.tags{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:0 20px}
+.tagw{display:flex;flex-direction:column;align-items:center}
+.tagw .str{width:2px;background:var(--brown)}
+.tag{--cut:28px;width:100%;max-width:280px;padding:2.2px;background:var(--brown);clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%,0 var(--cut));text-decoration:none;color:var(--ink);display:block}
+.tag>div{height:100%;padding:56px 18px 18px;text-align:center;background:var(--bg1);clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%,0 var(--cut));position:relative}
+.tag.b>div{background:var(--pk)}
+.tag>div::before{content:"";position:absolute;left:50%;top:18px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg0);border:2.2px solid var(--brown)}
+.tag:hover>div{background:var(--pk)}.tag.b:hover>div{background:var(--bg1)}.tag:hover h3{text-decoration:underline}
+.tag p{margin:2px 0 8px;font-size:14px}.tag b{font:700 24px var(--sans)}
+.paper{background:var(--bg1);border:2.2px solid var(--brown)}
+.sec{padding:48px 0 0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.facts{max-width:480px;padding:14px 18px;background:var(--bg1);border:3px solid var(--ink)}
+.facts h2{margin:0;padding-bottom:4px;border-bottom:10px solid var(--ink);font:800 34px/1.34 var(--sans)}
+.facts .g{border-bottom:5px solid var(--ink);font-weight:700;padding:5px 0}
+.facts .r{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1.5px solid var(--ink)}.facts .r b{font-weight:700}
+.facts .s{height:8px;width:var(--w);margin:-2px 0 4px;background:var(--a1)}
+.facts small{display:block;padding-top:6px;font-size:14px}
+.form{display:grid;gap:18px}
+label.l{display:block;font-weight:700;margin-bottom:6px}
+.input{width:100%;min-height:48px;padding:0 14px;background:var(--bg1);border:2.2px solid var(--brown);border-radius:4px;color:var(--ink);font:400 17px/1.5 var(--sans)}
+.input:hover{background:#fffdf4}
+.help{margin:6px 0 0;font-size:14px}
+.bad .input{border:3px solid #b91c1c}.note{display:inline-block;margin-top:8px;padding:6px 10px;background:var(--bg1);border:1.6px dashed var(--brown);font-size:14px}.note b{color:#b91c1c}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px}.chk input{width:22px;height:22px;accent-color:var(--a1)}
+.tw{overflow-x:auto}
+table{width:100%;min-width:520px;border-collapse:collapse;border-top:10px solid var(--ink);background:var(--bg1);border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+th{text-align:left;padding:8px 12px;border-bottom:5px solid var(--ink)}
+td{padding:6px 12px;border-bottom:1.5px solid var(--ink);height:48px}td.n{text-align:right}th.n{text-align:right}
+.stamp{display:inline-flex;align-items:center;padding:3px 12px;border:2.2px solid currentColor;border-radius:99px;font:700 14px/1.5 var(--sans);box-shadow:inset 0 0 0 2px var(--bg1),inset 0 0 0 3px currentColor}
+.stamp.g{color:var(--a1)}.stamp.b{color:var(--brown)}.stamp.i{color:var(--ink)}.stamp.x{color:var(--muted);text-decoration:line-through}
+[role=tablist]{display:flex;gap:6px;flex-wrap:wrap}
+[role=tab]{min-height:48px;padding:0 24px;border:2.2px solid var(--brown);border-bottom:0;background:var(--pk);color:var(--ink);font:600 17px/1.5 var(--sans);cursor:pointer;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 100%,0 100%)}
+[role=tab]:hover{background:var(--bg0)}[role=tab][aria-selected=true]{background:var(--bg1);font-weight:700}
+[role=tabpanel]{background:var(--bg1);border:2.2px solid var(--brown);padding:22px}
+.empty,.load{text-align:center;padding:12px}
+.emptybox{width:300px;max-width:100%;height:120px;border:2.2px solid var(--brown);background:var(--pk);margin:0 auto 12px;border-radius:2px;position:relative}.emptybox::after{content:"";position:absolute;left:0;right:0;top:40px;border-top:1.6px dashed var(--brown)}
+.fold{width:200px;height:90px;margin:0 auto 12px;border:3px dashed var(--brown);animation:dash 0.6s steps(2) infinite}
+@keyframes dash{to{border-color:var(--ink)}}
+dialog{width:min(520px,calc(100% - 32px));padding:28px;border:2.2px solid var(--brown);border-radius:4px;background:var(--bg1);color:var(--ink)}
+dialog::backdrop{background:rgba(41,53,42,.6)}
+dialog h2{margin:0 0 10px;padding-bottom:10px;border-bottom:1.6px dashed var(--brown);font-size:26px}
+.check{list-style:none;margin:0 0 16px;padding:0}.check li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:7px 0;border-bottom:1.6px dashed var(--brown)}
+.toast{position:fixed;left:16px;bottom:16px;width:min(320px,calc(100% - 32px));padding:12px 16px;background:var(--pk);border:2.2px solid var(--brown);outline:1.6px dashed var(--brown);outline-offset:-6px;font-size:16px;opacity:0;pointer-events:none;transition:opacity .12s;z-index:9}
+.toast.on{opacity:1}
+footer{text-align:right;padding:56px 0 100px;font-size:14px;color:var(--muted)}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}.tags{grid-template-columns:1fr;padding:0}.tagw .str{display:none}.cord{display:none}.tagw{align-items:stretch}.tag{max-width:none}}
+@media(max-width:720px){.top nav{display:none}.top nav.open{display:flex;flex-direction:column;width:100%;background:var(--pk);border:1.6px dashed var(--brown);align-items:stretch;gap:0;margin-bottom:8px}.top nav.open a{border-bottom:1.6px dashed var(--brown)}.menu{display:flex;align-items:center;min-height:44px;padding:0 18px;background:var(--pk);border:2.2px solid var(--brown);font:700 17px var(--sans);color:var(--ink);clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px)}h1{font-size:30px}h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.fold{animation:none}}
+</style>
+</head>
+<body>
+<div class="m">
+<header class="top"><div class="plate"><i><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216 40C120 40 56 88 56 160c0 16 4 30 12 42l-28 28 12 12 28-28c12 8 26 12 42 12 72 0 120-64 120-160l-8-26Z"/></svg></i>ท่าน้ำใส</div>
+<button class="menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav">เมนู</button>
+<nav id="nav" aria-label="หลัก"><a href="#">กล่องของเรา</a><a href="#" aria-current="page">คืนกล่อง</a><a href="#">เส้นทางวัสดุ</a><a href="#">ติดต่อ</a></nav></header>
+
+<section class="hero">
+<p class="en">Boxes that come back home</p>
+<h1>กล่องที่กลับบ้านได้</h1>
+<p class="lead">ป้าสำลีกับเพื่อนอีก 14 คน เก็บผักตบจากคลองหน้าหมู่บ้านมาพับเป็นกล่อง ใช้ซ้ำได้อย่างน้อย 3 รอบ ข้อมูลทั้งหมดเป็นตัวอย่างสมมติ</p>
+<div class="btns"><button class="btn" id="openDlg">ขอคืนกล่อง</button><button class="btn alt" id="toastBtn">จดวันรับคืน</button><button class="btn txt">ดูวิธีพับ</button><button class="btn" disabled>รอบนี้เต็มแล้ว</button></div>
+<img class="obj" src="assets/art-02-s2.svg" alt="แบบคลี่กล่อง ฝา หน้า ข้าง หลัง ก้น และลิ้นทากาว แต่ละหน้ามีข้อความหนึ่งเรื่อง">
+</section>
+
+<section>
+<h2>กล่องที่รับคืนได้</h2>
+<div class="cord" aria-hidden="true"></div>
+<div class="tags">
+<div class="tagw"><div class="str" style="height:90px"></div><a class="tag" href="#"><div><h3>กล่องเล็ก</h3><p>ท่าน้ำใส · พับวันที่ 14 ส.ค. 2569</p><b>49 บาท</b></div></a></div>
+<div class="tagw"><div class="str" style="height:210px"></div><a class="tag b" href="#"><div><h3>กล่องกลาง</h3><p>ป้าสำลี · พับวันที่ 20 ส.ค. 2569</p><b>79 บาท</b></div></a></div>
+<div class="tagw"><div class="str" style="height:130px"></div><a class="tag" href="#"><div><h3>กล่องใหญ่</h3><p>ลุงบุญ · พับวันที่ 2 ก.ย. 2569</p><b>119 บาท</b></div></a></div>
+</div></section>
+
+<section class="sec"><div class="grid2">
+<div class="facts"><h2>ส่วนประกอบ</h2>
+<div class="g">กล่องกลาง 1 ใบ</div>
+<div class="r"><span>เส้นใยผักตบ</span><b>62%</b></div><div class="s" style="--w:62%"></div>
+<div class="r"><span>กระดาษรีไซเคิล</span><b>30%</b></div><div class="s" style="--w:30%"></div>
+<div class="r"><span>กาวแป้งมัน</span><b>8%</b></div><div class="s" style="--w:8%"></div>
+<small>ข้อมูลจากการชั่งชุดผลิตเดือนสิงหาคม 2569 รวม 100%</small></div>
+<div><h2>แจ้งคืนกล่อง</h2><div class="form">
+<div><label class="l" for="n">ชื่อผู้คืน</label><input class="input" id="n" type="text" value="สมศรี ตัวอย่าง"><p class="help">ใช้ติดป้ายหน้ากล่อง</p></div>
+<div><label class="l" for="p">จุดรับคืน</label><select class="input" id="p"><option>ศาลาหมู่บ้านท่าน้ำใส</option><option>ร้านในเมือง</option></select></div>
+<div class="bad"><label class="l" for="q">จำนวนกล่อง</label><input class="input" id="q" type="text" aria-invalid="true" aria-describedby="qh" value="หลายใบ"><div class="note" id="qh"><b>แก้ตรงนี้</b> กรอกเป็นตัวเลข เช่น 3</div></div>
+<label class="chk"><input type="checkbox"> กล่องแห้งและไม่มีรอยเปียก</label></div></div>
+</div></section>
+
+<section class="sec">
+<h2>รายการคืนกล่อง</h2>
+<div class="tw"><table>
+<thead><tr><th>เลขที่</th><th>ผู้คืน</th><th class="n">กล่อง</th><th>สถานะ</th></tr></thead>
+<tbody>
+<tr><td>R-0412</td><td>ป้าสำลี</td><td class="n">3</td><td><span class="stamp g">พร้อมส่ง</span></td></tr>
+<tr><td>R-0419</td><td>ลุงบุญ</td><td class="n">1</td><td><span class="stamp b">กำลังสาน</span></td></tr>
+<tr><td>R-0427</td><td>น้องใบเตย</td><td class="n">5</td><td><span class="stamp i">รอรับคืน</span></td></tr>
+<tr><td>R-0433</td><td>ร้านในเมือง</td><td class="n">2</td><td><span class="stamp x">หมดรอบ</span></td></tr>
+</tbody></table></div></section>
+
+<section class="sec">
+<div role="tablist" aria-label="ข้อมูลกล่อง">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1">เส้นทาง</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">กำลังพับ</button>
+<button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">ว่าง</button></div>
+<div role="tabpanel" id="p1" aria-labelledby="t1"><img class="obj" src="assets/art-05-s5.svg" alt="แผนที่ เส้นด้ายจากบ้านท่าน้ำใสไปโรงพับกล่อง 3 กิโลเมตร แล้วไปร้านในเมือง 46 กิโลเมตร"><p style="margin:0;font-size:14px">ไม่ตามมาตราส่วน</p></div>
+<div role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="load" role="status"><div class="fold"></div><p>กำลังพับกล่อง</p></div></div>
+<div role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="empty"><div class="emptybox"></div><h3>กล่องยังว่าง</h3><p>เมื่อมีคนแจ้งคืน กล่องจะมาอยู่ที่นี่</p><button class="btn" type="button">แจ้งคืนกล่อง</button></div></div>
+</section>
+<footer>ท่าน้ำใส เป็นกลุ่มสมมติ · ข้อมูลทั้งหมดใช้เพื่อแสดงตัวอย่าง</footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">ขอคืนกล่อง</h2><ul class="check"><li><span aria-hidden="true">☑</span><span>กล่องแห้ง ไม่มีรอยเปียก</span></li><li><span aria-hidden="true">☑</span><span>แกะเทปและสติกเกอร์ออกแล้ว</span></li><li><span aria-hidden="true">☐</span><span>พับแบนตามรอยเดิม</span></li></ul><div class="btns" style="margin:0"><button class="btn" id="ok">ส่งคำขอ</button><button class="btn alt" id="cancel">ยกเลิก</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),op=$('#openDlg');let tm;
+function say(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+op.onclick=()=>dlg.showModal();$('#cancel').onclick=()=>dlg.close();$('#ok').onclick=()=>{dlg.close();say('รับคำขอคืนกล่องแล้ว')};dlg.onclose=()=>op.focus();
+$('#toastBtn').onclick=()=>say('จดวันรับคืนไว้แล้ว');
+$('#menuBtn').onclick=e=>{const o=$('#nav').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel(tabs[(i+k+tabs.length)%tabs.length])}}});
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* Screenprint Poster: tokens for any UI. Generated from implement/assets/templates/screenprint.html */
+:root {
+  --a1: #ff6b35;
+  --a2: #1b3a57;
+  --a3: #f7c948;
+  --grad: linear-gradient(#ff6b35,#ff6b35);
+  --bg0: #efe3cf;
+  --bg1: #fff0dc;
+  --ink: #1b2838;
+  --muted: #4e5864;
+  --line: rgba(27,58,87,.25);
+  --glass: #fff0dc;
+  --soft: #ffe0b2;
+  --slide-bg: #efe3cf;
+  --hdr-ink: #1b2838;
+  --hdr-muted: #4e5864;
+  --sans: "Mitr",sans-serif;
+  --display: "Mitr",sans-serif;
+}

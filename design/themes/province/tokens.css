@@ -1,0 +1,23 @@
+/* Provincial Plan: tokens for any UI. Generated from implement/assets/templates/province.html */
+:root {
+  --a1: #1e523a;
+  --a2: #c4933f;
+  --a3: #b45d3d;
+  --grad: linear-gradient(90deg,#1e523a,#c4933f);
+  --bg0: #f7f0dd;
+  --bg1: #fbf6e8;
+  --ink: #183026;
+  --muted: #4f5f54;
+  --line: #d6c9a8;
+  --glass: #fbf6e8;
+  --soft: #ece2c8;
+  --on-a1: #ffffff;
+  --slide-bg: #f7f0dd;
+  --th-ink: #ffffff;
+  --media-r: 0px;
+  --pv-rule: #c4933f;
+  --pv-acc: #1e523a;
+  --pv-zebra: #eee4cb;
+  --sans: "Albert Sans","Bai Jamjuree","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Albert Sans","Bai Jamjuree","Leelawadee UI",sans-serif;
+}

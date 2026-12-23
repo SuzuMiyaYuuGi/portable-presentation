@@ -1,0 +1,19 @@
+/* Soft Neumorphism: tokens for any UI. Generated from implement/assets/templates/neumorphism.html */
+:root {
+  --a1: #4f46e5;
+  --a2: #334155;
+  --a3: #14b8a6;
+  --grad: linear-gradient(#4f46e5,#4f46e5);
+  --bg0: #e8edf5;
+  --bg1: #eef2f8;
+  --ink: #1e293b;
+  --muted: #4a5a70;
+  --line: rgba(82,97,118,.18);
+  --glass: #eef2f8;
+  --soft: #dce3ed;
+  --slide-bg: #e8edf5;
+  --hdr-ink: #1e293b;
+  --hdr-muted: #4a5a70;
+  --sans: "Sarabun","Nunito Sans",sans-serif;
+  --display: "Nunito Sans","Sarabun",sans-serif;
+}

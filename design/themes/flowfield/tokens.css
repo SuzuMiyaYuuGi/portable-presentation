@@ -1,0 +1,19 @@
+/* Flow Field: tokens for any UI. Generated from implement/assets/templates/flowfield.html */
+:root {
+  --a1: #3b5bff;
+  --a2: #ff5c39;
+  --a3: #19b88a;
+  --grad: linear-gradient(#3b5bff,#3b5bff);
+  --bg0: #faf7f2;
+  --bg1: #f0ebe2;
+  --ink: #101014;
+  --muted: #555b63;
+  --line: rgba(16,16,20,.2);
+  --glass: #f0ebe2;
+  --soft: #e9e3d8;
+  --slide-bg: #faf7f2;
+  --hdr-ink: #101014;
+  --hdr-muted: #555b63;
+  --sans: "Instrument Sans","Anuphan","Leelawadee UI",sans-serif;
+  --display: "Instrument Serif","Anuphan",serif;
+}

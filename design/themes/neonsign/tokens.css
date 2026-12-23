@@ -1,0 +1,19 @@
+/* Neon Sign: tokens for any UI. Generated from implement/assets/templates/neonsign.html */
+:root {
+  --a1: #ff3f6c;
+  --a2: #ffc857;
+  --a3: #46e6ff;
+  --grad: linear-gradient(#ff3f6c,#ff3f6c);
+  --bg0: #17100f;
+  --bg1: #2a1a18;
+  --ink: #f9efe6;
+  --muted: #d8c8bd;
+  --line: rgba(255,63,108,.36);
+  --glass: #2a1a18;
+  --soft: #3a2421;
+  --slide-bg: #17100f;
+  --hdr-ink: #f9efe6;
+  --hdr-muted: #d8c8bd;
+  --sans: "Noto Sans Thai Looped","Leelawadee UI",sans-serif;
+  --display: "Itim","Noto Sans Thai Looped",sans-serif;
+}

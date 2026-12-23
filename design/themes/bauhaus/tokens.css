@@ -1,0 +1,19 @@
+/* Bauhaus Primary: tokens for any UI. Generated from implement/assets/templates/bauhaus.html */
+:root {
+  --a1: #c62222;
+  --a2: #003049;
+  --a3: #fcbf49;
+  --grad: linear-gradient(#c62222,#c62222);
+  --bg0: #f8f1df;
+  --bg1: #fffdf7;
+  --ink: #17202a;
+  --muted: #46505d;
+  --line: #17202a;
+  --glass: #fffdf7;
+  --soft: #f2e7c9;
+  --slide-bg: #f8f1df;
+  --hdr-ink: #17202a;
+  --hdr-muted: #46505d;
+  --sans: "IBM Plex Sans Thai","Leelawadee UI",sans-serif;
+  --display: "League Spartan","Chonburi","Leelawadee UI",sans-serif;
+}

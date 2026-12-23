@@ -1,0 +1,19 @@
+/* Neo Brutalist Commerce: tokens for any UI. Generated from implement/assets/templates/brutalistcommerce.html */
+:root {
+  --a1: #f4d35e;
+  --a2: #101820;
+  --a3: #ee6c4d;
+  --grad: linear-gradient(#f4d35e,#f4d35e);
+  --bg0: #f8f5ed;
+  --bg1: #fffdf7;
+  --ink: #101820;
+  --muted: #45515d;
+  --line: #101820;
+  --glass: #fffdf7;
+  --soft: #e8e1cc;
+  --slide-bg: #f8f5ed;
+  --hdr-ink: #101820;
+  --hdr-muted: #45515d;
+  --sans: "IBM Plex Sans Thai","Leelawadee UI",sans-serif;
+  --display: "Space Mono","IBM Plex Sans Thai",monospace;
+}

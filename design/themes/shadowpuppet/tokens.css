@@ -1,0 +1,19 @@
+/* Nang Talung Shadow: tokens for any UI. Generated from implement/assets/templates/shadowpuppet.html */
+:root {
+  --a1: #f6b24a;
+  --a2: #ffdf9a;
+  --a3: #7a2f14;
+  --grad: linear-gradient(#f6b24a,#f6b24a);
+  --bg0: #1a0f08;
+  --bg1: #2b1a10;
+  --ink: #fff6e4;
+  --muted: #e7d6bf;
+  --line: rgba(246,178,74,.36);
+  --glass: #2b1a10;
+  --soft: #3a2112;
+  --slide-bg: #1a0f08;
+  --hdr-ink: #fff6e4;
+  --hdr-muted: #e7d6bf;
+  --sans: "Niramit","Leelawadee UI",sans-serif;
+  --display: "Srisakdi","Niramit",serif;
+}

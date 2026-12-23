@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méridien 39 · ห้องช่าง ORLANE & FILS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda+SC:opsz,wght@6..96,400;6..96,600;6..96,700&family=Thasadith:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#f6f4ef;--bg1:#e6e1d6;--ink:#1b1d22;--muted:#575550;--a1:#a77b3b;--a2:#27466b;--a3:#cbbd9f;--line:rgba(27,29,34,.18);--display:"Bodoni Moda SC","Thasadith",serif;--sans:"Thasadith","Leelawadee UI",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg0)}
+body{margin:0;background:var(--bg0);color:var(--ink);font:700 16px/1.6 var(--sans)}
+img{display:block;max-width:100%}
+a{color:var(--a2);text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+.wrap{width:min(1240px,calc(100% - 48px));margin:auto}
+.top{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none}
+.brand svg{width:30px;height:30px;color:var(--a1);flex:none}
+.brand b{font:700 15px/1.35 var(--display);letter-spacing:.16em}
+.brand span{display:block;font:700 14px/1.4 var(--sans);color:var(--muted)}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 13px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700}
+nav a:hover{background:var(--bg1)}
+nav a[aria-current=page]{color:var(--a2);box-shadow:inset 0 -2px 0 var(--a2)}
+.hero{position:relative;height:560px;overflow:hidden;background:var(--bg1)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 58%}
+.hero-copy{position:relative;z-index:1;padding:76px 0 0 56px;max-width:540px}
+.kicker{font:700 15px/1.5 var(--display);letter-spacing:.16em;color:#765126;text-transform:uppercase}
+h1{font:600 76px/1.34 var(--display);letter-spacing:-.02em;margin:12px 0 14px}
+.lead{font-size:19px;line-height:1.62;max-width:420px;margin:0 0 24px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:var(--bg1)}
+.btn.primary{background:var(--a2);border-color:var(--a2);color:var(--bg0)}
+.btn.primary:hover{background:#1b3554}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--bg1);border-color:var(--bg1);color:var(--muted);cursor:not-allowed}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.fact{padding:24px 0;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0;padding-left:24px}.fact:nth-child(2){padding-left:24px}
+.fact b{display:block;font:600 34px/1.3 var(--display);font-variant-numeric:tabular-nums}
+.fact span{font-size:15px;color:var(--muted)}
+.workbench{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,.65fr);gap:32px;padding:44px 0;border-bottom:1px solid var(--line)}
+.specimen{margin:0}
+.specimen figure{margin:0;position:relative;height:430px;overflow:hidden;background:var(--bg1);border-top:1px solid var(--a1)}
+.specimen img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.specimen figcaption{position:absolute;left:16px;bottom:14px;background:var(--bg0);color:var(--muted);padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+.specimen h2{font:600 38px/1.34 var(--display);margin:20px 0 8px}
+.specimen p{max-width:620px;margin:0;color:var(--muted)}
+.control-side{display:flex;flex-direction:column;gap:18px;padding-top:8px}
+.control-side h2{font:600 32px/1.34 var(--display);margin:0}
+.control-side p{margin:0;color:var(--muted)}
+.crown-box{display:grid;grid-template-columns:176px minmax(0,1fr);gap:22px;align-items:center;padding:18px 0 8px}
+.crown-wrap{display:grid;justify-items:center;gap:9px}
+.crown{width:160px;height:160px;border-radius:50%;border:3px solid rgba(27,29,34,.64);background:repeating-conic-gradient(from 4deg,#252b31 0 4deg,#c7cdd2 4deg 8deg,#555e66 8deg 13deg,#eef1f3 13deg 17deg);box-shadow:inset 0 0 0 10px rgba(24,28,33,.55),inset 0 0 0 18px rgba(255,255,255,.18),0 18px 30px rgba(25,22,18,.25);position:relative;touch-action:none;cursor:grab}
+.crown[data-dragging=true]{cursor:grabbing;transform:scale(.98)}
+.crown i{position:absolute;inset:21px;border-radius:50%;background:radial-gradient(circle at 38% 31%,#f7f8f9 0 18%,#aeb6bd 19% 42%,#4f5962 44% 74%,#20262c 76% 100%);transform:rotate(var(--turn,151.2deg));transition:transform .18s ease;box-shadow:inset 0 0 0 5px rgba(17,20,24,.48),0 4px 12px rgba(17,20,24,.32)}
+.crown i::after{content:"";position:absolute;left:50%;top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--a1);box-shadow:0 0 0 3px rgba(255,255,255,.75)}
+.crown-cap{font-size:14px;color:var(--muted);text-align:center}
+.readout span{display:block;font:700 15px/1.4 var(--display);letter-spacing:.14em;color:#5b3d1b}
+.readout b{display:block;font:600 64px/1.34 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.readout small{display:block;font-size:16px;color:var(--muted)}
+.reserve-picture{width:74px;height:74px;margin-top:12px;border-radius:50%;overflow:hidden;border:2px solid var(--a1);background:var(--bg0)}
+.reserve-picture img{width:100%;height:100%;object-fit:cover;transform:rotate(var(--turn,151.2deg));transition:transform .18s ease}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.price span{font-size:15px;color:var(--muted)}
+.price b{font:600 34px/1.3 var(--display);font-variant-numeric:tabular-nums}
+.section{padding:44px 0;border-bottom:1px solid var(--line)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.section-head h2{font:600 36px/1.34 var(--display);margin:0}
+.section-head p{max-width:520px;margin:0;color:var(--muted)}
+.grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.plate{border-top:1px solid var(--a1);padding:22px 0 0}
+.plate h3{font:600 24px/1.35 var(--display);margin:0 0 10px}
+.plate p{margin:0 0 14px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+.field{display:grid;gap:7px}
+.field label{font-size:15px;font-weight:700}
+.field input,.field select{min-height:44px;width:100%;padding:0 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg0);color:var(--ink)}
+.field input[aria-invalid=true]{border:2px solid var(--ink)}
+.help{font-size:14px;color:var(--muted);margin:0}
+.error{font-size:14px;margin:0}
+.check{display:flex;align-items:center;gap:10px;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--a2)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:15px}
+td.num{text-align:right;font-family:var(--display);font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:24px 0 18px;overflow-x:auto}
+.tabs button{min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--ink);font-weight:700;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--a2);border-bottom-color:var(--a2)}
+.tab-panel{padding:4px 0;min-height:88px}
+.status{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 13px;border:1px solid var(--a2);border-radius:999px;background:var(--bg0);font-size:15px}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a2);flex:none}
+.notice{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0}
+.empty{display:flex;align-items:center;gap:18px;padding:22px 0;border-top:1px solid var(--a1)}
+.empty-mark{width:74px;height:74px;border:1px solid var(--a1);border-radius:50%;position:relative;flex:none}
+.empty-mark::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--a1)}
+.empty h3{font:600 24px/1.35 var(--display);margin:0 0 4px}.empty p{margin:0;color:var(--muted)}
+.loading{display:flex;align-items:center;gap:12px;padding:20px 0;color:var(--muted);border-top:1px solid var(--line)}
+.spinner{width:24px;height:24px;border:2px solid var(--line);border-top-color:var(--a2);border-radius:50%;animation:spin 1.2s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;right:18px;bottom:18px;z-index:5;background:var(--bg1);border-top:2px solid var(--a1);border-radius:16px;padding:14px 18px;box-shadow:0 10px 24px rgba(28,24,18,.16);font-size:15px;max-width:340px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+dialog{width:min(520px,calc(100% - 32px));border:1px solid var(--line);border-radius:16px;background:var(--bg0);color:var(--ink);padding:30px;box-shadow:0 18px 44px rgba(28,24,18,.18)}
+dialog::backdrop{background:rgba(27,29,34,.38)}
+dialog h2{font:600 32px/1.34 var(--display);margin:0 0 10px}
+dialog p{line-height:1.6}
+.dialog-actions{display:flex;justify-content:flex-end;margin-top:22px}
+@media(max-width:900px){.workbench{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}.hero-copy{padding-left:28px;max-width:500px}}
+@media(max-width:720px){.wrap{width:min(100% - 40px,1240px)}.top{align-items:flex-start;padding:12px 0;gap:10px}.brand span{display:none}nav{justify-content:flex-end}.hero{height:500px}.hero-img{object-position:68% 55%}.hero-copy{padding:36px 0 0 22px;max-width:380px}h1{font-size:48px}.lead{font-size:17px;max-width:330px}.facts{grid-template-columns:1fr}.fact,.fact:nth-child(2),.fact:last-child{padding:16px 0;border-right:0;border-bottom:1px solid var(--line)}.fact:last-child{border-bottom:0}.crown-box{grid-template-columns:1fr}.specimen figure{height:280px}.form-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:10px}.toast{left:16px;right:16px;max-width:none}.empty{align-items:flex-start}.notice{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <a class="brand" href="#top" aria-label="ORLANE & FILS หน้าแรก">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="currentColor"/></svg>
+      <span><b>ORLANE &amp; FILS</b><span>ห้องช่างกลางแสงเช้า</span></span>
+    </a>
+    <nav aria-label="การนำทางหลัก">
+      <a href="#configurator" aria-current="page">ตั้งค่า</a>
+      <a href="#details">รายละเอียด</a>
+      <a href="#order">ส่งแบบ</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-img" src="assets/canvas-01-s1.webp" alt="หน้าปัดนาฬิกาขนาดใหญ่ในห้องช่างแสงเช้า">
+    <div class="hero-copy">
+      <span class="kicker">Méridien 39 · ผลิตตามสั่ง</span>
+      <h1 id="hero-title">ตั้งเวลา<br>ให้เป็นของคุณ</h1>
+      <p class="lead">เลือกสำรองพลังงานและวัสดุให้ช่างประกอบเป็นเรือนเดียว ราคาจะปรับตามชั่วโมงที่ลงลานจริง</p>
+      <div class="actions">
+        <button class="btn primary" type="button" data-open-dialog>ดูวิธีวัดข้อมือ</button>
+        <a class="btn" href="#configurator">เริ่มตั้งค่า</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap facts" aria-label="ข้อมูลช่าง">
+    <div class="fact"><b>72 ชม.</b><span>สำรองพลังงานสูงสุด</span></div>
+    <div class="fact"><b>21 ทับทิม</b><span>ในชุดล้อส่งกำลัง</span></div>
+    <div class="fact"><b>1 คน</b><span>ประกอบและตรวจเรือนเดียว</span></div>
+  </section>
+
+  <section id="configurator" class="wrap workbench" aria-labelledby="config-title">
+    <div class="specimen">
+      <figure><img src="assets/canvas-06-s6.webp" alt="ตัวเรือนและสายนาฬิกา Méridien 39 ในแสงห้องช่าง"><figcaption>Méridien 39 · สเตนเลส 316L</figcaption></figure>
+      <h2 id="config-title">เรือนเดียว หนึ่งจังหวะ</h2>
+      <p>มงกุฎด้านขวาคือส่วนควบคุมจริงของกลไก หมุนเพื่อกำหนดสำรองพลังงาน ภาพหน้าปัดและราคาจะเปลี่ยนตามค่าที่ตั้ง</p>
+    </div>
+    <div class="control-side">
+      <h2>ตั้งค่าสำรองพลังงาน</h2>
+      <p>ลากมงกุฎหรือใช้ปุ่มลูกศร ตั้งแต่ 0 ถึง 72 ชั่วโมง</p>
+      <div class="crown-box">
+        <div class="crown-wrap">
+          <div class="crown" id="crown" tabindex="0" role="slider" aria-label="บิดมงกุฎเพื่อกำหนดสำรองพลังงาน" aria-valuemin="0" aria-valuemax="100" aria-valuenow="56" aria-valuetext="สำรองพลังงาน 40 ชั่วโมง"><i></i></div>
+          <span class="crown-cap">มงกุฎ · 0–72 ชั่วโมง</span>
+        </div>
+        <div class="readout" aria-live="polite">
+          <span>สำรองพลังงาน</span>
+          <b id="reserve">40 ชม.</b>
+          <small id="wind-note">56% ของสปริงหลัก</small>
+          <div class="reserve-picture"><img id="reserve-picture" src="assets/canvas-03-s3.webp" alt="ชุดล้อส่งกำลังที่หมุนตามมงกุฎ"></div>
+        </div>
+      </div>
+      <div class="price"><span>ราคารวมประกอบ</span><b id="price">262,000 บาท</b></div>
+      <p class="help">ราคาเพิ่ม 350 บาทต่อชั่วโมงสำรองพลังงาน</p>
+    </div>
+  </section>
+
+  <section id="details" class="wrap section" aria-labelledby="details-title">
+    <div class="section-head"><h2 id="details-title">รายละเอียดชิ้นงาน</h2><p>ทุกชิ้นผ่านมือช่างคนเดียวกัน และบันทึกหมายเลขเรือนไว้บนฝาหลัง</p></div>
+    <div class="tabs" role="tablist" aria-label="รายละเอียด Méridien 39">
+      <button type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">ภาพรวม</button>
+      <button type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">วัสดุ</button>
+      <button type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">การดูแล</button>
+    </div>
+    <div class="tab-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1"><div class="grid-2"><div class="plate"><h3>กลไกและหน้าปัด</h3><p>ชุดล้อ 36–24–30–18 ซี่ หน้าปัดงาช้าง ตัวเลขทอง และเข็มวินาทีกลางที่เดินหนึ่งรอบต่อนาที</p></div><div class="plate"><h3>การประกอบ</h3><p>ช่างหนึ่งคนใช้เวลา 72 ชั่วโมงประกอบ ตรวจ และปรับอัตราเดินก่อนส่งมอบ</p></div></div></div>
+    <div class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden><div class="grid-2"><div class="plate"><h3>ตัวเรือน</h3><p>สเตนเลส 316L, โรสโกลด์ 5N, ไทเทเนียมขัดทราย หรือเซรามิกดำ</p></div><div class="plate"><h3>สายรัด</h3><p>หนังน้ำตาลเย็บมือ ตัวล็อกเหล็กขัด หรือสายยางดำสำหรับใช้งานประจำวัน</p></div></div></div>
+    <div class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden><div class="grid-2"><div class="plate"><h3>การดูแล</h3><p>เช็ดด้วยผ้าแห้ง หลีกเลี่ยงน้ำหอม และตรวจซีลทุกสองปี</p></div><div class="plate"><h3>การรับประกัน</h3><p>รับประกันกลไกสองปี และบันทึกประวัติการบริการในสมุดประจำเรือน</p></div></div></div>
+    <div class="table-wrap"><table><thead><tr><th>รายการ</th><th>ราคา</th><th>รวมในแบบ</th></tr></thead><tbody><tr><td>ตัวเรือนและกลไก Méridien 39</td><td class="num">248,000 บาท</td><td>รวม</td></tr><tr><td>สำรองพลังงานเพิ่ม</td><td class="num">350 บาท/ชม.</td><td>ปรับตามมงกุฎ</td></tr><tr><td>กล่องเก็บและสมุดประวัติ</td><td class="num">4,800 บาท</td><td>เลือกได้</td></tr><tr><td>ตรวจซีลครั้งแรก</td><td class="num">1,200 บาท</td><td>ภายใน 2 ปี</td></tr></tbody></table></div>
+  </section>
+
+  <section id="order" class="wrap section" aria-labelledby="order-title">
+    <div class="section-head"><h2 id="order-title">ส่งแบบให้ช่าง</h2><p>กรอกข้อมูลเพื่อเก็บแบบร่างและตรวจคิวประกอบก่อนยืนยัน</p></div>
+    <form class="form-grid" novalidate>
+      <div class="field"><label for="name">ชื่อผู้สั่งทำ</label><input id="name" type="text" value="คุณอรุณี" placeholder="ชื่อและนามสกุล"></div>
+      <div class="field"><label for="strap">สายรัด</label><select id="strap"><option>หนังน้ำตาล</option><option>เหล็กขัด</option><option>ยางดำ</option></select></div>
+      <div class="field"><label for="email">อีเมลสำหรับใบรับประกัน</label><input id="email" type="text" aria-invalid="true" aria-describedby="email-error" value="atelier@"><p class="error" id="email-error">ไม่ผ่าน · ต้องมีชื่อโดเมนหลังเครื่องหมาย @</p></div>
+      <div class="field"><label for="serial">หมายเลขซีเรียลที่ต้องการ</label><input id="serial" type="text" value="027/120"></div>
+      <label class="check"><input type="checkbox" checked> รวมกล่องเก็บและสมุดประวัติ</label>
+      <div class="actions"><button class="btn primary" type="button">บันทึกแบบร่าง</button><button class="btn" type="button" disabled>ยืนยันการสั่งทำ</button></div>
+    </form>
+    <div class="notice"><p class="status" role="status" aria-live="polite">แบบร่างพร้อมตรวจสอบ · ยังไม่ยืนยัน</p><button class="btn" type="button" data-open-dialog>เปิดวิธีวัดข้อมือ</button></div>
+    <div class="empty"><div class="empty-mark" aria-hidden="true"></div><div><h3>ยังไม่มีแบบที่เปรียบเทียบ</h3><p>บันทึกแบบร่างแรกเพื่อเก็บค่ามงกุฎและวัสดุไว้ดูเทียบกับเรือนอื่น</p></div></div>
+    <div class="loading" aria-busy="true"><span class="spinner" aria-hidden="true"></span><span>กำลังตรวจคิวประกอบรอบถัดไป</span></div>
+  </section>
+</main>
+<footer class="wrap"><span>ORLANE &amp; FILS · ห้องช่าง Méridien 39</span><span>กรุงเทพฯ · 2026</span></footer>
+<div class="toast" role="status" aria-live="polite">บันทึกแบบร่างแล้ว · ยังไม่ส่งคำสั่งผลิต</div>
+<dialog id="wrist-dialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title">วิธีวัดข้อมือ</h2>
+  <p>ใช้สายวัดพันรอบข้อมือให้พอดี ไม่อัดแน่น แล้วบันทึกหน่วยเซนติเมตร หากค่าอยู่ระหว่าง 15.5 ถึง 19 เซนติเมตร สายมาตรฐานจะพอดี</p>
+  <div class="dialog-actions"><button class="btn primary" type="button" data-close-dialog>เข้าใจแล้ว</button></div>
+</dialog>
+<script>
+const crown=document.getElementById('crown'),inner=crown.querySelector('i'),reserve=document.getElementById('reserve'),note=document.getElementById('wind-note'),price=document.getElementById('price'),reservePicture=document.getElementById('reserve-picture');
+let value=56,dragging=false;
+function baht(n){return new Intl.NumberFormat('th-TH',{maximumFractionDigits:0}).format(n)+' บาท';}
+function paint(v){value=Math.max(0,Math.min(100,Math.round(v)));const hours=Math.round(value*.72);crown.style.setProperty('--turn',value*2.7+'deg');reservePicture.style.setProperty('--turn',value*2.7+'deg');crown.setAttribute('aria-valuenow',value);crown.setAttribute('aria-valuetext','สำรองพลังงาน '+hours+' ชั่วโมง');reserve.textContent=hours+' ชม.';note.textContent=value+'% ของสปริงหลัก';price.textContent=baht(248000+hours*350);}
+function angle(e){const r=crown.getBoundingClientRect(),a=Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2))*180/Math.PI+360,q=((a%360)-225+360)%360;return q<=270?q/270*100:(q>315?0:100);}
+crown.addEventListener('pointerdown',e=>{if(e.button)return;dragging=true;crown.dataset.dragging='true';crown.setPointerCapture(e.pointerId);paint(angle(e));crown.focus({preventScroll:true});});
+crown.addEventListener('pointermove',e=>{if(dragging)paint(angle(e));});
+for(const n of ['pointerup','pointercancel'])crown.addEventListener(n,()=>{dragging=false;crown.dataset.dragging='false';});
+crown.addEventListener('keydown',e=>{const map={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:10,PageDown:-10};if(e.key in map){e.preventDefault();paint(value+map[e.key]);}else if(e.key==='Home'){e.preventDefault();paint(0);}else if(e.key==='End'){e.preventDefault();paint(100);}});
+const tabs=[...document.querySelectorAll('[role=tab]')];function selectTab(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});}tabs.forEach((t,i)=>{t.addEventListener('click',()=>selectTab(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const j=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[j].focus();selectTab(j);}});});
+const dialog=document.getElementById('wrist-dialog');document.querySelectorAll('[data-open-dialog]').forEach(b=>b.addEventListener('click',()=>dialog.showModal()));document.querySelectorAll('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>dialog.close()));
+setTimeout(()=>{document.querySelector('.loading').textContent='รอบประกอบถัดไป: 18 มกราคม 2570';document.querySelector('.loading').removeAttribute('aria-busy');},1800);
+paint(56);
+</script>
+</body>
+</html>

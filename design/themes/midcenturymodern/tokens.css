@@ -1,0 +1,19 @@
+/* Mid-century Modern: tokens for any UI. Generated from implement/assets/templates/midcenturymodern.html */
+:root {
+  --a1: #e4572e;
+  --a2: #293241;
+  --a3: #f3a712;
+  --grad: linear-gradient(#e4572e,#e4572e);
+  --bg0: #f4efe6;
+  --bg1: #fffdf8;
+  --ink: #293241;
+  --muted: #596170;
+  --line: rgba(41,50,65,.2);
+  --glass: #fffdf8;
+  --soft: #ead9bf;
+  --slide-bg: #f4efe6;
+  --hdr-ink: #293241;
+  --hdr-muted: #596170;
+  --sans: "Sarabun","Leelawadee UI",sans-serif;
+  --display: "Josefin Sans","Sarabun",sans-serif;
+}

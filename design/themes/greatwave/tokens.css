@@ -1,0 +1,19 @@
+/* Woodblock Wave: tokens for any UI. Generated from implement/assets/templates/greatwave.html */
+:root {
+  --a1: #1f3f66;
+  --a2: #c8452e;
+  --a3: #5b8db0;
+  --grad: linear-gradient(#1f3f66,#1f3f66);
+  --bg0: #f3e6cf;
+  --bg1: #e7c9a0;
+  --ink: #22303c;
+  --muted: #43555e;
+  --line: rgba(31,63,102,.28);
+  --glass: #e7c9a0;
+  --soft: #ead9be;
+  --slide-bg: #f3e6cf;
+  --hdr-ink: #22303c;
+  --hdr-muted: #43555e;
+  --sans: "Mitr","Leelawadee UI",sans-serif;
+  --display: "Chonburi","Mitr",sans-serif;
+}

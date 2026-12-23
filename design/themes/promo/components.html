@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แคมเปญหูฟัง NOVA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Kanit:wght@400;500;600;700&display=swap">
+<style>
+:root{--a1:#c8101c;--a2:#ffd400;--a3:#ff8a00;--bg0:#fff8f2;--bg1:#fff;--ink:#1d0709;--muted:#5a3d3f;--line:#ead3cb;--soft:#fbebe3;--pr-red:#c8101c;--pr-mark:#ff3039;--pr-perf:#d9a79f;--sans:"Rubik","Kanit","Leelawadee UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 17px/1.55 var(--sans)}
+a{color:var(--ink)}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.night :is(a,button,input):focus-visible{outline-color:#fff}
+.top{height:6px;background:linear-gradient(90deg,var(--pr-mark) 0 78%,var(--a2) 78%)}
+.c{max-width:1152px;margin:0 auto;padding:0 24px}
+header .c{height:64px;display:flex;align-items:center;gap:28px}
+.logo{width:32px;height:32px;border-radius:50%;background:var(--a2);display:grid;place-items:center;font:800 15px/1 var(--sans)}
+header b{font:700 18px/1.5 var(--sans)}
+nav{display:flex;gap:24px;margin-left:auto}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:600 16px/1.5 var(--sans)}
+nav a:hover{text-decoration:underline}
+nav a[aria-current=page]::before{content:"";width:28px;height:4px;background:var(--pr-mark);margin-right:8px}
+.perf{border:0;border-top:2px dashed var(--pr-perf);margin:0}
+.night{background:#170405;color:#fff7f5;--pr-perf:#7a2c32;--muted:#e8c9c4}
+.hero{padding:48px 0 56px}
+.hero .lead{font:600 20px/1.5 var(--sans);margin:0 0 8px;color:#fff7f5}
+.hero h1{font:700 40px/1.34 var(--sans);margin:0 0 12px;max-width:640px}
+.fig{color:var(--a2);font:800 88px/1.1 var(--sans);letter-spacing:-.04em;margin:0}
+.fig small{display:block;font:700 24px/1.4 var(--sans);letter-spacing:0;color:#fff7f5}
+.cond{font-size:14px;color:#e8c9c4;margin:8px 0 20px}
+h2{font:700 34px/1.34 var(--sans);margin:56px 0 12px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{min-height:48px;padding:0 24px;border:2px solid var(--a1);border-radius:0;background:var(--a1);color:#fff;font:700 17px/1.5 var(--sans);cursor:pointer}
+.btn:hover{border-color:#a50c16;background:#a50c16}
+.btn:active{background:#7f0810}
+.btn.alt{border-color:var(--ink);background:#fff;color:var(--ink)}
+.btn.alt:hover{background:var(--soft)}
+.btn.txt{border-color:transparent;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.btn.txt:hover{background:var(--soft)}
+.night .btn{border-color:var(--a2);background:var(--a2);color:var(--ink)}
+.night .btn:hover{border-color:#ffe45c;background:#ffe45c}
+.night .btn.txt,.night .btn.txt:hover{border-color:transparent;background:none;color:#fff}
+.btn:disabled{border-color:var(--soft);background:var(--soft);color:var(--muted);cursor:not-allowed}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.prod{padding:0 24px;border-left:1px solid var(--line)}
+.prod:first-child{padding-left:0;border-left:0}
+.prod img{display:block;width:100%;height:190px;object-fit:contain;margin-bottom:6px;background:#fff}
+.prod .credit{margin:0 0 8px;font-size:13px;line-height:1.5;color:var(--muted)}
+.prod .credit a{color:inherit;text-underline-offset:2px}
+.prod h3{font:700 22px/1.4 var(--sans);margin:0}
+.prod p{margin:0 0 8px;color:var(--muted)}
+.pr{font:800 34px/1.2 var(--sans);color:var(--ink)}
+.was{color:var(--muted);text-decoration:line-through 2px;font-size:17px;font-weight:400;margin-left:8px}
+.offer{display:grid;grid-template-columns:18% 1fr 22%;gap:0 24px;align-items:center;padding:18px 0;border-top:2px dashed var(--pr-perf);color:var(--muted);font:400 18px/1.5 var(--sans)}
+.offer:last-of-type{border-bottom:2px dashed var(--pr-perf)}
+.offer:hover{background:var(--soft)}
+.offer h3{margin:0;color:var(--ink);font:600 22px/1.35 var(--sans)}
+.offer .code{color:var(--pr-red);font:700 14px/1.4 var(--sans);letter-spacing:.14em}
+.price{justify-self:end;color:var(--ink);font:800 44px/1.2 var(--sans);letter-spacing:-.02em}
+.offer.hot .price{color:var(--pr-red)}
+.tag{display:inline-block;background:var(--a2);color:var(--ink);font:700 14px/1.5 var(--sans);padding:0 10px;margin-left:8px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+.f label{display:block;font-weight:600;margin-bottom:4px}
+.in{width:100%;min-height:48px;padding:0 14px;border:2px solid var(--muted);border-radius:0;background:#fff;color:var(--ink);font:400 17px/1.5 var(--sans)}
+.cp{display:flex}.cp .in{font-weight:700;letter-spacing:.14em;text-transform:uppercase}.cp .btn{flex:none}
+.in[aria-invalid=true]{border-color:var(--pr-red)}
+.help{font-size:14px;color:var(--muted);margin:4px 0 0}
+.err{color:var(--pr-red);font-weight:600}
+.ck{display:flex;gap:12px;align-items:center;min-height:48px}
+.ck input{width:24px;height:24px;accent-color:var(--a1)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th{background:var(--a1);color:#fff;font:700 15.5px/1.5 var(--sans);text-align:left;padding:12px 16px}
+td{height:48px;padding:8px 16px;border-bottom:1px solid var(--line)}
+tbody tr:nth-child(even){background:var(--soft)}
+.now{font:800 24px/1.3 var(--sans);color:var(--pr-red)}
+.s{font:700 14px/1.5 var(--sans)}
+.s.y{background:var(--a2);padding:0 8px}.s.o{border:1px solid var(--pr-red);color:var(--pr-red);padding:0 8px}.s.b{background:var(--soft);padding:0 8px}
+.take{padding:2px 0 2px 18px;border-left:5px solid var(--pr-mark);box-shadow:inset 5px 0 0 var(--a2);font:700 18px/1.5 var(--sans);margin:20px 0}
+[role=tablist]{display:flex;gap:28px;border-bottom:2px dashed var(--pr-perf);overflow-x:auto}
+[role=tab]{min-height:48px;background:none;border:0;font:600 18px/1.5 var(--sans);color:var(--muted);cursor:pointer;padding:0;position:relative;white-space:nowrap}
+[role=tab]:hover{color:var(--ink)}
+[role=tab][aria-selected=true]{color:var(--ink)}
+[role=tab][aria-selected=true]::after{content:"";position:absolute;left:0;bottom:0;width:28px;height:4px;background:var(--pr-mark)}
+[role=tabpanel]{padding:16px 0}
+dialog{width:min(520px,calc(100% - 32px));padding:28px;border:0;border-top:6px solid var(--pr-mark);border-radius:0;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(23,4,5,.72)}
+dialog h2{font-size:28px;margin:0 0 12px}
+.cl{position:absolute;top:12px;right:12px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;width:min(420px,calc(100% - 32px));background:#170405;color:#fff;border-left:5px solid var(--a2);padding:12px 18px;font-size:17px;z-index:9}
+.toast[hidden]{display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.empty{border:2px dashed var(--pr-perf);padding:24px}
+.empty h3{font:700 24px/1.4 var(--sans);margin:0}
+.sk{height:56px;margin-bottom:12px;background:var(--soft);border-top:2px dashed var(--pr-perf)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;list-style:none;padding:0;margin:0}
+.steps li{padding:0 20px;border-left:1px solid var(--line)}.steps li:first-child{padding-left:0;border:0}
+.steps i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--a2);font:800 24px/1 var(--sans);font-style:normal;margin-bottom:8px}
+footer{margin-top:72px;padding:32px 0 96px}
+@media(max-width:720px){
+.c{padding:0 22px}
+header .c{gap:12px}header b{font-size:16px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;background:var(--bg0);border-top:2px dashed var(--pr-perf);height:64px;justify-content:space-around;gap:0}
+nav a{font-size:14px;padding:0 6px}
+nav a[aria-current=page]::before{width:14px;margin-right:4px}
+.hero h1{font-size:28px}.fig{font-size:64px}h2{font-size:28px}
+.products,.steps,.form,.two{grid-template-columns:1fr}
+.prod{padding:16px 0;border-left:0;border-top:1px solid var(--line)}.prod:first-child{border-top:0}.prod img{height:230px}
+.steps li{padding:12px 0;border:0;border-top:1px solid var(--line)}
+.offer{grid-template-columns:1fr auto}.offer .code{grid-column:1/-1}.price{font-size:32px}
+.toast{bottom:84px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="top"></div>
+<header><div class="c"><span class="logo" aria-hidden="true">N</span><b>NOVA ร้านเสียงดี</b>
+<nav aria-label="หลัก"><a href="#m" aria-current="page">แคมเปญ</a><a href="#m">สินค้า</a><a href="#m">เงื่อนไข</a><a href="#m">ตะกร้า (2)</a></nav></div></header>
+<hr class="perf">
+<main id="m">
+<section class="night hero"><div class="c">
+<p class="lead">แคมเปญหูฟังตัดเสียงรบกวน 1 ถึง 31 มี.ค.</p>
+<h1>ฟังเต็มจ่ายเบาลง</h1>
+<p class="fig">฿1,190<small>ลดสูงสุดต่อเครื่อง</small></p>
+<p class="cond">ใช้โค้ด NOVA10 เมื่อซื้อครบ ฿3,000 ราคารวมภาษีมูลค่าเพิ่ม ยกเว้นรุ่นเก่าลดล้างสต็อก</p>
+<div class="btns"><button class="btn" id="add">เพิ่มในตะกร้า ฿4,190 →</button><button class="btn txt" id="open">ดูเงื่อนไข</button></div>
+</div></section>
+<div class="c">
+<h2>ปุ่ม</h2>
+<div class="btns"><button class="btn">ซื้อชุดนี้</button><button class="btn alt">เทียบรุ่น</button><button class="btn txt">ดูเงื่อนไข</button><button class="btn" disabled>สินค้าหมด</button></div>
+
+<h2>เลือกสิ่งที่ตรงกับวันของคุณ</h2>
+<div role="tablist" aria-label="กลุ่มสินค้า">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0">เดินทาง</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">ทำงาน</button>
+<button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">ออกกำลังกาย</button></div>
+<div role="tabpanel" id="p1" aria-labelledby="t1">รุ่นพับเก็บได้ ใช้งานต่อเนื่อง 38 ชั่วโมง</div>
+<div role="tabpanel" id="p2" aria-labelledby="t2" hidden>รุ่นไมค์ตัดเสียงลม เชื่อมต่อได้สองเครื่องพร้อมกัน</div>
+<div role="tabpanel" id="p3" aria-labelledby="t3" hidden>รุ่นกันเหงื่อ น้ำหนัก 5 กรัมต่อข้าง</div>
+<div class="products" style="margin-top:16px">
+<div class="prod"><img src="assets/photo-04-s3.webp" alt="หูฟัง NOVA SOUND รุ่นพกพา"><p class="credit"><a href="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA0L2JzNzgzLWltYWdlLmpwZw.jpg" rel="noreferrer">ภาพ: <a href="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA0L2JzNzgzLWltYWdlLmpwZw.jpg" rel="noreferrer" style="color:inherit">Rawpixel / Rawpixel (CC0 1.0)</a></a></p><h3>NV-200 Travel</h3><p>พับเก็บได้ สำหรับเดินทางไกล</p><div class="pr">฿3,490<span class="was"><span class="sr" hidden>ราคาปกติ</span>฿4,290</span></div></div>
+<div class="prod"><img src="assets/photo-02-s3.webp" alt="หูฟัง NOVA SOUND สำหรับทำงาน"><p class="credit"><a href="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA0L2JzNzczLWltYWdlLmpwZw.jpg" rel="noreferrer">ภาพ: <a href="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA0L2JzNzczLWltYWdlLmpwZw.jpg" rel="noreferrer" style="color:inherit">Rawpixel / Rawpixel (CC0 1.0)</a></a></p><h3>NV-80 Air</h3><p>ไร้สาย เบา สำหรับออกกำลังกาย</p><div class="pr">฿1,590<span class="was">฿1,990</span></div></div>
+<div class="prod"><img src="assets/photo-03-s3.webp" alt="หูฟัง NOVA SOUND รุ่น Pro"><p class="credit"><a href="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA0L2JzNzc0LWltYWdlLmpwZw.jpg" rel="noreferrer">ภาพ: <a href="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA0L2JzNzc0LWltYWdlLmpwZw.jpg" rel="noreferrer" style="color:inherit">Rawpixel / Rawpixel (CC0 1.0)</a></a></p><h3>NV-300 Studio</h3><p>ไมค์ตัดเสียงลม สำหรับประชุม</p><div class="pr">฿4,190<span class="was">฿5,380</span></div></div>
+</div>
+
+<h2>ซื้อเป็นชุด คุ้มกว่าแยกซื้อ</h2>
+<p class="help" style="font-size:17px">ถูกกว่าซื้อสองชิ้นแยกในราคาปกติ ฿1,990</p>
+<div class="offer hot"><span class="code">SET-01</span><div><h3>NV-200 พร้อมกระเป๋า<span class="tag">แนะนำ</span></h3>ใช้ได้ถึง 31 มี.ค. ไม่รวมสินค้าเปิดจอง</div><span class="price">฿3,990</span></div>
+<div class="offer"><span class="code">SET-02</span><div><h3>NV-80 สองคู่</h3>ถูกกว่าซื้อแยก ฿590</div><span class="price">฿2,590</span></div>
+<div class="offer"><span class="code">SET-03</span><div><h3>NV-300 พร้อมขาตั้ง</h3>จัดส่งฟรีทั่วประเทศ</div><span class="price">฿4,490</span></div>
+
+<h2>ใช้โค้ดส่วนลด</h2>
+<div class="form">
+<div class="f"><label for="cd">โค้ดส่วนลด</label><div class="cp"><input class="in" id="cd" value="NOVA10" aria-describedby="ch"><button class="btn">ใช้โค้ด</button></div><p class="help" id="ch">ใช้โค้ด NOVA10 แล้ว ลด ฿1,190</p></div>
+<div class="f"><label for="sh">วิธีรับสินค้า</label><select class="in" id="sh"><option>จัดส่งถึงบ้าน ฟรี</option><option>รับที่สาขาสยาม</option></select></div>
+<div class="f"><label for="ph">เบอร์โทรสำหรับแจ้งพัสดุ</label><input class="in" id="ph" value="08123" aria-invalid="true" aria-describedby="pe"><p class="help err" id="pe">เบอร์โทรต้องมี 10 หลัก กรอกให้ครบแล้วกดบันทึก</p></div>
+<div class="f"><div class="ck"><input type="checkbox" id="ck"><label for="ck" style="margin:0;font-weight:400">ขอใบกำกับภาษีเต็มรูป</label></div></div>
+</div>
+
+<h2>ราคาปกติกับราคาแคมเปญ</h2>
+<div class="tw"><table><thead><tr><th>สินค้า</th><th>ราคาปกติ</th><th>ราคาแคมเปญ</th><th>สถานะ</th></tr></thead><tbody>
+<tr><td>NV-200 Travel</td><td><s class="was" style="margin:0"><span hidden>ราคาปกติ </span>฿4,290</s></td><td class="now">฿3,490</td><td><span class="s y">แนะนำ</span></td></tr>
+<tr><td>NV-80 Air</td><td><s class="was" style="margin:0">฿1,990</s></td><td class="now">฿1,590</td><td><span class="s o">ใกล้หมดเขต 12 มี.ค.</span></td></tr>
+<tr><td>NV-300 Studio</td><td><s class="was" style="margin:0">฿5,380</s></td><td class="now">฿4,190</td><td><span class="s">✓ รับสิทธิ์แล้ว</span></td></tr>
+<tr><td>NV-50 รุ่นเก่า</td><td><s class="was" style="margin:0">฿1,200</s></td><td class="now">฿990</td><td><span class="s b">สินค้าหมด</span></td></tr></tbody></table></div>
+<p class="take">ลดสูงสุด ฿1,190 เมื่อซื้อครบ ฿3,000 และใช้โค้ดภายใน 31 มี.ค.</p>
+
+<h2>รับสิทธิ์ได้ในสี่ขั้นตอน</h2>
+<ol class="steps"><li><i>1</i>เลือกสินค้า</li><li><i>2</i>ใส่โค้ด</li><li><i>3</i>ชำระเงิน</li><li><i>4</i>รับของ</li></ol>
+
+<h2>สถานะตะกร้า</h2>
+<div class="two">
+<div class="empty"><h3>ตะกร้ายังว่าง</h3><p>เลือกสินค้าในแคมเปญแล้วราคาจะมาแสดงที่นี่</p><a href="#m">ดูสินค้าในแคมเปญ</a></div>
+<div role="status"><p style="font-weight:600;margin:0 0 8px">กำลังตรวจราคา</p><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+</div>
+</div>
+</main>
+<footer class="night"><div class="c"><b>NOVA ร้านเสียงดี</b><p class="cond">ร้านและราคาเป็นข้อมูลสมมติ ราคารวมภาษีมูลค่าเพิ่ม</p></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><button class="btn txt cl" id="cx">ปิด</button><h2 id="dt">ยืนยันก่อนชำระเงิน</h2><p>NV-300 Studio 1 เครื่อง รวม ฿4,190 ใช้โค้ด NOVA10 แล้ว เงื่อนไข ใช้ได้ถึง 31 มี.ค.</p><div class="btns"><button class="btn" id="ok">ยืนยันและชำระเงิน</button></div></dialog>
+<div class="toast" role="status" id="toast" hidden></div>
+<script>
+const $=s=>document.querySelector(s);let tm;
+function show(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,6000)}
+$('#open').onclick=()=>$('#dlg').showModal();$('#cx').onclick=()=>$('#dlg').close();
+$('#ok').onclick=()=>{$('#dlg').close();show('เพิ่มในตะกร้าแล้ว · ฿4,190')};$('#add').onclick=()=>show('เพิ่มในตะกร้าแล้ว · ฿4,190');
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();pick((i+k+tabs.length)%tabs.length)}}});
+</script>
+</body>
+</html>

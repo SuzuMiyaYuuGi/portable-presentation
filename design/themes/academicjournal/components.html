@@ -1,0 +1,173 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>วารสารสนามเปิด · ระบบส่งต้นฉบับ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Thai:wght@400;600;700&display=swap">
+<style>
+:root{--a1:#7c2d12;--a2:#1e3a8a;--a3:#ca8a04;--bg0:#faf8f2;--bg1:#fffefa;--ink:#27364a;--muted:#5b6470;--line:rgba(39,54,74,.2);--soft:#eee7d8;--sans:"Source Serif 4","Noto Serif Thai",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.55 var(--sans)}
+.wrap{max-width:1088px;margin:0 auto;padding:0 22px}
+.runhead{display:flex;justify-content:center;align-items:center;gap:14px;min-height:44px;border-block:1px solid var(--ink);margin-top:14px;flex-wrap:wrap;padding:4px 0}
+.runhead svg{width:24px;height:24px;fill:var(--a1)}
+.runhead b{font-size:13px;letter-spacing:.12em;font-weight:600}
+.runhead i{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;margin-top:24px}.grid>*{min-width:0}
+nav.toc ol{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.5}
+nav.toc a{display:flex;gap:8px;min-height:44px;align-items:center;color:var(--ink);text-decoration:none;border-left:2px solid transparent;padding-left:8px}
+nav.toc a span{color:var(--a1);width:32px;font-weight:700}
+nav.toc a:hover{text-decoration:underline}
+nav.toc a[aria-current=page]{font-weight:700;border-left-color:var(--ink)}
+h1{font-size:38px;line-height:1.34;font-weight:600;margin:0 0 8px}
+h2{font-size:24px;line-height:1.34;font-weight:700;margin:32px 0 8px;border-bottom:1px solid var(--ink);padding-bottom:6px}
+h3{font-size:17px;line-height:1.4;margin:0 0 4px}
+.kind{font-variant:small-caps;letter-spacing:.08em;color:var(--muted);font-size:15px}
+.lead{font-size:17.5px;line-height:1.65;max-width:65ch}
+sup{font-size:13px;font-weight:700;line-height:0;color:var(--a1)}
+.note{border-top:1px solid var(--ink);padding-top:8px;font-size:15px;line-height:1.5;color:var(--muted);margin:12px 0;max-width:42ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.btn{min-height:44px;padding:0 20px;border:1px solid var(--a1);border-radius:0;background:var(--a1);color:var(--bg1);font:600 16px/1.5 var(--sans);cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn:active{background:var(--ink);text-decoration:underline}
+.btn.alt{background:var(--bg1);color:var(--ink);border-color:var(--ink)}
+.btn.alt:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.alt:active{background:var(--ink);color:var(--bg1)}
+.btn.txt{background:none;border:0;color:var(--a2);text-decoration:underline;text-underline-offset:3px;padding:0 8px}
+.btn.txt:hover{text-decoration-thickness:2px}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed}
+:is(a,button,input,select,summary,[role=tab]):focus-visible{outline:2px solid var(--a2);outline-offset:3px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 32px}
+label{display:block;font-weight:600;font-size:15px}
+.field{width:100%;min-height:44px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:400 16px/1.5 var(--sans);padding:0}
+.field:focus{border-bottom:2px solid var(--a2)}
+select.field{background:var(--bg1)}
+.help{font-size:15px;color:var(--muted);margin:2px 0 0}
+.err .field{border-bottom:2px solid var(--a1)}
+.err .help{color:var(--a1)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400;font-size:16px}
+.chk input{width:22px;height:22px;accent-color:var(--a1)}
+.entries{border-top:2px solid var(--ink)}
+.entry{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:96px 1fr;gap:20px}
+.entry img{width:96px;height:auto;border:1px solid var(--ink);background:var(--bg1)}
+.entry h3{font-size:20px;font-weight:700}
+.entry a{color:var(--ink);text-decoration:none}.entry a:hover{text-decoration:underline}
+.id{font:13px/1.5 ui-monospace,monospace;color:var(--a2)}
+.tw{overflow-x:auto;border-block:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}
+thead{border-bottom:1px solid var(--ink)}
+th,td{padding:9px 10px;text-align:right;font-size:16px;line-height:1.55}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+td:last-child,th:last-child{text-align:left}
+tbody tr:nth-child(odd) td{border-top:0}
+tbody tr:last-child td{border-top:1px solid rgba(39,54,74,.35);font-weight:600}
+caption{caption-side:top;text-align:left;font-size:15px;padding-bottom:6px}caption b{color:var(--a1)}
+[role=tablist]{display:flex;gap:24px;border-bottom:1px solid var(--ink);margin-top:20px;flex-wrap:wrap}
+[role=tab]{min-height:44px;background:none;border:0;border-top:2px solid transparent;margin-bottom:-1px;color:var(--muted);font:400 16px/1.5 var(--sans);cursor:pointer;padding:0 4px}
+[role=tab]:hover{color:var(--ink);text-decoration:underline}
+[role=tab][aria-selected=true]{color:var(--ink);font-weight:700;border-top-color:var(--ink);background:var(--bg0)}
+[role=tabpanel]{padding:16px 0}
+dialog{width:min(560px,calc(100% - 32px));border:2px solid var(--ink);border-radius:0;background:var(--bg1);color:var(--ink);padding:28px}
+dialog::backdrop{background:rgba(39,54,74,.4)}
+dialog h2{text-align:center;margin-top:0}
+dialog .acts{display:flex;justify-content:flex-end;gap:12px;margin-top:20px}
+.toast{position:fixed;right:16px;bottom:16px;width:min(280px,calc(100% - 32px));background:var(--bg0);border:1px solid var(--ink);border-top-width:2px;padding:12px 14px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .12s}
+.toast.on{opacity:1}
+.empty{text-align:center;padding:24px 0;font-style:italic}
+.prog{height:3px;background:var(--soft);margin:8px 0}.prog i{display:block;height:100%;width:40%;background:var(--a1)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:32px 0 96px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);gap:12px}.row{grid-template-columns:minmax(0,1fr)}nav.toc details{border-bottom:1px solid var(--ink)}nav.toc summary{min-height:44px;display:flex;align-items:center;cursor:pointer}h1{font-size:28px}h2{font-size:22px}.entry{grid-template-columns:72px 1fr}.entry img{width:72px}}
+@media(min-width:901px){nav.toc summary{display:none}nav.toc details>ol{display:block}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="runhead">
+<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224 48h-80a24 24 0 0 0-16 6 24 24 0 0 0-16-6H32a8 8 0 0 0-8 8v136a8 8 0 0 0 8 8h88a8 8 0 0 1 8 8 8 8 0 0 0 16 0 8 8 0 0 1 8-8h72a8 8 0 0 0 8-8V56a8 8 0 0 0-8-8Zm-96 136a24 24 0 0 0-8-2H40V64h80a8 8 0 0 1 8 8Zm88-2h-80a24 24 0 0 0-8 2V72a8 8 0 0 1 8-8h80Z"/></svg>
+<b>OPEN FIELD REVIEW</b><i>ระบบส่งต้นฉบับ · ตัวอย่าง</i>
+</header>
+<div class="grid">
+<nav class="toc" aria-label="สารบัญ">
+<details open><summary>สารบัญ · 2 รายการบทความ</summary>
+<ol>
+<li><a href="#a"><span>1</span>ภาพรวมวารสาร</a></li>
+<li><a href="#b" aria-current="page"><span>2</span>รายการบทความ</a></li>
+<li><a href="#c"><span>3</span>ส่งต้นฉบับ</a></li>
+<li><a href="#d"><span>3.1</span>ตารางสถานะ</a></li>
+</ol></details>
+</nav>
+<main>
+<p class="kind">ปีที่ 7 ฉบับที่ 2 · มีนาคม 2570</p>
+<h1 id="b">รายการบทความและการส่งต้นฉบับ<sup>1</sup></h1>
+<p class="lead">ค้นหาบทความที่ตีพิมพ์แล้ว ติดตามสถานะต้นฉบับของคุณ และส่งงานใหม่ภายในวันที่ 30 เมษายน 2570</p>
+<p class="note"><sup>1</sup> ข้อมูลทั้งหมดในหน้านี้เป็นตัวอย่างสมมติ ไม่ใช่วารสารจริง</p>
+<div class="btns">
+<button class="btn" id="openDlg">ส่งต้นฉบับ</button>
+<button class="btn alt" id="toastBtn">คัดลอกการอ้างอิง</button>
+<button class="btn txt">ดาวน์โหลด PDF</button>
+<button class="btn" disabled>ส่งซ้ำ (ปิดอยู่)</button>
+</div>
+
+<h2>บทความล่าสุด</h2>
+<div class="entries">
+<article class="entry"><img src="assets/art-01-s3.svg" alt="กราฟกระจายของอุณหภูมิผิวถนนกับร่มไม้"><div><span class="kind">รายงานวิจัย</span><h3><a href="#">ร่มไม้ริมถนนลดความร้อนผิวทางได้เท่าใด</a></h3><div>ณัฐธิดา วงศ์สวัสดิ์ · กฤตภาส มีสุข</div><span class="id">ofr-s.2570.0312</span> · หน้า 3–18</div></article>
+<article class="entry"><img src="assets/art-01-s3.svg" alt="กราฟกระจายตัวอย่าง"><div><span class="kind">บทความปริทัศน์</span><h3><a href="#">ความชื้นดินกับการตั้งรากของไม้ยืนต้นในเมือง</a></h3><div>ชาตรี บุญมา</div><span class="id">ofr-s.2570.0318</span> · หน้า 19–34</div></article>
+<article class="entry"><img src="assets/art-01-s3.svg" alt="กราฟกระจายตัวอย่าง"><div><span class="kind">ข้อสังเกตจากภาคสนาม</span><h3><a href="#">เสียงรบกวนริมคลองกับการใช้ทางเดินของผู้สูงอายุ</a></h3><div>พิมพ์ลดา แสงทอง</div><span class="id">ofr-s.2570.0325</span> · หน้า 35–41</div></article>
+</div>
+
+<h2 id="c">ฟอร์มส่งต้นฉบับ</h2>
+<div class="row">
+<div><label for="t">ชื่อเรื่อง</label><input class="field" id="t" type="text" value="ผลของร่มไม้ต่อความร้อนผิวทาง"><p class="help">ไม่เกิน 120 ตัวอักษร</p></div>
+<div><label for="k">ประเภทต้นฉบับ</label><select class="field" id="k"><option>รายงานวิจัย</option><option>บทความปริทัศน์</option><option>ข้อสังเกตจากภาคสนาม</option></select></div>
+<div class="err"><label for="e">อีเมลผู้ประสานงาน †</label><input class="field" id="e" type="text" aria-invalid="true" aria-describedby="eh" value="nattida.example"><p class="help" id="eh">† อีเมลต้องมีเครื่องหมาย @ เช่น name@example.org</p></div>
+<div><label class="chk"><input type="checkbox" id="c1"> ข้าพเจ้ายืนยันว่าต้นฉบับไม่อยู่ระหว่างพิจารณาที่อื่น</label></div>
+</div>
+
+<h2 id="d">สถานะต้นฉบับ</h2>
+<div role="tablist" aria-label="มุมมองสถานะ">
+<button role="tab" id="tab1" aria-selected="true" aria-controls="p1">ต้นฉบับของฉัน</button>
+<button role="tab" id="tab2" aria-selected="false" aria-controls="p2" tabindex="-1">ประวัติการแก้ไข</button>
+<button role="tab" id="tab3" aria-selected="false" aria-controls="p3" tabindex="-1">ข้อมูลว่าง</button>
+</div>
+<div role="tabpanel" id="p1" aria-labelledby="tab1">
+<div class="tw"><table>
+<caption><b>ตารางที่ 1</b> ต้นฉบับที่ส่งในไตรมาสนี้</caption>
+<thead><tr><th>รหัส</th><th>เรื่อง</th><th>หน้า</th><th>สถานะ</th></tr></thead>
+<tbody>
+<tr><td>M-0412</td><td>ร่มไม้กับความร้อนผิวทาง</td><td>16</td><td>● ตอบรับ</td></tr>
+<tr><td>M-0419</td><td>ความชื้นดินในเมือง</td><td>22</td><td>◐ อยู่ระหว่างประเมิน</td></tr>
+<tr><td>M-0427</td><td>เสียงรบกวนริมคลอง</td><td>7</td><td>† ต้องแก้ไข</td></tr>
+<tr><td>รวม</td><td>3 เรื่อง</td><td>45</td><td>○ รับต้นฉบับ 1</td></tr>
+</tbody></table></div>
+<p class="note">ใช้ลูกศรซ้ายขวาเพื่อสลับแท็บ</p>
+</div>
+<div role="tabpanel" id="p2" aria-labelledby="tab2" hidden>
+<div class="two"><div><h3>กำลังโหลดตารางที่ 2</h3><p class="help" aria-live="polite">กำลังดึงประวัติการแก้ไข –</p><div class="prog"><i></i></div></div><div><h3>หมายเหตุ</h3><p>ประวัติเก็บย้อนหลัง 24 เดือน</p></div></div>
+</div>
+<div role="tabpanel" id="p3" aria-labelledby="tab3" hidden>
+<p class="empty">ยังไม่มีข้อมูลในช่วงวันที่นี้</p><p style="text-align:center"><button class="btn txt">ล้างตัวกรองวันที่</button></p>
+</div>
+</main>
+</div>
+<footer>ปีที่ 7 ฉบับที่ 2 · มีนาคม 2570 · หน้า 1</footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">ยืนยันการส่งต้นฉบับ</h2><p>ต้นฉบับ M-0427 จะถูกส่งให้กองบรรณาธิการ และแก้ไขไม่ได้จนกว่าจะมีผลประเมิน</p><div class="acts"><button class="btn alt" id="cancel">ยกเลิก</button><button class="btn" id="ok">ยืนยัน</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),op=$('#openDlg');
+op.onclick=()=>dlg.showModal();$('#cancel').onclick=()=>{dlg.close();op.focus()};$('#ok').onclick=()=>{dlg.close();op.focus();say('ส่งต้นฉบับแล้ว')};
+dlg.addEventListener('close',()=>op.focus());
+let tm;function say(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+$('#toastBtn').onclick=()=>say('คัดลอกการอ้างอิงแล้ว');
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel(tabs[(i+k+tabs.length)%tabs.length])}}});
+</script>
+</body>
+</html>

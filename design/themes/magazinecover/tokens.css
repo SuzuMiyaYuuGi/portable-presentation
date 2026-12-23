@@ -1,0 +1,19 @@
+/* Magazine Cover: tokens for any UI. Generated from implement/assets/templates/magazinecover.html */
+:root {
+  --a1: #c2415a;
+  --a2: #3f3cbb;
+  --a3: #f3b33d;
+  --grad: linear-gradient(#c2415a,#c2415a);
+  --bg0: #fff8f3;
+  --bg1: #fffefa;
+  --ink: #30243a;
+  --muted: #5f5160;
+  --line: rgba(48,36,58,.18);
+  --glass: #fffefa;
+  --soft: #f8e1df;
+  --slide-bg: #fff8f3;
+  --hdr-ink: #30243a;
+  --hdr-muted: #5f5160;
+  --sans: "Anuphan","Leelawadee UI",sans-serif;
+  --display: "Noto Serif Thai","Cormorant Infant",serif;
+}

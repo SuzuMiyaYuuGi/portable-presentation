@@ -1,0 +1,19 @@
+/* Wellness Retreat: tokens for any UI. Generated from implement/assets/templates/wellnessretreat.html */
+:root {
+  --a1: #52796f;
+  --a2: #7f5539;
+  --a3: #d9ed92;
+  --grad: linear-gradient(#52796f,#52796f);
+  --bg0: #eef5eb;
+  --bg1: #fbfdf7;
+  --ink: #2e443a;
+  --muted: #4b5e54;
+  --line: rgba(46,68,58,.18);
+  --glass: #fbfdf7;
+  --soft: #dce9d2;
+  --slide-bg: #eef5eb;
+  --hdr-ink: #2e443a;
+  --hdr-muted: #4b5e54;
+  --sans: "Anuphan",sans-serif;
+  --display: "Cormorant","Anuphan",serif;
+}

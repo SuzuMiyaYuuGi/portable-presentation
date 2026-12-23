@@ -1,0 +1,219 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EVIDENCE ROOM · เวลารอรถพยาบาล</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sarabun:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --a1: #d97706; --a2: #1e3a8a; --a3: #b91c1c;
+  --grad: linear-gradient(#d97706,#d97706);
+  --bg0: #fffaf0; --bg1: #ffffff; --ink: #1e293b; --muted: #4b5563;
+  --line: rgba(30,41,59,.2); --glass: #ffffff; --soft: #f3ead7;
+  --slide-bg: #fffaf0; --hdr-ink: #1e293b; --hdr-muted: #4b5563;
+  --sans: "Sarabun","Leelawadee UI",sans-serif; --display: "Sarabun","IBM Plex Mono",sans-serif;
+  --mono: "IBM Plex Mono","Sarabun",monospace; --rust:#92400e;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+.top{display:flex;align-items:center;gap:20px;min-height:48px;padding:0 40px;border-bottom:1px solid var(--ink);flex-wrap:wrap}
+.pub{display:flex;align-items:center;gap:10px;font:600 13px/1.5 var(--mono);letter-spacing:.04em;margin-right:auto}
+.mk{width:22px;height:22px;background:var(--ink);color:var(--bg0);display:grid;place-items:center;font:600 13px/1 var(--mono)}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font:400 15px/1.5 var(--sans);border-bottom:2px solid transparent;margin-bottom:-1px}
+.top nav a:hover{background:var(--soft)}
+.top nav a[aria-current=page]{font-weight:700;border-bottom-color:var(--ink)}
+:is(a,button,input,select,[role=tab],summary):focus-visible{outline:3px solid var(--a2);outline-offset:2px}
+.dark :focus-visible{outline-color:var(--bg0)}
+.story{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:28px 50px;max-width:1280px;margin:auto;padding:0 40px}
+.finding{grid-column:1/-1;max-width:860px;margin:40px 0 0;font:700 28px/1.4 var(--sans)}
+.by{grid-column:1/-1;font:400 15px/1.6 var(--mono);color:var(--muted);margin-top:-12px}
+.chart{grid-column:1;margin:0}
+.chart img{width:100%;height:auto;display:block}
+.chart figcaption{font:400 13px/1.5 var(--mono);color:var(--muted);margin-top:8px}
+.notes{align-self:start;padding-left:18px;border-left:2px solid var(--ink);font:400 16px/1.6 var(--sans);position:sticky;top:12px}
+.notes h3,.src{margin:0 0 8px;color:var(--rust);font:600 13px/1.4 var(--mono);letter-spacing:.06em}
+.notes p{margin:0 0 8px}
+.notes b.n{color:var(--a2);font-weight:700}.notes b.r{color:var(--a3);font-weight:700}
+.btns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:0;background:var(--ink);color:var(--bg0);font:600 16px/1.5 var(--sans);cursor:pointer}
+.btn:hover{background:var(--a2);border-color:var(--a2)}
+.btn:active{background:var(--ink);box-shadow:inset 0 -2px var(--a1)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--soft);border-color:var(--ink)}
+.btn.alt:active{background:var(--ink);color:var(--bg0)}
+.btn.txt{background:none;border-color:transparent;color:var(--a2);text-decoration:underline;text-underline-offset:4px;padding:0 10px}
+.btn.txt:hover{background:none;color:var(--ink);text-decoration-thickness:2px}
+.btn.txt:active{color:var(--rust);background:none}
+.btn:disabled,.btn.alt:disabled{background:var(--soft);border-color:var(--line);color:var(--muted);cursor:not-allowed;text-decoration:none}
+.filters{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;padding:14px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.f{display:flex;flex-direction:column;gap:4px;min-width:200px}
+.f>label,.f .l{font:600 15px/1.5 var(--sans)}
+.help{font-size:14px;color:var(--muted)}
+.input{min-height:44px;padding:0 12px;border:1px solid var(--muted);border-radius:0;background:var(--bg1);color:var(--ink);font:400 16px/1.5 var(--sans);width:100%}
+.input:hover{border-color:var(--ink)}
+.input[aria-invalid=true]{border:2px solid var(--a3)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.err{color:var(--a3);font-size:14px;font-weight:600}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px}
+.chk input{width:20px;height:20px;margin:0;accent-color:var(--a2)}
+.chk i{display:inline-block;width:20px;height:3px;background:var(--a2)}
+h2.sec{grid-column:1/-1;font:700 24px/1.45 var(--sans);margin-top:36px;padding-top:14px;border-top:1px solid var(--ink)}
+.panels{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}
+.panel{display:block;padding:8px 10px;border:1px solid var(--line);background:var(--bg1);color:inherit;text-decoration:none}
+.panel.out{background:#fdecec}
+a.panel:hover{border-color:var(--ink);background:var(--soft)}
+a.panel.out:hover{background:#f9dcdc}
+.panel .h{display:flex;justify-content:space-between;font-size:15px}
+.panel b{font:600 15px/1.5 var(--mono);color:var(--a2)}.panel.out b{color:var(--a3)}
+.panel svg{width:100%;height:60px;display:block;margin-top:4px}
+.tw{grid-column:1/-1;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{font:600 13px/1.4 var(--mono);color:var(--rust);text-align:left;padding:8px;border-bottom:1px solid var(--ink)}
+td{padding:9px 8px;border-top:1px solid var(--line);height:44px}
+td:first-child{font-weight:600}
+td.r,th.r{text-align:right;font:500 14px/1.5 var(--mono)}
+tfoot td{border-top:2px solid var(--ink);font-weight:700}
+tr.sel td{background:var(--soft)}
+.heat{display:inline-block;min-width:54px;padding:2px 8px;text-align:right;font:500 14px/1.5 var(--mono)}
+.st{display:inline-flex;align-items:center;gap:8px}
+.st i{width:12px;height:12px;border:1.5px solid var(--ink);display:inline-block;background:#fff;box-sizing:border-box}
+.st.ok i{background:var(--ink)}.st.half i{background:linear-gradient(90deg,var(--ink) 50%,#fff 50%)}.st.est i{border-style:dashed;border-color:var(--a1)}.st.no i{border-color:var(--a3);background:linear-gradient(45deg,transparent 45%,var(--a3) 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,var(--a3) 45% 55%,transparent 55%)}
+.tabs{grid-column:1/-1;display:flex;border-bottom:1px solid var(--ink);overflow-x:auto}
+[role=tab]{min-height:44px;padding:0 18px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--muted);font:400 15px/1.5 var(--sans);cursor:pointer;white-space:nowrap}
+[role=tab]:hover{background:var(--soft)}
+[role=tab][aria-selected=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.panelx{grid-column:1/-1;min-height:120px;padding:8px 0}
+.states{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.axes{border-left:1px solid var(--ink);border-bottom:1px solid var(--ink);min-height:200px;padding:16px;display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:flex-start;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.axes.ld{background:linear-gradient(#94a3b8,#94a3b8) 0 50%/100% 1px no-repeat}
+.method{grid-column:1/-1;display:grid;gap:8px}
+.mb{height:54px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;color:#fff;font:400 16px/1.5 var(--sans)}
+.mb b{font:600 20px/1.3 var(--mono)}
+.foot{grid-column:1/-1;margin:36px 0 40px;padding-top:12px;border-top:1px solid var(--line);font:400 13px/1.5 var(--mono);color:var(--muted)}
+dialog{border:1px solid var(--ink);border-radius:0;padding:28px;max-width:520px;width:calc(100% - 32px);background:var(--bg0);color:var(--ink)}
+dialog::backdrop{background:rgba(30,41,59,.55)}
+dialog h2{font:700 24px/1.45 var(--sans);margin-bottom:12px}
+dl{display:grid;grid-template-columns:120px 1fr;gap:4px 12px;margin:0 0 16px;font-size:16px}
+dt{font:600 13px/1.9 var(--mono);color:var(--rust)}dd{margin:0}
+dialog .btns{margin-top:8px}
+#toast{position:fixed;left:24px;bottom:24px;min-height:48px;display:flex;align-items:center;padding:0 20px;background:var(--ink);color:var(--bg0);font:400 15px/1.5 var(--sans);opacity:0;pointer-events:none;z-index:20;max-width:calc(100% - 48px)}
+#toast.on{opacity:1}
+.prog{position:fixed;left:0;bottom:0;height:3px;background:var(--a1);width:0;z-index:30}
+@media(max-width:960px){
+  .story{grid-template-columns:1fr;padding:0 22px}
+  .finding{font-size:25px}
+  .notes{position:static;grid-row:auto;margin-top:8px}
+  .chart{overflow-x:auto}.chart img{min-width:760px}
+}
+@media(max-width:720px){
+  .top{padding:0 22px}
+  .states{grid-template-columns:1fr}
+  .filters{flex-direction:column;align-items:stretch}
+  .f{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="pub"><span class="mk" aria-hidden="true">~</span>EVIDENCE ROOM · ตัวอย่าง</div>
+  <nav aria-label="หมวด"><a href="#" aria-current="page">ข่าวเด่น</a><a href="#">ข้อมูล</a><a href="#">วิธีทำ</a><a href="#">ดาวน์โหลด</a></nav>
+</header>
+
+<main class="story">
+  <h1 class="finding">รถพยาบาลเวียงทองมาถึงเร็วขึ้น 13.3 นาที แต่สองอำเภอบนดอยยังรอเท่าเดิม</h1>
+  <p class="by">ทีมข้อมูล EVIDENCE ROOM · เผยแพร่ 15 ธันวาคม 2569</p>
+  <div class="btns">
+    <button class="btn" id="open">ดาวน์โหลดข้อมูล</button>
+    <button class="btn alt" id="tst">แชร์กราฟ</button>
+    <button class="btn txt">ดูเป็นตาราง</button>
+    <button class="btn" disabled>ส่งแก้ไขข้อมูล</button>
+  </div>
+
+  <figure class="chart">
+    <img src="assets/art-01-s1.svg" alt="กราฟเส้นเวลารอรถพยาบาลมัธยฐานรายเดือน มกราคม 2567 ถึงพฤศจิกายน 2569 สูงสุด 27.3 นาที เดือนก.ย. 2568 ล่าสุด 14 นาที">
+    <figcaption>เวลารอมัธยฐานรายเดือน (นาที) · ที่มา: บันทึกศูนย์สั่งการ จังหวัดเวียงทอง · ข้อมูลสมมติ</figcaption>
+  </figure>
+  <aside class="notes" aria-label="อ่านกราฟนี้">
+    <h3>อ่านกราฟนี้</h3>
+    <p>เส้น<b class="n">สีน้ำเงิน</b>คือเวลารอมัธยฐาน คือค่ากลางที่ครึ่งหนึ่งของเคสรอสั้นกว่า</p>
+    <p>จุดสูงสุด <b class="r">27.3 นาที</b> เกิดในเดือนฝนหนัก ก.ย. 2568</p>
+    <p>เส้นประ<b style="color:var(--rust)">สีส้ม</b>คือวันเปิดสถานีใหม่</p>
+  </aside>
+
+  <h2 class="sec">ตั้งตัวกรอง</h2>
+  <form class="filters" onsubmit="return false" novalidate>
+    <div class="f"><label for="dt1">อำเภอ</label><select class="input" id="dt1"><option>ทั้งจังหวัด</option><option>ดอยเหนือ</option><option>ปลายน้ำ</option></select></div>
+    <div class="f"><label for="mo">ระยะเวลา (เดือน)</label><input class="input mono" id="mo" type="text" value="สิบสอง" aria-invalid="true" aria-describedby="mo-e"><span class="err" id="mo-e">ใส่ตัวเลข 1 ถึง 36 เช่น 12</span></div>
+    <div class="f"><span class="l">ชุดข้อมูล</span><div class="chk"><input id="ct" type="checkbox" checked><label for="ct"><i aria-hidden="true"></i> แสดงเส้นมัธยฐาน</label></div></div>
+  </form>
+
+  <h2 class="sec">12 อำเภอ ดูพร้อมกัน</h2>
+  <div class="panels">
+    <a href="#" class="panel"><div class="h"><span>เมืองเวียงทอง</span><b>15.2</b></div><svg viewBox="0 0 160 60" aria-hidden="true"><path d="M0 14L40 22 80 30 120 38 160 40" fill="none" stroke="#1e3a8a" stroke-width="2.5"/><path d="M80 0V60" stroke="#d97706" stroke-dasharray="4 4"/></svg></a>
+    <a href="#" class="panel"><div class="h"><span>ท่าทราย</span><b>17.6</b></div><svg viewBox="0 0 160 60" aria-hidden="true"><path d="M0 18L40 20 80 28 120 34 160 36" fill="none" stroke="#1e3a8a" stroke-width="2.5"/><path d="M80 0V60" stroke="#d97706" stroke-dasharray="4 4"/></svg></a>
+    <a href="#" class="panel out"><div class="h"><span>ดอยเหนือ</span><b>28.2</b></div><svg viewBox="0 0 160 60" aria-hidden="true"><path d="M0 10L40 8 80 6 120 8 160 6" fill="none" stroke="#b91c1c" stroke-width="2.5"/><path d="M80 0V60" stroke="#d97706" stroke-dasharray="4 4"/></svg></a>
+    <a href="#" class="panel out"><div class="h"><span>ปลายน้ำ</span><b>26.2</b></div><svg viewBox="0 0 160 60" aria-hidden="true"><path d="M0 12L40 12 80 10 120 10 160 9" fill="none" stroke="#b91c1c" stroke-width="2.5"/><path d="M80 0V60" stroke="#d97706" stroke-dasharray="4 4"/></svg></a>
+  </div>
+
+  <h2 class="sec">ตารางเวลารอ</h2>
+  <div class="tw"><table>
+    <thead><tr><th>อำเภอ</th><th class="r">ปี 2567</th><th class="r">ปี 2569</th><th>สถานะข้อมูล</th></tr></thead>
+    <tbody>
+      <tr class="sel"><td>เมืองเวียงทอง</td><td class="r">16.6</td><td class="r"><span class="heat" style="background:#f9d58a">15.2</span></td><td><span class="st ok"><i></i>ตรวจแล้ว</span></td></tr>
+      <tr><td>ท่าทราย</td><td class="r">18.2</td><td class="r"><span class="heat" style="background:#f0a23a">17.6</span></td><td><span class="st half"><i></i>รอตรวจทาน</span></td></tr>
+      <tr><td>ดอยเหนือ</td><td class="r">27.6</td><td class="r"><span class="heat" style="background:#7f1d1d;color:#fff">28.2</span></td><td><span class="st est"><i></i>ประมาณการ</span></td></tr>
+      <tr><td>ปลายน้ำ</td><td class="r">25.6</td><td class="r"><span class="heat" style="background:#c2410c;color:#fff">26.2</span></td><td><span class="st no"><i></i>ถอนข้อมูล</span></td></tr>
+    </tbody>
+    <tfoot><tr><td>ทั้งจังหวัด</td><td class="r">27.3</td><td class="r">14.0</td><td class="mono" style="font-size:13px;font-weight:400">อัปเดต 15 ธ.ค. 2569 09:00</td></tr></tfoot>
+  </table></div>
+
+  <div class="tabs" role="tablist" aria-label="มุมมองข้อมูล">
+    <button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0">กราฟ</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">ตาราง</button>
+    <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">แผนที่</button>
+  </div>
+  <div class="panelx" role="tabpanel" id="p1" aria-labelledby="t1"><p>มุมมองกราฟแสดงมัธยฐานรายเดือน 11 นาทีในเดือนตุลาคม 2569 ถึงภายใน 15 นาที 116 เคสจาก 180 เคส</p></div>
+  <div class="panelx" role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>มุมมองตารางมี 12 อำเภอ เรียงตามเวลารอ ค่าทุกช่องเก็บทศนิยม 1 ตำแหน่ง</p></div>
+  <div class="panelx" role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>มุมมองแผนที่ยังไม่เปิดให้ใช้ในชุดข้อมูลตัวอย่างนี้</p></div>
+
+  <h2 class="sec">ตัวเลขนี้มาจากไหน</h2>
+  <div class="method">
+    <div class="mb dark" style="background:#1e293b;width:100%"><span>บันทึกที่ได้รับทั้งหมด</span><b>41,280</b></div>
+    <div class="mb dark" style="background:#1e3a8a;width:82%"><span>หลังตัดเคสซ้ำ</span><b>33,900</b></div>
+    <div class="mb dark" style="background:#1e40af;width:61%"><span>เหลือเคสที่มีเวลาครบ</span><b>25,100</b></div>
+  </div>
+
+  <h2 class="sec">เมื่อไม่มีข้อมูล และกำลังโหลด</h2>
+  <div class="states">
+    <div class="axes"><p>ไม่มีข้อมูลในช่วงที่เลือก ลองขยายเป็น 12 เดือน</p><button class="btn alt">ขยายช่วงเวลา</button></div>
+    <div class="axes ld"><p class="mono">กำลังโหลดข้อมูล</p><span class="help">อ่านข้อมูลล่าสุดเมื่อ 15 ธ.ค. 2569 09:00</span></div>
+  </div>
+
+  <p class="foot">จังหวัดเวียงทอง · ข้อมูลสมมติเพื่อการสาธิต · 41,280 เรคคอร์ด</p>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt">ดาวน์โหลดและอ้างอิง</h2>
+  <dl><dt>FILE</dt><dd>response_times.csv</dd><dt>ROWS</dt><dd class="mono">41,280</dd><dt>SIZE</dt><dd class="mono">3.2 MB</dd><dt>LICENCE</dt><dd>ข้อมูลสมมติ ใช้เพื่อการสาธิต</dd><dt>DATE</dt><dd>15 ธันวาคม 2569</dd></dl>
+  <div class="btns" style="display:flex;gap:12px"><button class="btn" id="ok">ดาวน์โหลด</button><button class="btn alt" id="no">ปิด</button></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),t=$('#toast');let tm;
+function toast(m){t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+$('#open').onclick=()=>dlg.showModal();$('#no').onclick=()=>dlg.close();
+$('#ok').onclick=()=>{dlg.close();toast('เริ่มดาวน์โหลด response_times.csv')};
+$('#tst').onclick=()=>toast('คัดลอกลิงก์กราฟแล้ว');
+addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'},{passive:true});
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(i){tabs.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=i!==j});tabs[i].focus()}
+tabs.forEach((b,i)=>{b.onclick=()=>sel(i);b.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel((i+k+tabs.length)%tabs.length)}}});
+</script>
+</body>
+</html>

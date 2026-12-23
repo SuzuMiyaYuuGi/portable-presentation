@@ -1,0 +1,19 @@
+/* Eco Craft Packaging: tokens for any UI. Generated from implement/assets/templates/ecocraft.html */
+:root {
+  --a1: #3f6212;
+  --a2: #854d0e;
+  --a3: #65a30d;
+  --grad: linear-gradient(#3f6212,#3f6212);
+  --bg0: #d9bb8c;
+  --bg1: #fbf7ea;
+  --ink: #29352a;
+  --muted: #3d4a3e;
+  --line: rgba(41,53,42,.3);
+  --glass: #fbf7ea;
+  --soft: #dfe8cc;
+  --slide-bg: #d9bb8c;
+  --hdr-ink: #29352a;
+  --hdr-muted: #3d4a3e;
+  --sans: "Anuphan","Leelawadee UI",sans-serif;
+  --display: "Newsreader","Anuphan",serif;
+}

@@ -1,0 +1,198 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ห้องเรียนกระดาษพับ — เปิดจองเวิร์กช็อปครอบครัว</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chelsea+Market&family=Itim&display=swap" rel="stylesheet">
+<style>
+:root{--a1:#e4572e;--a2:#2e86ab;--a3:#f6c445;--bg0:#fdf3df;--bg1:#fff8e8;--ink:#3a2b20;--muted:#5b4333;--line:rgba(58,43,32,.22);--soft:#f5e7ce;--deep-teal:#1d6483;--deep-red:#ba3d21;--sans:"Itim","Leelawadee UI",sans-serif;--display:"Itim","Leelawadee UI",sans-serif;--code:"Chelsea Market",var(--display)}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:#d8c6a7;color:var(--ink);font:400 16px/1.5 var(--sans)}
+button,input,select{font:inherit}
+button,a,input,select,[role=slider],[role=tab]{touch-action:manipulation}
+.book-wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+.edge-head{min-height:70px;display:flex;align-items:end;justify-content:space-between;gap:20px;padding-top:14px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 20px/1.3 var(--display)}
+.brand svg{width:34px;height:34px;color:var(--deep-red)}
+.edge-nav{display:flex;align-items:end;gap:6px}
+.edge-nav a{min-height:46px;padding:12px 18px 8px;border:2px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0;background:var(--bg0);color:var(--ink);text-decoration:none;font-weight:700}
+.edge-nav a:hover{background:var(--a3)}
+.edge-nav a[aria-current=page]{background:var(--a3);box-shadow:inset 0 -4px 0 var(--ink)}
+.hero-book{position:relative;height:560px;max-width:1280px;margin:0 auto;overflow:hidden;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--bg1)}
+.hero-book>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-book::before{content:"";position:absolute;z-index:1;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(90deg,rgba(58,43,32,.32),rgba(58,43,32,.06));box-shadow:10px 0 18px rgba(58,43,32,.14)}
+.fold-title{position:absolute;z-index:2;left:26px;top:50%;transform:translateY(-50%);width:min(430px,39%);padding:28px 34px;background:var(--bg0);border:2px solid var(--ink);border-radius:10px;box-shadow:10px 10px 0 rgba(58,43,32,.18);text-align:center}
+.fold-title .kicker{font:400 15px/1.35 var(--code);letter-spacing:.10em;color:var(--deep-red);margin:0 0 10px}
+.fold-title h1{font:700 clamp(38px,4.2vw,54px)/1.34 var(--display);margin:0;letter-spacing:-.01em}
+.fold-title p{font-size:18px;margin:10px auto 0;max-width:410px}
+.btn{min-height:48px;padding:0 22px;border:2px solid var(--ink);border-radius:8px;background:var(--bg0);color:var(--ink);font-weight:700;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 rgba(58,43,32,.24);transition:background .12s,transform .12s,box-shadow .12s}
+.btn:hover{background:var(--a3)}
+.btn.primary{background:var(--deep-teal);color:#fff}
+.btn.primary:hover{background:var(--ink)}
+.btn.text{padding:0 8px;border-color:transparent;background:transparent;color:var(--deep-red);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;box-shadow:none}
+.btn.text:hover{color:var(--ink);background:var(--bg0)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 rgba(58,43,32,.24)}
+.btn:disabled{background:var(--soft);color:var(--muted);box-shadow:none;cursor:not-allowed}
+:is(button,a,input,select,[role=slider],[role=tab]):focus-visible{outline:4px solid var(--deep-red);outline-offset:3px}
+.book{position:relative;max-width:1180px;margin:0 auto;border-left:2px solid var(--ink);border-right:2px solid var(--ink);background:var(--bg0)}
+.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:520px;border-bottom:2px solid var(--ink)}
+.spread::after{content:"";position:absolute;z-index:3;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(90deg,rgba(58,43,32,.35),rgba(58,43,32,.06));box-shadow:9px 0 14px rgba(58,43,32,.11)}
+.page{position:relative;min-width:0;padding:42px 44px}
+.page.left{background:linear-gradient(90deg,var(--bg1),#faefd9)}
+.page.right{background:linear-gradient(270deg,var(--bg1),#faefd9)}
+.page h2{font:700 clamp(32px,3.4vw,46px)/1.34 var(--display);margin:0 0 10px}
+.page h3{font:700 28px/1.34 var(--display);margin:0 0 8px}
+.page p{margin:0 0 16px;color:var(--muted)}
+.page-number{font:400 13px/1.4 var(--code);letter-spacing:.08em;color:var(--deep-red);display:block}
+.class-spread .page.left{padding-right:74px}
+.class-picture{height:270px;overflow:hidden;border:2px solid var(--ink);border-radius:8px;background:var(--bg0)}
+.class-picture img{width:100%;height:100%;object-fit:cover;object-position:center;transform:translateY(var(--lift,0px)) scale(1.08);transition:transform .25s cubic-bezier(.2,.78,.22,1)}
+.page-pull{position:absolute;z-index:5;right:-22px;top:50%;width:44px;height:250px;transform:translateY(-50%);border:2px solid var(--ink);border-radius:22px;background:var(--bg0);cursor:grab}
+.page-pull::before{content:"";position:absolute;left:19px;top:18px;bottom:18px;border-left:3px solid rgba(58,43,32,.28)}
+.page-pull::after{content:"";position:absolute;right:-2px;top:50%;width:26px;height:54px;transform:translateY(-50%);border:2px solid var(--ink);border-left:0;border-radius:0 10px 10px 0;background:var(--a3);box-shadow:4px 4px 0 rgba(58,43,32,.2)}
+.pull-knob{position:absolute;left:7px;top:calc((100% - 44px) - var(--p,50%) * .01 * (100% - 44px));width:30px;height:44px;border:3px solid var(--ink);border-radius:15px;background:radial-gradient(circle at 38% 32%,#fff8de,#f6c445 52%,#d39b1d);box-shadow:0 3px 0 rgba(58,43,32,.25)}
+.pull-caption{position:absolute;left:50%;top:-26px;transform:translateX(-50%);width:max-content;font-weight:700;color:var(--deep-red);font-size:14px;white-space:nowrap}
+.class-result{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;padding-top:24px;margin-top:24px;border-top:3px solid var(--ink)}
+.class-result b{display:block;font:700 30px/1.34 var(--display);white-space:nowrap}
+.class-result span{display:block;color:var(--muted);font-size:14px}
+.class-price{font:700 34px/1.34 var(--display);text-align:right;white-space:nowrap}
+.class-price small{display:block;font:400 14px/1.4 var(--sans);color:var(--muted)}
+.class-actions{display:flex;gap:12px;flex-wrap:wrap;padding:24px 0}
+.feature-notes{list-style:none;margin:18px 0;padding:0;border-top:2px solid var(--ink)}
+.feature-notes li{padding:11px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:34px 1fr;gap:10px}
+.feature-notes b{font:400 20px/1.3 var(--code);color:var(--deep-red)}
+.story-stage{height:300px;margin:0;overflow:hidden;border:2px solid var(--ink);border-radius:8px;background:var(--bg0)}
+.story-stage img{width:100%;height:100%;object-fit:cover;object-position:center}
+.story-caption{display:flex;justify-content:space-between;gap:20px;align-items:start;margin-top:16px}
+.story-caption p{max-width:360px}
+.story-tabs{position:absolute;right:-24px;top:90px;display:grid;gap:8px;z-index:5}
+.story-tab{min-height:46px;width:150px;white-space:nowrap;font-size:15px;padding:0 10px;border:2px solid var(--ink);border-left:8px solid var(--a2);border-radius:0 8px 8px 0;background:var(--bg0);color:var(--ink);font-weight:700;box-shadow:4px 4px 0 rgba(58,43,32,.18);cursor:pointer;text-align:left}
+.story-tab:hover{background:var(--a3)}
+.story-tab[aria-selected=true]{background:var(--a3);border-left-color:var(--deep-red)}
+.story-meta{display:flex;gap:22px;margin:18px 0;padding:12px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.story-meta b{display:block;font:400 15px/1.4 var(--code);color:var(--deep-red)}
+.story-meta span{font-size:14px;color:var(--muted)}
+.booking-pocket{position:relative;margin-top:24px;padding:52px 22px 22px;background:#e7d0a7;border:2px solid var(--ink);border-radius:8px;box-shadow:inset 0 9px 0 rgba(58,43,32,.12)}
+.booking-pocket::before{content:"";position:absolute;left:16px;right:16px;top:-10px;height:42px;background:var(--bg0);border:2px solid var(--ink);border-radius:6px;clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);box-shadow:0 5px 0 rgba(58,43,32,.14)}
+.booking-pocket h3{position:relative;margin-top:8px}
+.booking-slip{position:relative;margin-top:12px;padding:22px;background:var(--bg0);border:1px dashed var(--ink);border-radius:6px;transform:rotate(-.6deg)}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font-weight:700}
+.field small{font-size:14px;color:var(--muted)}
+.field input[type=text],.field input[type=tel],.field select{min-height:48px;width:100%;padding:0 14px;border:2px solid var(--ink);border-radius:8px;background:var(--bg1);color:var(--ink)}
+.field.bad input{border-left:6px solid var(--a1)}
+.error-note{font-size:14px;font-weight:700;color:var(--deep-red)}
+.check{min-height:44px;display:flex;align-items:center;gap:10px}
+.check input{width:24px;height:24px;accent-color:var(--deep-teal)}
+.slip-actions{display:flex;gap:10px;flex-wrap:wrap;padding:24px 0;margin-top:6px}
+.ledger-tabs{display:flex;gap:4px;border-bottom:2px solid var(--ink)}
+.ledger-tab{min-height:46px;padding:0 14px;border:2px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0;background:var(--bg0);color:var(--ink);font-weight:700;cursor:pointer}
+.ledger-tab:hover{background:#fff}
+.ledger-tab[aria-selected=true]{background:var(--a3);box-shadow:inset 0 -4px 0 var(--ink)}
+.ledger-wrap{margin-top:20px;overflow-x:auto;max-width:100%}
+.ledger{width:100%;min-width:420px;border-collapse:collapse;font-size:15px}
+.ledger th{height:48px;padding:0 10px;background:var(--deep-red);color:var(--bg0);text-align:left}
+.ledger td{height:52px;padding:0 10px;border-bottom:1px solid var(--line)}
+.ledger tr:hover td{background:var(--a3)}
+.ledger .num{text-align:right;font-weight:700}
+.seat-tag{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.seat-tag::before{content:"";width:12px;height:12px;background:var(--a3);clip-path:polygon(0 0,100% 0,84% 100%,0 100%)}
+.seat-tag.open::before{border-radius:50%;background:var(--a2);clip-path:none}
+.seat-tag.full::before{background:var(--a1)}
+.ledger-panel h3{font:700 26px/1.34 var(--display);margin:24px 0 8px}
+.seat-loading{min-height:54px;margin-top:16px;padding:10px 14px;border-left:6px solid var(--a2);background:var(--bg1);display:flex;align-items:center;gap:12px}
+.paper-load{display:flex;gap:5px}
+.paper-load i{width:14px;height:24px;border:2px solid var(--ink);border-radius:3px;background:var(--bg0)}
+.paper-load i:nth-child(2){background:var(--a3)}
+.seat-empty{min-height:260px;display:grid;place-items:center;text-align:center;padding:24px}
+.seat-empty svg{width:112px;height:112px;color:var(--ink)}
+.seat-empty h3{margin:10px 0 4px}
+.book-end{min-height:70px;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 32px;color:var(--muted);font-size:14px}
+.book-end strong{color:var(--ink)}
+dialog{width:min(620px,calc(100% - 30px));padding:0;border:2px solid var(--ink);border-radius:12px;box-shadow:12px 12px 0 rgba(58,43,32,.2);color:var(--ink)}
+dialog::backdrop{background:rgba(58,43,32,.72)}
+.slip-dialog{display:grid;grid-template-columns:1fr 1fr;background:var(--bg0)}
+.slip-dialog>div{padding:28px}
+.slip-dialog>div:first-child{background:var(--bg1);border-right:2px solid var(--ink)}
+.slip-dialog h2{font:700 32px/1.34 var(--display);margin:0 0 10px}
+.slip-dialog p,.slip-dialog small{color:var(--muted)}
+.receipt{list-style:none;margin:18px 0;padding:0}
+.receipt li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dialog-actions{display:flex;flex-direction:column;gap:12px;padding:24px 0}
+.dialog-close{width:48px;height:48px;border:2px solid var(--ink);border-radius:8px;background:var(--a3);font-weight:700}
+.toast{position:fixed;right:24px;bottom:24px;max-width:360px;z-index:20;padding:15px 18px;background:var(--a3);border:2px solid var(--ink);border-radius:8px;box-shadow:6px 6px 0 rgba(58,43,32,.25)}
+.toast[hidden]{display:none}
+@media(max-width:860px){
+  .spread{grid-template-columns:1fr}
+  .spread::after{display:none}
+  .page.left{padding-right:44px}
+  .story-tabs{position:static;display:flex;gap:6px;overflow:auto;margin-top:16px}
+  .story-tab{width:min(150px,42vw);border-left-width:2px;border-bottom:6px solid var(--a2);border-radius:8px 8px 0 0;box-shadow:none}
+  .page-pull{position:static;width:calc(100% - 36px);height:58px;transform:none;border-radius:8px;margin:18px auto}
+  .page-pull::before{left:12px;right:12px;top:auto;bottom:18px;border-left:0;border-top:3px solid rgba(58,43,32,.28)}
+  .page-pull::after{display:none}
+  .pull-knob{left:calc(var(--p,50%)*.01*(100% - 36px));top:7px;width:36px;height:40px}
+  .pull-caption{position:static;transform:none;padding:6px 12px 0}
+}
+@media(max-width:560px){
+  .book-wrap{width:calc(100% - 24px)}
+  .edge-head{min-height:60px}
+  .brand{font-size:16px}
+  .brand svg{width:27px;height:27px}
+  .edge-nav a{padding:10px 10px 7px;font-size:14px}
+  .edge-nav a:not([aria-current]){display:none}
+  .hero-book{height:470px}
+  .hero-book>img{object-position:67% center}
+  .fold-title{width:calc(100% - 24px);padding:22px}
+  .fold-title p{font-size:16px}
+  .page{padding:32px 18px}
+  .class-result{grid-template-columns:1fr}
+  .class-price{text-align:left}
+  .story-stage{height:220px}
+  .ledger{min-width:420px}
+  .slip-dialog{grid-template-columns:1fr}
+  .slip-dialog>div:first-child{border-right:0;border-bottom:2px solid var(--ink)}
+  .book-end{display:block;padding:22px 18px}
+  .toast{left:12px;right:12px;bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="book-wrap edge-head"><a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.5 5.2c2.7-.7 5.5-.2 8.1 1.3v12.3c-2.5-1.6-5.2-2.1-8.1-1.5V5.2Zm9.1 1.3C14 5 16.8 4.5 19.5 5.2v12.1c-2.9-.6-5.6-.1-8.1 1.5V6.5Z"/></svg>ห้องเรียนกระดาษพับ</a><nav class="edge-nav" aria-label="เมนูหนังสือ"><a href="#class" aria-current="page">ชุดเรียน</a><a href="#stories">เรื่องในเล่ม</a><a href="#booking">จองที่นั่ง</a></nav></div>
+<section class="hero-book" id="top" aria-labelledby="hero-title"><img src="assets/canvas-05-s5.webp" alt="หนังสือกระดาษเปิดออกเป็นวงล้อหกฤดู"><div class="fold-title"><p class="kicker">FAMILY WORKSHOP · 2569</p><h1 id="hero-title">พับเรื่องให้ลุกขึ้นจากหน้ากระดาษ</h1><p>เปิดเล่มใหม่ เลือกชุดที่พอดี แล้วกลับบ้านพร้อมหนังสือป๊อปอัปที่ทำเอง</p></div></section>
+<main class="book">
+<section class="spread class-spread" id="class" aria-labelledby="class-title"><div class="page left"><span class="page-number">SPREAD 01 / LEFT</span><h2 id="class-title">ดึงแท็บริมหน้าเลือกชุดเรียน</h2><p>แท็บบนขอบหนังสือยกภาพให้สูงขึ้นตามระดับงาน</p><div class="class-picture"><img id="whaleScene" src="assets/canvas-04-s4.webp" alt="ทะเลกระดาษที่มีวาฬยกระดับตามแท็บ"></div></div>
+<div class="page right"><span class="page-number">SPREAD 01 / RIGHT</span><h3 id="class-name">ชุดเล่าเรื่อง</h3><p id="class-intro">ทำฉากกระดาษสองชั้นพร้อมแท็บดึงและเรื่องสั้นหนึ่งหน้า</p><ul class="feature-notes"><li><b>01</b><span id="class-time">75 นาที · รวมเวลาพัก</span></li><li><b>02</b><span>อุปกรณ์ตัด กระดาษ และกาวสำหรับครอบครัว</span></li><li><b>03</b><span id="class-layers">ฉาก 2 ชั้น + แท็บ 1 ชิ้น</span></li></ul><div class="class-result"><div><span>ราคาต่อครอบครัว</span><b id="class-price">฿590</b></div><div class="class-price"><small>รอบถัดไป</small>เสาร์ 26 ธ.ค. · 10:30</div></div><div class="class-actions"><button class="btn primary" type="button" id="chooseClass">จองชุดนี้</button><button class="btn" type="button" id="seeRounds">ดูรอบในสมุด</button></div></div>
+<div class="page-pull" id="classPull" role="slider" tabindex="0" aria-label="ระดับชุดเรียน" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="ชุดเล่าเรื่อง 75 นาที"><div class="pull-knob"></div><span class="pull-caption">ดึงเพื่อเลือกชุด</span></div></section>
+<section class="spread" id="stories" aria-labelledby="stories-title"><div class="page left"><span class="page-number">SPREAD 02 / LEFT</span><h2 id="stories-title">เรื่องที่เลือกได้ในวันเรียน</h2><p>แต่ละเรื่องคือแถบกระดาษที่ยื่นออกมาจากขอบหนังสือ เปิดแถบใดก็เห็นฉากที่จะพับในวันนั้น</p><div class="story-meta"><div><b>LEVEL</b><span id="story-level">เริ่มต้น</span></div><div><b>FOLD</b><span id="story-fold">2 กลไก</span></div><div><b>HOME</b><span> পাঠกลับบ้าน 1 เล่ม</span></div></div><h3 id="story-name">ปราสาทสามหอ</h3><p id="story-copy">ตั้งหอจากหน้ากระดาษและเล่าเป้าหมายของทีมทีละข้อ</p></div>
+<div class="page right"><span class="page-number">SPREAD 02 / RIGHT</span><figure class="story-stage"><img id="story-image" src="assets/canvas-02-s2.webp" alt="หนังสือป๊อปอัปปราสาทสามหอ"><figcaption hidden>เรื่องปราสาทสามหอ</figcaption></figure><div class="story-tabs" role="tablist" aria-label="เลือกเรื่องในหนังสือ"><button class="story-tab" role="tab" id="storytab1" aria-selected="true" aria-controls="story-panel" tabindex="0">ปราสาทสามหอ</button><button class="story-tab" role="tab" id="storytab2" aria-selected="false" aria-controls="story-panel" tabindex="-1">ต้นไม้ห้าประตู</button><button class="story-tab" role="tab" id="storytab3" aria-selected="false" aria-controls="story-panel" tabindex="-1">ถนนพับสองหน้า</button></div><div id="story-panel" role="tabpanel" aria-labelledby="storytab1"><p class="story-caption" id="story-note">ภาพตัวอย่างฉากที่ใช้ในห้องเรียน</p></div></div></section>
+<section class="spread" id="booking" aria-labelledby="booking-title"><div class="page left"><span class="page-number">SPREAD 03 / LEFT</span><h2 id="booking-title">ใบจองซ่อนในกระเป๋าหน้า</h2><p>กรอกชื่อและช่องทางติดต่อ ใบจองจะนับรอบเรียนและที่นั่งที่ยังว่างให้ทันที</p><div class="booking-pocket"><h3>ใบจองครอบครัว</h3><form class="booking-slip" id="bookingForm"><div class="field"><label for="adultName">ชื่อผู้ปกครอง</label><input id="adultName" type="text" value="คุณศิริพร" aria-describedby="nameHelp"><small id="nameHelp">ชื่อนี้จะพิมพ์บนใบยืนยัน</small></div><div class="field"><label for="childAge">อายุเด็ก</label><select id="childAge"><option>6–8 ปี</option><option>9–12 ปี</option><option>มากกว่า 12 ปี</option></select></div><div class="field bad"><label for="phone">เบอร์โทรติดต่อ</label><input id="phone" type="tel" value="08" aria-invalid="true" aria-describedby="phoneError"><div class="error-note" id="phoneError">กรุณาใส่เบอร์โทรให้ครบ 10 หลัก</div></div><label class="check"><input type="checkbox" id="consent" checked><span>ผู้ปกครองจะอยู่ร่วมตลอดเวิร์กช็อป</span></label><div class="slip-actions"><button class="btn primary" type="button" id="checkSeats">ตรวจที่นั่ง</button><button class="btn" type="button" id="openBooking">ตรวจใบจอง</button><button class="btn text" type="button" id="policyInfo">นโยบายผู้ปกครอง</button><button class="btn" type="button" disabled>ชำระเงินแล้ว</button></div></form></div></div>
+<div class="page right"><span class="page-number">SPREAD 03 / RIGHT</span><h2>สมุดรอบเรียน</h2><div class="ledger-tabs" role="tablist" aria-label="ดูข้อมูลรอบเรียน"><button class="ledger-tab" role="tab" id="ledgertab1" aria-selected="true" aria-controls="ledgerpanel1">เสาร์–อาทิตย์</button><button class="ledger-tab" role="tab" id="ledgertab2" aria-selected="false" aria-controls="ledgerpanel2" tabindex="-1">สิ่งที่ได้รับ</button><button class="ledger-tab" role="tab" id="ledgertab3" aria-selected="false" aria-controls="ledgerpanel3" tabindex="-1">รอบกลุ่ม</button></div><div class="ledger-wrap" role="tabpanel" id="ledgerpanel1" aria-labelledby="ledgertab1"><table class="ledger"><thead><tr><th>วัน</th><th>เวลา</th><th class="num">ที่นั่ง</th><th>สถานะ</th></tr></thead><tbody><tr><td>เสาร์ 26 ธ.ค.</td><td>10:30</td><td class="num">6</td><td><span class="seat-tag open">เปิดรับ</span></td></tr><tr><td>เสาร์ 26 ธ.ค.</td><td>14:00</td><td class="num">2</td><td><span class="seat-tag">รอเปิด</span></td></tr><tr><td>อาทิตย์ 27 ธ.ค.</td><td>10:30</td><td class="num">0</td><td><span class="seat-tag full">เต็ม</span></td></tr><tr><td>อาทิตย์ 27 ธ.ค.</td><td>15:30</td><td class="num">8</td><td><span class="seat-tag open">เปิดรับ</span></td></tr></tbody></table><div class="seat-loading" id="seatLoading" hidden aria-live="polite"><span class="paper-load" aria-hidden="true"><i></i><i></i><i></i></span><span>กำลังเปิดสมุดรอบเรียนและตรวจที่นั่ง…</span></div></div><div class="ledger-panel" role="tabpanel" id="ledgerpanel2" aria-labelledby="ledgertab2" hidden><h3>กลับบ้านพร้อมของครบชุด</h3><p>หนังสือหนึ่งเล่ม ฐานกระดาษสำหรับทำซ้ำ ซองเก็บชิ้นส่วน และใบต่อเรื่องพร้อมภาพประกอบ</p></div><div class="ledger-panel" role="tabpanel" id="ledgerpanel3" aria-labelledby="ledgertab3" hidden><div class="seat-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M3 5.5c3-.7 6-.2 9 1.6 3-1.8 6-2.3 9-1.6v12.7c-3-.7-6-.2-9 1.6-3-1.8-6-2.3-9-1.6V5.5Zm9 1.6v12.7"/></svg><div><h3>ยังไม่มีรอบกลุ่ม</h3><p>รอบปิดกลุ่มและเวิร์กช็อปโรงเรียนจะเขียนไว้ในหน้าต่อไป</p><button class="btn primary" type="button" id="tellMe">แจ้งเมื่อมีรอบใหม่</button></div></div></div></div></section>
+<footer class="book-end"><span><strong>ห้องเรียนกระดาษพับ</strong> · เรียนทำหนังสือป๊อปอัปสำหรับครอบครัว</span><span>รอบเรียน ราคา และที่นั่งเป็นข้อมูลสาธิต · หน้า 03</span></footer>
+</main>
+<dialog id="bookingDialog" aria-labelledby="dialogTitle"><div class="slip-dialog"><div><h2 id="dialogTitle">ตรวจใบจองก่อนยืนยัน</h2><p>รอบนี้สงวนที่นั่งชั่วคราว 10 นาทีหลังยืนยัน</p><ul class="receipt"><li><span>ชุดเรียน</span><strong id="dialogClass">ชุดเล่าเรื่อง</strong></li><li><span>เวลา</span><strong id="dialogTime">75 นาที</strong></li><li><span>ราคา</span><strong id="dialogPrice">฿590</strong></li></ul></div><div><button class="dialog-close" type="button" aria-label="ปิดหน้าตรวจสอบ">×</button><p>ยังไม่มีการตัดเงินจนกว่าจะยืนยันใบจอง</p><div class="dialog-actions"><button class="btn primary" type="button" id="confirmBooking">ยืนยันรอบเรียน</button><button class="btn" type="button" id="backToPage">กลับไปหน้าใบจอง</button></div></div></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+const classes=[{name:'ชุดเริ่มต้น',intro:'ทำฉากกระดาษชั้นเดียวพร้อมภาพยกสำหรับผู้เริ่มต้น',time:45,layers:'ฉาก 1 ชั้น + แท็บ 1 ชิ้น',price:390},{name:'ชุดเล่าเรื่อง',intro:'ทำฉากกระดาษสองชั้นพร้อมแท็บดึงและเรื่องสั้นหนึ่งหน้า',time:75,layers:'ฉาก 2 ชั้น + แท็บ 1 ชิ้น',price:590},{name:'ชุดครอบครัว',intro:'ทำฉากสามชั้น มีสะพานพับและทางเล่าเรื่องต่อเนื่องสำหรับสองคน',time:120,layers:'ฉาก 3 ชั้น + ทางพับ',price:790}];
+const stories=[{name:'ปราสาทสามหอ',level:'เริ่มต้น',fold:'3 กลไก',copy:'ตั้งหอจากหน้ากระดาษและเล่าเป้าหมายของทีมทีละข้อ',image:'assets/canvas-02-s2.webp',alt:'หนังสือป๊อปอัปปราสาทสามหอ'},{name:'ต้นไม้ห้าประตู',level:'กลาง',fold:'5 กลไก',copy:'ซ่อนห้องเล็กไว้หลังประตูไม้ห้าบาน เปิดทีละบานให้เด็กเล่าต่อ',image:'assets/canvas-06-s6.webp',alt:'หนังสือป๊อปอัปต้นไม้กับประตูห้าบาน'},{name:'ถนนพับสองหน้า',level:'ท้าทาย',fold:'4 กลไก',copy:'พับทางยาวข้ามรอยต่อและวางจุดแวะห้าแห่งจากบ้านถึงโรงเรียน',image:'assets/canvas-07-s7.webp',alt:'หนังสือป๊อปอัปถนนพับข้ามสองหน้า'}];
+const $=s=>document.querySelector(s);let value=50,down=false,storyIndex=0;
+function tier(v){return v<25?0:v<75?1:2}function updateClass(v){value=Math.max(0,Math.min(100,Math.round(v/25)*25));const c=classes[tier(value)],dial=$('#classPull');dial.setAttribute('aria-valuenow',value);dial.setAttribute('aria-valuetext',c.name+' '+c.time+' นาที');dial.style.setProperty('--p',value);$('#whaleScene').style.setProperty('--lift',(24-value*.42)+'px');$('#class-name').textContent=c.name;$('#class-intro').textContent=c.intro;$('#class-time').textContent=c.time+' นาที · รวมเวลาพัก';$('#class-layers').textContent=c.layers;$('#class-price').textContent='฿'+c.price.toLocaleString('th-TH');$('#dialogClass').textContent=c.name;$('#dialogTime').textContent=c.time+' นาที';$('#dialogPrice').textContent='฿'+c.price.toLocaleString('th-TH')}
+$('#classPull').addEventListener('pointerdown',e=>{down=true;e.currentTarget.setPointerCapture(e.pointerId);setPull(e);e.currentTarget.focus({preventScroll:true})});$('#classPull').addEventListener('pointermove',e=>{if(down)setPull(e)});for(const n of ['pointerup','pointercancel'])document.addEventListener(n,()=>down=false);function setPull(e){const r=e.currentTarget.getBoundingClientRect(),vertical=innerWidth>860;updateClass(vertical?100-(e.clientY-r.top)/r.height*100:(e.clientX-r.left)/r.width*100)}
+$('#classPull').addEventListener('keydown',e=>{const k={ArrowRight:25,ArrowUp:25,ArrowLeft:-25,ArrowDown:-25,PageUp:25,PageDown:-25}[e.key];if(k){e.preventDefault();updateClass(value+k)}else if(e.key==='Home'||e.key==='End'){e.preventDefault();updateClass(e.key==='Home'?0:100)}});
+const storyTabs=[...document.querySelectorAll('.story-tab')];function showStory(i){storyIndex=i;const s=stories[i];storyTabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1});$('#story-name').textContent=s.name;$('#story-level').textContent=s.level;$('#story-fold').textContent=s.fold;$('#story-copy').textContent=s.copy;$('#story-image').src=s.image;$('#story-image').alt=s.alt;$('#story-panel').setAttribute('aria-labelledby','storytab'+(i+1))}storyTabs.forEach((t,i)=>{t.addEventListener('click',()=>showStory(i));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();const j=(i+d+storyTabs.length)%storyTabs.length;showStory(j);storyTabs[j].focus()}})});
+const ledgerTabs=[...document.querySelectorAll('.ledger-tab')];function chooseLedger(i,focus=false){ledgerTabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j});if(focus)ledgerTabs[i].focus()}ledgerTabs.forEach((t,i)=>{t.addEventListener('click',()=>chooseLedger(i));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();chooseLedger((i+d+ledgerTabs.length)%ledgerTabs.length,true)}})});
+const dialog=$('#bookingDialog');$('#openBooking').addEventListener('click',()=>dialog.showModal());$('#backToPage').addEventListener('click',()=>dialog.close());$('.dialog-close').addEventListener('click',()=>dialog.close());
+const toast=$('#toast');function say(t){toast.textContent=t;toast.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>toast.hidden=true,6000)}const classNow=()=>classes[tier(value)].name;
+$('#confirmBooking').addEventListener('click',()=>{dialog.close();say('ยืนยัน '+classNow()+' แล้ว ตรวจข้อความยืนยันและกรอกเบอร์โทรให้ครบ')});$('#chooseClass').addEventListener('click',()=>dialog.showModal());$('#seeRounds').addEventListener('click',()=>$('#booking').scrollIntoView({behavior:'smooth'}));$('#policyInfo').addEventListener('click',()=>say('ผู้ปกครองอยู่ร่วมตลอดเวิร์กช็อป และแจ้งล่วงหน้าหากต้องเลื่อนรอบ'));$('#tellMe').addEventListener('click',()=>say('บันทึกชื่อไว้สำหรับรอบกลุ่มแล้ว'));$('#checkSeats').addEventListener('click',()=>{const box=$('#seatLoading'),b=$('#checkSeats');chooseLedger(0);box.hidden=false;b.disabled=true;setTimeout(()=>{box.hidden=true;b.disabled=false;say('รอบเสาร์ 10:30 ยังมี 6 ที่นั่งสำหรับครอบครัว')},1100)});
+const phone=$('#phone');phone.addEventListener('input',()=>{const ok=/^0\d{9}$/.test(phone.value.trim());phone.setAttribute('aria-invalid',String(!ok));phone.closest('.field').classList.toggle('bad',!ok)});showStory(0);updateClass(50);
+</script>
+</body>
+</html>

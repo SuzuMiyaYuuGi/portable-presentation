@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ห้องพิมพ์บรรทัดแรก · บริการพิมพ์จดหมาย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/canvas-04-s4.webp">
+<style>
+:root{--bg0:#ece7db;--bg1:#ddd5c3;--soft:#e1d9c9;--ink:#26231f;--muted:#655e53;--red:#a63a2b;--red-dark:#7b281f;--green:#4b5d52;--line:rgba(38,35,31,.22);--sans:"Sarabun","Leelawadee UI",sans-serif;--display:"Special Elite","Sarabun",serif}
+*{box-sizing:border-box}
+html{background:#d8cdbb}
+body{margin:0;background:linear-gradient(135deg,#f4efe4 0,#ece7db 42%,#c9bca8 100%);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:var(--red);text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 56px;border-bottom:1px solid var(--line);background:rgba(236,231,219,.95)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.brand svg{width:30px;height:30px;color:var(--red);flex:none}
+.brand b{display:block;font-size:15px;line-height:1.35;font-weight:600}
+.brand span{display:block;font-size:13px;line-height:1.4;color:var(--muted)}
+nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 13px;border-radius:4px;color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{background:var(--bg1)}
+nav a[aria-current=page]{color:var(--red);box-shadow:inset 0 -2px 0 var(--red)}
+.hours{font-size:13px;color:var(--muted);white-space:nowrap}
+.hero{position:relative;height:580px;overflow:hidden;background:var(--bg1)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 46%}
+.hero-letter{position:relative;z-index:2;width:min(650px,calc(100% - 48px));margin:30px auto 0;padding:22px 30px 24px;border:1px solid rgba(38,35,31,.5);border-radius:4px;background:var(--bg0);box-shadow:6px 7px 0 rgba(38,35,31,.13),0 18px 30px rgba(25,21,17,.2)}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--red);text-transform:uppercase;margin:0 0 13px}
+h1,h2,h3{font-family:var(--sans);margin:0;line-height:1.34}
+h1{font-size:58px;letter-spacing:-.02em}
+h2{font-size:42px}
+h3{font-size:25px}
+.lead{margin:12px 0 20px;color:var(--muted);font-size:18px;line-height:1.58}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);font-weight:600;text-decoration:none}
+.btn:hover{background:var(--bg1)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btn:active{transform:translateY(2px)}
+.btn:disabled{background:#d9d0bf;border-color:#d9d0bf;color:#585044;cursor:not-allowed;transform:none}
+.btn.small{min-height:44px;padding:0 14px}
+.desk{padding:62px 0 72px}
+.sheet{position:relative;width:min(900px,calc(100% - 48px));margin:0 auto;padding:46px 56px 58px 86px;border:1px solid rgba(38,35,31,.4);border-radius:4px;background:var(--bg0);box-shadow:6px 8px 0 #d4c8b2,0 20px 38px rgba(25,21,17,.18)}
+.sheet::before{content:"";position:absolute;left:62px;top:34px;bottom:34px;width:1px;background:rgba(166,58,43,.45)}
+.sheet-head{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:28px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
+.sheet-head h2{font-size:42px}
+.sheet-head p:not(.kicker){margin:8px 0 0;color:var(--muted)}
+.issue-stamp{font:400 15px/1.45 var(--display);text-align:right;color:var(--red);border-top:1px solid var(--red);padding-top:8px}
+.sheet-row{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:26px;align-items:start;margin:0 0 22px}
+.typed{margin:0;font-size:18px;line-height:1.62;color:var(--ink)}
+.typed + .typed{margin-top:14px}
+.typed strong{font-weight:600}
+.blank{display:inline-flex;vertical-align:middle;min-width:124px;max-width:100%;margin:2px 3px}
+.blank input,.blank select{height:44px;width:100%;min-width:120px;padding:0 10px;border:1px solid rgba(38,35,31,.58);border-radius:3px;background:#f2ecdf;color:var(--ink);font-family:var(--display);font-size:17px}
+.blank input[type=email]{min-width:190px;font-family:var(--sans);font-size:16px}
+.blank input[aria-invalid=true]{border:2px solid var(--ink);box-shadow:inset 4px 0 0 var(--red)}
+.blank select{font-family:var(--sans);font-size:16px}
+.blank input:focus,.blank select:focus{outline:3px solid var(--red);outline-offset:2px}
+.blank input::placeholder{color:var(--muted);opacity:1}
+.margin-col{padding-top:4px;border-left:1px solid rgba(38,35,31,.16);padding-left:18px}
+.red-note{display:block;color:var(--red);font-size:14px;line-height:1.5;font-weight:600;transform:rotate(-.7deg)}
+.red-note + .red-note{margin-top:12px}
+.red-note[hidden]{display:none}
+.red-note::before{content:"";display:block;width:30px;height:2px;background:var(--red);margin:0 0 7px;transform:rotate(-3deg)}
+.sheet-subhead{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin:30px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.sheet-subhead h3{font-size:28px}
+.sheet-subhead span{font:400 14px/1.4 var(--display);color:var(--muted)}
+.keyboard-wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin:10px 0 22px;padding:16px 18px;border:1px solid rgba(38,35,31,.32);border-radius:4px;background:var(--soft)}
+.keyboard{display:grid;grid-template-columns:repeat(3,minmax(78px,1fr));gap:12px 14px}
+.key{position:relative;min-width:78px;min-height:62px;border-radius:50%;border:4px solid #25231f;background:radial-gradient(circle at 38% 29%,#fffaf0 0 13%,#d9d1c0 24%,#aaa18e 57%,#3b3832 64%,#1e1c19 70%);box-shadow:0 6px 0 #201d1a,0 12px 19px rgba(25,21,17,.25);font:400 24px/1 var(--display);color:var(--ink);transition:transform .16s ease,box-shadow .16s ease}
+.key::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(255,255,255,.55);pointer-events:none}
+.key:hover{filter:brightness(1.04)}
+.key[aria-pressed=true]{transform:translateY(5px);background:radial-gradient(circle at 38% 29%,#8f3329 0 20%,#6d231d 37%,#4b1815 76%,#251512 84%);color:#fff;box-shadow:0 2px 0 #201d1a,0 6px 12px rgba(25,21,17,.25)}
+.key:disabled{opacity:.55;cursor:not-allowed}
+.key-summary{display:grid;gap:6px;align-content:center}
+.key-summary b{font:400 30px/1.3 var(--display);color:var(--red);letter-spacing:-.01em}
+.key-summary p{margin:0;color:var(--ink);font-size:16px;line-height:1.55}
+.key-summary small{font-size:14px;color:var(--muted)}
+.price-line{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.price-line strong{font:400 31px/1.3 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.inline-check{display:inline-flex;align-items:center;gap:8px;vertical-align:middle;min-height:44px;margin:0 3px}
+.inline-check input{width:22px;height:22px;accent-color:var(--red)}
+.form-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.form-actions small{font-size:14px;color:var(--muted)}
+.loading-line{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border:1px dashed var(--red);border-radius:3px;background:#f2ecdf;color:var(--red);font-weight:600}
+.loading-line[hidden]{display:none}
+.loading-dashes{font:400 20px/1 var(--display);letter-spacing:.15em;color:var(--red)}
+.plate{margin:24px 0 28px;padding:10px 10px 12px;border:1px solid rgba(38,35,31,.32);border-radius:3px;background:#e6dece;box-shadow:0 5px 12px rgba(25,21,17,.12);transform:rotate(.15deg)}
+.plate img{width:100%;height:230px;object-fit:cover;object-position:50% 52%;border:1px solid rgba(38,35,31,.25)}
+.plate figcaption{margin-top:8px;font-size:14px;color:var(--muted);text-align:center}
+.signature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:12px}
+.signature p{margin:0;font-size:17px;line-height:1.6}
+.signature .sign-line{display:block;height:44px;border-bottom:1px solid var(--ink);margin-top:18px;font:400 16px/1.4 var(--display);padding-top:14px;color:var(--red)}
+.queue{margin-top:36px;padding-top:24px;border-top:2px solid var(--ink)}
+.queue-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:14px}
+.queue-head h3{font-size:28px}
+.queue-head p{margin:5px 0 0;color:var(--muted)}
+.carbon-wrap{padding:10px;border:1px solid rgba(38,35,31,.35);border-radius:4px;background:#dce4dd}
+.tabs{display:flex;gap:3px;padding:0 8px}
+.tab{min-height:46px;padding:0 16px;border:1px solid rgba(38,35,31,.34);border-bottom:0;border-radius:4px 4px 0 0;background:#cfc7b7;color:var(--ink);font-weight:600;white-space:nowrap}
+.tab:hover{background:#e6dece}
+.tab[aria-selected=true]{background:#ece7db;color:var(--red);border-color:var(--ink)}
+.tabpanels{padding:14px;background:#ece7db;border:1px solid var(--ink)}
+.tabpanel[hidden]{display:none}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:#ded5c4;font-weight:600;white-space:nowrap}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f3ede1}
+td.num,th.num{text-align:right;font-family:var(--display);font-variant-numeric:tabular-nums}
+td.price{color:var(--red);font-weight:600}
+.status{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg0);font-size:13px}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+.status.ok::before{background:var(--green)}
+.status.wait::before{background:#8b6c2f}
+.empty-sheet{padding:34px 24px;text-align:center;border:1px dashed rgba(38,35,31,.35);background:linear-gradient(90deg,transparent 42px,rgba(166,58,43,.32) 42px,rgba(166,58,43,.32) 43px,transparent 43px)}
+.empty-sheet h4{font-size:26px;margin:0 0 6px;font-weight:600}
+.empty-sheet p{margin:0 auto 14px;color:var(--muted);max-width:480px}
+.foot{padding:28px 16px 38px;border-top:1px solid var(--line);background:var(--bg0);color:var(--muted);font-size:13px;text-align:center}
+dialog{border:1px solid var(--ink);border-radius:4px;padding:0;background:var(--bg0);color:var(--ink);width:min(560px,calc(100% - 32px));box-shadow:0 12px 24px rgba(25,21,17,.25)}
+dialog::backdrop{background:rgba(25,21,17,.62)}
+.dialog-in{position:relative;padding:30px}
+.dialog-close{position:absolute;right:16px;top:16px;width:44px;height:44px;border:1px solid var(--ink);border-radius:4px;background:var(--soft);color:var(--ink);font-size:25px;line-height:1}
+.dialog-in h2{font-size:32px;padding-right:50px}
+.dialog-in p{color:var(--muted)}
+.dialog-points{margin:16px 0;padding-left:20px;line-height:1.65}
+.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+#toast{position:fixed;left:24px;bottom:24px;z-index:30;width:min(360px,calc(100% - 48px));padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:4px;background:var(--soft);color:var(--ink);font-size:15px;box-shadow:0 8px 18px rgba(25,21,17,.2)}
+#toast[hidden]{display:none}
+@media(max-width:760px){
+  .top{padding:12px 16px;gap:8px;flex-wrap:wrap}
+  .hours{width:100%;white-space:normal}
+  .hero{height:560px}
+  .hero-letter{width:calc(100% - 28px);margin-top:18px;padding:18px}
+  h1{font-size:42px}
+  .lead{font-size:16px}
+  .sheet{width:calc(100% - 24px);padding:34px 18px 42px 42px}
+  .sheet::before{left:26px;top:24px;bottom:24px}
+  .sheet-head{grid-template-columns:1fr;gap:12px}
+  .sheet-head h2{font-size:34px}
+  .issue-stamp{text-align:left}
+  .sheet-row{grid-template-columns:1fr;gap:10px;margin-bottom:18px}
+  .margin-col{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:8px}
+  .typed{font-size:17px}
+  .blank{display:block;width:100%;margin:6px 0}
+  .blank input,.blank select{width:100%;min-width:0}
+  .blank input[type=email]{min-width:0}
+  .keyboard-wrap{grid-template-columns:1fr;padding:14px}
+  .keyboard{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .key{min-width:0}
+  .sheet-subhead{display:block}
+  .sheet-subhead span{display:block;margin-top:4px}
+  .plate img{height:180px}
+  .signature{grid-template-columns:1fr}
+  .queue-head{display:block}
+  .tabs{overflow-x:auto;padding:0 4px}
+  .tab{padding:0 12px}
+  .carbon-wrap{padding:6px}
+  .tabpanels{padding:10px}
+  #toast{left:16px;right:16px;bottom:16px;width:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top" aria-label="ห้องพิมพ์บรรทัดแรก กลับขึ้นต้น">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M4 9h24v16H4V9Zm2 2v12h20V11H6Zm2 2h16v2H8v-2Zm3-8h6v3h-6V5Z"/></svg>
+    <span><b>ห้องพิมพ์บรรทัดแรก</b><span>บริการพิมพ์จดหมายและต้นฉบับ</span></span>
+  </a>
+  <nav aria-label="เมนูหลัก">
+    <a href="#top" aria-current="page">หน้าบริการ</a>
+    <a href="#sheet">ต้นฉบับ</a>
+    <a href="#keys">แบบจดหมาย</a>
+    <a href="#queue">คิวสำเนา</a>
+  </nav>
+  <span class="hours" role="status" aria-live="polite">รับต้นฉบับถึง 17:00 · พิมพ์จบภายในวันทำการ</span>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-img" src="assets/canvas-01-s1.webp" alt="โต๊ะพิมพ์ดีดพร้อมกระดาษต้นฉบับและดินสอสีแดง">
+    <div class="hero-letter">
+      <p class="kicker">บริการพิมพ์จดหมาย · รับต้นฉบับวันนี้</p>
+      <h1 id="hero-title">ส่งข้อความหนึ่งเรื่อง<br>ให้เป็นจดหมายหนึ่งฉบับ</h1>
+      <p class="lead">กรอกช่องว่างในประโยคตรงหน้า เลือกแบบด้วยคีย์เครื่องพิมพ์ แล้วตรวจจำนวนบรรทัดและราคาก่อนฝากพิมพ์</p>
+      <div class="actions">
+        <button class="btn primary" id="openTerms" type="button">อ่านข้อตกลงก่อนฝากพิมพ์</button>
+        <a class="btn" href="#sheet">เปิดต้นฉบับ</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="desk" id="sheet" aria-labelledby="sheet-title">
+    <form class="sheet" id="letterForm" novalidate>
+      <div class="sheet-head">
+        <div>
+          <p class="kicker">ฉบับร่าง · MANUSCRIPT 003</p>
+          <h2 id="sheet-title">ต้นฉบับที่จะถูกพิมพ์</h2>
+          <p>ข้อความด้านล่างคือใบงานจริง ช่องว่างทุกช่องจะถูกพิมพ์ลงบนกระดาษตามประโยค</p>
+        </div>
+        <div class="issue-stamp">03 มีนาคม 2569<br>รับโดยห้องพิมพ์บรรทัดแรก</div>
+      </div>
+
+      <div class="sheet-row">
+        <div>
+          <p class="typed">เรียน <label class="blank"><span class="sr-only">ชื่อผู้รับ</span><input type="text" id="recipient" value="คุณอรุณี" aria-label="ชื่อผู้รับ" autocomplete="off"></label> ข้าพเจ้า <label class="blank"><span class="sr-only">ชื่อผู้ส่ง</span><input type="text" id="sender" value="คุณนภัส" aria-label="ชื่อผู้ส่ง" autocomplete="name"></label> ขอฝากข้อความนี้ให้พิมพ์ด้วยถ้อยคำสุภาพและตรวจทานก่อนปิดซอง</p>
+        </div>
+        <aside class="margin-col" aria-label="บันทึกบรรณาธิการ">
+          <span class="red-note">ตรวจชื่อผู้รับอีกครั้ง</span>
+        </aside>
+      </div>
+
+      <div class="sheet-subhead" id="keys">
+        <h3>เลือกแบบด้วยคีย์เครื่องพิมพ์</h3>
+        <span id="draftCount">A–F · 6 แบบ</span>
+      </div>
+      <div class="keyboard-wrap">
+        <div class="keyboard" role="group" aria-label="เลือกแบบต้นฉบับ A ถึง F">
+          <button class="key" type="button" data-key="0" aria-pressed="true" aria-label="แบบ A จดหมายรับรอง">A</button>
+          <button class="key" type="button" data-key="1" aria-pressed="false" aria-label="แบบ B จดหมายสมัครงาน">B</button>
+          <button class="key" type="button" data-key="2" aria-pressed="false" aria-label="แบบ C จดหมายถึงบรรณาธิการ">C</button>
+          <button class="key" type="button" data-key="3" aria-pressed="false" aria-label="แบบ D จดหมายรัก">D</button>
+          <button class="key" type="button" data-key="4" aria-pressed="false" aria-label="แบบ E การ์ดขอบคุณ">E</button>
+          <button class="key" type="button" data-key="5" aria-pressed="false" aria-label="แบบ F ข้อความสั้น">F</button>
+        </div>
+        <div class="key-summary" aria-live="polite">
+          <b id="draftName">จดหมายรับรอง</b>
+          <p id="draftNote">เหมาะสำหรับยืนยันการทำงานหรือการศึกษา พร้อมคำลงท้ายและช่องลงชื่อ</p>
+          <small id="draftMeta">12 บรรทัด · ราคา ฿420</small>
+        </div>
+      </div>
+
+      <div class="sheet-row">
+        <div>
+          <p class="typed">ข้าพเจ้าต้องการให้พิมพ์ฉบับนี้ในรูปแบบ <label class="blank"><span class="sr-only">ประเภทจดหมาย</span><select id="letterType" aria-label="ประเภทจดหมาย"><option>จดหมายทางการ</option><option>จดหมายส่วนตัว</option><option>จดหมายถึงบรรณาธิการ</option><option>จดหมายรัก</option></select></label> โดยใช้กระดาษ cotton 80 แกรม และให้พิมพ์ทั้งหมด <strong id="inlineLines">12</strong> บรรทัด ราคารวมเป็น <strong id="inlinePrice">฿420</strong> ต่อหนึ่งฉบับ</p>
+          <p class="typed">ให้ส่งผลพิมพ์และตรวจคำผิดมาที่ <label class="blank"><span class="sr-only">อีเมลแจ้งผล</span><input type="email" id="email" value="owner@" aria-label="อีเมลแจ้งผล" aria-invalid="true" aria-describedby="emailError"></label> และ <label class="inline-check"><input type="checkbox" id="consent" checked><span>ข้าพเจ้ายอมให้ทีมพิมพ์ตรวจคำและจัดหน้าให้ตรงช่องว่างด้านบน</span></label></p>
+        </div>
+        <aside class="margin-col" aria-label="ข้อสังเกตท้ายฉบับ">
+          <span class="red-note" id="emailError">ไม่ผ่าน · อีเมลยังไม่ครบ</span>
+          <span class="red-note">ตัดบรรทัดที่ยาวเกินหน้ากระดาษ</span>
+        </aside>
+      </div>
+
+      <figure class="plate">
+        <img src="assets/canvas-04-s4.webp" alt="การ์ดดัชนีสามใบผูกด้วยด้ายสีแดงบนโต๊ะเขียน">
+        <figcaption>สามช่วงของจดหมาย: ต้นเรื่อง ใจความ และคำลงท้าย ถูกเรียงตามด้ายสีแดง</figcaption>
+      </figure>
+
+      <div class="signature">
+        <p>ลงชื่อผู้ส่ง<br><span class="sign-line" id="signatureName">คุณนภัส</span></p>
+        <p>ตรวจก่อนพิมพ์<br><span class="sign-line" id="proofStatus">ยังไม่ได้ตรวจคำผิด</span></p>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn primary" id="submitLetter" type="submit" disabled>บันทึกต้นฉบับ</button>
+        <button class="btn" id="proofButton" type="button">ตรวจคำผิด</button>
+        <button class="btn" id="resetLetter" type="button">คืนค่าต้นฉบับ</button>
+        <small id="formHint">ปุ่มบันทึกจะเปิดเมื่ออีเมลถูกต้องและยอมรับข้อตกลง</small>
+      </div>
+      <div class="loading-line" id="proofLoading" hidden aria-busy="true" role="status"><span class="loading-dashes" aria-hidden="true">------</span><span>กำลังจัดหน้าและตรวจคำผิด…</span></div>
+
+      <section class="queue" id="queue" aria-labelledby="queue-title">
+        <div class="queue-head">
+          <div>
+            <h3 id="queue-title">คิวจดหมายสำเนาคาร์บอน</h3>
+            <p>แต่ละแท็บคือถาดบนโต๊ะตรวจ เลขบรรทัดและราคาอ่านตรงแนวเดียวกัน</p>
+          </div>
+        </div>
+        <div class="carbon-wrap">
+          <div class="tabs" role="tablist" aria-label="ถาดคิวจดหมาย">
+            <button class="tab" id="tab-today" role="tab" aria-selected="true" aria-controls="panel-today" tabindex="0">รับวันนี้</button>
+            <button class="tab" id="tab-check" role="tab" aria-selected="false" aria-controls="panel-check" tabindex="-1">กำลังตรวจ</button>
+            <button class="tab" id="tab-empty" role="tab" aria-selected="false" aria-controls="panel-empty" tabindex="-1">ยังไม่มีต้นฉบับ</button>
+          </div>
+          <div class="tabpanels">
+            <div class="tabpanel" id="panel-today" role="tabpanel" aria-labelledby="tab-today">
+              <div class="table-scroll">
+                <table>
+                  <thead><tr><th>เลขที่</th><th>แบบ</th><th class="num">บรรทัด</th><th class="num">ราคา</th><th>สถานะ</th></tr></thead>
+                  <tbody>
+                    <tr><td>M-1042</td><td>จดหมายรับรอง</td><td class="num">12</td><td class="num price">฿420</td><td><span class="status ok">พร้อมพิมพ์</span></td></tr>
+                    <tr><td>M-1043</td><td>จดหมายสมัครงาน</td><td class="num">18</td><td class="num price">฿510</td><td><span class="status wait">รอตรวจ</span></td></tr>
+                    <tr><td>M-1044</td><td>จดหมายถึงบรรณาธิการ</td><td class="num">15</td><td class="num price">฿465</td><td><span class="status">รอจัดหน้า</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="tabpanel" id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden>
+              <div class="table-scroll">
+                <table>
+                  <thead><tr><th>เลขที่</th><th>แบบ</th><th class="num">บรรทัด</th><th class="num">ราคา</th><th>จุดที่ตรวจ</th></tr></thead>
+                  <tbody>
+                    <tr><td>M-1038</td><td>จดหมายรัก</td><td class="num">14</td><td class="num price">฿450</td><td>คำลงท้ายและชื่อผู้รับ</td></tr>
+                    <tr><td>M-1039</td><td>การ์ดขอบคุณ</td><td class="num">8</td><td class="num price">฿360</td><td>ระยะขอบซ้าย</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="tabpanel" id="panel-empty" role="tabpanel" aria-labelledby="tab-empty" hidden>
+              <div class="empty-sheet">
+                <h4>ยังไม่มีต้นฉบับที่รอตรวจ</h4>
+                <p>เมื่อมีจดหมายที่ยังไม่ได้ตรวจคำหรือจัดหน้า ฉบับนั้นจะมาอยู่บนกระดาษนี้พร้อมเลขติดตาม</p>
+                <button class="btn small" id="useDraft" type="button">ใช้ต้นฉบับนี้</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">ห้องพิมพ์บรรทัดแรก · ข้อมูลบริการและต้นฉบับเป็นตัวอย่างสำหรับสาธิต</footer>
+
+<dialog id="termsDialog" aria-labelledby="terms-title">
+  <div class="dialog-in">
+    <button class="dialog-close" id="termsClose" type="button" aria-label="ปิดข้อตกลง">×</button>
+    <p class="kicker">ก่อนฝากพิมพ์</p>
+    <h2 id="terms-title">ข้อตกลงหนึ่งหน้า</h2>
+    <p>ข้อความที่กรอกจะถูกจัดเป็นต้นฉบับหนึ่งแผ่นและส่งกลับให้ตรวจก่อนลงมือพิมพ์จริง</p>
+    <ul class="dialog-points">
+      <li>ระบบนับจำนวนบรรทัดจากแบบ A–F ที่เลือก และคิดราคา ฿240 + ฿15 ต่อบรรทัด</li>
+      <li>ช่องว่างทุกช่องจะถูกพิมพ์ตามตำแหน่งในประโยค ไม่แยกเป็นแบบฟอร์มอีกชุด</li>
+      <li>สามารถแก้ข้อความได้ก่อนกดยืนยันส่งพิมพ์</li>
+    </ul>
+    <div class="dialog-actions">
+      <button class="btn" id="termsBack" type="button">กลับไปดูต้นฉบับ</button>
+      <button class="btn primary" id="termsAccept" type="button">เข้าใจแล้ว</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const toast = $('toast');
+let toastTimer;
+function say(message) {
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 5000);
+}
+toast.addEventListener('mouseenter', () => clearTimeout(toastTimer));
+toast.addEventListener('mouseleave', () => { toastTimer = setTimeout(() => { toast.hidden = true; }, 2500); });
+
+const terms = $('termsDialog');
+$('openTerms').addEventListener('click', () => terms.showModal());
+$('termsClose').addEventListener('click', () => terms.close());
+$('termsBack').addEventListener('click', () => terms.close());
+$('termsAccept').addEventListener('click', () => { terms.close(); say('รับทราบข้อตกลงแล้ว'); });
+terms.addEventListener('click', (event) => { if (event.target === terms) terms.close(); });
+
+const drafts = [
+  { name: 'จดหมายรับรอง', lines: 12, note: 'เหมาะสำหรับยืนยันการทำงานหรือการศึกษา พร้อมคำลงท้ายและช่องลงชื่อ' },
+  { name: 'จดหมายสมัครงาน', lines: 18, note: 'มีพื้นที่สำหรับแนะนำประสบการณ์และเหตุผลที่เหมาะกับตำแหน่ง' },
+  { name: 'จดหมายถึงบรรณาธิการ', lines: 15, note: 'เน้นประเด็นเดียวในย่อหน้าเปิดและปิดด้วยข้อเสนอที่ชัดเจน' },
+  { name: 'จดหมายรัก', lines: 14, note: 'ใช้กระดาษอุ่นและประโยคสั้น เก็บถ้อยคำตรงไปตรงมาโดยไม่เร่งรัด' },
+  { name: 'การ์ดขอบคุณ', lines: 8, note: 'สั้น กระชับ และขอบคุณผู้รับด้วยรายละเอียดหนึ่งเรื่อง' },
+  { name: 'ข้อความสั้น', lines: 5, note: 'ใช้สำหรับข้อความแจ้งความหรือคำขอบคุณสั้น ๆ เท่านั้น' }
+];
+const keys = [...document.querySelectorAll('.key')];
+function formatMoney(v) { return '฿' + Math.round(v).toLocaleString('en-US'); }
+function chooseDraft(index, focus) {
+  const i = Math.max(0, Math.min(drafts.length - 1, index));
+  const d = drafts[i];
+  const price = 240 + d.lines * 15;
+  keys.forEach((key, j) => {
+    key.setAttribute('aria-pressed', String(j === i));
+    key.tabIndex = j === i ? 0 : -1;
+    if (j === i && focus) key.focus();
+  });
+  $('draftName').textContent = d.name;
+  $('draftNote').textContent = d.note;
+  $('draftMeta').textContent = d.lines + ' บรรทัด · ราคา ' + formatMoney(price);
+  $('inlineLines').textContent = String(d.lines);
+  $('inlinePrice').textContent = formatMoney(price);
+  $('draftCount').textContent = String.fromCharCode(65 + i) + ' · ' + (i + 1) + '/6';
+  $('proofStatus').textContent = 'ยังไม่ได้ตรวจคำผิด';
+}
+keys.forEach((key, i) => {
+  key.addEventListener('click', () => chooseDraft(i, false));
+  key.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    let next = i;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (i - 1 + keys.length) % keys.length;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (i + 1) % keys.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = keys.length - 1;
+    chooseDraft(next, true);
+  });
+});
+chooseDraft(0, false);
+
+const email = $('email');
+const emailError = $('emailError');
+const consent = $('consent');
+const submitLetter = $('submitLetter');
+function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }
+function updateForm() {
+  const okEmail = validEmail(email.value);
+  email.setAttribute('aria-invalid', String(!okEmail));
+  emailError.hidden = okEmail;
+  submitLetter.disabled = !(okEmail && consent.checked);
+}
+email.addEventListener('input', updateForm);
+consent.addEventListener('change', updateForm);
+updateForm();
+
+$('recipient').addEventListener('input', (event) => { $('draftNote').textContent = 'เรียน ' + (event.target.value || 'ผู้รับ') + ' · ' + drafts[keys.findIndex((k) => k.getAttribute('aria-pressed') === 'true')].note; });
+$('sender').addEventListener('input', (event) => { $('signatureName').textContent = event.target.value || 'ผู้ส่ง'; });
+$('resetLetter').addEventListener('click', () => {
+  $('recipient').value = 'คุณอรุณี';
+  $('sender').value = 'คุณนภัส';
+  $('signatureName').textContent = 'คุณนภัส';
+  email.value = 'owner@';
+  $('letterType').value = 'จดหมายทางการ';
+  consent.checked = true;
+  chooseDraft(0, false);
+  updateForm();
+});
+$('proofButton').addEventListener('click', () => {
+  const loading = $('proofLoading');
+  loading.hidden = false;
+  $('proofButton').disabled = true;
+  setTimeout(() => {
+    loading.hidden = true;
+    $('proofButton').disabled = false;
+    $('proofStatus').textContent = 'ตรวจคำผิดแล้ว · 03 นาที';
+    say('ตรวจคำผิดแล้ว ยังเหลือช่องที่ต้องยืนยันหนึ่งจุด');
+  }, 650);
+});
+$('letterForm').addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (submitLetter.disabled) return;
+  const target = $('recipient').value || 'ผู้รับ';
+  say('บันทึกต้นฉบับ ' + $('draftName').textContent + ' สำหรับ ' + target + ' แล้ว');
+});
+$('useDraft').addEventListener('click', () => {
+  $('tab-today').click();
+  $('recipient').focus();
+  say('ย้ายไปที่ต้นฉบับด้านบนแล้ว');
+});
+
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function selectTab(index, focus) {
+  tabs.forEach((tab, i) => {
+    const selected = i === index;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    $(tab.getAttribute('aria-controls')).hidden = !selected;
+    if (selected && focus) tab.focus();
+  });
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => selectTab(i, false));
+  tab.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    let next = i;
+    if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+    if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = tabs.length - 1;
+    selectTab(next, true);
+  });
+});
+</script>
+</body>
+</html>

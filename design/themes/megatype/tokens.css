@@ -1,0 +1,16 @@
+/* Mega Type: tokens for any UI. Generated from implement/assets/templates/megatype.html */
+:root {
+  --a1: #ff8fa3;
+  --a2: #f6e7d8;
+  --a3: #ffc145;
+  --grad: linear-gradient(90deg,#ff8fa3,#ff8fa3);
+  --bg0: #5c0a14;
+  --bg1: #6f1220;
+  --ink: #fbefe6;
+  --muted: #ecd0c9;
+  --line: rgba(251,239,230,.24);
+  --glass: #6f1220;
+  --soft: #7d1c2a;
+  --sans: "Kanit","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Anton","Kanit","Arial Narrow",Impact,sans-serif;
+}

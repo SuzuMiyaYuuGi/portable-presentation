@@ -1,0 +1,23 @@
+/* Cabinet Memo: tokens for any UI. Generated from implement/assets/templates/cabinet.html */
+:root {
+  --a1: #9f2f2b;
+  --a2: #28251f;
+  --a3: #b8a37b;
+  --grad: linear-gradient(90deg,#9f2f2b,#9f2f2b);
+  --bg0: #f2ead8;
+  --bg1: #fbf5e7;
+  --ink: #25221d;
+  --muted: #5f584d;
+  --line: #cbbd9f;
+  --glass: #fbf5e7;
+  --soft: #e5d8bf;
+  --on-a1: #ffffff;
+  --slide-bg: #f2ead8;
+  --th-ink: #ffffff;
+  --media-r: 0px;
+  --cb-rule: #9f2f2b;
+  --cb-acc: #8a2824;
+  --cb-zebra: #e8ddc6;
+  --sans: "Source Serif 4","Niramit","Leelawadee UI",Tahoma,serif;
+  --display: "Source Serif 4","Niramit","Leelawadee UI",serif;
+}

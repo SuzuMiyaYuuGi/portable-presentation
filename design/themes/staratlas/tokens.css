@@ -1,0 +1,19 @@
+/* Star Atlas: tokens for any UI. Generated from implement/assets/templates/staratlas.html */
+:root {
+  --a1: #c9a24b;
+  --a2: #7cc0d8;
+  --a3: #f1e4c2;
+  --grad: linear-gradient(#c9a24b,#c9a24b);
+  --bg0: #0b1430;
+  --bg1: #16224c;
+  --ink: #f1e4c2;
+  --muted: #c6d0e0;
+  --line: rgba(201,162,75,.34);
+  --glass: #16224c;
+  --soft: #12204a;
+  --slide-bg: #0b1430;
+  --hdr-ink: #f1e4c2;
+  --hdr-muted: #c6d0e0;
+  --sans: "Niramit","Leelawadee UI",sans-serif;
+  --display: "Charm","Niramit",serif;
+}

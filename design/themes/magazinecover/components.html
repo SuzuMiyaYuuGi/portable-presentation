@@ -1,0 +1,243 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORM Quarterly · ฉบับ 18</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,500;0,700;1,500&family=Noto+Serif+Thai:wght@500;700;900&family=Anuphan:wght@400;500;600&display=swap">
+<style>
+:root{--a1:#c2415a;--a2:#3f3cbb;--a3:#f3b33d;--bg0:#fff8f3;--bg1:#fffefa;--ink:#30243a;--muted:#5f5160;--line:rgba(48,36,58,.18);--soft:#f8e1df;--sans:"Anuphan","Leelawadee UI",sans-serif;--display:"Noto Serif Thai","Cormorant Infant",serif;--cg:"Cormorant Infant",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.5 var(--sans)}
+h1,h2,h3,p,blockquote{margin:0}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+.bar{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 48px;background:var(--bg0)}
+.bar b{font:700 14px/1.5 var(--cg);letter-spacing:.18em}
+.bar svg{width:24px;height:24px;stroke:var(--a1);fill:none;stroke-width:1.6}
+nav{margin-left:auto}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav a{display:flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font:500 16px/1.5 var(--sans);border-top:3px solid transparent}
+nav a:hover{color:var(--a1)}
+nav a[aria-current=page]{color:var(--a1);font-weight:600;border-top-color:var(--ink)}
+.cover{position:relative;min-height:780px;background:var(--soft);overflow:hidden;display:grid;grid-template-columns:1fr 1fr 1fr}
+.sitter{position:absolute;inset:0 0 auto 0;width:100%;height:620px;object-fit:cover;object-position:50% 100%;z-index:1;pointer-events:none}
+.lines{position:relative;z-index:2;padding:340px 0 40px 48px;display:grid;gap:24px;align-content:start}
+.lines.r{padding:340px 48px 40px 0;text-align:right;grid-column:3}
+.line{padding-top:14px;border-top:3px solid var(--ink)}
+.line h2{font:900 34px/1.38 var(--display)}
+.line p{font-size:17px;margin-top:4px}
+.kick{font:italic 500 20px/1.4 var(--cg)}
+.bc{position:absolute;z-index:2;left:48px;top:30px;width:180px;background:#fff;padding:10px 12px;font-size:13px;line-height:1.5}
+.mid{position:absolute;z-index:3;left:48px;right:48px;bottom:28px;text-align:left;padding:0}
+.mid h1{font:900 56px/1.36 var(--display);color:var(--a1);text-shadow:none}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:16px;justify-content:center}
+.mid .row{justify-content:flex-start}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:2px solid var(--a1);border-radius:0;background:var(--a1);color:#fff;font:600 16px/1.5 var(--sans);cursor:pointer;transition:background .16s}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn:active{background:var(--a2);border-color:var(--a2)}
+.btn.alt{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn.alt:hover{background:var(--a3);border-color:var(--ink)}
+.btn.alt:active{background:var(--ink);color:#fff}
+.btn.txt{border:0;background:none;color:var(--ink);text-decoration:underline 3px var(--a1);text-underline-offset:5px;padding:0 10px}
+.btn.txt:hover{color:var(--a1);background:none}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed}
+.btn.txt:disabled{background:none;text-decoration:none}
+.sec{padding:72px 48px}
+.en{font:italic 500 20px/1.4 var(--cg);letter-spacing:.05em;color:var(--muted)}
+h2.t{font:900 44px/1.38 var(--display);margin:2px 0 24px}
+.toc{display:grid;grid-template-columns:470px 1fr;gap:48px;align-items:stretch}
+.toc .pic{background:var(--soft);min-height:420px;overflow:hidden}
+.toc .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.entry{display:grid;grid-template-columns:72px 1fr;gap:4px 12px;color:var(--ink);text-decoration:none;padding:14px 0;border-bottom:2px dotted rgba(48,36,58,.35);min-height:72px;align-items:start}
+.entry b{font:700 54px/1 var(--cg);color:var(--a1);grid-row:span 2}
+.entry strong{font:700 22px/1.4 var(--display)}
+.entry:hover strong{color:var(--a1)}
+.entry span{font-size:17px}
+.shop{position:relative;min-height:520px;background:var(--bg1)}
+.shop img{width:100%;height:520px;object-fit:cover;display:block}
+.disc{position:absolute;display:grid;place-content:center;width:120px;aspect-ratio:1;border-radius:50%;background:var(--a3);color:var(--ink);text-align:center;font:400 14px/1.35 var(--sans);text-decoration:none;transition:transform .2s}
+.disc b{font:700 24px/1.2 var(--cg)}
+.disc:nth-of-type(2n){background:var(--a1);color:#fff}
+.disc:hover{transform:scale(1.06) rotate(-4deg)}
+.col{display:grid;grid-template-columns:200px 1fr 280px;min-height:420px}
+.side{writing-mode:vertical-rl;rotate:180deg;padding:32px 40px;background:var(--a2);color:var(--bg1);font:700 54px/1.2 var(--cg);letter-spacing:.04em}
+.col .txt{columns:2;column-gap:36px;padding:48px;font-size:18px;line-height:1.7}
+.col .txt::first-letter{float:left;font:900 64px/1 var(--display);color:var(--a1);padding-right:8px}
+.quote{align-self:center;padding-top:16px;border-top:6px solid var(--a1);margin:0 48px 0 0;color:var(--a1);font:700 30px/1.5 var(--display)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px;max-width:820px;margin-top:24px}
+label{display:block;font:700 17px/1.5 var(--display);margin-bottom:4px}
+.in{width:100%;min-height:48px;padding:0;border:0;border-bottom:2px dotted var(--muted);border-radius:0;background:transparent;color:var(--ink);font:400 17px/1.5 var(--sans)}
+.in:focus{border-bottom:3px solid var(--a2)}
+.help{font-size:14px;color:var(--muted);margin-top:4px}
+.bad .in{border-bottom:2px solid var(--a1)}
+.bad .help{color:#a8344b;font-weight:600}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;font:400 16px var(--sans);grid-column:1/-1;margin:0}
+.chk input{width:24px;height:24px;accent-color:var(--a1)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th{font:700 20px/1.5 var(--cg);text-align:left;padding:10px 12px;border-bottom:4px solid var(--a1)}
+td{height:48px;padding:0 12px;border-bottom:2px dotted rgba(48,36,58,.35)}
+td.n,th.n{text-align:right}
+.pl{display:inline-block;padding:0 14px;min-height:28px;border-radius:14px;font-size:14px;line-height:28px}
+.pl.r{background:var(--a1);color:#fff}.pl.y{background:var(--a3);color:var(--ink)}.pl.o{border:1px solid var(--ink)}.pl.o s{opacity:1}.pl.m{color:var(--muted)}
+[role=tablist]{display:flex;gap:28px}
+[role=tab]{min-height:48px;padding:0;border:0;border-bottom:4px solid transparent;background:none;color:var(--muted);font:700 24px/1.5 var(--display);cursor:pointer}
+[role=tab]:hover{color:var(--ink)}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--a1)}
+[role=tabpanel]{padding:16px 0;max-width:34em;font-size:18px;line-height:1.7}
+dialog{width:min(480px,calc(100% - 32px));padding:36px;border:0;background:var(--a3);color:var(--ink)}
+dialog::backdrop{background:rgba(48,36,58,.6)}
+dialog h2{font:900 34px/1.38 var(--display);margin-bottom:8px}
+dialog .btn{background:var(--ink);border-color:var(--ink)}dialog .btn:hover{background:var(--a1);border-color:var(--a1)}
+dialog .btn.alt{background:transparent}dialog .btn.alt:hover{background:var(--bg1);color:var(--ink)}
+dialog :focus-visible{outline-color:var(--ink)}
+.toast{position:fixed;left:0;right:0;bottom:0;min-height:48px;display:none;align-items:center;padding:0 48px;background:var(--ink);color:#fff;font-size:16px}
+.toast.on{display:flex}
+.states{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.plate{width:180px;height:180px;border-radius:50%;background:#fff;margin-bottom:12px}
+.empty h3{font:900 28px/1.4 var(--display)}
+.load{background:var(--soft);padding:32px;min-height:220px;display:grid;align-content:end;gap:10px;position:relative}
+.load::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--a1);transform-origin:left;animation:p 1.6s linear infinite}
+@keyframes p{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+footer{display:flex;justify-content:space-between;padding:16px 48px 40px;font-size:13px;color:var(--muted)}
+@keyframes slide{from{opacity:0;transform:translateX(28px)}}
+.lines.r .line{animation:slide .7s both}
+@media(max-width:900px){
+.bar{padding:0 16px}
+nav{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--bg1);border-top:1px solid var(--ink);z-index:5}
+nav ul{gap:0;justify-content:space-around}nav a{min-height:56px;font-size:14px;border-top:0}
+body{padding-bottom:72px}
+.cover{display:block;min-height:0;padding-bottom:32px}
+.sitter{position:relative;top:auto;left:auto;right:auto;height:300px;margin-top:0}
+.bc,.lines,.lines.r{position:relative;left:auto;top:auto;padding:16px;text-align:left}
+.bc{margin:16px;width:auto}
+.mid{position:relative;left:auto;right:auto;bottom:auto;padding:18px 16px 8px;background:var(--soft)}
+.mid h1{font-size:38px}
+.mid .row{justify-content:flex-start}
+.toc,.col,.states,form{grid-template-columns:1fr}
+.toc .pic{min-height:260px}
+.sec{padding:48px 16px}
+h2.t{font-size:30px}
+.shop img{height:360px}
+.disc{position:static;width:auto;aspect-ratio:auto;min-height:44px;border-radius:30px;padding:6px 18px;display:inline-flex;gap:8px;margin:4px}
+.col .side{writing-mode:horizontal-tb;rotate:none;font-size:30px;padding:16px}
+.col .txt{columns:1;padding:24px 16px}
+.quote{margin:0 16px 24px}
+.toast{padding:0 16px;bottom:56px}
+footer{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2.5-9-2v14c4-.5 7 0 9 2 2-2 5-2.5 9-2V4c-4-.5-7 0-9 2zM12 6v14"/></svg><b>FORM / QUARTERLY</b>
+<nav aria-label="เมนูหลัก"><ul>
+<li><a href="#" aria-current="page">เล่มนี้</a></li>
+<li><a href="#">เรื่อง</a></li>
+<li><a href="#">ของน่าใช้</a></li>
+<li><a href="#">คลัง</a></li>
+</ul></nav>
+</header>
+
+<main>
+<section class="cover" aria-label="ปกฉบับที่ 18">
+<img class="sitter" src="assets/art-01-s1.svg" alt="ภาพวาดนักปั้นไม่มีใบหน้า สวมปกเสื้อสีกุหลาบ">
+<div class="bc">ฉบับ 18 · เม.ย.–มิ.ย. 2570 · 120 บาท</div>
+<div class="lines">
+<div class="line"><p class="kick">Cover story</p><h2>รอยนิ้วบนขอบชาม</h2><p>ช่างปั้นที่รอเตาเย็นสามวันก่อนเปิดฝา</p></div>
+<div class="line"><h2>ของน่าใช้</h2><p>เก้าชิ้นจากดินเผาริมวัง</p></div>
+</div>
+<div class="lines r">
+<div class="line"><h2>สามคำถาม</h2><p>ถึงคนทำถ้วยวันละสี่สิบใบ</p></div>
+<div class="line"><h2>คอลัมน์</h2><p>ทำไมต้องรอเตาเย็น</p></div>
+</div>
+<div class="mid"><h1>ดินจำมือ</h1>
+<div class="row"><button class="btn" id="open">อ่านฉบับนี้</button><button class="btn alt" id="tbtn">เก็บไว้อ่านทีหลัง</button><button class="btn txt">ดูสารบัญ</button><button class="btn" disabled>หมดแล้ว</button></div></div>
+</section>
+
+<section class="sec">
+<p class="en">Contents · Issue 18</p>
+<h2 class="t">ในเล่มนี้</h2>
+<div class="toc">
+<div class="pic"><img src="assets/art-06-s2.svg" alt=""></div>
+<div>
+<a class="entry" href="#"><b>04</b><strong>จากบรรณาธิการ</strong><span>ทำไมฉบับนี้ทั้งเล่มจึงมีกลิ่นดิน</span></a>
+<a class="entry" href="#"><b>12</b><strong>มายากับดิน</strong><span>ปั้นถ้วยวันละสี่สิบใบ แต่เก็บไว้ขายเพียงสิบใบ</span></a>
+<a class="entry" href="#"><b>26</b><strong>สามคำถามถึงคนทำถ้วย</strong><span>สัมภาษณ์ · เรื่อง ณิชา รุ่งเรือง</span></a>
+</div></div>
+</section>
+
+<section class="sec" style="padding-top:0">
+<p class="en">Shop · Objects</p>
+<h2 class="t">ของน่าใช้</h2>
+<div class="shop">
+<img src="assets/art-03-s6.svg" alt="ภาชนะดินเผาห้าชิ้นวางเอียงบนพื้นสีชมพู">
+<a class="disc" href="#" style="left:6%;top:42%"><b>฿390</b>ถ้วยชา</a>
+<a class="disc" href="#" style="left:18%;top:70%"><b>฿640</b>ชามข้าว</a>
+<a class="disc" href="#" style="left:30%;top:26%"><b>฿1,200</b>แจกัน</a>
+<a class="disc" href="#" style="left:55%;top:45%"><b>฿450</b>จานเล็ก</a>
+</div>
+</section>
+
+<section class="col" aria-label="คอลัมน์">
+<div class="side" aria-hidden="true">Clay remembers every hand</div>
+<div class="txt">ถ้าเปิดเร็ว เคลือบจะร้าวเป็นเส้นเล็กๆ บางใบเสียงดังเหมือนน้ำแข็งแตกกลางคืน มายารอสามวันเต็มทุกครั้ง เพราะดินที่ยังร้อนไม่ยอมให้ใครรีบ</div>
+<blockquote class="quote">"ทุกใบจำมือคนปั้นได้"</blockquote>
+</section>
+
+<section class="sec">
+<p class="en">Subscribe</p>
+<h2 class="t">รับเล่มถึงบ้าน</h2>
+<form novalidate>
+<div><label for="n">ชื่อผู้รับ</label><input class="in" id="n" value="คุณอรทัย" aria-describedby="nh"><p class="help" id="nh">ใช้ชื่อเดียวกับหน้าซองที่รับ</p></div>
+<div><label for="p">จำนวนฉบับ</label><select class="in" id="p"><option>4 ฉบับ (หนึ่งปี)</option><option>2 ฉบับ</option><option>1 ฉบับ</option></select></div>
+<div class="bad"><label for="z">รหัสไปรษณีย์</label><input class="in" id="z" value="1020" aria-invalid="true" aria-describedby="zh"><p class="help" id="zh">ลองใส่เลขห้าหลัก เช่น 10200</p></div>
+<label class="chk"><input type="checkbox" checked>ส่งอีเมลแจ้งเมื่อฉบับใหม่ออก</label>
+</form>
+</section>
+
+<section class="sec" style="padding-top:0">
+<h2 class="t" style="font-size:34px">ราคาและสถานะ</h2>
+<div class="tw" tabindex="0" role="region" aria-label="ตารางราคา"><table>
+<thead><tr><th>ฉบับ</th><th>เรื่องหลัก</th><th class="n">ราคา (บาท)</th><th>สถานะ</th></tr></thead>
+<tbody>
+<tr><td>ฉบับ 18</td><td>ดินจำมือ</td><td class="n">120</td><td><span class="pl r">ฉบับใหม่</span></td></tr>
+<tr><td>ฉบับ 19</td><td>ไม้ที่ไม่ทาสี</td><td class="n">120</td><td><span class="pl y">กำลังจะวาง</span></td></tr>
+<tr><td>ฉบับ 17</td><td>ผ้าย้อมคราม</td><td class="n"><s>120</s></td><td><span class="pl o">หมดแล้ว</span></td></tr>
+<tr><td>ฉบับ 16</td><td>กระดาษสา</td><td class="n">100</td><td><span class="pl m">อ่านแล้ว ✓</span></td></tr>
+</tbody></table></div>
+<div role="tablist" aria-label="เลือกอ่าน" style="margin-top:56px">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0">เล่มนี้</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">เล่มก่อน</button>
+</div>
+<div role="tabpanel" id="p1" aria-labelledby="t1"><p>ฉบับ 18 พาไปที่โรงเตาริมวัง ดูมือที่ปั้นถ้วยวันละสี่สิบใบ</p></div>
+<div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>ฉบับ 17 ว่าด้วยผ้าย้อมครามและอ่างย้อมที่ไม่เคยล้างสะอาด</p></div>
+</section>
+
+<section class="sec" style="padding-top:0">
+<div class="states">
+<div class="empty"><div class="plate" aria-hidden="true"></div><h3>ชั้นนี้ยังว่าง</h3><p style="margin:4px 0 12px">เลือกเรื่องแรกของคุณ</p><button class="btn alt">ไปที่สารบัญ</button></div>
+<div class="load" role="status"><h3 style="font:900 28px/1.4 var(--display)">ดินจำมือ</h3><p>กำลังโหลดภาพประกอบ</p></div>
+</div>
+</section>
+</main>
+<footer><span>หน้า ปก · ฉบับ 18 ฤดูร้อน 2570</span><span>ชื่อ ราคา และบุคคลทั้งหมดเป็นข้อมูลสมมติ</span></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+<h2 id="dt">รับฉบับ 18</h2>
+<p>จัดส่งภายในสามวัน ราคา 120 บาท รวมค่าส่งแล้ว</p>
+<div class="row" style="justify-content:flex-start"><button class="btn" id="ok">ยืนยัน</button><button class="btn alt" id="no">ปิด</button></div>
+</dialog>
+<div class="toast" id="toast" role="status">เก็บ "รอยนิ้วบนขอบชาม" ไว้อ่านทีหลังแล้ว</div>
+<script>
+const $=s=>document.querySelector(s),d=$('#dlg'),t=$('#toast');
+$('#open').onclick=()=>d.showModal();$('#ok').onclick=$('#no').onclick=()=>d.close();
+$('#tbtn').onclick=()=>{t.classList.add('on');setTimeout(()=>t.classList.remove('on'),6000)};
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(x){tabs.forEach(y=>{const on=y===x;y.setAttribute('aria-selected',on);y.tabIndex=on?0:-1;document.getElementById(y.getAttribute('aria-controls')).hidden=!on});x.focus()}
+tabs.forEach((x,i)=>{x.onclick=()=>sel(x);x.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel(tabs[(i+k+tabs.length)%tabs.length])}}});
+</script>
+</body>
+</html>

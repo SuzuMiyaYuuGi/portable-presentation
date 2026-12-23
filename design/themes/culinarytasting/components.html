@@ -1,0 +1,170 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เมนูชิมฤดูหนาว · เมซง ล้านนา</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Pridi:wght@300;400;600&display=swap">
+<style>
+:root{--a1:#b45309;--a2:#3f1d1d;--a3:#eab308;--grad:linear-gradient(#b45309,#b45309);--bg0:#3f1d1d;--bg1:#4a2424;--ink:#f6e9d8;--muted:#e2cdb4;--line:rgba(246,233,216,.25);--glass:#4a2424;--soft:#5a2a2a;--slide-bg:#3f1d1d;--hdr-ink:#f6e9d8;--hdr-muted:#e2cdb4;--sans:"Pridi","Leelawadee UI",serif;--display:"Fraunces","Pridi",serif;--candle:#f2c94c;--cocoa:#3f2b24;--rust:#8a3a06}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:300 17px/1.55 var(--sans);background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 6px),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 7px),#3f1d1d}
+:is(a,button,input,select,summary):focus-visible,[role=tab]:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.plate :is(a,button,input):focus-visible,.china :focus-visible{outline-color:var(--a2)}
+header{display:flex;align-items:center;gap:32px;max-width:1240px;margin:auto;padding:20px 44px;position:sticky;top:0;z-index:20;background:#3f1d1d}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:600 13px/1.5 var(--display);letter-spacing:.2em;text-transform:uppercase}
+.brand svg{width:28px;height:28px;fill:none;stroke:var(--candle);stroke-width:1.8}
+nav{margin-left:auto;display:flex;gap:32px}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font:400 17px/1.5 var(--sans);position:relative}
+nav a:hover{color:var(--candle)}nav a[aria-current=page]{color:var(--candle)}nav a[aria-current=page]::after{content:"";position:absolute;left:50%;bottom:2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--a3)}
+#menu{display:none}
+main{max-width:1240px;margin:auto;padding:0 44px 96px}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:400}
+.voice{font:italic 400 18px/1.4 var(--display);letter-spacing:.06em;color:var(--candle);margin:0 0 8px}
+h1{font-size:clamp(42px,6vw,66px);line-height:1.34}h2{font-size:clamp(32px,4vw,42px);line-height:1.34}
+.hero{display:grid;grid-template-columns:minmax(280px,560px) 1fr;gap:64px;align-items:center;padding-top:16px}
+.hero img{width:100%;height:auto;display:block;animation:settle .8s cubic-bezier(.16,1,.3,1)}
+@keyframes settle{from{opacity:0;transform:scale(1.04)}}
+.lead{font-size:19px;max-width:460px;color:var(--muted);margin:16px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{min-height:48px;padding:0 26px;border:0;border-radius:24px;background:var(--a3);color:var(--a2);font:600 16px/1.5 var(--sans);cursor:pointer;display:inline-flex;align-items:center;transition:background .15s}
+.btn:hover{background:var(--candle)}.btn:active{background:var(--ink)}
+.btn.alt{background:var(--a1);color:#fff}.btn.alt:hover{background:#8f3f05}.btn.alt:active{background:var(--bg1);box-shadow:inset 0 0 0 1px var(--a3)}
+.btn.txt{background:none;color:var(--candle);text-decoration:underline;text-underline-offset:5px;padding:0 12px}.btn.txt:hover{background:none;text-decoration-thickness:2px}.btn.txt:active{color:var(--ink)}
+.btn:disabled{background:var(--soft);color:var(--muted);cursor:not-allowed}
+section{margin-top:96px}
+.split{display:grid;grid-template-columns:1fr minmax(260px,520px);gap:56px;align-items:center}
+.split img{width:100%;height:auto;display:block}
+.note{display:grid;grid-template-columns:1fr auto;gap:0 20px;padding:4px 0 4px 14px;border-left:2px solid var(--candle);font-size:17px;color:var(--muted);text-decoration:none;margin-bottom:20px}
+.note h3{font:600 19px/1.4 var(--sans);color:var(--ink)}.note p{margin:0;grid-column:1}.note .price{grid-row:1/3;grid-column:2;font:400 30px/1.3 var(--display);color:var(--candle);align-self:center}
+a.note:hover{background:var(--bg1);border-left-width:4px;padding-left:12px}
+.tabs{display:flex;gap:8px;margin:20px 0 12px;flex-wrap:wrap}
+[role=tab]{min-width:56px;min-height:56px;border:0;background:none;color:var(--ink);font:italic 400 24px/1 var(--display);cursor:pointer;border-radius:50%}
+[role=tab]:hover{color:var(--candle)}[role=tab][aria-selected=true]{background:#fbf8f2;color:var(--rust)}
+[role=tabpanel] h3{font:400 34px/1.34 var(--display);margin-bottom:6px}[role=tabpanel] p{margin:0;max-width:560px}
+.scroll{overflow-x:auto;margin-top:24px}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th{font:italic 400 16px/1.5 var(--display);color:var(--candle);text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
+td{height:52px;padding:0 12px;border-top:1px solid var(--line)}td:first-child{font-weight:600}
+tbody tr:hover{background:var(--bg1)}tr.sel td:first-child{box-shadow:inset 3px 0 var(--a3)}
+.dot{display:inline-flex;align-items:center;gap:10px}.dot svg{width:18px;height:18px}
+.china{background:#fbf8f2;color:var(--cocoa);border-radius:0}
+form{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 32px;max-width:860px}
+.f{display:flex;flex-direction:column;gap:6px}.f label,.f .l{font:600 16px/1.5 var(--sans)}.f small{font-size:14px;color:var(--muted)}
+.input{min-height:50px;padding:0 16px;border:0;border-left:2px solid var(--a3);border-radius:0;background:#fbf8f2;color:var(--cocoa);font:400 17px/1.5 var(--sans);width:100%}
+.input:focus{border-left-width:6px;padding-left:12px}
+.input::placeholder{color:#5a4237}
+.f.err small{color:#ffb4a2;font-weight:600;font-size:15px}
+.discs{display:flex;gap:10px;flex-wrap:wrap}
+.disc{width:48px;height:48px;border-radius:50%;border:1px solid #e6ddd0;background:#fbf8f2;color:var(--cocoa);font:400 20px/1 var(--display);cursor:pointer}
+.disc:hover{background:#ece4d8}.disc[aria-pressed=true]{background:var(--a3);box-shadow:0 0 0 2px var(--a3),0 0 0 4px var(--a2),0 0 0 5px var(--a3)}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--a3)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.plate{position:relative;display:grid;place-items:center;width:min(88vw,300px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fdfbf7 44%,#ece4d8 73%,#e6ddd0 73% 74%,#fbf8f2 74%);box-shadow:10px 16px 0 rgba(0,0,0,.28);color:var(--cocoa);margin:0 0 20px}
+.plate::after{content:"";position:absolute;inset:2.5%;border:1.5px solid rgba(234,179,8,.7);border-radius:50%}
+.plate svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.plate.load svg circle{fill:none;stroke:var(--a3);stroke-width:3;stroke-linecap:round;stroke-dasharray:100;animation:ring 1.2s linear infinite}
+@keyframes ring{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.state{display:flex;gap:28px;align-items:center;flex-wrap:wrap}.state h3{font-size:34px;line-height:1.34;margin-bottom:12px}
+dialog{width:min(540px,calc(100% - 24px));padding:32px;border:1px solid var(--a3);border-radius:0;background:var(--bg1);color:var(--ink)}
+dialog::backdrop{background:rgba(20,8,8,.7)}dialog h2{font-size:34px;margin:0 40px 10px 0}
+dialog menu{display:flex;justify-content:flex-end;gap:14px;margin:24px 0 0;padding:0;flex-wrap:wrap}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;color:var(--ink);font:400 26px/1 var(--display);cursor:pointer}
+#toast{position:fixed;right:24px;bottom:24px;max-width:380px;padding:14px 20px;background:#fffaf0;color:var(--cocoa);border:1px solid var(--a3);font:400 16px/1.55 var(--sans);z-index:60;opacity:0;visibility:hidden;transition:opacity .2s}
+#toast.on{opacity:1;visibility:visible}
+footer{max-width:1240px;margin:auto;padding:0 44px 40px;text-align:right;font-size:14px;color:var(--muted)}
+#sheet{display:none}
+@media(max-width:900px){.hero,.split,.two,form{grid-template-columns:1fr}.hero{gap:28px}.split img{max-width:420px;margin:auto}}
+@media(max-width:720px){
+ header{padding:14px 22px}main{padding:0 22px 120px}footer{padding:0 22px 100px;text-align:left}
+ nav{display:none}
+ #menu{display:grid;place-items:center;position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;border:1px solid #e6ddd0;background:#fbf8f2;color:var(--cocoa);z-index:70;cursor:pointer;box-shadow:4px 6px 0 rgba(0,0,0,.28)}
+ #menu svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
+ #sheet.open{display:grid;position:fixed;inset:0;z-index:60;background:rgba(20,8,8,.85);place-items:center}
+ #sheet .plate{width:min(88vw,360px);margin:0}
+ #sheet nav{display:flex;flex-direction:column;gap:0;margin:0;position:relative;z-index:2;text-align:center}
+ #sheet nav a{color:var(--cocoa);justify-content:center}#sheet nav a[aria-current=page]{color:var(--rust)}
+ section{margin-top:64px}#toast{left:12px;right:12px;bottom:90px;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1-3 4-3 7 0 2 1 3 3 3"/></svg>Maison Lanna</a>
+ <nav id="deskNav" aria-label="เมนูหลัก"><a href="#top" aria-current="page">เมนูชิม</a><a href="#courses">คอร์ส</a><a href="#book">จองโต๊ะ</a><a href="#state">ที่นั่ง</a></nav>
+</header>
+<main id="top">
+<div class="hero">
+ <img src="assets/art-04-s1.svg" alt="จานขาวมองจากด้านบน มีปลาย่างราดซอสสีอำพัน ใบสมุนไพรเรียงเป็นโค้ง">
+ <div>
+  <p class="voice">Winter tasting menu</p>
+  <h1>หนึ่งจาน<br>ห้าชั้น</h1>
+  <p class="lead">เมนูชิมเจ็ดคอร์สของฤดูหนาว ปลาย่างถ่านไม้ลำไยหกนาที ราดซอสมะขามเคี่ยวสองวัน เสิร์ฟทีละจานที่โต๊ะเชฟ</p>
+  <div class="btns"><button class="btn" type="button" id="open">จองโต๊ะเชฟ</button><button class="btn alt" type="button">ดูเมนูเต็ม</button><button class="btn txt" type="button">เงื่อนไขการจอง</button><button class="btn" type="button" disabled>รอบ 5 ธ.ค. เต็มแล้ว</button></div>
+ </div>
+</div>
+
+<section id="courses"><div class="split">
+ <div><p class="voice">Seasonal courses</p><h2 style="margin-bottom:28px">สามจานเด่นของคืนนี้</h2>
+  <a class="note" href="#courses"><h3>ปลาเก๋าย่างขมิ้น</h3><p>หมักขมิ้นสดหนึ่งคืน ย่างถ่านไม้ลำไย 6 นาที</p><span class="price">1,200</span></a>
+  <a class="note" href="#courses"><h3>ซุปฟักทองมะพร้าวเผา</h3><p>ฟักทองจากน่าน เคี่ยวช้าสามชั่วโมง</p><span class="price">680</span></a>
+  <a class="note" href="#courses"><h3>ไอศกรีมกาแฟดอยช้าง</h3><p>กาแฟคั่วอ่อนจากแม่สลอง เสิร์ฟกับข้าวตังกรอบ</p><span class="price">520</span></a>
+ </div>
+ <img src="assets/art-06-s3.svg" alt="จานปลาแยกเป็นห้าชั้น มีเส้นโยงไปยังคำอธิบาย">
+</div></section>
+
+<section><p class="voice">Course by course</p><h2>เจ็ดคอร์สในหนึ่งคืน</h2>
+ <div class="tabs" role="tablist" aria-label="เลือกคอร์ส">
+  <button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0" type="button">I</button>
+  <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1" type="button">II</button>
+  <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1" type="button">III</button></div>
+ <div id="p1" role="tabpanel" aria-labelledby="t1"><h3>ซุปฟักทองมะพร้าวเผา</h3><p>ฟักทองจากน่านเคี่ยวสามชั่วโมง เสิร์ฟร้อนในถ้วยเล็ก</p></div>
+ <div id="p2" role="tabpanel" aria-labelledby="t2" hidden><h3>ปลาเก๋าย่างขมิ้น</h3><p>ปลาจากอ่าวไทย ย่างถ่านไม้ลำไย เสิร์ฟกับซอสมะขาม</p></div>
+ <div id="p3" role="tabpanel" aria-labelledby="t3" hidden><h3>ไอศกรีมกาแฟดอยช้าง</h3><p>จานปิดท้าย กาแฟคั่วอ่อนจากแม่สลอง</p></div>
+ <div class="scroll"><table><thead><tr><th>รอบ</th><th>เวลา</th><th>ที่นั่งโต๊ะเชฟ</th><th>สถานะ</th></tr></thead><tbody>
+  <tr><td>5 ธ.ค. 2569</td><td>18:30 น.</td><td>0 จาก 8</td><td><span class="dot"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#eab308"/></svg>เต็ม</span></td></tr>
+  <tr class="sel"><td>6 ธ.ค. 2569</td><td>18:30 น.</td><td>2 จาก 8</td><td><span class="dot"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#eab308" stroke-width="1.5"/><path d="M9 1.5a7.5 7.5 0 0 0 0 15z" fill="#eab308"/></svg>เหลือน้อย</span></td></tr>
+  <tr><td>12 ธ.ค. 2569</td><td>19:00 น.</td><td>6 จาก 8</td><td><span class="dot"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#eab308" stroke-width="1.5"/></svg>ว่าง</span></td></tr>
+  <tr><td>13 ธ.ค. 2569</td><td>19:00 น.</td><td>8 จาก 8</td><td><span class="dot"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#eab308" stroke-width="1.5"/></svg>ว่าง</span></td></tr></tbody></table></div>
+</section>
+
+<section id="book"><p class="voice">Reservation</p><h2 style="margin-bottom:28px">จองโต๊ะเชฟ</h2>
+ <form onsubmit="return false" novalidate>
+  <div class="f"><label for="n">ชื่อผู้จอง</label><input class="input" id="n" type="text" value="คุณปวีณา ตัวอย่าง" aria-describedby="nh"><small id="nh">ใช้ชื่อที่จะพิมพ์บนใบวางที่โต๊ะ</small></div>
+  <div class="f"><label for="r">รอบเวลา</label><select class="input" id="r"><option>6 ธ.ค. 2569 · 18:30 น.</option><option>12 ธ.ค. 2569 · 19:00 น.</option></select></div>
+  <div class="f err"><label for="p">เบอร์โทรศัพท์</label><input class="input" id="p" type="text" value="081-23" aria-invalid="true" aria-describedby="ph"><small id="ph">เบอร์โทรศัพท์ ต้องมี 10 หลัก เช่น 081-234-5678</small></div>
+  <div class="f"><span class="l" id="g">จำนวนผู้ร่วมโต๊ะ</span><div class="discs" role="group" aria-labelledby="g"><button class="disc" type="button" aria-pressed="false">1</button><button class="disc" type="button" aria-pressed="true">2</button><button class="disc" type="button" aria-pressed="false">3</button><button class="disc" type="button" aria-pressed="false">4</button><button class="disc" type="button" aria-pressed="false">5</button><button class="disc" type="button" aria-pressed="false">6</button></div></div>
+  <label class="chk" style="grid-column:1/-1"><input type="checkbox" checked> แจ้งข้อจำกัดด้านอาหารเมื่อยืนยันโต๊ะ</label>
+  <div class="btns" style="grid-column:1/-1"><button class="btn" type="button" id="send">ยืนยันการจอง</button></div>
+ </form></section>
+
+<section id="state"><div class="two">
+ <div class="state"><div class="plate" aria-hidden="true"></div><div><h3>ยังไม่มีเมนูในฤดูนี้</h3><button class="btn alt" type="button" id="add">เพิ่มจานแรก</button></div></div>
+ <div class="state" role="group" aria-label="สถานะการโหลด"><div class="plate load" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47.5" pathLength="100" transform="rotate(-90 50 50)"/></svg></div><div><h3>กำลังจัดจาน</h3><p style="margin:0;color:var(--muted)">เตรียมรอบ 12 ธ.ค.</p></div></div>
+</div></section>
+</main>
+<footer>ข้อมูลตัวอย่าง · ร้าน เชฟ และราคาเป็นสมมติ</footer>
+
+<button id="menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="เมนู"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div id="sheet"><div class="plate"><nav aria-label="เมนูมือถือ"><a href="#top" aria-current="page">เมนูชิม</a><a href="#courses">คอร์ส</a><a href="#book">จองโต๊ะ</a><a href="#state">ที่นั่ง</a></nav></div></div>
+
+<dialog id="dlg" aria-labelledby="dt"><button class="x" type="button" id="cl" aria-label="ปิดหน้าต่าง">×</button>
+ <h2 id="dt">ยืนยันโต๊ะเชฟ</h2><p>6 ธันวาคม 2569 เวลา 18:30 น. สำหรับ 2 ท่าน ราคา 4,800 บาทต่อท่าน รวมเครื่องดื่มคู่อาหารสามแก้ว</p>
+ <menu><button class="btn alt" type="button" id="no">ยกเลิก</button><button class="btn" type="button" id="ok">ยืนยัน</button></menu></dialog>
+<div id="toast" role="status" aria-live="polite">บันทึกแล้ว</div>
+<script>
+const $=s=>document.querySelector(s),tabs=[...document.querySelectorAll('[role=tab]')],dlg=$('#dlg');let tm;
+function sel(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{const n=tabs.length,k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:n-1}[e.key];if(k!==undefined){e.preventDefault();sel((k+n)%n)}}});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+document.querySelectorAll('.disc').forEach(b=>b.onclick=()=>document.querySelectorAll('.disc').forEach(x=>x.setAttribute('aria-pressed',x===b)));
+$('#menu').onclick=e=>{const o=$('#sheet').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+$('#sheet').onclick=e=>{if(e.target.closest('a')||e.target.id==='sheet'){$('#sheet').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}};
+$('#open').onclick=()=>dlg.showModal();$('#cl').onclick=$('#no').onclick=()=>dlg.close();
+$('#ok').onclick=()=>{dlg.close();toast('จองโต๊ะเชฟแล้ว ส่งใบยืนยันทางข้อความ')};
+$('#send').onclick=()=>toast('แก้เบอร์โทรศัพท์ก่อนยืนยัน');$('#add').onclick=()=>toast('เพิ่มจานแรกในเมนูฤดูหนาวแล้ว');
+</script>
+</body>
+</html>

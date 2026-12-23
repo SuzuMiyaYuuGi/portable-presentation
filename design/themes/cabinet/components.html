@@ -1,0 +1,151 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ระบบวาระการประชุม · สำนักเลขานุการคณะกรรมการ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=Niramit:wght@400;500;600;700&display=swap">
+<style>
+:root{--a1:#9f2f2b;--a2:#28251f;--bg0:#f2ead8;--bg1:#fbf5e7;--ink:#25221d;--muted:#5f584d;--line:#cbbd9f;--soft:#e5d8bf;--cb-rule:#9f2f2b;--cb-acc:#8a2824;--cb-zebra:#e8ddc6;--sans:"Source Serif 4","Niramit","Leelawadee UI",Tahoma,serif;--display:"Source Serif 4","Niramit","Leelawadee UI",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 17px/1.6 var(--sans);border-top:5px solid;border-image:linear-gradient(90deg,#9f2f2b 0 132px,#25221d 132px) 1}
+.night{--cb-acc:#e8907f;--cb-rule:#d0574d;--ink:#f2ead8;--muted:#cfc4ad;--line:#4f483e;background:#25221d;color:#f2ead8}
+.head{display:flex;align-items:center;justify-content:space-between;min-height:72px;padding:0 66px;border-bottom:1px solid var(--line);gap:16px;flex-wrap:wrap}
+.sec{display:flex;align-items:center;gap:14px;font:600 14px/1.5 var(--sans);letter-spacing:.06em}
+.sec::before{content:"";width:36px;height:3px;background:var(--cb-rule)}
+.office{display:flex;align-items:center;gap:12px;font-weight:600;font-size:14px}
+.office i{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--a1);border-radius:2px}
+.office svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:14}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;padding:0 66px;max-width:1280px;margin:0 auto}
+.toc ol{list-style:none;margin:32px 0;padding:0}
+.toc a{display:grid;grid-template-columns:36px 1fr;align-items:center;min-height:44px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;border-left:4px solid transparent;padding-left:8px;font-size:16px}
+.toc a b{color:var(--cb-acc);font-weight:700}
+.toc a:hover span{text-decoration:underline}
+.toc a[aria-current=page]{border-left-color:var(--cb-rule);font-weight:700}
+.toc button{display:none}
+:is(a,button,input,select,textarea,[role=tab]):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.night :is(a,button,input,select,[role=tab]):focus-visible{outline-color:#f2ead8}
+main{padding:32px 0 100px;min-width:0}
+h1{margin:12px 0 6px;font:700 42px/1.34 var(--sans)}h1{text-wrap:balance}.nw{white-space:nowrap}
+.ctx{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 20px}
+h2{font:700 30px/1.36 var(--sans);margin:0 0 14px}
+.fields{margin:20px 0 28px;border-bottom:1px solid var(--line)}
+.fields>div{display:grid;grid-template-columns:18% 1fr;gap:22px;padding:12px 0;border-top:1px solid var(--line)}
+.fields dt{color:var(--cb-acc);font:700 19px/1.36 var(--sans)}.fields dd{margin:0;font-size:18px;line-height:1.5}
+.clauses{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 28px}
+.clause{padding:0 26px 6px 28px;border-left:1px solid var(--line)}.clause:first-child{border-left:0;padding-left:0}
+.clause b{display:flex;align-items:center;gap:16px;margin-bottom:20px;color:var(--cb-acc);font:700 36px/1.3 var(--sans)}
+.clause b::after{content:"";flex:1;height:1px;background:var(--cb-rule)}
+.clause h3{margin:0 0 6px;font:700 22px/1.36 var(--sans)}.clause p{margin:0;font-size:17px}
+.take{margin:26px 0 14px;padding:2px 0 2px 18px;border-left:4px solid var(--cb-rule);font:700 18px/1.5 var(--sans);max-width:70ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.btn{min-height:48px;padding:0 24px;border:1px solid transparent;border-radius:2px;background:var(--a1);color:#fff;font:600 17px/1.5 var(--sans);cursor:pointer}
+.btn:hover{background:#8a2824}.btn:active{background:#25221d}
+.night .btn:hover{background:#b83a35}
+.btn.line{background:var(--bg1);color:#25221d;border-color:#25221d}.btn.line:hover{background:var(--cb-zebra)}.btn.line:active{background:var(--soft);border-width:2px}
+.night .btn.line{background:transparent;color:#f2ead8;border-color:#f2ead8}.night .btn.line:hover{background:#3a352d}
+.btn.txt{background:none;color:var(--cb-acc);text-decoration:underline;text-underline-offset:5px;padding:0 10px}.btn.txt:hover{background:none;text-decoration-thickness:2px}.btn.txt:active{background:none;color:var(--ink)}
+.btn:disabled{background:var(--soft);color:var(--muted);border-color:transparent;cursor:not-allowed}
+.frm>div{display:grid;grid-template-columns:18% 1fr;gap:22px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.frm label{color:var(--cb-acc);font:700 17px/1.5 var(--sans);padding-top:10px}
+.field{width:100%;max-width:520px;min-height:48px;padding:0 14px;border:1px solid var(--muted);border-radius:2px;background:var(--bg1);color:#25221d;font:400 16px/1.5 var(--sans)}
+.field:focus{border:2px solid var(--ink);padding:0 13px}
+.help{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.err{border-left:4px solid var(--a1);padding-left:14px}.err .help{color:var(--cb-acc);font-weight:600}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px}.chk input{width:22px;height:22px;accent-color:var(--a1)}
+.tw{overflow-x:auto}
+table{width:100%;min-width:600px;border-collapse:collapse}
+th{background:var(--ink);color:#fff;font:700 16px/1.5 var(--sans);text-align:left;padding:11px 16px}
+td{padding:10px 16px;border-bottom:1px solid var(--line);font-size:17px;height:48px}
+tbody tr:nth-child(odd){background:var(--cb-zebra)}
+tbody tr:hover{background:var(--soft)}
+td:first-child{font-weight:700}
+.st{font-weight:700;display:inline-flex;gap:10px;align-items:center}.st::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.st.w{color:#7d5410}.st.g{color:#2d6a45}.st.r{color:#9f2f2b}.st.m{color:var(--muted)}
+.opt{padding:36px 66px;margin:0}
+.opt th{background:#9f2f2b}.opt td{border-bottom-color:#4f483e}.opt tbody tr:nth-child(odd){background:none}.opt tbody tr:hover{background:#312d26}
+[role=tablist]{display:flex;gap:32px;border-bottom:1px solid var(--line);flex-wrap:wrap;margin-top:28px}
+[role=tab]{min-height:44px;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-1px;padding:0;font:600 17px/1.5 var(--sans);color:var(--muted);cursor:pointer}
+[role=tab]:hover{color:var(--ink);text-decoration:underline}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--a1)}
+[role=tabpanel]{padding:20px 0}
+.row{display:grid;grid-template-columns:9% 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline}
+.row:last-child{border-bottom:1px solid var(--line)}.row b{color:var(--cb-acc);font:700 32px/1.3 var(--sans)}
+.muted{color:var(--muted)}
+dialog{width:min(600px,calc(100% - 32px));padding:32px;border:1px solid var(--ink);border-radius:2px;background:var(--bg1);color:#25221d}
+dialog::backdrop{background:rgba(37,34,29,.7)}
+.toast{position:fixed;left:16px;bottom:16px;width:min(400px,calc(100% - 32px));background:#25221d;color:#f2ead8;border-left:4px solid #d0574d;padding:14px 18px;opacity:0;pointer-events:none;transition:opacity .12s;z-index:9}
+.toast.on{opacity:1}
+footer{border-top:1px solid var(--line);padding:10px 0;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.clauses{grid-template-columns:1fr}.clause{border-left:0;padding:16px 0;border-top:1px solid var(--line)}.clause:first-child{border-top:0}}
+@media(max-width:720px){.head,.layout{padding:0 22px}.layout{display:block}.toc ol{display:none;margin:0 0 12px}.toc ol.open{display:block}.toc button{display:flex;align-items:center;min-height:44px;margin-top:12px;border:1px solid var(--ink);border-radius:2px;background:var(--bg1);padding:0 16px;font:600 16px var(--sans);color:var(--ink)}h1{font-size:29px}.fields>div,.frm>div{grid-template-columns:1fr;gap:4px}.frm label{padding-top:0}.opt{padding:28px 22px}.row{grid-template-columns:44px 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="head"><div class="sec">วาระการประชุม · ครั้งที่ ๓/๒๕๗๐</div><div class="office"><i><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M64 28h88l48 48v152H64ZM152 28v48h48M96 128h80M96 168h80"/></svg></i>สำนักเลขานุการคณะกรรมการ (สมมติ)</div></header>
+<div class="layout">
+<nav class="toc" aria-label="สารบัญ"><button type="button" id="tocBtn" aria-expanded="false" aria-controls="tocList">สารบัญ</button>
+<ol id="tocList"><li><a href="#a"><b>๑</b><span>เรื่องเดิม</span></a></li><li><a href="#b" aria-current="page"><b>๒</b><span>ข้อพิจารณา</span></a></li><li><a href="#c"><b>๓</b><span>ทางเลือก</span></a></li><li><a href="#d"><b>๔</b><span>ส่งเรื่อง</span></a></li></ol></nav>
+<main>
+<div class="sec" id="b">ข้อพิจารณา</div>
+<h1>ขอความเห็นชอบแผนปรับปรุง<span class="nw">ระบบรับเรื่องร้องเรียน</span></h1>
+<p class="ctx">เสนอที่ประชุมครั้งที่ ๓/๒๕๗๐ วันที่ ๑๒ กุมภาพันธ์ ๒๕๗๐ ข้อมูลทั้งหมดเป็นตัวอย่างสมมติ</p>
+<dl class="fields">
+<div><dt>ส่วนราชการ</dt><dd>สำนักเลขานุการคณะกรรมการ</dd></div>
+<div><dt>ที่</dt><dd>ตย ๐๐๐๓/๒๕๗๐</dd></div>
+<div><dt>วันที่</dt><dd>๑๒ กุมภาพันธ์ ๒๕๗๐</dd></div>
+<div><dt>เรื่อง</dt><dd>ขอความเห็นชอบแผนปรับปรุงระบบรับเรื่องร้องเรียน วงเงิน ๔๖.๕&nbsp;ล้านบาท</dd></div>
+</dl>
+<div class="clauses">
+<div class="clause"><b>๑.๑</b><h3>ข้อเท็จจริง</h3><p>เรื่องร้องเรียนใช้เวลาเฉลี่ย ๑๘ วันทำการ</p></div>
+<div class="clause"><b>๑.๒</b><h3>ข้อพิจารณา</h3><p>ระบบเดิมไม่ติดตามสถานะรายเรื่อง</p></div>
+<div class="clause"><b>๑.๓</b><h3>ข้อเสนอ</h3><p>ใช้ระบบกลางลดเวลาเหลือ ๑๐ วันทำการ</p></div>
+</div>
+<p class="take">เห็นควรเสนอที่ประชุมพิจารณาให้ความเห็นชอบแผนตามทางเลือกที่ ๒</p>
+<div class="btns"><button class="btn" id="openDlg">ส่งให้ฝ่ายเลขานุการ</button><button class="btn line" id="toastBtn">บันทึกร่างเรื่อง</button><button class="btn txt">พิมพ์เอกสาร</button><button class="btn" disabled>ถอนเรื่อง</button></div>
+
+<h2 id="c" style="margin-top:40px">รายการเรื่องในวาระ</h2>
+<div role="tablist" aria-label="มุมมองวาระ">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1">รายการ</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">กำลังเปิดเอกสาร</button>
+<button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">วาระถัดไป</button></div>
+<div role="tabpanel" id="p1" aria-labelledby="t1"><div class="tw"><table>
+<thead><tr><th>ที่</th><th>เรื่อง</th><th>ผู้เสนอ</th><th>สถานะ</th></tr></thead>
+<tbody>
+<tr><td>๓/๑</td><td>แผนระบบรับเรื่องร้องเรียน</td><td>ฝ่ายเลขานุการ</td><td><span class="st w">รอการพิจารณา</span></td></tr>
+<tr><td>๓/๒</td><td>งบประมาณปีถัดไป</td><td>ฝ่ายการคลัง</td><td><span class="st g">เห็นชอบแล้ว</span></td></tr>
+<tr><td>๓/๓</td><td>ข้อบังคับการประชุม</td><td>ฝ่ายนิติการ</td><td><span class="st r">ให้ทบทวน</span></td></tr>
+<tr><td>๓/๔</td><td>โครงการอบรมเจ้าหน้าที่</td><td>ฝ่ายบุคคล</td><td><span class="st m">ถอนเรื่อง</span></td></tr>
+</tbody></table></div></div>
+<div role="tabpanel" id="p2" aria-labelledby="t2" hidden><div role="status"><div class="row"><b>๑</b><span>กำลังเปิดเอกสาร</span></div><div class="row"><b>๒</b><span class="muted"></span></div><div class="row"><b>๓</b><span class="muted"></span></div></div></div>
+<div role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="row"><b></b><div><strong>ยังไม่มีเรื่องในวาระนี้</strong><p class="muted" style="margin:0">เรื่องจะปรากฏเมื่อฝ่ายเลขานุการบรรจุวาระ</p><button class="btn txt" type="button" style="padding-left:0">ดูวาระทั้งหมด</button></div></div></div>
+
+<h2 id="d" style="margin-top:40px">ข้อมูลผู้เสนอเรื่อง</h2>
+<div class="frm">
+<div><label for="n">ชื่อผู้เสนอ</label><div><input class="field" id="n" type="text" value="นางสาวสมหญิง ตัวอย่าง"><p class="help">ตามที่ปรากฏในทะเบียนเจ้าหน้าที่</p></div></div>
+<div><label for="o">หน่วยงาน</label><div><select class="field" id="o"><option>ฝ่ายเลขานุการ</option><option>ฝ่ายการคลัง</option><option>ฝ่ายนิติการ</option></select></div></div>
+<div class="err"><label for="bud">วงเงิน (ล้านบาท)</label><div><input class="field" id="bud" type="text" aria-invalid="true" aria-describedby="bh" value="สี่สิบหก"><p class="help" id="bh">กรอกเป็นตัวเลขอารบิก เช่น 46.5 ระบบจะแสดงเป็นเลขไทย</p></div></div>
+<div><label>การรับทราบ</label><label class="chk" style="font-weight:400;color:var(--ink);padding-top:0"><input type="checkbox"> ข้าพเจ้าตรวจสอบเอกสารแนบครบถ้วนแล้ว</label></div>
+</div>
+</main></div>
+<section class="night opt"><div class="layout" style="padding:0;display:block"><div class="sec">ตารางเปรียบเทียบ</div><h2 style="margin-top:12px">ทางเลือกที่ ๑ และ ๒</h2><div class="tw"><table>
+<thead><tr><th>รายการ</th><th>ทางเลือกที่ ๑ ปรับปรุงระบบเดิม</th><th>ทางเลือกที่ ๒ ใช้ระบบกลาง</th></tr></thead>
+<tbody><tr><td>วงเงิน</td><td>๓๒.๐ ล้านบาท</td><td>๔๖.๕ ล้านบาท</td></tr><tr><td>เวลาเฉลี่ย</td><td>๑๓ วันทำการ</td><td>๑๐ วันทำการ</td></tr><tr><td>ข้อจำกัด</td><td>ไม่มีรายงานรายเรื่อง</td><td>ต้องฝึกอบรมเจ้าหน้าที่</td></tr></tbody></table></div></div></section>
+<div class="layout"><footer style="grid-column:1/-1;margin:24px 0 80px"><span>แหล่งที่มา: รายงานสถิติเรื่องร้องเรียน (ตัวอย่าง)</span><span>หน้า ๒ / ๙</span></footer></div>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="sec" style="margin-bottom:10px">ยืนยันการส่งเรื่อง</div><h2 id="dt" style="font-size:24px">ส่งเรื่องให้ฝ่ายเลขานุการ</h2><dl class="fields" style="margin:12px 0"><div><dt>เรื่อง</dt><dd>แผนปรับปรุงระบบรับเรื่องร้องเรียน</dd></div><div><dt>สถานะ</dt><dd>รอการพิจารณา</dd></div></dl><div class="btns" style="margin:0"><button class="btn" id="ok">ส่งเรื่อง</button><button class="btn line" id="cancel">ยกเลิก</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),op=$('#openDlg');let tm;
+function say(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),8000)}
+op.onclick=()=>dlg.showModal();$('#cancel').onclick=()=>dlg.close();$('#ok').onclick=()=>{dlg.close();say('ส่งเรื่อง ตย ๐๐๐๓/๒๕๗๐ แล้ว')};dlg.onclose=()=>op.focus();
+$('#toastBtn').onclick=()=>say('บันทึกร่างเรื่อง ตย ๐๐๐๓/๒๕๗๐ แล้ว');
+$('#tocBtn').onclick=e=>{const l=$('#tocList'),o=l.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel(tabs[(i+k+tabs.length)%tabs.length])}}});
+</script>
+</body>
+</html>

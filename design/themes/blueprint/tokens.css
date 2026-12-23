@@ -1,0 +1,25 @@
+/* Project Blueprint: tokens for any UI. Generated from implement/assets/templates/blueprint.html */
+:root {
+  --a1: #0f4c8a;
+  --a2: #e86a12;
+  --a3: #0a2540;
+  --grad: linear-gradient(90deg,#e86a12,#e86a12);
+  --bg0: #eef3f8;
+  --bg1: #ffffff;
+  --ink: #0a2540;
+  --muted: #3b5370;
+  --line: #b9c9db;
+  --glass: #ffffff;
+  --soft: #e2eaf3;
+  --on-a1: #ffffff;
+  --slide-bg: #eef3f8;
+  --th-ink: #ffffff;
+  --media-r: 2px;
+  --person-r: 2px;
+  --bp-blue: #0f4c8a;
+  --bp-orange: #e86a12;
+  --bp-zebra: #e2eaf3;
+  --sans: "Space Grotesk","Bai Jamjuree","Leelawadee UI",Tahoma,sans-serif;
+  --display: var(--sans);
+  --mono: "JetBrains Mono","Bai Jamjuree",monospace;
+}

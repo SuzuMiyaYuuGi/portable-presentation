@@ -1,0 +1,200 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สมุดทริปปาย 4 วัน</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Itim&family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+:root{--a1:#46694f;--a2:#cf684d;--a3:#e2b448;--a4:#3e7b86;--grad:linear-gradient(90deg,#cf684d,#cf684d);--bg0:#ead7b4;--bg1:#f6ead1;--ink:#302b24;--muted:#54493a;--line:#c8ad83;--glass:#f6ead1;--soft:#dfcaa6;--on-a1:#ffffff;--slide-bg:#efe0c3;--media-r:0;--th-ink:#ffffff;--bp-green:#35533c;--bp-clay:#a8472f;--bp-zebra:#e5d2ae;--sans:"Nunito","Itim","Leelawadee UI",Tahoma,sans-serif;--display:"Itim","Nunito","Leelawadee UI",sans-serif;--hand:"Caveat","Itim",cursive;--thai:"Itim","Leelawadee UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--slide-bg);color:var(--ink);border-top:6px solid var(--bp-clay);font:400 17px/1.55 var(--sans)}
+:is(a,button,input,select):focus-visible,[role=tab]:focus-visible{outline:3px solid var(--bp-green);outline-offset:3px}
+.night :is(a,button,input):focus-visible{outline-color:#f0c96b}
+header{max-width:1148px;margin:auto;padding:0 22px;height:64px;display:flex;align-items:center;gap:14px}
+.mark{width:32px;height:32px;border-radius:50%;background:var(--bp-green);flex:none;display:grid;place-items:center;color:#fff;font:700 20px/1 var(--hand)}
+.name{font:400 21px/1.4 var(--display);text-decoration:none;color:var(--ink)}
+.heading-photo{position:relative;margin:0;width:100%;height:300px;background:#2b3f30}
+.heading-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.heading-photo figcaption{position:absolute;right:16px;bottom:12px;max-width:calc(100% - 32px);padding:7px 12px;border-radius:4px;background:rgba(28,34,26,.88);color:#fff;font-size:13px;line-height:1.5}
+.heading-photo a{color:inherit}
+nav{margin-left:auto;display:flex;gap:6px}
+nav a{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;font:400 17px/1.5 var(--display);color:var(--ink);text-decoration:none;border-bottom:4px solid transparent;background-clip:content-box}
+nav a svg{display:none}
+nav a:hover{color:var(--bp-green)}
+nav a[aria-current=page]{box-shadow:inset 0 -4px 0 var(--bp-clay)}
+main{max-width:1148px;margin:auto;padding:0 22px 72px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0}
+h1{font-size:clamp(31px,4.4vw,44px);line-height:1.34}
+h2{font-size:clamp(26px,3vw,30px);line-height:1.34;margin-bottom:6px}
+h3{font-size:23px;line-height:1.4}
+.label{font:800 13px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--bp-green);margin:28px 0 6px}
+.ctx{font-size:20px;line-height:1.5;color:var(--muted);max-width:640px;margin:8px 0 28px}
+section{margin-top:64px}
+.days{display:grid;grid-template-columns:repeat(3,1fr)}
+.days>div{padding:0 24px 6px 28px;border-left:1px solid var(--line)}.days>div:first-child{border:0;padding-left:0}
+.no{display:flex;align-items:center;gap:16px;font:700 52px/1.1 var(--hand);color:var(--bp-clay)}
+.no::after{content:"";flex:1;height:2px;background:var(--line)}
+.days p{margin:6px 0 0;font-size:18px;color:var(--muted)}
+.take{padding:2px 0 2px 18px;border-left:5px solid var(--bp-clay);font:400 20px/1.55 var(--display);margin-top:28px}
+.btns{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{min-height:48px;padding:0 22px;border:0;background:var(--bp-green);color:#fff;font:700 17px/1.5 var(--sans);cursor:pointer;display:inline-flex;align-items:center;transition:background .12s}
+.btn:hover{background:#2b3f30}.btn:active{background:var(--ink)}
+.btn.alt{background:none;border:2px solid var(--bp-green);color:var(--bp-green)}
+.btn.alt:hover{background:var(--bg1)}.btn.alt:active{background:var(--bp-zebra)}
+.btn.txt{background:none;color:var(--bp-green);padding:0 6px;text-decoration:underline 2px var(--bp-clay);text-underline-offset:6px}
+.btn.txt:hover{color:var(--ink);background:none}
+.btn:disabled{background:var(--bp-zebra);color:var(--muted);pointer-events:none}
+.btn.alt:disabled{background:none;border:2px dashed var(--line)}
+.stops{list-style:none;margin:0;padding:0}
+.stops>li>a{display:grid;grid-template-columns:64px minmax(140px,26%) 1fr auto;gap:0 20px;align-items:center;padding:12px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.stops>li:last-child>a{border-bottom:1px solid var(--line)}
+.stops>li>a:hover{background:var(--bg1)}.stops>li>a:hover h3{text-decoration:underline}
+.stops .k{font:700 46px/1.1 var(--hand);color:var(--bp-clay)}
+.stops p{margin:0;color:var(--muted);font-size:18px}.stops b{font:900 21px/1.3 var(--sans);color:var(--bp-green)}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 40px;max-width:900px}
+.f{display:flex;flex-direction:column;gap:4px}
+.f label{font:400 18px/1.5 var(--display)}.f small{font-size:14px;color:var(--muted)}
+.input{min-height:48px;padding:0 12px;border:0;border-bottom:2px solid var(--muted);border-radius:0;background:var(--bg1);color:var(--ink);font:400 17px/1.5 var(--sans);width:100%}
+.f.err .input{border-bottom-color:var(--bp-clay)}
+.f.err small{color:var(--ink);font-size:15px;display:flex;gap:8px;align-items:center}.f.err small i{font:700 28px/1 var(--hand);color:var(--bp-clay);font-style:normal}
+.chk{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer}
+.chk input{appearance:none;margin:0;width:24px;height:24px;border:2px solid var(--ink);background:none;display:grid;place-items:center;flex:none}
+.chk input:checked::after{content:"✓";font:700 28px/1 var(--hand);color:var(--bp-clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{background:var(--bp-green);color:#fff;font:800 15.5px/1.5 var(--sans);text-align:left;padding:11px 16px}
+td{padding:10px 16px;border-bottom:1px solid var(--line);font-size:17px}
+tbody tr:nth-child(odd){background:var(--bp-zebra)}
+td:first-child{font:400 20px/1.4 var(--display);color:var(--bp-green)}
+td.amt{text-align:right;font:900 21px/1.3 var(--sans);color:var(--bp-green)}th.r{text-align:right}
+tfoot td{border-top:4px solid var(--bp-green);font-weight:800}
+.s i{font:700 24px/1 var(--hand);font-style:normal;margin-right:8px}
+.s.ok i{color:var(--bp-green)}.s.wait i{color:var(--ink)}.s.warn i{color:var(--bp-clay)}.s.skip{color:var(--muted)}
+.tabs{display:flex;gap:8px;border-bottom:2px solid var(--line);margin-bottom:24px}
+[role=tab]{min-width:56px;min-height:48px;padding:0 18px;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;font:700 30px/1 var(--hand);color:var(--muted);cursor:pointer}
+[role=tab]:hover{color:var(--ink)}
+[role=tab][aria-selected=true]{color:var(--bp-clay);border-bottom-color:var(--bp-clay)}
+.night{--ink:#fbf3e2;--muted:#e2dccb;--line:#56705b;background:#2b3f30;color:var(--ink);margin:64px 0 0;padding:0}
+.night .in{max-width:1148px;margin:auto;padding:36px 22px 44px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:4px solid #f0c96b;margin-top:20px}
+.facts div{padding:20px 24px 0;border-left:1px solid #56705b}.facts div:first-child{border:0;padding-left:0}
+.facts b{font:900 clamp(56px,7vw,88px)/1.2 var(--sans);letter-spacing:-.02em;color:#f0c96b}
+.facts span{font:400 28px/1.4 var(--display);color:#f0c96b;margin-left:8px}
+.facts p{margin:0;color:var(--muted)}
+.night .label{color:#f0c96b}.night .btn{background:#f0c96b;color:#2b3f30}.night .btn:hover{background:#fbf3e2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.rows3 li{border-top:1px solid var(--line);padding:14px 0;min-height:56px;display:flex;align-items:center;gap:20px;list-style:none}
+.rows3{margin:0 0 20px;padding:0}.rows3 li:last-child{border-bottom:1px solid var(--line)}
+.rows3 span{font:700 46px/1.1 var(--hand);color:var(--line)}
+.draw{height:2px;background:var(--line);margin:14px 0 8px;position:relative;overflow:hidden}
+.draw::after{content:"";position:absolute;inset:0;background:var(--bp-clay);transform-origin:left;animation:d 900ms ease-in-out infinite}
+@keyframes d{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ld{display:flex;align-items:center;gap:16px}.ld .hand{font:700 52px/1.1 var(--hand);color:var(--bp-clay)}.ld .draw{flex:1;margin:0}
+dialog{width:min(520px,calc(100% - 24px));padding:28px;border:0;border-top:6px solid var(--bp-clay);background:var(--bg1);color:var(--ink)}
+dialog::backdrop{background:rgba(22,30,22,.76)}
+dialog h2{font-size:30px}
+dialog menu{display:flex;gap:14px;margin:22px 0 0;padding:0;flex-wrap:wrap}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;font:700 32px/1 var(--hand);cursor:pointer;color:var(--ink)}
+#toast{position:fixed;left:24px;bottom:24px;max-width:380px;padding:14px 18px;background:#2b3f30;color:#fbf3e2;border-left:5px solid #f29b7f;font-size:16px;z-index:50;transform:translateY(20px);opacity:0;visibility:hidden;transition:.25s}
+#toast.on{transform:none;opacity:1;visibility:visible}
+footer{max-width:1148px;margin:0 auto;padding:0 22px 40px;font-size:13px;color:var(--muted)}
+@media(max-width:860px){.days,.facts,.two,.formgrid{grid-template-columns:1fr}.days>div{border:0;border-top:1px solid var(--line);padding:16px 0}.days>div:first-child{border:0}.facts div{border:0;border-top:1px solid #56705b;padding-left:0}.no{font-size:42px}}
+@media(max-width:720px){
+ body{padding-bottom:70px}
+ nav{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--bg1);border-top:1px solid var(--line);z-index:40;height:60px;gap:0}
+ nav a{flex:1;flex-direction:column;justify-content:center;gap:0;padding:0 2px;font-size:14px;line-height:1.3;border-top:4px solid transparent;box-shadow:none!important;min-height:56px}
+ nav a svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+ nav a[aria-current=page]{color:var(--bp-green);border-top-color:var(--bp-clay)}
+ .stops>li>a{grid-template-columns:48px 1fr}.stops p{grid-column:2}.stops b{grid-column:2}
+ .heading-photo{height:230px}
+ #toast{left:12px;right:12px;bottom:72px;max-width:none}
+ dialog{margin:auto 0 0;width:100%;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw::after{transform:none}}
+</style>
+</head>
+<body>
+<header><span class="mark" aria-hidden="true">P</span><a class="name" href="#top">สมุดทริปปาย</a>
+ <nav aria-label="เมนูหลัก">
+  <a href="#top" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/></svg>เส้นทาง</a>
+  <a href="#money"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13"/><path d="M3 10h18"/></svg>ค่าใช้จ่าย</a>
+  <a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6"/></svg>วางแผน</a>
+  <a href="#book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>จองที่พัก</a>
+ </nav></header>
+<figure class="heading-photo"><img src="assets/photo-01-s1.webp" alt="ทิวเขาดอยปุย จังหวัดเชียงใหม่"><figcaption>ภาพ: <a href="https://commons.wikimedia.org/wiki/File:Doi_Pui_mountains%2C_Chiang_Mai%2C_Thailand.jpg">Vyacheslav Argenberg / Wikimedia Commons (CC BY 4.0)</a></figcaption></figure>
+<main id="top">
+ <p class="label">ROUTE MAP</p>
+ <h1>ไม่มีอะไรต้องเป๊ะตามแผน</h1>
+ <p class="ctx">สี่วันในปาย ออกเดินทางรถตู้ 08:30 จากเชียงใหม่ ชั้นเรียนกล้องมือถือ ลำธารและตลาดเย็นอยู่ในเส้นทางนี้</p>
+ <div class="days">
+  <div><div class="no">Day 1</div><h3>ขึ้นเขาและเช็กอิน</h3><p>รถออก 08:30 พักกินข้าวที่ทางโค้งที่ 400</p></div>
+  <div><div class="no">Day 2</div><h3>ปายแคนยอน</h3><p>ไปก่อนสี่โมงเย็น ใส่รองเท้าที่เกาะพื้นได้</p></div>
+  <div><div class="no">Day 3</div><h3>น้ำตกและตลาดเย็น</h3><p>เดินไม่เกิน 3 กม. เหลือเวลานั่งเฉย ๆ</p></div>
+ </div>
+ <p class="take">ไม่ไปบางจุดก็ยังเป็นทริปที่ดี</p>
+
+ <section id="plan"><p class="label">BUTTONS</p><h2>ปุ่มที่ใช้บนหน้านี้</h2>
+  <div class="btns" style="margin-top:20px"><button class="btn" type="button" id="open">จองที่นั่งรถตู้</button><button class="btn alt" type="button">บันทึกเส้นทาง</button><button class="btn txt" type="button">ดูตารางรถ</button><button class="btn" type="button" disabled>รอบ 08:30 เต็มแล้ว</button></div>
+ </section>
+
+ <section><p class="label">SAVED STOPS</p><h2>จุดแวะที่บันทึกไว้</h2>
+  <ul class="stops">
+   <li><a href="#top"><span class="k">1</span><h3>จุดชมวิวทางโค้ง</h3><p>แวะ 20 นาที มีห้องน้ำและกาแฟร้อน</p><b>฿60</b></a></li>
+   <li><a href="#top"><span class="k">2</span><h3>ปายแคนยอน</h3><p>ทางแคบ ห้ามขับมอเตอร์ไซค์ขึ้นสันเขา</p><b>ฟรี</b></a></li>
+   <li><a href="#top"><span class="k">3</span><h3>ตลาดเย็นริมน้ำ</h3><p>เปิด 16:30 ซื้อข้าวเหนียวปิ้งก่อนของหมด</p><b>฿150</b></a></li>
+  </ul>
+  <p class="take">เลือกได้ทีละจุด ที่เหลือแวะตามอารมณ์</p>
+ </section>
+
+ <section id="book"><p class="label">BOOKING</p><h2>จองที่พักคืนแรก</h2>
+  <form class="formgrid" onsubmit="return false" novalidate>
+   <div class="f"><label for="n">ชื่อผู้เดินทาง</label><input class="input" id="n" type="text" value="ธนภัทร ตัวอย่างดี" aria-describedby="nh"><small id="nh">ใช้ชื่อตามบัตรประชาชน</small></div>
+   <div class="f"><label for="r">ประเภทห้อง</label><select class="input" id="r"><option>เตียงรวม 6 คน</option><option>ห้องเตียงคู่ พัดลม</option></select></div>
+   <div class="f err"><label for="d">วันที่เข้าพัก</label><input class="input" id="d" type="text" value="31/02/2570" aria-invalid="true" aria-describedby="dh"><small id="dh"><i aria-hidden="true">!</i>ไม่มีวันที่ 31 กุมภาพันธ์ ลองเลือกจากปฏิทิน</small></div>
+   <label class="chk" style="align-self:end"><input type="checkbox" checked> ขอที่นอนชั้นล่าง</label>
+   <div class="btns" style="grid-column:1/-1"><button class="btn" type="button" id="send">ส่งคำขอจอง</button></div>
+  </form>
+ </section>
+
+ <section id="money"><p class="label">MONEY DIARY</p><h2>สมุดรายจ่าย</h2>
+  <div class="tabs" role="tablist" aria-label="เลือกวัน">
+   <button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0" type="button">Day 1</button>
+   <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1" type="button">Day 2</button>
+   <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1" type="button">Day 3</button></div>
+  <div id="p1" role="tabpanel" aria-labelledby="t1"><div class="scroll"><table><thead><tr><th>รายการ</th><th>สถานะ</th><th class="r">จำนวนเงิน</th></tr></thead><tbody>
+   <tr><td>รถตู้เชียงใหม่ไปปาย</td><td class="s ok"><i>✓</i>จองแล้ว</td><td class="amt">฿180</td></tr>
+   <tr><td>ที่พักเตียงรวม</td><td class="s wait"><i>?</i>รอยืนยัน</td><td class="amt">฿350</td></tr>
+   <tr><td>ถนนไปน้ำตกฝั่งเหนือ</td><td class="s warn"><i>!</i>ถนนปิด</td><td class="amt">฿0</td></tr>
+   <tr><td>เช่ารถมอเตอร์ไซค์</td><td class="s skip"><i>—</i>ข้ามไป</td><td class="amt">฿0</td></tr></tbody>
+   <tfoot><tr><td>รวมวันที่ 1</td><td></td><td class="amt">฿530</td></tr></tfoot></table></div></div>
+  <div id="p2" role="tabpanel" aria-labelledby="t2" hidden><p class="ctx" style="margin:0">ยังไม่ได้จดรายจ่ายวันที่ 2 ตั้งงบไว้ ฿900 รวมค่าเข้าและมื้อเย็น</p></div>
+  <div id="p3" role="tabpanel" aria-labelledby="t3" hidden><p class="ctx" style="margin:0">วันสุดท้ายเหลือเวลาเก็บของ รถกลับออก 13:00 น.</p></div>
+ </section>
+</main>
+
+<div class="night"><div class="in"><p class="label">ON THE ROAD</p><h2>ตัวเลขที่ต้องจำก่อนออกเดินทาง</h2>
+ <div class="facts"><div><b>4</b><span>วัน</span><p>เชียงใหม่ ปาย และกลับ</p></div><div><b>5,000</b><span>บาท</span><p>งบรวมต่อคน ตัวอย่าง</p></div><div><b>7</b><span>กก.</span><p>กระเป๋าที่แบกเองได้</p></div></div></div></div>
+
+<main style="padding-top:0"><section><div class="two">
+ <div><p class="label">EMPTY</p><ol class="rows3" aria-hidden="true"><li><span>1</span></li><li><span>2</span></li><li><span>3</span></li></ol><h3>ยังไม่มีจุดแวะ</h3><p style="color:var(--muted);margin:4px 0 16px">เพิ่มสถานที่แรกที่อยากไปได้เลย</p><button class="btn" type="button" id="add">เพิ่มจุดแรก</button></div>
+ <div><p class="label">LOADING</p><div class="ld" role="group" aria-label="สถานะการโหลด"><span class="hand" aria-hidden="true">1</span><div class="draw"></div></div><p>กำลังเปิดสมุด</p></div>
+</div></section></main>
+<footer>ชื่อทริป ราคา และสถานที่เป็นข้อมูลตัวอย่าง ตรวจราคาจริงก่อนจอง</footer>
+
+<dialog id="dlg" aria-labelledby="dt"><button class="x" type="button" id="cl" aria-label="ปิดหน้าต่าง">×</button>
+ <h2 id="dt">จองรถตู้รอบ 08:30</h2><p>เชียงใหม่ไปปาย 1 ที่นั่ง ฿180 ออกเดินทางวันศุกร์ที่ 6 มีนาคม 2570 โปรดมาถึงจุดนัดก่อน 08:15 น.</p>
+ <menu><button class="btn" type="button" id="ok">ยืนยันการจอง</button><button class="btn alt" type="button" id="no">ไว้ก่อน</button></menu></dialog>
+<div id="toast" role="status" aria-live="polite">จองแล้ว ไม่มีสัญญาณ เปิดแผนที่บันทึกไว้ได้</div>
+<script>
+const $=s=>document.querySelector(s),tabs=[...document.querySelectorAll('[role=tab]')],dlg=$('#dlg');let tm;
+function sel(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{const n=tabs.length,k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:n-1}[e.key];if(k!==undefined){e.preventDefault();sel((k+n)%n)}}});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+$('#open').onclick=()=>dlg.showModal();$('#cl').onclick=$('#no').onclick=()=>dlg.close();
+$('#ok').onclick=()=>{dlg.close();toast('จองแล้ว ไม่มีสัญญาณ เปิดแผนที่บันทึกไว้ได้')};
+$('#send').onclick=()=>toast('แก้วันที่เข้าพักก่อนส่ง');$('#add').onclick=()=>toast('เพิ่มจุดแวะแล้ว 1 แห่ง');
+</script>
+</body>
+</html>

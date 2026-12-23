@@ -1,0 +1,16 @@
+/* Gradient Mist: tokens for any UI. Generated from implement/assets/templates/mist.html */
+:root {
+  --a1: #4361ee;
+  --a2: #101828;
+  --a3: #ff8fab;
+  --grad: linear-gradient(90deg,#4361ee,#4361ee);
+  --bg0: #f8f9fc;
+  --bg1: #ffffff;
+  --ink: #101828;
+  --muted: #475467;
+  --line: rgba(16,24,40,.12);
+  --glass: #fff;
+  --soft: #eef1f8;
+  --sans: "Plus Jakarta Sans","Anuphan","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Plus Jakarta Sans","Anuphan","Leelawadee UI",sans-serif;
+}

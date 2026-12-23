@@ -1,0 +1,23 @@
+/* Chapter Story: tokens for any UI. Generated from implement/assets/templates/chapter.html */
+:root {
+  --a1: #7a4e15;
+  --a2: #f3eadb;
+  --a3: #7d5126;
+  --grad: linear-gradient(90deg,#7a4e15,#7a4e15);
+  --bg0: #f3eadb;
+  --bg1: #faf5ec;
+  --ink: #1b1712;
+  --muted: #4f463b;
+  --line: #d9ccb8;
+  --glass: #faf5ec;
+  --soft: #e9dfcf;
+  --on-a1: #fff;
+  --slide-bg: #f3eadb;
+  --media-r: 0px;
+  --person-r: 0px;
+  --th-ink: #fff;
+  --ch-amber: #7a4e15;
+  --ch-zebra: #e9dfcf;
+  --sans: "EB Garamond","Trirong","Noto Serif Thai",Georgia,serif;
+  --display: "EB Garamond","Trirong","Noto Serif Thai",Georgia,serif;
+}

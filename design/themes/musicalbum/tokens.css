@@ -1,0 +1,19 @@
+/* Music Album: tokens for any UI. Generated from implement/assets/templates/musicalbum.html */
+:root {
+  --a1: #a3e635;
+  --a2: #312e81;
+  --a3: #f472b6;
+  --grad: linear-gradient(#a3e635,#a3e635);
+  --bg0: #111018;
+  --bg1: #1e1a35;
+  --ink: #fbf7ff;
+  --muted: #c6bddc;
+  --line: rgba(163,230,53,.3);
+  --glass: #1e1a35;
+  --soft: #302a50;
+  --slide-bg: #111018;
+  --hdr-ink: #fbf7ff;
+  --hdr-muted: #c6bddc;
+  --sans: "Noto Sans Thai","Leelawadee UI",sans-serif;
+  --display: "Syne","Noto Sans Thai",sans-serif;
+}

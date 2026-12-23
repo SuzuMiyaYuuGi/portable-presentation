@@ -1,0 +1,19 @@
+/* NASA Mission Log: tokens for any UI. Generated from implement/assets/templates/nasamissionlog.html */
+:root {
+  --a1: #c42b2b;
+  --a2: #1d3557;
+  --a3: #f4a261;
+  --grad: linear-gradient(#c42b2b,#c42b2b);
+  --bg0: #ffffff;
+  --bg1: #f2f4f6;
+  --ink: #1d3557;
+  --muted: #4a5a6e;
+  --line: #c9d2dc;
+  --glass: #f2f4f6;
+  --soft: #dde4eb;
+  --slide-bg: #ffffff;
+  --hdr-ink: #1d3557;
+  --hdr-muted: #4a5a6e;
+  --sans: "Sarabun",sans-serif;
+  --display: "Saira Condensed","Sarabun",sans-serif;
+}

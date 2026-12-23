@@ -1,0 +1,19 @@
+/* Architecture Portfolio: tokens for any UI. Generated from implement/assets/templates/architectureportfolio.html */
+:root {
+  --a1: #334155;
+  --a2: #0f766e;
+  --a3: #f59e0b;
+  --grad: linear-gradient(#334155,#334155);
+  --bg0: #eef2f3;
+  --bg1: #ffffff;
+  --ink: #17202a;
+  --muted: #53616d;
+  --line: rgba(23,32,42,.2);
+  --glass: #ffffff;
+  --soft: #dce4e7;
+  --slide-bg: #eef2f3;
+  --hdr-ink: #17202a;
+  --hdr-muted: #53616d;
+  --sans: "IBM Plex Sans Thai","Outfit",sans-serif;
+  --display: "Outfit","IBM Plex Sans Thai",sans-serif;
+}

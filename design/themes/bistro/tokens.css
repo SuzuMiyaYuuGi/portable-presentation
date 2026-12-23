@@ -1,0 +1,24 @@
+/* Bistro Noir: tokens for any UI. Generated from implement/assets/templates/bistro.html */
+:root {
+  --a1: #d5ad64;
+  --a2: #f1dfbf;
+  --a3: #9a5b35;
+  --grad: linear-gradient(90deg,#d5ad64,#d5ad64);
+  --bg0: #0c0b09;
+  --bg1: #14120f;
+  --ink: #f5eee2;
+  --muted: #d4c6b0;
+  --line: #4a4031;
+  --glass: #14120f;
+  --soft: #292319;
+  --on-a1: #15110b;
+  --slide-bg: #0c0b09;
+  --media-r: 0;
+  --th-ink: #15110b;
+  --bn-gold: #d5ad64;
+  --bn-dot: #8a7348;
+  --bn-zebra: transparent;
+  --sans: "Fraunces","Maitree","Leelawadee UI",serif;
+  --display: "Fraunces","Maitree","Noto Serif Thai",serif;
+  --thai: "Maitree","Noto Serif Thai",serif;
+}

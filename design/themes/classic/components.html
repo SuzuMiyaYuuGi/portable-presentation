@@ -1,0 +1,144 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>มูลนิธิบ้านเรียนรู้ · ครบรอบห้าสิบปี</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Pridi:wght@400;600;700&display=swap">
+<style>
+:root{--a1:#9b2335;--a2:#13233f;--a3:#b48a3a;--bg0:#eee7d8;--bg1:#f8f3e8;--ink:#172139;--muted:#625d55;--line:rgba(23,33,57,.24);--soft:#e6dcc8;--sans:"Pridi","Cormorant Garamond","Noto Serif Thai",Georgia,serif;--num:"Cormorant Garamond","Pridi",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#f4eedf;color:var(--ink);font:400 16px/1.6 var(--sans);font-variant-numeric:lining-nums}
+.head{display:flex;align-items:center;gap:16px;min-height:88px;padding:0 76px;border-bottom:1px solid var(--a3);flex-wrap:wrap}
+.ring{display:grid;place-items:center;width:56px;height:56px;border:1px solid var(--a1);border-radius:50%;flex:none}
+.ring svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:8}
+.house{margin-right:auto}.house b{display:block;font-weight:700;font-size:18px;line-height:1.4}.house span{font-size:13px;color:var(--muted)}
+.head nav{display:flex;gap:28px;flex-wrap:wrap}
+.head nav a{display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink);text-decoration:none}
+.head nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.head nav a[aria-current=page]{color:var(--a1);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:2px solid var(--a2);outline-offset:4px}
+.plate :is(a,button):focus-visible{outline-color:var(--bg1)}
+.leaf{position:relative;padding:50px 76px 56px;text-align:center}
+.leaf::before{content:"";position:absolute;inset:18px;border:1px solid var(--a3);pointer-events:none}
+.col{max-width:1128px;margin:0 auto}
+h1{margin:0 auto;max-width:18ch;font:600 51px/1.34 var(--sans)}
+h1 em{font-style:normal;color:var(--a1);display:block}
+.lead{font-size:22px;line-height:1.5;max-width:44ch;margin:18px auto 24px}
+.orn{width:80px;height:1px;background:var(--a3);margin:0 auto 24px}
+h2{font:700 24px/1.34 var(--sans);margin:0 0 14px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.btn{min-height:48px;padding:0 28px;border:1px solid var(--a1);border-radius:0;background:var(--a1);color:var(--bg1);font:600 16px/1.5 var(--sans);cursor:pointer}
+.btn:hover{background:var(--a2);border-color:var(--a2)}
+.btn:active{border:3px double var(--a3);background:#0f1c32}
+.btn.alt{border-color:var(--ink);background:var(--bg1);color:var(--ink)}.btn.alt:hover{border-color:var(--a1);color:var(--a1);background:var(--bg1)}.btn.alt:active{background:var(--soft);border:1px solid var(--ink)}
+.btn.txt{background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:5px;padding:0 12px;text-decoration-thickness:1px}.btn.txt:hover{color:var(--a1);background:none}.btn.txt:active{color:var(--a1);background:none;text-decoration-thickness:2px;border:0}
+.btn:disabled{border-color:var(--soft);background:var(--soft);color:var(--muted);cursor:not-allowed}
+.sect{padding:56px 76px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.card{padding:22px 24px;border:1px solid var(--a3);background:var(--bg1)}
+.card b{display:block;margin-bottom:16px;font:700 52px/1.3 var(--num);color:var(--a1);letter-spacing:-.03em}
+.card p{margin:0;font-size:15px;color:var(--muted)}.card h3{margin:0 0 6px;font:700 18px/1.4 var(--sans)}
+.card img{width:48px;height:48px;margin-bottom:8px}
+.plate{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:24px 28px;border:3px double var(--a3);background:#0f1c32;color:var(--bg1);margin-top:20px;text-align:left}
+.plate .num{font:700 52px/1.3 var(--num)}.plate h3{margin:0;font:700 21px/1.4 var(--sans)}.plate p{margin:2px 0 0;font-size:15.5px}
+.plate .btn{background:var(--bg1);color:var(--ink);border-color:var(--bg1);margin-top:10px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 28px;text-align:left;max-width:860px;margin:0 auto}
+label{display:block;font-weight:600;margin-bottom:6px}
+.input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--muted);border-radius:0;background:var(--bg1);color:var(--ink);font:400 16px/1.5 var(--sans)}
+.input:focus{border-color:var(--a2);box-shadow:inset 0 0 0 1px var(--a2)}
+.help{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.bad .input{border-color:var(--a1)}.bad .help{color:var(--a1);font-weight:600}
+.chk{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:400}.chk input{width:22px;height:22px;accent-color:var(--a1)}
+[role=tablist]{display:flex;justify-content:center;gap:32px;border-bottom:1px solid var(--a3);flex-wrap:wrap}
+[role=tab]{min-height:48px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:0;font:400 16px/1.5 var(--sans);color:var(--ink);cursor:pointer}
+[role=tab]:hover{color:var(--a1)}[role=tab][aria-selected=true]{color:var(--a1);font-weight:600;border-bottom-color:var(--a2)}
+[role=tabpanel]{padding-top:24px}
+.tw{overflow-x:auto;border:1px solid var(--a3);background:var(--bg1)}
+table{width:100%;min-width:560px;border-collapse:collapse;text-align:left;font-variant-numeric:lining-nums tabular-nums}
+th{background:var(--soft);font-weight:700;padding:9px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);min-height:44px}tr:last-child td{border-bottom:0}td:first-child{font-weight:700}
+tbody tr:hover{background:var(--bg0)}
+.tag{display:inline-block;padding:8px 14px;border:1px solid var(--line);font-size:13px}.tag.act{border-color:var(--a1)}.tag.act::first-letter{color:var(--a1)}
+.blank{width:200px;height:140px;border:1px solid var(--a3);margin:0 auto 16px}
+.ldg .bar{height:6px;background:var(--soft);margin:10px auto;max-width:360px}.ldg .bar i{display:block;height:100%;width:45%;background:var(--a1)}
+.rule{display:block;height:14px;background:var(--soft);max-width:360px;margin:8px auto}
+dialog{width:min(560px,calc(100% - 32px));padding:40px;border:1px solid var(--a3);background:var(--bg1);color:var(--ink);text-align:center;position:relative}
+dialog::before{content:"";position:absolute;inset:6px;border:1px solid var(--a3);pointer-events:none}
+dialog::backdrop{background:rgba(15,28,50,.6)}dialog h2{font-size:28px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(360px,calc(100% - 32px));padding:14px 20px;background:#0f1c32;border:3px double var(--a3);color:var(--bg1);opacity:0;pointer-events:none;transition:opacity .15s;z-index:9;text-align:center}
+.toast.on{opacity:1}
+footer{text-align:center;padding:64px 22px 110px;font-size:14px;color:var(--muted)}
+.menu{display:none}
+@media(max-width:900px){.cards{grid-template-columns:1fr;gap:18px}}
+@media(max-width:720px){.head{padding:0 22px}.head nav{display:none}.menu{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg1);font:600 16px var(--sans);color:var(--ink)}.head nav.open{display:flex;flex-direction:column;width:100%;gap:0;padding-bottom:12px}.leaf{padding:32px 22px}.leaf::before{display:none}h1{font-size:32px}.lead{font-size:19px}.sect{padding:44px 22px 0}.plate{grid-template-columns:1fr}.card b{font-size:40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="head">
+<div class="ring"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M40 72h176M64 72v112M104 72v112M152 72v112M192 72v112M40 184h176"/></svg></div>
+<div class="house"><b>มูลนิธิบ้านเรียนรู้</b><span>ก่อตั้ง ๒๕๒๐ (ชื่อสมมติ)</span></div>
+<button class="menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav">เมนู</button>
+<nav id="nav" aria-label="หลัก"><a href="#">เรื่องเล่า</a><a href="#" aria-current="page">ทะเบียนผู้ร่วมงาน</a><a href="#">ผู้ให้</a><a href="#">ติดต่อ</a></nav>
+</header>
+<section class="leaf"><div class="col">
+<h1>ห้าสิบปีของห้องเรียน<em>จากคนจริง สู่คนจริง</em></h1>
+<div class="orn"></div>
+<p class="lead">ขอเชิญศิษย์เก่า ผู้ช่วยสอน และผู้ให้ร่วมพิธีขอบคุณ วันที่ 12 มีนาคม 2570 ข้อมูลทั้งหมดเป็นตัวอย่างสมมติ</p>
+<div class="btns"><button class="btn" id="openDlg">ลงทะเบียนร่วมงาน</button><button class="btn alt" id="toastBtn">บันทึกวันงานในปฏิทิน</button><button class="btn txt">อ่านเรื่องเล่า</button><button class="btn" disabled>ปิดรับที่นั่งเสริม</button></div>
+</div></section>
+
+<section class="sect"><div class="col">
+<h2 style="text-align:center">ตัวเลขที่วัดได้จากคนจริง</h2>
+<div class="cards">
+<div class="card"><b>860</b><h3>คน</h3><p>นักเรียนที่กลับมาเป็นผู้ช่วยสอน</p></div>
+<div class="card"><b>42</b><h3>โรงเรียน</h3><p>ที่ใช้ชุดบทเรียนของมูลนิธิ</p></div>
+<div class="card"><b>62</b><h3>ร้อยละ</h3><p>ของผู้เรียนเรียนต่อระดับสูงขึ้น</p></div>
+</div>
+<div class="plate"><div class="num">12</div><div><h3>พิธีขอบคุณเริ่มเวลา 09.30 น. ณ หอประชุมใหญ่</h3><p>รับที่นั่งจำกัด 300 ที่ ปิดลงทะเบียน 28 กุมภาพันธ์ 2570</p></div></div>
+</div></section>
+
+<section class="sect"><div class="col">
+<h2 style="text-align:center">ข้อมูลผู้ลงทะเบียน</h2>
+<div class="form">
+<div><label for="n">ชื่อ นามสกุล</label><input class="input" id="n" type="text" value="สมชาย ตัวอย่าง"><p class="help">ตามที่ต้องการให้ปรากฏบนป้ายชื่อ</p></div>
+<div><label for="c">รุ่นหรือกลุ่ม</label><select class="input" id="c"><option>ศิษย์เก่า</option><option>ผู้ช่วยสอน</option><option>ผู้ให้</option></select></div>
+<div class="bad"><label for="g">จำนวนผู้ร่วมงาน</label><input class="input" id="g" type="text" aria-invalid="true" aria-describedby="gh" value="สอง"><p class="help" id="gh">โปรดตรวจ: กรอกเป็นตัวเลข เช่น 2</p></div>
+<div><label class="chk"><input type="checkbox"> ยินดีให้ถ่ายภาพหมู่ในงาน</label></div>
+</div></div></section>
+
+<section class="sect"><div class="col">
+<h2 style="text-align:center">สมุดทะเบียน</h2>
+<div role="tablist" aria-label="มุมมองทะเบียน">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1">ทั้งหมด</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">กำลังเปิดสมุด</button>
+<button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">ปี 2569</button></div>
+<div role="tabpanel" id="p1" aria-labelledby="t1"><div class="tw"><table>
+<thead><tr><th>เลขที่</th><th>ชื่อ</th><th>รุ่น</th><th>สถานะ</th></tr></thead>
+<tbody>
+<tr><td>001</td><td>ปวีณา ใจดี</td><td>2540</td><td><span class="tag">● เสร็จสมบูรณ์</span></td></tr>
+<tr><td>002</td><td>ธนา ตัวอย่าง</td><td>2545</td><td><span class="tag">◐ กำลังดำเนินการ</span></td></tr>
+<tr><td>003</td><td>อรอุมา สมมติ</td><td>2551</td><td><span class="tag act">○ รอพิจารณา</span></td></tr>
+<tr><td>004</td><td>กิตติ ทดลอง</td><td>2558</td><td><span class="tag">– ยกเลิก</span></td></tr>
+</tbody></table></div></div>
+<div role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="ldg" role="status" style="text-align:center"><p>กำลังเปิดสมุดทะเบียน</p><span class="rule"></span><span class="rule"></span><div class="bar"><i></i></div></div></div>
+<div role="tabpanel" id="p3" aria-labelledby="t3" hidden style="text-align:center"><div class="blank"></div><h2>ยังไม่มีเรื่องเล่าในปีนี้</h2><p style="color:var(--muted);margin:0 0 12px">เมื่อมีผู้ลงทะเบียนในปี 2569 รายชื่อจะแสดงที่นี่</p><button class="btn alt" type="button">เพิ่มเรื่องเล่า</button></div>
+</div></section>
+<footer>มูลนิธิบ้านเรียนรู้ เป็นชื่อสมมติ ตัวเลขทั้งหมดเป็นตัวอย่าง · หน้า&nbsp;1</footer>
+
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">ยืนยันการลงทะเบียน</h2><p>ที่นั่ง 2 ท่าน วันที่ 12 มีนาคม 2570 ระบบจะส่งบัตรเชิญทางอีเมล</p><div class="btns"><button class="btn" id="ok">ยืนยัน</button><button class="btn alt" id="cancel">ยกเลิก</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),op=$('#openDlg');let tm;
+function say(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+op.onclick=()=>dlg.showModal();$('#cancel').onclick=()=>dlg.close();$('#ok').onclick=()=>{dlg.close();say('ลงทะเบียนเรียบร้อยแล้ว')};dlg.onclose=()=>op.focus();
+$('#toastBtn').onclick=()=>say('บันทึกวันงานแล้ว');
+$('#menuBtn').onclick=e=>{const o=$('#nav').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel(tabs[(i+k+tabs.length)%tabs.length])}}});
+</script>
+</body>
+</html>

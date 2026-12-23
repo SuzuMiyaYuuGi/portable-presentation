@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOUDWORDS STUDIO · สตูดิโอตัวอักษร</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#ff4b1f;--ink:#111111;--cream:#fff8ee;--blush:#ffd9c9;--line:rgba(17,17,17,.25);--sans:"Kanit","Leelawadee UI",sans-serif;--flex:"Roboto Flex","Kanit",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--orange);scroll-behavior:smooth}
+body{margin:0;background:var(--orange);color:var(--ink);font:500 18px/1.55 var(--sans);overflow-x:hidden}
+a{color:inherit;text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:min(1240px,calc(100% - 80px));margin:auto}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px;padding:10px 40px;background:var(--ink);color:var(--cream)}
+.brand{display:flex;align-items:center;gap:11px;color:var(--cream);text-decoration:none;flex:none}
+.brand-mark{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:var(--ink);font:800 18px/1 var(--flex);font-variation-settings:"wght" 900,"wdth" 120,"opsz" 144}
+.brand b{display:block;font:800 14px/1.3 var(--flex);font-variation-settings:"wght" 800,"wdth" 120,"opsz" 144;letter-spacing:.08em}
+.brand span{display:block;font-size:13px;line-height:1.35;color:var(--cream)}
+.top-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.top-nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:0;color:var(--cream);text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
+.top-nav a:hover{background:var(--cream);color:var(--ink)}
+.top-nav a[aria-current=page]{background:var(--orange);color:var(--ink)}
+.top-status{font-size:13px;line-height:1.4;color:var(--cream);white-space:nowrap}
+.hero{position:relative;min-height:620px;padding:34px 0 32px;overflow:hidden;background:var(--orange)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--ink)}
+.hero-inner{display:grid;grid-template-rows:auto 1fr auto;min-height:554px}
+.screen-meta{display:flex;justify-content:space-between;gap:16px;font:700 13px/1.4 var(--flex);font-variation-settings:"wght" 700,"wdth" 110,"opsz" 144;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.hero-word{font:800 28vw/.78 var(--flex);font-variation-settings:"wght" 1000,"wdth" 145,"opsz" 144;letter-spacing:-.07em;line-height:.78;white-space:nowrap;overflow:hidden;margin:0;color:var(--ink);text-shadow:14px 12px 0 rgba(89,20,5,.24);align-self:center}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+.hero-foot .lead{max-width:650px;margin:0;font-size:21px;line-height:1.55;font-weight:600;color:var(--ink)}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;border:3px solid var(--ink);border-radius:0;background:var(--ink);color:var(--cream);text-decoration:none;font-weight:700;line-height:1.35;box-shadow:7px 7px 0 rgba(89,20,5,.24)}
+.btn:hover{background:var(--cream);color:var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 rgba(89,20,5,.24)}
+.btn:disabled{background:var(--blush);color:var(--ink);border-style:dashed;box-shadow:none;cursor:not-allowed;transform:none}
+.btn.orange{background:var(--orange);border-color:var(--orange);color:var(--ink);box-shadow:none}
+.btn.orange:hover{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.btn.ghost{background:transparent;border-color:var(--ink);color:var(--ink);box-shadow:none}
+.btn.ghost:hover{background:var(--ink);color:var(--cream)}
+.axes{background:var(--ink);color:var(--cream);padding:68px 0 72px}
+.axes .wrap{display:grid;gap:28px}
+.axes .wrap > *{min-width:0}
+.section-top{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.eyebrow{margin:0 0 14px;font:700 13px/1.5 var(--flex);font-variation-settings:"wght" 800,"wdth" 115,"opsz" 144;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+h2{font:800 54px/1.34 var(--sans);margin:0;letter-spacing:-.02em}
+.axes h2{color:var(--cream)}
+.section-note{max-width:620px;min-width:0;margin:0;color:var(--blush);font-size:17px;line-height:1.58;overflow-wrap:anywhere}
+.specimen-stage{position:relative;border:3px solid var(--orange);padding:22px;background:var(--ink);box-shadow:12px 12px 0 rgba(255,75,31,.25)}
+.word-tabs{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;border-bottom:3px solid var(--cream)}
+.tab{min-height:50px;padding:0 20px;border:0;border-right:3px solid var(--cream);border-radius:0;background:transparent;color:var(--cream);font:800 18px/1.3 var(--flex);font-variation-settings:"wght" 850,"wdth" 115,"opsz" 144;letter-spacing:.04em;cursor:pointer}
+.tab:last-child{border-right:0}
+.tab:hover{background:var(--orange);color:var(--ink)}
+.tab[aria-selected=true]{background:var(--orange);color:var(--ink)}
+.word-panels{margin-top:18px}
+.word-panel{min-height:430px;display:grid;grid-template-rows:1fr auto;gap:12px;align-items:center;overflow:hidden}
+.word-panel[hidden]{display:none}
+.variable-word{display:block;font:800 clamp(70px,18.5vw,270px)/.78 var(--flex);font-variation-settings:"wght" var(--wt,500),"wdth" var(--wd,100),"opsz" 144;letter-spacing:-.055em;white-space:nowrap;color:var(--cream);text-shadow:10px 10px 0 var(--orange);overflow:hidden;max-width:100%}
+.word-panel p{margin:0;color:var(--blush);font-size:17px;line-height:1.55;max-width:900px}
+.axis-bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(220px,300px);gap:22px;align-items:start;margin-top:18px;padding:22px;background:var(--cream);color:var(--ink);border:3px solid var(--ink)}
+.axis-field{display:grid;gap:5px}
+.axis-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.axis-label{font-size:16px;font-weight:700}
+.axis-value{font:800 38px/1 var(--flex);font-variation-settings:"wght" 850,"wdth" 120,"opsz" 144;white-space:nowrap}
+.axis-range{-webkit-appearance:none;appearance:none;width:100%;height:48px;margin:0;background:transparent;cursor:ew-resize}
+.axis-range::-webkit-slider-runnable-track{height:28px;border-radius:14px;border:3px solid var(--ink);background:var(--blush)}
+.axis-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:46px;height:46px;margin-top:-12px;border-radius:50%;border:6px solid var(--ink);background:var(--cream);box-shadow:0 5px 0 rgba(80,18,4,.28)}
+.axis-range::-moz-range-track{height:28px;border-radius:14px;border:3px solid var(--ink);background:var(--blush)}
+.axis-range::-moz-range-thumb{width:34px;height:34px;border-radius:50%;border:6px solid var(--ink);background:var(--cream);box-shadow:0 5px 0 rgba(80,18,4,.28)}
+.axis-range:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.axis-hint{margin:0;color:var(--ink);font-size:14px;line-height:1.5}
+.quote-box{display:grid;justify-items:end;gap:4px;border-left:3px solid var(--ink);padding-left:18px}
+.quote-box span{font-size:14px;font-weight:600}
+.quote-box strong{font:800 38px/1.1 var(--flex);font-variation-settings:"wght" 850,"wdth" 110,"opsz" 144;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.quote-box small{font-size:13px;line-height:1.45;text-align:right}
+.tone-line{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding-top:12px;border-top:3px solid var(--ink);flex-wrap:wrap}
+.tone-line b{font:800 30px/1.3 var(--sans)}
+.tone-line span{font-size:16px;line-height:1.5}
+.save-spec{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:14px}
+.save-spec p{margin:0;font-size:15px}
+.table-band{min-width:0;margin-top:6px;padding:24px 26px 26px;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:10px 10px 0 rgba(89,20,5,.25)}
+.table-band h3{font:800 28px/1.34 var(--sans);margin:0 0 12px}
+.table-scroll{min-width:0;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{background:var(--ink);color:var(--cream);font-weight:700;white-space:nowrap}
+th,td{padding:11px 12px;border-bottom:2px solid var(--ink);text-align:left;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+th.num,td.num{text-align:right;font-family:var(--flex);font-variation-settings:"wght" 800;font-variant-numeric:tabular-nums}
+.saved{background:var(--cream);color:var(--ink);padding:68px 0 72px}
+.saved-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:20px}
+.saved-head .eyebrow{color:var(--ink)}
+.saved-head p{max-width:520px;margin:0;font-size:17px;line-height:1.58}
+.empty-stage{display:grid;grid-template-columns:minmax(200px,.9fr) minmax(0,1.1fr);gap:32px;align-items:center;padding:24px 0;border-top:3px solid var(--ink)}
+.empty-word{font:800 clamp(86px,14vw,190px)/.9 var(--sans);letter-spacing:-.06em;color:var(--ink);white-space:nowrap}
+.empty-copy h3{font:800 32px/1.34 var(--sans);margin:0 0 8px}
+.empty-copy p{margin:0 0 18px;font-size:17px;line-height:1.58;max-width:560px}
+.saved-loading{display:flex;align-items:center;gap:16px;padding:24px 0;border-top:3px solid var(--ink);font:800 32px/1.34 var(--sans)}
+.loading-blocks{display:inline-flex;gap:4px}
+.loading-blocks i{display:block;width:22px;height:48px;background:var(--ink)}
+.saved-list{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+.saved-item{display:grid;grid-template-columns:minmax(110px,.55fr) minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px 0;border-bottom:3px solid var(--ink)}
+.saved-word{font:800 56px/.9 var(--flex);font-variation-settings:"wght" var(--wt,800),"wdth" var(--wd,120),"opsz" 144;letter-spacing:-.04em;white-space:nowrap}
+.saved-meta{display:grid;gap:3px;font-size:15px;line-height:1.5}
+.saved-meta b{font-size:18px}
+.saved-item .btn{box-shadow:none}
+.contact{background:var(--cream);color:var(--ink);padding:68px 0 72px;border-top:3px solid var(--ink)}
+.contact .eyebrow,.dialog-in .eyebrow{color:var(--ink)}
+.contact h2{font-size:64px;line-height:1.34;margin-bottom:20px}
+.giant-form{display:grid;gap:24px;border-top:3px solid var(--ink);padding-top:26px}
+.giant-field{display:grid;gap:8px}
+.giant-field label{font:800 clamp(42px,6.8vw,92px)/1.34 var(--sans);letter-spacing:-.035em}
+.giant-field input,.giant-field select{min-height:70px;width:100%;padding:0 16px;border:3px solid var(--ink);border-radius:0;background:var(--orange);color:var(--ink);font-size:clamp(20px,2.4vw,30px);font-weight:600;line-height:1.4}
+.giant-field select{font-family:var(--sans)}
+.giant-field input:focus,.giant-field select:focus{outline:3px solid var(--ink);outline-offset:3px}
+.giant-field input[aria-invalid=true]{border-left-width:12px}
+.giant-field input::placeholder{color:var(--ink);opacity:.72}
+.field-error{margin:0;font-size:18px;font-weight:700;line-height:1.5;color:var(--ink)}
+.field-error::before{content:"■";margin-right:8px;font-size:14px}
+.consent-row{display:flex;align-items:center;gap:12px;min-height:50px}
+.consent-row input{width:32px;height:32px;accent-color:var(--ink);flex:none}
+.consent-row span{font-size:21px;line-height:1.5;font-weight:600}
+.send-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.send-row small{font-size:15px;line-height:1.5}
+.send-loading{display:flex;align-items:center;gap:14px;font-size:24px;font-weight:700;line-height:1.4}
+.send-loading i{display:inline-block;width:18px;height:38px;background:var(--ink)}
+.closing{background:var(--ink);color:var(--cream);padding:30px 0 0;overflow:hidden}
+.closing-inner{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;min-height:300px}
+.closing-word{font:800 clamp(150px,28vw,390px)/.78 var(--sans);letter-spacing:-.08em;color:var(--orange);white-space:nowrap;margin:0}
+.closing-note{max-width:340px;margin:0 0 30px;color:var(--cream);font-size:15px;line-height:1.55;text-align:right}
+.foot{border-top:4px solid var(--cream);background:var(--ink);color:var(--cream);padding:14px 0;font-size:13px;line-height:1.4}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+dialog{border:3px solid var(--ink);border-radius:0;padding:0;background:var(--cream);color:var(--ink);width:min(620px,calc(100% - 32px));max-height:88vh;overflow:auto;box-shadow:12px 12px 0 var(--orange)}
+dialog::backdrop{background:rgba(17,17,17,.72)}
+.dialog-in{position:relative;padding:30px}
+.dialog-close{position:absolute;right:16px;top:16px;width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;background:var(--cream);color:var(--ink);font-size:24px;line-height:1}
+.dialog-in h2{font-size:42px;padding-right:50px}
+.dialog-lead{margin:12px 0 0;font-size:18px;line-height:1.58}
+.dialog-points{margin:18px 0 0;padding-left:22px;font-size:17px;line-height:1.65}
+.dialog-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:24px}
+#toast{position:fixed;left:24px;bottom:24px;z-index:30;width:min(360px,calc(100% - 48px));padding:14px 16px;border:3px solid var(--orange);border-left-width:14px;border-radius:0;background:var(--ink);color:var(--cream);font-size:16px;line-height:1.5;box-shadow:8px 8px 0 rgba(17,17,17,.25)}
+@media(max-width:980px){
+  .wrap{width:calc(100% - 44px)}
+  .site-header{padding:12px 22px;align-items:flex-start;flex-wrap:wrap}
+  .top-nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .top-status{white-space:normal}
+  .axis-bench{grid-template-columns:1fr 1fr}
+  .quote-box{grid-column:1/-1;justify-items:start;border-left:0;border-top:3px solid var(--ink);padding-left:0;padding-top:12px}
+  .quote-box small{text-align:left}
+  .empty-stage{grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:760px){
+  body{font-size:17px}
+  .wrap{width:calc(100% - 32px)}
+  .hero{min-height:520px;padding:24px 0 28px}
+  .hero-inner{min-height:464px}
+  .screen-meta{display:grid;gap:4px}
+  .hero-word{font-size:28vw;line-height:.8}
+  .hero-foot{grid-template-columns:1fr;gap:16px}
+  .hero-foot .lead{font-size:18px}
+  .actions{justify-content:flex-start}
+  .axes,.saved,.contact{padding:48px 0 54px}
+  h2{font-size:38px}
+  .specimen-stage{padding:14px}
+  .word-panel{min-height:300px}
+  .variable-word{font-size:22vw}
+  .word-tabs{overflow-x:auto;flex-wrap:nowrap}
+  .tab{padding:0 14px;white-space:nowrap}
+  .axis-bench{grid-template-columns:1fr;padding:18px 14px}
+  .axis-range::-webkit-slider-runnable-track{height:28px}
+  .tone-line{display:grid}
+  .save-spec{display:grid}
+  .saved-item{grid-template-columns:1fr;gap:10px}
+  .saved-word{font-size:64px}
+  .contact h2{font-size:44px}
+  .giant-field label{font-size:clamp(36px,12vw,64px)}
+  .giant-field input,.giant-field select{min-height:64px;font-size:22px}
+  .consent-row span{font-size:18px}
+  .closing-inner{display:block;min-height:240px}
+  .closing-note{text-align:left;margin:16px 0 28px}
+  #toast{left:16px;right:16px;bottom:16px;width:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@keyframes ktEnter{from{opacity:0;transform:translateY(28px) scaleY(.96)}to{opacity:1;transform:none}}
+.hero-word,.variable-word{animation:ktEnter .82s cubic-bezier(.2,.8,.2,1) both}
+@media(prefers-reduced-motion:reduce){.hero-word,.variable-word{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="LOUDWORDS STUDIO กลับขึ้นต้น">
+    <span class="brand-mark" aria-hidden="true">Aa</span>
+    <span><b>LOUDWORDS STUDIO</b><span>สตูดิโอออกแบบตัวอักษรและงานพิมพ์</span></span>
+  </a>
+  <nav class="top-nav" aria-label="เมนูหลัก">
+    <a href="#top" aria-current="page">หน้าแรก</a>
+    <a href="#axes">แกนตัวอักษร</a>
+    <a href="#saved">แบบที่บันทึก</a>
+    <a href="#contact">ติดต่อ</a>
+  </nav>
+  <span class="top-status" id="studioStatus" role="status" aria-live="polite">เปิดรับงาน · 2 ช่องว่าง</span>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="screen-meta"><span>ตัวอย่างตัวอักษร 01</span><span>หนึ่งคำ · หนึ่งหน้าจอ</span></div>
+      <h1 class="hero-word" id="hero-title" aria-label="สตูดิโอตัวอักษร LOUDWORDS"><span aria-hidden="true">TYPE</span></h1>
+      <div class="hero-foot">
+        <p class="lead">เราออกแบบตัวอักษรให้มีเสียงในตัวเอง ยืด บีบ และจัดจังหวะหนึ่งคำจนกลายเป็นหัวเรื่องที่จำได้</p>
+        <div class="actions">
+          <button class="btn" id="openGuide" type="button">วิธีใช้แกนตัวอักษร</button>
+          <a class="btn ghost" href="#axes">ลองยืดคำ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="axes" id="axes" aria-labelledby="axes-title">
+    <div class="wrap">
+      <div class="section-top">
+        <div>
+          <p class="eyebrow">แกนตัวแปรที่ปรับได้</p>
+          <h2 id="axes-title">หนึ่งคำ ยืดได้ถึง 151</h2>
+        </div>
+        <p class="section-note">เลื่อนน้ำหนักและความกว้างเพื่อฟังเสียงของคำเดียวกัน ตัวเลขด้านขวาคือค่าปรับแต่งตามตำแหน่งแกนที่เลือก</p>
+      </div>
+
+      <div class="specimen-stage" id="specimenStage" style="--wt:500;--wd:100">
+        <div class="word-tabs" role="tablist" aria-label="เลือกคำตัวอย่าง">
+          <button class="tab" id="tab-type" role="tab" aria-selected="true" aria-controls="panel-type" tabindex="0">TYPE</button>
+          <button class="tab" id="tab-shape" role="tab" aria-selected="false" aria-controls="panel-shape" tabindex="-1">SHAPE</button>
+          <button class="tab" id="tab-stop" role="tab" aria-selected="false" aria-controls="panel-stop" tabindex="-1">STOP.</button>
+        </div>
+        <div class="word-panels">
+          <div class="word-panel" id="panel-type" role="tabpanel" aria-labelledby="tab-type">
+            <span class="variable-word" aria-hidden="true">TYPE</span>
+            <p>คำสั้นสำหรับหัวเรื่อง เปิดช่องให้ตัวอักษรยืดเต็มหน้าโดยไม่ต้องมีภาพประกอบ</p>
+          </div>
+          <div class="word-panel" id="panel-shape" role="tabpanel" aria-labelledby="tab-shape" hidden>
+            <span class="variable-word" aria-hidden="true">SHAPE</span>
+            <p>คำสำหรับงานโปสเตอร์และปก ที่น้ำหนักกับความกว้างเปลี่ยนรูปทรงได้จริง</p>
+          </div>
+          <div class="word-panel" id="panel-stop" role="tabpanel" aria-labelledby="tab-stop" hidden>
+            <span class="variable-word" aria-hidden="true">STOP.</span>
+            <p>คำปิดท้ายที่ลดความดังลงเหลือจุดเดียว ก่อนปล่อยให้หน้าถัดไปเริ่มใหม่</p>
+          </div>
+        </div>
+
+        <div class="axis-bench">
+          <div class="axis-field">
+            <div class="axis-head">
+              <label class="axis-label" for="weightRange">น้ำหนัก</label>
+              <output class="axis-value" id="weightOut" for="weightRange">500</output>
+            </div>
+            <input class="axis-range" id="weightRange" type="range" min="100" max="1000" step="5" value="500" aria-label="น้ำหนักตัวอักษร" aria-describedby="weightHint">
+            <p class="axis-hint" id="weightHint">บาง 100 · มั่นคง 500 · หนัก 1000</p>
+          </div>
+          <div class="axis-field">
+            <div class="axis-head">
+              <label class="axis-label" for="widthRange">ความกว้าง</label>
+              <output class="axis-value" id="widthOut" for="widthRange">100</output>
+            </div>
+            <input class="axis-range" id="widthRange" type="range" min="25" max="151" step="1" value="100" aria-label="ความกว้างตัวอักษร" aria-describedby="widthHint">
+            <p class="axis-hint" id="widthHint">แคบ 25 · พอดี 100 · กว้าง 151</p>
+          </div>
+          <div class="quote-box">
+            <span>ค่าปรับแต่งแกน (ประเมิน)</span>
+            <strong id="quote" aria-live="polite">฿12,450</strong>
+            <small id="quoteNote">TYPE · 500 / 100</small>
+          </div>
+          <div class="tone-line">
+            <b id="toneTitle">มั่นคง · พอดี</b>
+            <span id="toneNote">น้ำหนักและความกว้างกำลังหาเสียงที่พอดี</span>
+          </div>
+          <div class="save-spec">
+            <p>ชอบค่านี้ไหม เก็บไว้ในลิสต์แบบของสตูดิโอ หรือส่งกลับมาปรับต่อได้</p>
+            <button class="btn" id="saveSpec" type="button">บันทึกสเปกนี้</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-band">
+        <h3>ตารางเทียบเสียง TYPE</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>ชุด</th><th class="num">wght</th><th class="num">wdth</th><th>ผลเสียง</th><th class="num">ค่าประเมิน</th></tr></thead>
+            <tbody>
+              <tr><td>บาง</td><td class="num">100</td><td class="num">25</td><td>โปร่งและเบา</td><td class="num">฿4,800</td></tr>
+              <tr><td>พอดี</td><td class="num">500</td><td class="num">100</td><td>อ่านง่ายและมั่นคง</td><td class="num">฿12,450</td></tr>
+              <tr><td>กว้าง</td><td class="num">500</td><td class="num">151</td><td>เปิดเต็มช่องว่าง</td><td class="num">฿16,020</td></tr>
+              <tr><td>หนา</td><td class="num">1000</td><td class="num">151</td><td>แน่นและดังที่สุด</td><td class="num">฿19,020</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="saved" id="saved" aria-labelledby="saved-title">
+    <div class="wrap">
+      <div class="saved-head">
+        <div>
+          <p class="eyebrow">คลังแบบอักษร</p>
+          <h2 id="saved-title">แบบที่บันทึกไว้</h2>
+        </div>
+        <p>สเปกที่กดบันทึกจะอยู่ที่นี่พร้อมค่าแกนและราคาประเมิน ใช้เพื่อเปรียบเทียบก่อนส่งโจทย์จริง</p>
+      </div>
+
+      <div class="empty-stage" id="savedEmpty">
+        <p class="empty-word" aria-hidden="true">ว่าง</p>
+        <div class="empty-copy">
+          <h3>ยังไม่มีแบบที่บันทึก</h3>
+          <p>ลองตั้งน้ำหนักและความกว้างในส่วนแกนตัวอักษร แล้วบันทึกสเปกแรกของคุณไว้ที่นี่</p>
+          <button class="btn" id="emptySave" type="button">บันทึกสเปกปัจจุบัน</button>
+        </div>
+      </div>
+
+      <div class="saved-loading" id="savedLoading" hidden role="status" aria-live="polite" aria-busy="true">
+        <span class="loading-blocks" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>กำลังบันทึกสเปก…</span>
+      </div>
+
+      <ul class="saved-list" id="savedList" hidden></ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="eyebrow">ติดต่อ · รับโจทย์ตัวอักษร</p>
+      <h2 id="contact-title">เขียนถึงสตูดิโอ</h2>
+      <form class="giant-form" id="contactForm" novalidate>
+        <div class="giant-field">
+          <label for="clientName">ชื่อ</label>
+          <input id="clientName" type="text" value="คุณนภัส" autocomplete="name" placeholder="ชื่อที่ใช้เรียก">
+        </div>
+        <div class="giant-field">
+          <label for="clientEmail">อีเมล</label>
+          <input id="clientEmail" type="email" value="owner@" autocomplete="email" aria-invalid="true" aria-describedby="emailError emailHelp">
+          <p class="field-error" id="emailError">ไม่ผ่าน · อีเมลยังไม่ครบ</p>
+          <p id="emailHelp" class="sr-only">ใช้สำหรับตอบกลับข้อเสนอของสตูดิโอ</p>
+        </div>
+        <div class="giant-field">
+          <label for="projectType">ประเภทงาน</label>
+          <select id="projectType">
+            <option>ตัวอักษรสำหรับหัวเรื่อง</option>
+            <option>โปสเตอร์และหน้าปก</option>
+            <option>ระบบตัวอักษรสำหรับเว็บ</option>
+            <option>งานพิมพ์และนิทรรศการ</option>
+          </select>
+        </div>
+        <label class="consent-row"><input id="consent" type="checkbox" checked><span>ยินยอมให้สตูดิโอติดต่อกลับเพื่อพูดคุยขอบเขตงาน</span></label>
+        <div class="send-row">
+          <button class="btn" id="sendButton" type="submit" disabled>ส่งข้อความ</button>
+          <small id="formHint">ตรวจอีเมลอีกครั้ง</small>
+        </div>
+        <div class="send-loading" id="sendLoading" hidden role="status" aria-live="polite" aria-busy="true">
+          <i aria-hidden="true"></i><span>กำลังส่งข้อความ…</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="closing" aria-label="ปิดหน้า">
+    <div class="wrap closing-inner">
+      <p class="closing-word" aria-hidden="true">จบ.</p>
+      <p class="closing-note">หนึ่งคำพอปิดทุกเรื่อง ถ้าตั้งน้ำหนักและความกว้างถูกที่</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>LOUDWORDS STUDIO · ชื่อและผลงานสมมติสำหรับสาธิต</span>
+    <span>TYPE · SHAPE · STOP. · หนึ่งคำต่อหน้าจอ</span>
+  </div>
+</footer>
+
+<dialog id="guideDialog" aria-labelledby="guide-title">
+  <div class="dialog-in">
+    <button class="dialog-close" id="guideClose" type="button" aria-label="ปิดคู่มือ">×</button>
+    <p class="eyebrow">คู่มือตัวอักษรแปรผัน</p>
+    <h2 id="guide-title">หนึ่งคำ สองแกน หนึ่งเสียง</h2>
+    <p class="dialog-lead">น้ำหนักควบคุมความหนาของเส้น ส่วนความกว้างควบคุมระยะที่ตัวอักษรแผ่ออก เมื่อทั้งสองแกนขยับพร้อมกัน คำเดิมจะอ่านเป็นคนละอารมณ์</p>
+    <ul class="dialog-points">
+      <li>น้ำหนัก 100–1000: บางถึงหนา ใช้ลูกศรเพิ่มหรือลดทีละ 5</li>
+      <li>ความกว้าง 25–151: แคบถึงกว้าง ใช้ลูกศรเพิ่มหรือลดทีละ 1</li>
+      <li>ทั้งสองช่องรองรับ Home และ End เพื่อกลับไปค่าต่ำสุดหรือสูงสุด</li>
+    </ul>
+    <div class="dialog-actions">
+      <button class="btn ghost" id="guideLater" type="button">กลับไปดูก่อน</button>
+      <button class="btn" id="guideOk" type="button">เข้าใจแล้ว</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const specimenStage = $('specimenStage');
+const weightRange = $('weightRange');
+const widthRange = $('widthRange');
+const weightOut = $('weightOut');
+const widthOut = $('widthOut');
+const quote = $('quote');
+const quoteNote = $('quoteNote');
+const toneTitle = $('toneTitle');
+const toneNote = $('toneNote');
+const saveSpec = $('saveSpec');
+const emptySave = $('emptySave');
+const savedEmpty = $('savedEmpty');
+const savedLoading = $('savedLoading');
+const savedList = $('savedList');
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+const words = [
+  { label: 'TYPE', base: 4800 },
+  { label: 'SHAPE', base: 5600 },
+  { label: 'STOP.', base: 5200 }
+];
+const state = { word: 0, weight: 500, width: 100, saving: false, sent: false };
+const saved = [];
+const toast = $('toast');
+let toastTimer;
+function money(n) { return '฿' + Math.round(n).toLocaleString('en-US'); }
+function showToast(message) {
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 5000);
+}
+toast.addEventListener('mouseenter', () => clearTimeout(toastTimer));
+toast.addEventListener('mouseleave', () => { toastTimer = setTimeout(() => { toast.hidden = true; }, 2500); });
+
+function toneFor(weight, width) {
+  const a = weight < 350 ? 'บาง' : weight < 700 ? 'มั่นคง' : 'หนัก';
+  const b = width < 70 ? 'แคบ' : width < 118 ? 'พอดี' : 'กว้าง';
+  let note = 'น้ำหนักและความกว้างกำลังหาเสียงที่พอดี';
+  if (weight < 350) note = width >= 118 ? 'เส้นบางที่แผ่ออกเต็มความกว้างจนเสียงโปร่ง' : 'เส้นบางที่ยังชิดกันจนเสียงเบา';
+  else if (weight >= 700) note = width >= 118 ? 'แท่งหมึกหนาแผ่กว้างจนกลายเป็นเสียงหนักแน่น' : 'แท่งหมึกหนาแต่บีบแคบจนกลายเป็นเสียงกระชับ';
+  else if (width >= 118) note = 'น้ำหนักกลางที่แผ่ออกกว้างจนอ่านสบาย';
+  else if (width < 70) note = 'น้ำหนักกลางในช่องแคบที่ยังอ่านได้ชัด';
+  return { a, b, note };
+}
+function quoteFor(word, weight, width) {
+  return word.base + (weight - 100) * 6 + (width - 25) * 70;
+}
+function updateSpecimen() {
+  specimenStage.style.setProperty('--wt', String(state.weight));
+  specimenStage.style.setProperty('--wd', String(state.width));
+  weightRange.value = String(state.weight);
+  widthRange.value = String(state.width);
+  weightOut.textContent = String(state.weight);
+  widthOut.textContent = String(state.width);
+  weightRange.setAttribute('aria-valuetext', 'น้ำหนัก ' + state.weight);
+  widthRange.setAttribute('aria-valuetext', 'ความกว้าง ' + state.width);
+  const t = toneFor(state.weight, state.width);
+  toneTitle.textContent = t.a + ' · ' + t.b;
+  toneNote.textContent = t.note;
+  const total = quoteFor(words[state.word], state.weight, state.width);
+  quote.textContent = money(total);
+  quoteNote.textContent = words[state.word].label + ' · ' + state.weight + ' / ' + state.width;
+}
+function selectWord(index, focus) {
+  state.word = index;
+  tabs.forEach((tab, i) => {
+    const selected = i === index;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    panels[i].hidden = !selected;
+    if (selected && focus) tab.focus();
+  });
+  updateSpecimen();
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => selectWord(i, false));
+  tab.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    let next = i;
+    if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+    if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = tabs.length - 1;
+    selectWord(next, true);
+  });
+});
+
+weightRange.addEventListener('input', (event) => {
+  state.weight = Number(event.target.value);
+  updateSpecimen();
+});
+widthRange.addEventListener('input', (event) => {
+  state.width = Number(event.target.value);
+  updateSpecimen();
+});
+[weightRange, widthRange].forEach((range) => range.addEventListener('keydown', (event) => {
+  if (event.key !== 'PageUp' && event.key !== 'PageDown') return;
+  event.preventDefault();
+  const dir = event.key === 'PageUp' ? 1 : -1;
+  if (range === weightRange) state.weight = Math.max(100, Math.min(1000, state.weight + dir * 90));
+  else state.width = Math.max(25, Math.min(151, state.width + dir * 13));
+  updateSpecimen();
+}));
+
+function saveLabel(spec) { return spec.word.label + ' · ' + spec.weight + ' / ' + spec.width + ' · ' + money(spec.total); }
+function addSaved(spec) {
+  const li = document.createElement('li');
+  li.className = 'saved-item';
+  const word = document.createElement('span');
+  word.className = 'saved-word';
+  word.textContent = spec.word.label;
+  word.style.setProperty('--wt', Math.min(spec.weight, 1000));
+  word.style.setProperty('--wd', Math.min(spec.width, 151));
+  const meta = document.createElement('div');
+  meta.className = 'saved-meta';
+  const b = document.createElement('b');
+  b.textContent = 'น้ำหนัก ' + spec.weight + ' · ความกว้าง ' + spec.width;
+  const span = document.createElement('span');
+  span.textContent = 'ค่าประเมิน ' + money(spec.total);
+  meta.append(b, span);
+  const apply = document.createElement('button');
+  apply.type = 'button';
+  apply.className = 'btn ghost';
+  apply.textContent = 'ใช้ค่านี้อีกครั้ง';
+  apply.addEventListener('click', () => {
+    state.weight = spec.weight;
+    state.width = spec.width;
+    selectWord(words.findIndex((word) => word.label === spec.word.label), false);
+    showToast('นำสเปก ' + saveLabel(spec) + ' กลับมาใช้แล้ว');
+  });
+  li.append(word, meta, apply);
+  savedList.append(li);
+}
+function saveCurrentSpec() {
+  if (state.saving) return;
+  state.saving = true;
+  saveSpec.disabled = true;
+  emptySave.disabled = true;
+  savedEmpty.hidden = true;
+  savedList.hidden = true;
+  savedLoading.hidden = false;
+  const spec = {
+    word: words[state.word],
+    weight: state.weight,
+    width: state.width,
+    total: quoteFor(words[state.word], state.weight, state.width)
+  };
+  setTimeout(() => {
+    saved.push(spec);
+    addSaved(spec);
+    savedLoading.hidden = true;
+    savedEmpty.hidden = saved.length > 0;
+    savedList.hidden = saved.length === 0;
+    state.saving = false;
+    saveSpec.disabled = false;
+    emptySave.disabled = false;
+    showToast('บันทึกสเปก ' + saveLabel(spec) + ' แล้ว');
+  }, 360);
+}
+saveSpec.addEventListener('click', saveCurrentSpec);
+emptySave.addEventListener('click', saveCurrentSpec);
+
+const contactEmail = $('clientEmail');
+const emailError = $('emailError');
+const consent = $('consent');
+const sendButton = $('sendButton');
+const formHint = $('formHint');
+const sendLoading = $('sendLoading');
+function validEmail(value) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()); }
+function updateContact() {
+  const ok = validEmail(contactEmail.value);
+  contactEmail.setAttribute('aria-invalid', String(!ok));
+  emailError.hidden = ok;
+  const enabled = ok && consent.checked && !state.sent;
+  sendButton.disabled = !enabled;
+  if (state.sent) formHint.textContent = 'ส่งข้อความแล้ว';
+  else if (!ok) formHint.textContent = 'ตรวจอีเมลอีกครั้ง';
+  else if (!consent.checked) formHint.textContent = 'กรุณายอมรับการติดต่อกลับ';
+  else formHint.textContent = 'พร้อมส่งข้อความ';
+}
+contactEmail.addEventListener('input', updateContact);
+consent.addEventListener('change', updateContact);
+$('contactForm').addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (sendButton.disabled) return;
+  sendButton.disabled = true;
+  sendLoading.hidden = false;
+  formHint.textContent = 'กำลังส่ง…';
+  setTimeout(() => {
+    state.sent = true;
+    sendLoading.hidden = true;
+    sendButton.textContent = 'ส่งแล้ว';
+    sendButton.disabled = true;
+    formHint.textContent = 'ส่งข้อความแล้ว';
+    showToast('ส่งข้อความถึงสตูดิโอแล้ว · จะตอบกลับภายใน 2 วันทำการ');
+  }, 650);
+});
+
+const guide = $('guideDialog');
+$('openGuide').addEventListener('click', () => guide.showModal());
+$('guideClose').addEventListener('click', () => guide.close());
+$('guideLater').addEventListener('click', () => guide.close());
+$('guideOk').addEventListener('click', () => {
+  guide.close();
+  $('axes').scrollIntoView({ behavior: 'smooth' });
+});
+guide.addEventListener('click', (event) => { if (event.target === guide) guide.close(); });
+
+selectWord(0, false);
+updateContact();
+</script>
+</body>
+</html>

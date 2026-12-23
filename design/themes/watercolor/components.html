@@ -1,0 +1,355 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>มาลีและธาร · เครื่องเขียนสีน้ำสำหรับงานแต่งงาน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Italiana&family=Thasadith:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#fffdf8;--soft:#f5eee3;--ink:#4b4453;--muted:#655a68;--rose:#e6a4b4;--blue:#7fa7c7;--sage:#9fbf9a;--gold:#f0c987;--plum:#4b4453;--line:rgba(75,68,83,.22);--display:"Charmonman","Thasadith",sans-serif;--num:"Italiana","Thasadith",serif;--sans:"Thasadith","Leelawadee UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg0);color:var(--ink);font:700 16px/1.6 var(--sans)}
+img{display:block;max-width:100%}
+a{color:var(--ink);text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.wrap{width:min(1240px,calc(100% - 48px));margin-inline:auto}
+.eyebrow{display:block;margin-bottom:8px;color:var(--muted);font-size:14px;line-height:1.45;letter-spacing:.06em}
+.sitehead{min-height:70px;display:flex;align-items:center;background:var(--bg0);border-bottom:1px solid var(--line)}
+.headrow{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brushmark{width:32px;height:32px;color:var(--ink);flex:none}
+.brand b{display:block;font:400 18px/1.2 var(--display)}
+.brand small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-bottom:2px solid transparent;text-decoration:none;font-size:15px}
+.nav a:hover{background:var(--soft)}
+.nav a[aria-current=page]{border-bottom-color:var(--ink);font-weight:700}
+.hero{position:relative;height:560px;overflow:hidden;background:var(--bg0)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 48%}
+.hero-card{position:absolute;z-index:2;left:clamp(24px,4vw,56px);top:52px;width:clamp(320px,33vw,430px);background:var(--bg0);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 28px 28px;box-shadow:0 12px 24px rgba(75,68,83,.12);transform:rotate(-1.2deg)}
+.hero-card .eyebrow{color:var(--ink);margin-bottom:22px}
+.hero-card h1{font:700 54px/1.3 var(--display);letter-spacing:-.02em;margin:0 0 12px}
+.hero-card p{font:700 17px/1.6 var(--sans);margin:0;color:var(--ink)}
+.hero-card::after{content:"";position:absolute;right:-20px;bottom:-11px;width:74px;height:38px;border-radius:60% 40% 58% 42%;background:var(--rose);opacity:.55;transform:rotate(-12deg)}
+.tabletop{padding:62px 0 44px}
+.loose-label{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
+.loose-label span{font:400 22px/1 var(--num);color:var(--muted)}
+.loose-label h2{font:700 40px/1.34 var(--display);margin:0}
+.invite-stage{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(320px,.98fr);gap:34px;align-items:start}
+.invite-stack{min-width:0}
+.invite-tabs{display:flex;align-items:flex-end;gap:8px;padding-left:18px;margin-bottom:-1px;position:relative;z-index:3}
+.invite-tabs [role=tab]{min-height:44px;padding:0 16px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--soft);color:var(--ink);font-size:15px}
+.invite-tabs [role=tab]:hover{background:var(--bg0)}
+.invite-tabs [role=tab][aria-selected=true]{background:var(--bg0);border-color:var(--ink);font-weight:700}
+.invite-sheet{position:relative;min-height:590px;overflow:hidden;background:var(--bg0);border:1px solid var(--ink);border-radius:3px;box-shadow:0 18px 34px rgba(75,68,83,.14);transform:rotate(-.8deg)}
+.invite-wash{position:absolute;inset:0;width:100%;height:100%;transform:scale(var(--wash-scale,1));transform-origin:center;color:var(--gold);pointer-events:none}
+.invite-wash .bloom{transition:opacity .25s ease}
+.invite-copy{position:relative;z-index:1;margin:112px 92px 96px;background:var(--bg0);padding:26px 28px;text-align:center;min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.invite-copy .eyebrow{color:var(--ink);margin-bottom:8px}
+.invite-copy h2{font:700 42px/1.34 var(--display);letter-spacing:-.01em;margin:0 0 10px}
+.invite-copy p{font:700 16px/1.65 var(--sans);margin:4px 0;color:var(--ink)}
+.invite-copy ul{list-style:none;padding:0;margin:8px 0 0;font-size:16px;line-height:1.7}
+.invite-copy li+li{border-top:1px solid var(--line);padding-top:4px;margin-top:4px}
+.invite-note{margin:14px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.wash-sheet{background:var(--bg0);border:1px solid var(--line);border-radius:3px;padding:28px 28px 26px;box-shadow:0 12px 26px rgba(75,68,83,.10);transform:rotate(.8deg);margin-top:38px}
+.wash-sheet h2{font:700 32px/1.34 var(--display);margin:0 0 8px}
+.wash-sheet p{font:700 16px/1.6 var(--sans);color:var(--ink);margin:0 0 14px}
+.pigment-labels{display:flex;justify-content:space-between;gap:6px;margin:18px 0 8px;font-size:14px;color:var(--ink)}
+.pigment-labels span{display:inline-flex;align-items:center;gap:5px}
+.pigment-labels i{display:block;width:10px;height:10px;border-radius:50%;background:var(--dot);border:1px solid rgba(75,68,83,.25)}
+.pigment{position:relative;min-height:62px;border-bottom:1px solid var(--line);cursor:grab;touch-action:pan-y}
+.pigment[data-dragging=true]{cursor:grabbing}
+.pigment-rail{position:relative;height:64px}
+.pigment-rail::before{content:"";position:absolute;left:0;right:0;top:28px;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--rose),var(--blue) 25%,var(--sage) 50%,var(--gold) 75%,var(--plum))}
+.pigment-knob{position:absolute;left:var(--p,72%);top:8px;width:46px;height:46px;margin-left:-23px;border:3px solid var(--bg0);border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--ink);z-index:1}
+.pigment-knob::after{content:"";position:absolute;left:13px;top:13px;width:14px;height:14px;border-radius:50%;background:var(--bg0)}
+.wash-readout{font:700 19px/1.55 var(--sans);margin-top:12px!important;color:var(--ink)!important}
+.wash-flowers{font:700 16px/1.6 var(--sans);color:var(--muted)!important;margin-top:4px!important}
+.wash-sheet .btn{margin-top:8px}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:6px;background:var(--bg0);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:700 16px/1.4 var(--sans)}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg0)}
+.btn.primary:hover{background:#3b3542;border-color:#3b3542}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--soft);border-color:var(--line);color:var(--muted);cursor:not-allowed}
+.btn.text{border-color:transparent;padding:0 8px;text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:4px}
+.btn.text:hover{background:transparent;color:var(--muted)}
+.samples{padding:8px 0 30px}
+.sample-row{display:grid;grid-template-columns:1.08fr .92fr 1fr;gap:26px;align-items:start;padding:16px 0 8px}
+.sample-sheet{margin:0;min-width:0}
+.sample-sheet img{width:100%;height:216px;object-fit:cover}
+.sample-sheet:nth-child(1){transform:rotate(-1.3deg)}
+.sample-sheet:nth-child(2){transform:rotate(1.2deg);margin-top:12px}
+.sample-sheet:nth-child(3){transform:rotate(-.7deg);margin-top:24px}
+.sample-sheet figcaption{border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font:700 15px/1.5 var(--sans);color:var(--ink)}
+.sample-sheet figcaption span{color:var(--muted);font-weight:400}
+.paint-section{padding:20px 0 55px}
+.loose-label{margin-bottom:18px}
+.loose-label h2{font-size:38px}
+.paint-tray{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;box-shadow:0 10px 20px rgba(75,68,83,.08)}
+.wells-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+.wells-head span:first-child{font-size:15px;color:var(--muted)}
+.wells-head span:last-child{font:700 18px/1.4 var(--sans);white-space:nowrap}
+.wells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;overflow-x:auto;padding:6px 2px 10px}
+.well-item{min-width:132px;display:grid;gap:8px;padding:8px 8px 10px;text-align:center}
+.well-item .eyebrow{margin-bottom:0;min-height:40px;color:var(--ink);font-size:14px;text-align:center}
+.paint-well{position:relative;height:94px;border:1px solid var(--line);border-radius:48% 52% 46% 54%/44% 46% 54% 56%;background:var(--bg0);overflow:hidden;display:grid;place-items:center}
+.paint-well::after{content:"";position:absolute;left:12px;top:11px;width:38%;height:13px;border-radius:50%;background:rgba(255,253,248,.52);transform:rotate(-12deg);pointer-events:none}
+.paint-well .pool{position:absolute;left:0;right:0;bottom:0;height:var(--fill,0%);background:var(--pigment);opacity:.86;transition:height .25s ease}
+.paint-well .qty{position:relative;z-index:1;font:400 28px/1.2 var(--num);color:var(--ink);background:var(--bg0);border-radius:4px;padding:2px 8px;min-width:44px;text-align:center}
+.qty-row{display:flex;align-items:center;justify-content:center;gap:8px}
+.round-btn{width:44px;height:44px;border:1px solid var(--ink);border-radius:50%;background:var(--bg0);color:var(--ink);font-size:20px;line-height:1}
+.round-btn:hover{background:var(--bg0);box-shadow:0 0 0 3px rgba(75,68,83,.1)}
+.round-btn:disabled{background:var(--soft);border-color:var(--line);color:var(--muted);cursor:not-allowed}
+.unit{font-size:14px;color:var(--muted);min-width:28px;text-align:center}
+.tray-empty{display:flex;align-items:center;gap:10px;min-height:34px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.5}
+.tray-empty::before{content:"";width:44px;height:30px;border:1px solid var(--line);border-radius:2px;background:var(--bg0);box-shadow:inset 0 0 0 4px var(--soft);flex:none}
+.reply-section{padding:0 0 60px}
+.reply-card{position:relative;background:var(--bg0);border:1px solid var(--line);border-radius:12px;padding:28px 32px 26px;box-shadow:0 14px 30px rgba(75,68,83,.10);transform:rotate(.25deg)}
+.reply-head{margin-bottom:18px}
+.reply-head h2{font:700 38px/1.34 var(--display);margin:0 0 6px}
+.reply-head p{font:700 16px/1.6 var(--sans);margin:0;color:var(--muted)}
+.paper-table-wrap{overflow-x:auto;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:22px}
+.reply-card table{width:100%;border-collapse:collapse;min-width:540px}
+.reply-card th,.reply-card td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:16px}
+.reply-card th{font-size:14px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.reply-card th.num,.reply-card td.num{text-align:right;font-family:var(--num);font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reply-card td:last-child{white-space:nowrap}
+.reply-tag{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 11px;border:1px solid var(--ink);border-radius:999px;background:var(--bg0);font-size:14px}
+.reply-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage)}
+.reply-tag.check::before{background:transparent;border:2px solid var(--ink)}
+.reply-tag.pending::before{border-radius:0;background:var(--muted)}
+.reply-form{max-width:760px;display:grid;gap:13px}
+.field{display:grid;gap:5px;margin:0}
+.field label{font-size:14px;color:var(--muted)}
+.field input,.field select{min-height:44px;width:100%;padding:0 13px;border:1px solid var(--line);border-radius:6px;background:var(--bg0);color:var(--ink);font:700 16px/1.4 var(--sans)}
+.field input:focus-visible,.field select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.field input[aria-invalid=true]{border:2px solid var(--ink);background:var(--soft)}
+.help,.error{font-size:14px;line-height:1.5;margin:0}
+.help{color:var(--muted)}
+.error{display:inline-block;width:max-content;max-width:100%;padding:4px 7px;border-radius:3px;background:var(--rose);color:var(--ink);font-weight:700}
+.check-line{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:4px}
+.check-line input{width:20px;height:20px;accent-color:var(--ink)}
+.form-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:24px 0 6px;margin-top:6px}
+.badge-note{font-size:14px;line-height:1.5;color:var(--muted);margin:0}
+.queue-check{display:flex;align-items:center;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.5}
+.wet-dots{display:inline-flex;gap:5px;flex:none}
+.wet-dots i{display:block;width:11px;height:11px;border-radius:50% 45% 55% 48%;background:var(--rose);animation:wet 1.6s ease-in-out infinite}
+.wet-dots i:nth-child(2){background:var(--blue);animation-delay:.2s}.wet-dots i:nth-child(3){background:var(--sage);animation-delay:.4s}
+@keyframes wet{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-4px);opacity:1}}
+footer{padding:24px 0 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.toast{position:fixed;left:24px;bottom:24px;z-index:10;max-width:360px;background:var(--bg0);border:1px solid var(--ink);border-left:4px solid var(--rose);border-radius:4px;padding:14px 16px;color:var(--ink);font-size:15px;line-height:1.5;box-shadow:0 12px 26px rgba(75,68,83,.18)}
+dialog{width:min(560px,calc(100% - 32px));border:1px solid var(--ink);border-radius:14px;background:var(--bg0);color:var(--ink);padding:30px;box-shadow:0 14px 28px rgba(75,68,83,.18)}
+dialog::backdrop{background:rgba(75,68,83,.32)}
+dialog h2{font:700 32px/1.34 var(--display);margin:0 0 10px}
+dialog p{font:700 16px/1.6 var(--sans);color:var(--muted);margin:0 0 12px}
+.dialog-actions{display:flex;justify-content:flex-end;padding-top:8px}
+@media(max-width:900px){.invite-stage{grid-template-columns:1fr;gap:24px}.wash-sheet{margin-top:0;transform:none}.invite-sheet{transform:none}.hero{height:auto;display:flex;flex-direction:column}.hero-img{position:relative;inset:auto;width:100%;height:320px;object-fit:cover;object-position:76% 50%}.hero-card{position:relative;left:auto;top:auto;width:auto;margin:18px 20px 0;transform:none}.sample-row{gap:18px}}
+@media(max-width:720px){.wrap{width:min(100% - 40px,1240px)}body{padding-bottom:84px}.sitehead{min-height:60px}.headrow{padding:0}.brand small{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:8;height:64px;background:var(--bg0);border-top:1px solid var(--line);justify-content:space-around;gap:0}.nav a{flex:1;justify-content:center;padding:0 6px;font-size:14px;border-bottom:2px solid transparent}.nav a[aria-current=page]{border-bottom-color:var(--ink)}.hero-img{height:300px}.hero-card{margin:16px 20px 0;padding:20px 20px 22px}.hero-card h1{font-size:38px}.hero-card p{font-size:15px}.tabletop{padding:46px 0 34px}.loose-label h2,.reply-head h2{font-size:30px}.invite-tabs{overflow-x:auto;padding-left:8px}.invite-sheet{min-height:540px}.invite-copy{margin:92px 50px 74px;padding:20px 16px;min-height:270px}.invite-copy h2{font-size:34px}.wash-sheet{padding:22px 18px}.wash-sheet h2{font-size:28px}.pigment-labels{font-size:14px}.sample-row{grid-template-columns:1fr;gap:26px}.sample-sheet img{height:210px}.sample-sheet:nth-child(1),.sample-sheet:nth-child(2),.sample-sheet:nth-child(3){transform:none;margin-top:0}.paint-tray{padding:18px 14px 14px}.wells{grid-template-columns:repeat(5,140px)}.reply-card{padding:22px 18px 20px;transform:none}.reply-card th,.reply-card td{padding:10px 8px}.reply-card table{min-width:500px}.toast{left:16px;right:16px;bottom:80px;max-width:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="sitehead">
+  <div class="wrap headrow">
+    <a class="brand" href="#top" aria-label="มาลีและธาร หน้าแรก">
+      <svg class="brushmark" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 24c5-1 9-7 11-14l3 1c-1 7-3 14-9 16-2 .7-4 .2-5-3Zm13-19 3 1-2 5-3-1 2-5Z" fill="currentColor"/></svg>
+      <span><b>มาลีและธาร</b><small>สตูดิโอเครื่องเขียนสีน้ำ</small></span>
+    </a>
+    <nav class="nav" aria-label="การนำทางหลัก">
+      <a href="#invitation" aria-current="page">ชุดกระดาษ</a>
+      <a href="#wells">จำนวน</a>
+      <a href="#reply">สั่งพิมพ์</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-img" src="assets/canvas-01-s1.webp" alt="ช่อดอกไม้สีน้ำเก้าดอกบนกระดาษเย็นพร้อมเส้นดินสอวงกลม">
+    <div class="hero-card">
+      <span class="eyebrow">เครื่องเขียนงานแต่งงาน · ทำมือ</span>
+      <h1 id="hero-title">เชิญร่วมงาน<br>ด้วยสีน้ำ</h1>
+      <p>บัตรเชิญ การ์ดตอบรับ และป้ายโต๊ะที่ผสมสีและลงน้ำบนกระดาษจริงก่อนพิมพ์ให้คุณ</p>
+    </div>
+  </section>
+
+  <section id="invitation" class="wrap tabletop" aria-labelledby="invite-title">
+    <div class="loose-label"><span>01</span><h2 id="invite-title">สร้างชุดเชิญของคุณ</h2></div>
+    <div class="invite-stage">
+      <div class="invite-stack">
+        <div class="invite-tabs" role="tablist" aria-label="ข้อความบนการ์ด">
+          <button type="button" role="tab" id="tab-invite" aria-selected="true" aria-controls="panel-invite">อัญเชิญ</button>
+          <button type="button" role="tab" id="tab-rsvp" aria-selected="false" aria-controls="panel-rsvp" tabindex="-1">การ์ดตอบรับ</button>
+          <button type="button" role="tab" id="tab-menu" aria-selected="false" aria-controls="panel-menu" tabindex="-1">เมนู</button>
+        </div>
+        <article class="invite-sheet" aria-label="ตัวอย่างบัตรเชิญพร้อมข้อความ">
+          <svg class="invite-wash" id="washSvg" viewBox="0 0 520 660" aria-hidden="true">
+            <path d="M24 110c70-70 160-46 205 18 38 55 3 103-52 110-78 10-170-24-153-128Z" fill="currentColor" opacity=".21"/>
+            <path d="M320 500c74-64 168-34 175 43 7 70-96 92-164 57-55-28-52-70-11-100Z" fill="currentColor" opacity=".16"/>
+            <path d="M84 420c22-55 100-68 128-7 29 63-48 103-92 75-29-18-45-42-36-68Z" fill="currentColor" opacity=".13"/>
+            <g class="bloom" data-bloom="0" transform="translate(72 92)"><circle cx="0" cy="-20" r="19" fill="currentColor" opacity=".58"/><circle cx="19" cy="-6" r="19" fill="currentColor" opacity=".52"/><circle cx="12" cy="17" r="19" fill="currentColor" opacity=".46"/><circle cx="-12" cy="17" r="19" fill="currentColor" opacity=".5"/><circle cx="-19" cy="-6" r="19" fill="currentColor" opacity=".56"/><circle cx="0" cy="0" r="7" fill="#f0c987"/></g>
+            <g class="bloom" data-bloom="1" transform="translate(444 114)"><circle cx="0" cy="-17" r="16" fill="currentColor" opacity=".5"/><circle cx="17" cy="-5" r="16" fill="currentColor" opacity=".44"/><circle cx="10" cy="15" r="16" fill="currentColor" opacity=".4"/><circle cx="-10" cy="15" r="16" fill="currentColor" opacity=".48"/><circle cx="-17" cy="-5" r="16" fill="currentColor" opacity=".54"/><circle cx="0" cy="0" r="6" fill="#f0c987"/></g>
+            <g class="bloom" data-bloom="2" transform="translate(96 238)"><circle cx="0" cy="-15" r="14" fill="currentColor" opacity=".48"/><circle cx="14" cy="-4" r="14" fill="currentColor" opacity=".38"/><circle cx="9" cy="13" r="14" fill="currentColor" opacity=".44"/><circle cx="-9" cy="13" r="14" fill="currentColor" opacity=".46"/><circle cx="-14" cy="-4" r="14" fill="currentColor" opacity=".52"/><circle cx="0" cy="0" r="5" fill="#f0c987"/></g>
+            <g class="bloom" data-bloom="3" transform="translate(430 282)"><circle cx="0" cy="-18" r="17" fill="currentColor" opacity=".5"/><circle cx="18" cy="-5" r="17" fill="currentColor" opacity=".42"/><circle cx="11" cy="16" r="17" fill="currentColor" opacity=".4"/><circle cx="-11" cy="16" r="17" fill="currentColor" opacity=".46"/><circle cx="-18" cy="-5" r="17" fill="currentColor" opacity=".54"/><circle cx="0" cy="0" r="6" fill="#f0c987"/></g>
+            <g class="bloom" data-bloom="4" transform="translate(78 509)"><circle cx="0" cy="-18" r="17" fill="currentColor" opacity=".5"/><circle cx="18" cy="-5" r="17" fill="currentColor" opacity=".42"/><circle cx="11" cy="16" r="17" fill="currentColor" opacity=".4"/><circle cx="-11" cy="16" r="17" fill="currentColor" opacity=".46"/><circle cx="-18" cy="-5" r="17" fill="currentColor" opacity=".54"/><circle cx="0" cy="0" r="6" fill="#f0c987"/></g>
+            <g class="bloom" data-bloom="5" transform="translate(438 536)"><circle cx="0" cy="-16" r="15" fill="currentColor" opacity=".46"/><circle cx="16" cy="-4" r="15" fill="currentColor" opacity=".38"/><circle cx="10" cy="14" r="15" fill="currentColor" opacity=".42"/><circle cx="-10" cy="14" r="15" fill="currentColor" opacity=".48"/><circle cx="-16" cy="-4" r="15" fill="currentColor" opacity=".52"/><circle cx="0" cy="0" r="5" fill="#f0c987"/></g>
+            <g class="bloom" data-bloom="6" transform="translate(118 606)"><circle cx="0" cy="-13" r="12" fill="currentColor" opacity=".44"/><circle cx="13" cy="-4" r="12" fill="currentColor" opacity=".36"/><circle cx="8" cy="12" r="12" fill="currentColor" opacity=".4"/><circle cx="-8" cy="12" r="12" fill="currentColor" opacity=".46"/><circle cx="-13" cy="-4" r="12" fill="currentColor" opacity=".5"/><circle cx="0" cy="0" r="4" fill="#f0c987"/></g>
+            <g class="bloom" data-bloom="7" transform="translate(386 430)"><circle cx="0" cy="-14" r="13" fill="currentColor" opacity=".44"/><circle cx="14" cy="-4" r="13" fill="currentColor" opacity=".36"/><circle cx="9" cy="13" r="13" fill="currentColor" opacity=".4"/><circle cx="-9" cy="13" r="13" fill="currentColor" opacity=".46"/><circle cx="-14" cy="-4" r="13" fill="currentColor" opacity=".5"/><circle cx="0" cy="0" r="4" fill="#f0c987"/></g>
+            <g fill="#7da37c" opacity=".62"><path d="M103 92c24-13 42-8 52 8-21 4-38-1-52-8Z"/><path d="M413 112c-24-12-42-6-51 9 20 4 37 0 51-9Z"/><path d="M63 506c28-8 45 0 54 16-23 1-40-7-54-16Z"/><path d="M459 539c-23-10-40-3-49 11 19 4 36 0 49-11Z"/></g>
+          </svg>
+          <div class="invite-copy">
+            <div role="tabpanel" id="panel-invite" aria-labelledby="tab-invite">
+              <span class="eyebrow">เรียนเชิญ</span>
+              <h2 data-invite="names">มาลี &amp; ธาร</h2>
+              <p data-invite="date">14 ธันวาคม 2570 · 09:00 น.</p>
+              <p data-invite="venue">สวนกระจก ยามเช้า</p>
+              <p class="invite-note">กรุณานั่งตามกลีบสีที่คุณเลือก</p>
+            </div>
+            <div role="tabpanel" id="panel-rsvp" aria-labelledby="tab-rsvp" hidden>
+              <span class="eyebrow">ตอบรับภายใน 1 ธันวาคม 2570</span>
+              <h2 data-invite="names">มาลี &amp; ธาร</h2>
+              <p>ขอความกรุณาตอบรับร่วมงาน</p>
+              <p data-invite="date">14 ธันวาคม 2570 · 09:00 น.</p>
+              <p class="invite-note">ข้อความตอบรับจะพิมพ์บนการ์ดขนาด 89 × 127 มม.</p>
+            </div>
+            <div role="tabpanel" id="panel-menu" aria-labelledby="tab-menu" hidden>
+              <span class="eyebrow">เมนูก่อนฉลอง</span>
+              <h2 data-invite="names">มาลี &amp; ธาร</h2>
+              <ul><li>น้ำส้มคั้นสด</li><li>สลัดสวนกับชีสแพะ</li><li>ข้าวอบสมุนไพร</li><li>เค้กชาเขียว</li></ul>
+              <p class="invite-note">เมนูจะพิมพ์บนกระดาษสีงาช้าง 102 × 178 มม.</p>
+            </div>
+          </div>
+        </article>
+        <p class="invite-note">ข้อความในแบบฟอร์มด้านล่างจะปรากฏบนบัตรนี้ทันที</p>
+      </div>
+
+      <aside class="wash-sheet" aria-labelledby="wash-title">
+        <span class="eyebrow">สีน้ำบนการ์ด</span>
+        <h2 id="wash-title">เลือกสีและปริมาณน้ำ</h2>
+        <p>คันเลื่อนเลือกสีและปริมาณน้ำ ภาพช่อ สี และจำนวนดอกบนการ์ดจะเปลี่ยนตาม</p>
+        <div class="pigment-labels" aria-hidden="true">
+          <span><i style="--dot:#e6a4b4"></i>กุหลาบ</span><span><i style="--dot:#7fa7c7"></i>ฟ้า</span><span><i style="--dot:#9fbf9a"></i>ใบชา</span><span><i style="--dot:#f0c987"></i>ทอง</span><span><i style="--dot:#4b4453"></i>พลัม</span>
+        </div>
+        <div class="pigment" id="pigmentSlider" role="slider" tabindex="0" aria-label="เลือกสีและปริมาณน้ำ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" aria-valuetext="สี 72 เปอร์เซ็นต์">
+          <div class="pigment-rail" id="pigmentRail"><span class="pigment-knob" id="pigmentKnob"></span></div>
+        </div>
+        <p class="wash-readout" id="washReadout" aria-live="polite">72% · 7 ดอก · แสงทอง · ช่อกลางวัน</p>
+        <p class="wash-flowers" id="washFlowers">เดซี่สีครีม กุหลาบชา และยูคาลิปตัส</p>
+        <button class="btn" type="button" data-open-dialog>ดูขนาดการ์ดและซอง</button>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap samples" aria-label="แผ่นตัวอย่างบนโต๊ะ">
+    <div class="loose-label"><span>02</span><h2>แผ่นทดลองบนโต๊ะ </h2></div>
+    <div class="sample-row">
+      <figure class="sample-sheet"><img src="assets/canvas-02-s2.webp" alt="สีน้ำห้าสีซึมเข้าหากันบนกระดาษ"><figcaption><b>แผ่นทดลองสี</b> <span>ห้าสีที่ซึมเข้าหากัน</span></figcaption></figure>
+      <figure class="sample-sheet"><img src="assets/canvas-05-s5.webp" alt="ก้านดอกไม้หกก้านสูงต่างกันบนเส้นดินสอ"><figcaption><b>แผ่นแผนวัน</b> <span>หกช่วงเวลาของวัน</span></figcaption></figure>
+      <figure class="sample-sheet"><img src="assets/canvas-06-s6.webp" alt="วงกลีบห้าแฉกล้อมโต๊ะ"><figcaption><b>แผ่นผังโต๊ะ</b> <span>โต๊ะห้ากลีบ</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="wells" class="wrap paint-section" aria-labelledby="wells-title">
+    <div class="loose-label"><span>03</span><h2 id="wells-title">เติมจำนวนลงหลุมสี</h2></div>
+    <div class="paint-tray">
+      <div class="wells-head"><span>จำนวนชิ้นในชุด</span><span id="trayTotal">0 ชิ้น · 0 บาท</span></div>
+      <div class="wells" id="wells">
+        <article class="well-item" data-item="invite" data-price="42" data-label="อัญเชิญ"><span class="eyebrow">อัญเชิญ</span><div class="paint-well" style="--pigment:#e6a4b4"><span class="pool"></span><b class="qty">0</b></div><div class="qty-row"><button class="round-btn" type="button" data-step="-10" aria-label="ลดจำนวนอัญเชิญ">−</button><span class="unit">ชิ้น</span><button class="round-btn" type="button" data-step="10" aria-label="เพิ่มจำนวนอัญเชิญ">+</button></div></article>
+        <article class="well-item" data-item="rsvp" data-price="18" data-label="การ์ดตอบรับ"><span class="eyebrow">การ์ดตอบรับ</span><div class="paint-well" style="--pigment:#7fa7c7"><span class="pool"></span><b class="qty">0</b></div><div class="qty-row"><button class="round-btn" type="button" data-step="-10" aria-label="ลดจำนวนการ์ดตอบรับ">−</button><span class="unit">ชิ้น</span><button class="round-btn" type="button" data-step="10" aria-label="เพิ่มจำนวนการ์ดตอบรับ">+</button></div></article>
+        <article class="well-item" data-item="menu" data-price="26" data-label="เมนู"><span class="eyebrow">เมนู</span><div class="paint-well" style="--pigment:#9fbf9a"><span class="pool"></span><b class="qty">0</b></div><div class="qty-row"><button class="round-btn" type="button" data-step="-10" aria-label="ลดจำนวนเมนู">−</button><span class="unit">ชิ้น</span><button class="round-btn" type="button" data-step="10" aria-label="เพิ่มจำนวนเมนู">+</button></div></article>
+        <article class="well-item" data-item="place" data-price="9" data-label="ป้ายโต๊ะ"><span class="eyebrow">ป้ายโต๊ะ</span><div class="paint-well" style="--pigment:#f0c987"><span class="pool"></span><b class="qty">0</b></div><div class="qty-row"><button class="round-btn" type="button" data-step="-10" aria-label="ลดจำนวนป้ายโต๊ะ">−</button><span class="unit">ชิ้น</span><button class="round-btn" type="button" data-step="10" aria-label="เพิ่มจำนวนป้ายโต๊ะ">+</button></div></article>
+        <article class="well-item" data-item="thank" data-price="7" data-label="การ์ดขอบคุณ"><span class="eyebrow">การ์ดขอบคุณ</span><div class="paint-well" style="--pigment:#4b4453"><span class="pool"></span><b class="qty">0</b></div><div class="qty-row"><button class="round-btn" type="button" data-step="-10" aria-label="ลดจำนวนการ์ดขอบคุณ">−</button><span class="unit">ชิ้น</span><button class="round-btn" type="button" data-step="10" aria-label="เพิ่มจำนวนการ์ดขอบคุณ">+</button></div></article>
+      </div>
+      <div class="tray-empty" id="trayStatus" role="status" aria-live="polite">ยังไม่ได้เพิ่มจำนวนการ์ด</div>
+    </div>
+  </section>
+
+  <section id="reply" class="wrap reply-section" aria-labelledby="reply-title">
+    <div class="reply-card">
+      <div class="reply-head"><span class="eyebrow">04 · ส่งรายละเอียด</span><h2 id="reply-title">การ์ดตอบกลับ</h2><p>ข้อความด้านล่างจะลงบนบัตรทันที และราคารวมจะคิดตามจำนวนที่คุณเลือกในหลุมสี</p></div>
+      <div class="paper-table-wrap">
+        <table>
+          <thead><tr><th>กระดาษ</th><th class="num">ส่วนต่าง/ชิ้น</th><th>สถานะ</th></tr></thead>
+          <tbody>
+            <tr><td>คอตตอน 300 แกรม</td><td class="num">0 บาท</td><td><span class="reply-tag">พร้อม</span></td></tr>
+            <tr><td>กระดาษเย็น 400 แกรม</td><td class="num">+8 บาท</td><td><span class="reply-tag">แนะนำ</span></td></tr>
+            <tr><td>เวลลัม 180 แกรม</td><td class="num">−2 บาท</td><td><span class="reply-tag">พร้อม</span></td></tr>
+            <tr><td>เพิร์ล 250 แกรม</td><td class="num">+4 บาท</td><td><span class="reply-tag check">รอตรวจ</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <form class="reply-form" id="suiteForm" novalidate aria-label="รายละเอียดชุดเครื่องเขียน">
+        <div class="field"><label for="names">ชื่อคู่บ่าวสาว</label><input id="names" type="text" value="มาลี &amp; ธาร"><p class="help">พิมพ์แล้วข้อความบนบัตรจะเปลี่ยนตาม</p></div>
+        <div class="field"><label for="eventDate">วันที่และเวลา</label><input id="eventDate" type="text" value="14 ธันวาคม 2570 · 09:00 น."></div>
+        <div class="field"><label for="venue">สถานที่</label><input id="venue" type="text" value="สวนกระจก ยามเช้า"></div>
+        <div class="field"><label for="email">อีเมลรับใบยืนยัน</label><input id="email" type="text" value="order@" aria-invalid="true" aria-describedby="email-help email-error"><p class="help" id="email-help">ใช้รับใบยืนยันและไฟล์ตัวอย่างก่อนพิมพ์</p><p class="error" id="email-error">ไม่ผ่าน · ต้องมีชื่อโดเมนหลังเครื่องหมาย @</p></div>
+        <div class="field"><label for="paper">กระดาษพิมพ์</label><select id="paper"><option>คอตตอน 300 แกรม</option><option>กระดาษเย็น 400 แกรม</option><option>เวลลัม 180 แกรม</option><option>เพิร์ล 250 แกรม</option></select></div>
+        <label class="check-line"><input type="checkbox" id="envelope"> เพิ่มซองผ้าลินินสีงาช้าง +12 บาท/ชุด</label>
+        <div class="form-actions">
+          <button class="btn primary" type="button" id="confirmOrder">ยืนยันคำสั่งซื้อ</button>
+          <button class="btn" type="button" id="saveDraft">บันทึกร่าง</button>
+          <button class="btn text" type="button" id="clearOrder">ล้างรายการ</button>
+          <button class="btn" type="button" disabled>ชำระเงิน</button>
+        </div>
+        <p class="badge-note">ชำระเงินได้หลังเจ้าหน้าที่ตรวจรอบพิมพ์และส่งไฟล์ตัวอย่าง</p>
+      </form>
+      <div class="queue-check" id="queueCheck" aria-busy="true"><span class="wet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="queueText">กำลังตรวจรอบพิมพ์</span></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>มาลีและธาร · ชื่อและราคาเป็นเรื่องสมมติ</span><span>เครื่องเขียนสีน้ำ · 2026</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="sizeDialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title">ขนาดการ์ดและซอง</h2>
+  <p>บัตรเชิญ 127 × 178 มม. · การ์ดตอบรับ 89 × 127 มม. · เมนู 102 × 178 มม. · ป้ายโต๊ะ 85 × 50 มม.</p>
+  <p>ซองผ้าลินินสีงาช้างขนาด 133 × 184 มม. ราคาเพิ่ม 12 บาทต่อชุด ข้อความสีน้ำพิมพ์บนกระดาษคอตตอน 300 แกรม</p>
+  <div class="dialog-actions"><button class="btn" type="button" data-close-dialog>ปิด</button></div>
+</dialog>
+<script>
+const pigments=[
+ {name:'กุหลาบเช้า',color:'#e6a4b4',theme:'กุหลาบเช้า · ช่ออ่อนโยน',flowers:'กุหลาบชา ฟรีเซีย และยูคาลิปตัส'},
+ {name:'ฟ้าก่อนฝน',color:'#7fa7c7',theme:'ฟ้าก่อนฝน · ช่อโปร่ง',flowers:'เดลฟีเนียม ไฮเดรนเยีย และไอริส'},
+ {name:'ใบชา',color:'#9fbf9a',theme:'ใบชา · ช่อกลางสวน',flowers:'ยูคาลิปตัส ดอกบัว และเฟิร์น'},
+ {name:'แสงทอง',color:'#f0c987',theme:'แสงทอง · ช่อกลางวัน',flowers:'เดซี่สีครีม กุหลาบชา และยูคาลิปตัส'},
+ {name:'พลัมหม่น',color:'#4b4453',theme:'พลัมหม่น · ช่อยามเย็น',flowers:'แอนโทเรียม ดอกลิลลี่ และใบชา'}
+];
+const pal=['#e6a4b4','#7fa7c7','#9fbf9a','#f0c987','#4b4453'];
+const qtys={invite:0,rsvp:0,menu:0,place:0,thank:0};
+const $=id=>document.getElementById(id);
+const tabs=[...document.querySelectorAll('[role=tab]')], panels=[...document.querySelectorAll('.invite-copy [role=tabpanel]')];
+const pigment=$('pigmentSlider'), rail=$('pigmentRail'), knob=$('pigmentKnob'), washSvg=$('washSvg'), blooms=[...document.querySelectorAll('.bloom')];
+let pigmentValue=72,dragging=false,lastTrigger=null,queueTimer=0,toastTimer=0;
+function $id(id){return document.getElementById(id)}
+function baht(n){return new Intl.NumberFormat('th-TH',{maximumFractionDigits:0}).format(n)+' บาท'}
+function selectTab(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1});panels.forEach((p,j)=>{p.hidden=i!==j})}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>selectTab(i));t.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();const j=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[j].focus();selectTab(j)}})});
+function paintPigment(v){pigmentValue=Math.max(0,Math.min(100,Math.round(v)));const i=Math.min(4,Math.floor(pigmentValue/20)),a=(pigmentValue-i*20)/20,count=4+Math.round(pigmentValue/25),p=pigments[i];pigment.style.setProperty('--p',pigmentValue+'%');pigment.setAttribute('aria-valuenow',pigmentValue);pigment.setAttribute('aria-valuetext','สี '+pigmentValue+' เปอร์เซ็นต์');washSvg.style.color=p.color;washSvg.style.setProperty('--wash-scale',(0.9+a*.17).toFixed(3));blooms.forEach((b,j)=>{b.style.display=j<count?'':'none'});$id('washReadout').textContent=pigmentValue+'% · '+count+' ดอก · '+p.theme;$id('washFlowers').textContent=p.flowers}
+function whiteTint(f){const n=parseInt(f.slice(1),16);return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+',.22)'}
+pigment.addEventListener('pointerdown',e=>{if(e.button)return;dragging=true;pigment.dataset.dragging='true';pigment.setPointerCapture(e.pointerId);const r=rail.getBoundingClientRect();paintPigment((e.clientX-r.left)/r.width*100);pigment.focus({preventScroll:true})});
+pigment.addEventListener('pointermove',e=>{if(!dragging)return;const r=rail.getBoundingClientRect();paintPigment((e.clientX-r.left)/r.width*100)});
+for(const n of ['pointerup','pointercancel'])pigment.addEventListener(n,()=>{dragging=false;pigment.dataset.dragging='false'});
+pigment.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();paintPigment(pigmentValue+1)}else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();paintPigment(pigmentValue-1)}else if(e.key==='PageUp'){e.preventDefault();paintPigment(pigmentValue+10)}else if(e.key==='PageDown'){e.preventDefault();paintPigment(pigmentValue-10)}else if(e.key==='Home'){e.preventDefault();paintPigment(0)}else if(e.key==='End'){e.preventDefault();paintPigment(100)}});
+function updatePreview(){const names=$id('names').value.trim()||'ชื่อคู่บ่าวสาว';const date=$id('eventDate').value.trim()||'วันที่และเวลา';const venue=$id('venue').value.trim()||'สถานที่';document.querySelectorAll('[data-invite=names]').forEach(el=>el.textContent=names);document.querySelectorAll('[data-invite=date]').forEach(el=>el.textContent=date);document.querySelectorAll('[data-invite=venue]').forEach(el=>el.textContent=venue)}
+['names','eventDate','venue'].forEach(id=>$id(id).addEventListener('input',updatePreview));
+function updateWells(){let pieces=0,total=0,chosen=[];document.querySelectorAll('.well-item').forEach(item=>{const key=item.dataset.item,price=+item.dataset.price,q=qtys[key];item.querySelector('.qty').textContent=q;item.querySelector('.paint-well').style.setProperty('--fill',q+'%');item.querySelectorAll('.round-btn').forEach(b=>b.disabled=b.dataset.step==='-10'?q<=0:q>=100);pieces+=q;total+=q*price;if(q>0)chosen.push(q+' '+item.dataset.label)});if($id('envelope').checked)total+=12*qtys.invite;$id('trayTotal').textContent=pieces+' ชิ้น · '+baht(total);const st=$id('trayStatus');if(pieces===0){st.textContent='ยังไม่ได้เพิ่มจำนวนการ์ด'}else{st.textContent='เลือกแล้ว '+pieces+' ชิ้น · '+chosen.slice(0,2).join(' · ')+(chosen.length>2?' และอีก '+(chosen.length-2)+' รายการ':'')}return{pieces,total}}
+document.querySelectorAll('.well-item .round-btn').forEach(b=>b.addEventListener('click',()=>{const item=b.closest('.well-item'),key=item.dataset.item;qtys[key]=Math.max(0,Math.min(100,qtys[key]+(+b.dataset.step)));updateWells()}));
+$id('envelope').addEventListener('change',updateWells);
+function showToast(text){clearTimeout(toastTimer);$id('toast').textContent=text;$id('toast').hidden=false;toastTimer=setTimeout(()=>$id('toast').hidden=true,6000)}
+$id('saveDraft').addEventListener('click',()=>showToast('บันทึกร่างชุดเครื่องเขียนแล้ว ยังไม่เริ่มพิมพ์'));
+$id('confirmOrder').addEventListener('click',()=>{const email=$id('email');if(email.getAttribute('aria-invalid')==='true'){email.focus();showToast('ยังยืนยันไม่ได้ · ต้องกรอกอีเมลให้สมบูรณ์ก่อน');return}if(updateWells().pieces===0){showToast('ยังไม่ได้เพิ่มจำนวนการ์ดในหลุมสี');return}showToast('ส่งคำสั่งซื้อแล้ว เจ้าหน้าที่จะตรวจไฟล์ตัวอย่างก่อนพิมพ์')});
+$id('clearOrder').addEventListener('click',()=>{Object.keys(qtys).forEach(k=>qtys[k]=0);$id('envelope').checked=false;updateWells();showToast('ล้างจำนวนการ์ดแล้ว')});
+const dialog=$id('sizeDialog');
+document.querySelectorAll('[data-open-dialog]').forEach(b=>b.addEventListener('click',()=>{lastTrigger=b;dialog.showModal();dialog.querySelector('[data-close-dialog]').focus()}));
+document.querySelectorAll('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>dialog.close()));
+dialog.addEventListener('close',()=>{if(lastTrigger)lastTrigger.focus()});
+setTimeout(()=>{const q=$id('queueCheck');q.removeAttribute('aria-busy');$id('queueText').textContent='รอบพิมพ์ถัดไป: 18 ม.ค. 2570'},3200);
+paintPigment(72);selectTab(0);updatePreview();updateWells();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* Lookbook: tokens for any UI. Generated from implement/assets/templates/lookbook.html */
+:root {
+  --a1: #784842;
+  --a2: #191714;
+  --a3: #cab8a4;
+  --grad: linear-gradient(90deg,#784842,#784842);
+  --bg0: #f5f0e7;
+  --bg1: #faf7f0;
+  --ink: #1a1714;
+  --muted: #514b43;
+  --line: #d6cbbb;
+  --glass: #faf7f0;
+  --soft: #ece4d7;
+  --on-a1: #fffaf4;
+  --slide-bg: #f5f0e7;
+  --media-r: 0px;
+  --person-r: 50%;
+  --th-ink: #fff;
+  --lb-rose: #784842;
+  --lb-zebra: #ece4d7;
+  --sans: "Inter Tight","Noto Serif Thai","Leelawadee UI",sans-serif;
+  --display: "Playfair Display","Noto Serif Thai","Leelawadee UI",serif;
+}

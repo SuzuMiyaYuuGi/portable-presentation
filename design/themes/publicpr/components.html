@@ -1,0 +1,197 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ขอใบอนุญาตตั้งป้ายร้านค้า · เทศบาลตัวอย่าง</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=K2D:wght@400;500;600;700&display=swap">
+<style>
+:root{--a1:#0b5cab;--a2:#ffd34d;--a3:#18a0a8;--grad:linear-gradient(90deg,#ffd34d,#ffd34d);--bg0:#f5f9ff;--bg1:#ffffff;--ink:#0a2a55;--muted:#3d5577;--line:#c9d8ec;--glass:#ffffff;--soft:#e6effa;--on-a1:#ffffff;--slide-bg:#f5f9ff;--th-ink:#ffffff;--media-r:0px;--pu-rule:#0b5cab;--pu-acc:#0b5cab;--pu-zebra:#e6effa;--sans:"Lexend","K2D","Leelawadee UI",Tahoma,sans-serif;--display:"Lexend","K2D","Leelawadee UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 18px/1.6 var(--sans);border-top:6px solid var(--a2)}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:2px solid #0a2a55;outline-offset:2px;box-shadow:0 0 0 8px #ffd34d}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 16px;z-index:20}.skip:focus{left:8px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:0 66px;background:#fff;border-bottom:1px solid var(--line)}
+.office{display:flex;align-items:center;gap:12px;font-weight:700}
+.ring{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--ink);border-radius:50%}
+.ring svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.6}
+nav{display:flex;gap:28px;align-items:stretch;height:72px}
+nav a{display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-1px}
+nav a:hover{color:var(--a1)}
+nav a[aria-current=page]{border-bottom-color:var(--a1);font-weight:700}
+nav a.help{color:var(--a1)}
+.wrap{display:grid;grid-template-columns:minmax(0,760px) 320px;gap:48px;justify-content:center;padding:36px 22px 120px}
+h1{font:700 clamp(29px,4vw,42px)/1.34 var(--display);margin:0 0 8px}
+h2{font:700 30px/1.36 var(--display);margin:48px 0 12px}
+h3{font:700 22px/1.36 var(--display);margin:0}
+.lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 20px}
+.k{display:grid;grid-template-columns:130px 1fr;gap:4px 16px;border-top:1px solid var(--line);padding:12px 0}
+.k b{color:var(--a1)}.k span{margin:0}
+.route{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0;padding:0;list-style:none}
+.route li{padding:0 18px 6px 20px;border-left:1px solid var(--line)}
+.route li:first-child{padding-left:0;border:0}
+.route b{display:flex;align-items:center;gap:12px;margin-bottom:12px;color:var(--a1);font:700 36px/1.3 var(--display)}
+.route b::after{content:"";flex:1;border-top:3px dotted}
+.route .done b::after{border-top-style:solid}
+.route li:last-child b::after{display:none}
+.route h3{font-size:20px}.route p{margin:4px 0 0;color:var(--muted);font-size:16px;line-height:1.5}
+.route [aria-current=step] h3{text-decoration:underline;text-underline-offset:4px}
+.ask{display:grid;grid-template-columns:48px 1fr;gap:0 18px;align-items:start;padding:14px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+a.ask:hover{background:var(--soft)}a.ask:hover h3{text-decoration:underline;text-underline-offset:4px}
+.ask>b{color:var(--a1);font:700 32px/1.3 var(--display)}
+.ask p{margin:0;color:var(--muted)}.ask h3{color:var(--a1);font-size:22px}
+.bold{border-top:4px solid var(--ink);margin-top:28px;padding-top:12px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:2px solid #0b5cab;border-radius:4px;background:#0b5cab;color:#fff;font:600 18px/1.5 var(--sans);cursor:pointer}
+.btn:hover{background:#073a78;border-color:#073a78}.btn:active{background:#0a2a55}
+.btn.alt{background:#fff;color:var(--a1)}.btn.alt:hover{background:var(--soft);border-color:var(--a1)}.btn.alt:active{background:var(--a1);color:#fff}
+.btn.txt{border:0;background:none;color:var(--a1);text-decoration:underline;text-underline-offset:4px;padding:0 8px}.btn.txt:hover{background:none;color:var(--a1);text-decoration-thickness:3px}
+.btn:disabled{background:#e6effa;border-color:#e6effa;color:#3d5577;cursor:not-allowed;text-decoration:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
+.reason{color:var(--muted);font-size:16px;margin:0}
+.form{display:grid;gap:24px}
+label{display:block;font:700 20px/1.5 var(--display);margin-bottom:4px}
+.help{font-size:16px;color:var(--muted);margin:0 0 8px}
+.field{width:100%;min-height:52px;padding:0 14px;border:2px solid #6f87a8;border-radius:4px;background:#fff;color:var(--ink);font:400 18px/1.5 var(--sans)}
+.field:focus{border-color:var(--ink)}
+.wrong{padding-left:18px;border-left:4px solid #962f2f}
+.msg{color:#962f2f;font-weight:600;margin:0 0 8px}
+.check{display:flex;align-items:center;gap:12px;min-height:52px}.check input{width:28px;height:28px;accent-color:var(--a1)}.check label{margin:0;font:400 18px/1.5 var(--sans)}
+.blue{--ink:#fff;--muted:#dcecff;--line:#2d5f9e;--key:#ffd34d;background:#073a78;color:#fff;margin:48px -22px 0;padding:36px 22px 36px}
+.blue .inner{max-width:716px;margin:0 auto 0 0}
+.fig{display:flex;flex-wrap:wrap;gap:8px 48px;border-top:1px solid #ffd34d;padding-top:20px;margin:16px 0;color:#ffd34d;font:700 68px/1.3 var(--display)}
+.fig small{font-size:24px}.fig span{display:block;font:400 18px/1.5 var(--sans);color:#dcecff}
+.blue .btn{background:#ffd34d;border-color:#ffd34d;color:#0a2a55}.blue .btn:hover{background:#fff;border-color:#fff}
+.scroll{overflow-x:auto;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{background:var(--a1);color:#fff;font:700 16px/1.5 var(--sans);text-align:left;padding:10px 14px}
+td{height:48px;padding:6px 14px}
+tbody tr:nth-child(even){background:var(--soft)}
+td:first-child{font-weight:700;width:34%}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:currentColor}
+.s-ok{color:#22603f}.s-wait{color:#7a520c}.s-bad{color:#962f2f}
+.s-ok,.s-wait,.s-bad{font-weight:700}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line)}
+[role=tab]{min-height:48px;padding:0;border:0;border-bottom:4px solid transparent;margin-bottom:-1px;background:none;color:var(--ink);font:400 18px/1.5 var(--sans);cursor:pointer}
+[role=tab]:hover{color:var(--a1)}
+[role=tab][aria-selected=true]{border-bottom-color:var(--a1);font-weight:700}
+[role=tabpanel]{padding:16px 0}
+.side{position:sticky;top:24px;align-self:start;border-top:3px solid var(--a1);padding-top:12px}
+.side p{margin:0 0 12px}.side .tel{font:700 36px/1.3 var(--display);color:var(--a1)}
+.side a{color:var(--a1)}
+.empty{border-top:1px solid var(--line);padding:20px 0}
+dialog{width:min(520px,calc(100% - 32px));padding:32px;border:2px solid var(--ink);border-top:6px solid #ffd34d;border-radius:0;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(10,42,85,.7)}
+dialog h2{margin:0 0 8px;font-size:26px}
+.toast{position:fixed;left:0;right:0;bottom:0;display:none;align-items:center;gap:16px;min-height:56px;padding:8px 66px;background:var(--ink);color:#fff;z-index:9}
+.toast.on{display:flex}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+h1,.lead,.k{animation:up .5s both}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}.side{position:static}}
+@media(max-width:720px){
+header{padding:0 16px}nav a:not(.help){display:none}
+.wrap{padding:28px 22px 120px}
+.route,.k{grid-template-columns:1fr}.route li{padding:12px 0 12px 20px;border:0;border-left:3px dotted var(--a1)}.route li:first-child{padding-left:20px}.route b::after{display:none}
+.toast{padding:8px 22px}
+.callbar{display:flex}
+}
+.callbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--a1)}
+.callbar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:56px;color:#fff;font-weight:700;text-decoration:none}
+.callbar a:focus-visible{outline-color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<header>
+  <div class="office"><span class="ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4l12 4V6zM16 9c3 1 3 5 0 6"/></svg></span>เทศบาลตัวอย่าง</div>
+  <nav aria-label="เมนูหลัก"><a href="#main" aria-current="page">บริการ</a><a href="#doc">เอกสาร</a><a href="#st">ติดตามคำขอ</a><a class="help" href="tel:1111">ช่วยเหลือ ๑๑๑๑</a></nav>
+</header>
+<div class="wrap">
+<main id="main">
+  <h1>เตรียม ๔ อย่าง ยื่นรอบเดียวผ่าน</h1>
+  <p class="lead">ขอใบอนุญาตตั้งป้ายร้านค้า ใช้เวลาตรวจ ๗ วันทำการ เปิดรับคำขอวันจันทร์ถึงศุกร์</p>
+  <div class="k"><b>วันที่เปิด</b><span>๑ กุมภาพันธ์ ๒๕๖๙ ปิดวันเสาร์ อาทิตย์ และวันหยุดราชการ</span></div>
+  <div class="k"><b>ขั้นตอน</b><span>๔ ขั้นตอน ยื่นทางเว็บหรือที่เคาน์เตอร์ชั้น ๑</span></div>
+  <div class="k"><b>ติดต่อ</b><span>โทร. ๑๑๑๑ กด ๒ ๐๘.๓๐–๑๖.๓๐ น.</span></div>
+
+  <ol class="route" aria-label="ขั้นตอนการยื่นคำขอ">
+    <li class="done"><b>๑</b><h3>ตรวจคุณสมบัติ</h3><p>เสร็จแล้ว</p></li>
+    <li class="done"><b>๒</b><h3>เตรียมเอกสาร</h3><p>เสร็จแล้ว</p></li>
+    <li aria-current="step"><b>๓</b><h3>กรอกคำขอ</h3><p>ใช้เวลาราว ๑๐ นาที</p></li>
+    <li><b>๔</b><h3>รับผลทาง SMS</h3><p>ภายใน ๗ วันทำการ</p></li>
+  </ol>
+  <div class="row"><button class="btn" id="open">เริ่มยื่นคำขอ</button><button class="btn alt" id="draft">บันทึกร่าง</button><button class="btn txt">อ่านเงื่อนไข</button><div><button class="btn" disabled>ส่งคำขอ</button><p class="reason">ส่งไม่ได้ เพราะยังไม่แนบเอกสาร</p></div></div>
+
+  <h2 id="doc">เอกสารที่ต้องเตรียม</h2>
+  <a class="ask" href="#doc"><b>๑</b><div><h3>บัตรประชาชน</h3><p>สำเนาพร้อมเซ็นรับรอง ไม่ต้องรับรองซ้ำ</p></div></a>
+  <a class="ask" href="#doc"><b>๒</b><div><h3>หลักฐานที่อยู่</h3><p>ออกไม่เกิน ๓ เดือนก่อนวันยื่น</p></div></a>
+  <a class="ask" href="#doc"><b>๓</b><div><h3>ภาพถ่ายป้ายที่จะติด</h3><p>ถ่ายจากหน้าร้าน เห็นขนาดเทียบกับประตู</p></div></a>
+  <p class="bold">ไม่แน่ใจ โทร. ๑๑๑๑ กด ๒ หรือแวะเคาน์เตอร์ชั้น ๑</p>
+
+  <h2>กรอกข้อมูลผู้ยื่น</h2>
+  <form class="form" novalidate onsubmit="return false">
+    <div><label for="nm">ชื่อและนามสกุลของคุณ</label><p class="help" id="nmh">ตามที่ปรากฏในบัตรประชาชน (ข้อมูลตัวอย่าง)</p><input class="field" id="nm" aria-describedby="nmh"></div>
+    <div class="wrong"><label for="tl">เบอร์โทรที่รับ SMS</label><p class="msg" id="tle">ใส่เบอร์ ๑๐ หลัก เช่น 0812345678 ใช้ได้ทั้งเลขไทยและเลขอารบิก</p><input class="field" id="tl" value="081-234" aria-invalid="true" aria-describedby="tle"></div>
+    <div><label for="ty">ประเภทป้าย</label><select class="field" id="ty"><option>ป้ายติดผนัง</option><option>ป้ายตั้งพื้น</option><option>ป้ายแขวน</option></select></div>
+    <div class="check"><input type="checkbox" id="ok" checked><label for="ok">ฉันยืนยันว่าข้อมูลถูกต้อง</label></div>
+  </form>
+
+  <h2 id="st">สถานะคำขอ</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>ช่องทาง</th><th>ใช้เวลา</th><th>สถานะรับคำขอ</th></tr></thead>
+    <tbody>
+      <tr><td>ทางเว็บ</td><td>๗ วันทำการ</td><td><span class="s-ok"><i class="dot"></i>อนุมัติแล้ว</span> ๕ มีนาคม</td></tr>
+      <tr><td>เคาน์เตอร์ชั้น ๑</td><td>๗ วันทำการ</td><td><span class="s-wait"><i class="dot"></i>กำลังตรวจสอบ</span> ภายใน ๕ มีนาคม</td></tr>
+      <tr><td>ไปรษณีย์</td><td>๑๐ วันทำการ</td><td><span class="s-bad"><i class="dot"></i>ต้องส่งเอกสารเพิ่ม</span> ภายใน ๑๕ มีนาคม</td></tr>
+      <tr><td>ตู้บริการ</td><td>๗ วันทำการ</td><td><span class="s-wait"><i class="dot"></i>กำลังตรวจสอบ</span> ภายใน ๖ มีนาคม</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>ผู้ยื่นคำขอ</h2>
+  <div class="tabs" role="tablist" aria-label="ประเภทผู้ยื่น">
+    <button role="tab" id="t1" aria-selected="true" aria-controls="p1">บุคคลทั่วไป</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">นิติบุคคล</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">ใช้บัตรประชาชนของคุณและหลักฐานที่อยู่ ยื่นแทนกันได้เมื่อมีหนังสือมอบอำนาจ</div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>ใช้หนังสือรับรองบริษัท อายุไม่เกิน ๖ เดือน และบัตรประชาชนของผู้มีอำนาจลงนาม</div>
+  <div class="empty" role="status"><h3>คุณยังไม่มีคำขอ</h3><p style="margin:4px 0 12px">การยื่นคำขอใช้เวลาราว ๑๐ นาที</p><button class="btn alt" id="open3">เริ่มยื่นคำขอ</button></div>
+  <p role="status" style="margin:12px 0 0"><button class="btn" disabled>กำลังส่งคำขอ</button> <span class="reason">อย่าปิดหน้านี้ หากมีปัญหาโทร. ๑๑๑๑</span></p>
+
+  <section class="blue" aria-labelledby="bh">
+    <div class="inner"><h2 id="bh" style="margin-top:0">เร็วขึ้นเมื่อยื่นทางเว็บ</h2>
+    <div class="fig"><div>๗<small> วัน</small><span>ยื่นที่เคาน์เตอร์</span></div><div>๑<small> วัน</small><span>ยื่นทางเว็บ เงื่อนไข: เอกสารครบ</span></div></div>
+    <button class="btn" id="open2">เริ่มยื่นคำขอ</button></div>
+  </section>
+</main>
+<aside class="side" aria-label="ช่วยเหลือ">
+  <h3>ต้องการความช่วยเหลือ</h3>
+  <p class="tel">๑๑๑๑</p>
+  <p>กด ๒ ทุกวันทำการ ๐๘.๓๐–๑๖.๓๐ น. ปิดวันเสาร์ อาทิตย์ และวันหยุดราชการ</p>
+  <p>ไม่สะดวกใช้เว็บ มาที่เคาน์เตอร์ชั้น ๑ ได้ ข้อมูลบนหน้านี้เป็นตัวอย่าง เจ้าของบริการต้องตรวจก่อนเผยแพร่</p>
+  <a href="tel:1111">โทร. ๑๑๑๑</a>
+</aside>
+</div>
+<div class="callbar"><a href="tel:1111">โทร. ๑๑๑๑ กด ๒</a></div>
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt">ส่งคำขอนี้ใช่ไหม</h2>
+  <p>เมื่อส่งแล้ว แก้ไขไม่ได้ ถ้ายังไม่แน่ใจ ให้กลับไปตรวจก่อน</p>
+  <div class="row"><button class="btn alt" id="no">กลับไปตรวจ</button><button class="btn" id="yes">ส่งคำขอ</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"><strong>บันทึกร่างแล้ว</strong><span>เวลา ๑๐.๑๕ น.</span></div>
+<script>
+const dlg=document.getElementById('dlg'),toast=document.getElementById('toast');let last,tm;
+const show=()=>{toast.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove('on'),8000)};
+['open','open2','open3'].forEach(i=>document.getElementById(i).onclick=e=>{last=e.currentTarget;dlg.showModal()});
+dlg.addEventListener('close',()=>last&&last.focus());
+document.getElementById('no').onclick=()=>dlg.close();
+document.getElementById('yes').onclick=()=>{dlg.close();show()};
+document.getElementById('draft').onclick=show;
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();pick((i+k+tabs.length)%tabs.length)}}});
+const nav=[...document.querySelectorAll('nav a:not(.help)')];
+nav.forEach(a=>a.onclick=()=>nav.forEach(b=>b===a?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')));
+</script>
+</body>
+</html>

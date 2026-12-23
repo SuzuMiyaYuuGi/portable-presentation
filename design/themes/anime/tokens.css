@@ -1,0 +1,18 @@
+/* Anime Frame: tokens for any UI. Generated from implement/assets/templates/anime.html */
+:root {
+  --a1: #ff5f87;
+  --a2: #2d3cff;
+  --a3: #56d8ff;
+  --grad: linear-gradient(90deg,#ff5f87,#2d3cff);
+  --bg0: #fff5f8;
+  --bg1: #fff;
+  --ink: #151832;
+  --muted: #4d526e;
+  --line: #151832;
+  --glass: #fff;
+  --soft: #dfe6ff;
+  --sans: "M PLUS Rounded 1c","Kodchasan","Leelawadee UI",sans-serif;
+  --display: "M PLUS Rounded 1c","Kodchasan","Leelawadee UI",sans-serif;
+  --raster-hero: .46;
+  --raster-rest: .05;
+}

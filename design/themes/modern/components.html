@@ -1,0 +1,171 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เอกสารเสนออนุมัติ 2570</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Prompt:wght@400;700;800&display=swap">
+<style>
+:root{--a1:#185adb;--a2:#111827;--a3:#e94f37;--grad:linear-gradient(90deg,#185adb,#185adb);--bg0:#eef2f7;--bg1:#ffffff;--ink:#111827;--muted:#566070;--line:rgba(17,24,39,.20);--glass:#fff;--soft:#e3e7ed;--sans:"Manrope","Prompt","Leelawadee UI",Tahoma,sans-serif;--display:"Manrope","Prompt","Leelawadee UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--sans)}
+button,input,select{font:inherit}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+.band :is(a,button):focus-visible{outline-color:#fff}
+.top{height:56px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 20px}
+.sq{line-height:1.5;width:32px;height:32px;border-radius:4px;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 13px/1.5 var(--sans)}
+.top b{font-weight:700}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:calc(100vh - 56px)}
+.nav{padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+.nav a{position:relative;display:flex;align-items:center;min-height:44px;padding:0 16px 0 20px;border:1px solid transparent;border-radius:4px;color:var(--ink);text-decoration:none}
+.nav a:hover{background:var(--soft)}
+.nav a[aria-current=page]{border-color:var(--line);background:#fff;font-weight:700}
+.nav a[aria-current=page]::before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:var(--a1);clip-path:polygon(0 0,100% 0,55% 100%,0 100%)}
+.page{position:relative;overflow:hidden;padding:36px 40px 56px}
+.page::before{content:"";position:absolute;right:-6vw;top:-18%;width:22vw;height:138%;background:var(--a1);transform:rotate(8deg);z-index:0}
+.page>*{position:relative;z-index:1;max-width:min(900px,74%)}
+.label{background:var(--a1);padding:2px 10px;position:absolute;right:12px;top:14px;max-width:none!important;color:#fff;font:800 13px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;z-index:2}
+h1{font:700 clamp(28px,3.4vw,44px)/1.34 var(--display);margin:0 0 8px}
+h1 em{font-style:normal;color:var(--a1)}
+h2{font:700 24px/1.34 var(--display);margin:0 0 12px}
+h3{font:700 18px/1.4 var(--display);margin:0 0 4px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 24px}
+section{margin-top:40px}
+.plates{display:grid;grid-template-columns:1.4fr repeat(2,minmax(0,1fr));gap:14px}
+.plate{display:block;padding:22px 24px;border:1px solid var(--line);border-radius:4px;background:#fff;color:inherit;text-decoration:none}
+a.plate:hover{border-color:var(--ink)}a.plate:hover h3{color:var(--a1)}
+.plate.pick{border-color:var(--ink)}
+.plate b{display:block;font:700 44px/1.3 var(--display);color:var(--a1);letter-spacing:-.03em}
+.plate span{color:var(--muted);font-size:15px;line-height:1.5}
+.plate img{width:100%;height:56px;object-fit:contain}
+.band{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:24px 28px;border-radius:4px;background:var(--ink);color:#fff}
+.band .n{font:700 44px/1.3 var(--display)}
+.band p{margin:0;font-size:15.5px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.btn{min-height:44px;padding:0 20px;border:1px solid var(--a1);border-radius:4px;background:var(--a1);color:#fff;font:700 16px/1.5 var(--sans);cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink)}.btn:active{box-shadow:inset 4px 0 var(--a1)}
+.btn.alt{border-color:var(--ink);background:#fff;color:var(--ink)}.btn.alt:hover{background:var(--soft)}.btn.alt:active{background:var(--ink);color:#fff}
+.btn.txt{border-color:transparent;background:none;color:var(--a1);text-decoration:underline;text-underline-offset:4px}.btn.txt:hover{color:var(--ink);background:none}.btn.txt:active{text-decoration-thickness:2px;box-shadow:none}
+.btn:disabled{border-color:var(--soft);background:var(--soft);color:var(--muted);pointer-events:none}
+.btn.alt:disabled{border-color:var(--line);background:#fff}
+.btn.white{background:#fff;color:var(--ink);border-color:#fff}.btn.white:hover{background:var(--soft)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;align-items:start}
+label{display:block;font-weight:700;margin-bottom:4px}
+.in{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--muted);border-radius:4px;background:#fff;color:var(--ink);font:400 16px/1.5 var(--sans)}
+.in:focus{border-color:var(--a1)}
+.in[aria-invalid=true]{border-color:var(--a3);box-shadow:inset 4px 0 var(--a3)}
+.help{margin:4px 0 0;font-size:14.5px;color:var(--muted)}.help.bad{color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}
+.chk input{width:22px;height:22px;accent-color:var(--a1)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th{background:var(--soft);font:700 13px/1.4 var(--sans);text-align:left;padding:7px 14px}
+td{height:44px;padding:0 14px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+td:first-child{font-weight:700}td.r,th.r{text-align:right}
+.tag{display:inline-block;padding:4px 10px;border-radius:4px;font:700 13px/1.4 var(--sans);border:1px solid var(--line);background:#fff}
+.tag.w{border-color:var(--ink)}.tag.ok{background:var(--a1);color:#fff;border-color:var(--a1)}
+.tag.run{box-shadow:inset 4px 0 var(--a1)}.tag.no{box-shadow:inset 4px 0 var(--a3)}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+[role=tab]{position:relative;min-height:44px;padding:0 20px;border:1px solid transparent;border-bottom:0;border-radius:4px 4px 0 0;background:none;font:700 16px/1.5 var(--sans);color:var(--muted);cursor:pointer;margin-bottom:-1px}
+[role=tab]:hover{background:var(--soft)}
+[role=tab][aria-selected=true]{background:#fff;border-color:var(--line);color:var(--ink)}
+[role=tab][aria-selected=true]::before{content:"";position:absolute;left:6px;top:12px;bottom:12px;width:6px;background:var(--a1);clip-path:polygon(0 0,100% 0,55% 100%,0 100%)}
+[role=tab][aria-selected=true]{padding-left:28px}
+[role=tabpanel]{padding:20px;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 4px 4px}
+[role=tabpanel] p{margin:0}
+dialog{width:min(560px,calc(100% - 24px));padding:0;border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(17,24,39,.6)}
+dialog .bd{padding:24px 28px}dialog h2{font-size:21px}
+dialog .ft{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;padding:16px 28px;background:var(--ink)}
+#toast{position:fixed;left:16px;bottom:16px;width:min(360px,calc(100% - 32px));display:none;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:14px 18px;background:var(--ink);color:#fff;border-radius:4px;z-index:9}
+#toast.on{display:grid}#toast b{font:700 24px/1.3 var(--display)}
+.empty{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:24px;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.empty i{flex:none;width:80px;height:120px;background:var(--soft);transform:rotate(8deg);margin-right:-8px}
+.load .blk{height:44px;width:60%;background:var(--soft);border-radius:4px;animation:rv 700ms cubic-bezier(.16,1,.3,1) infinite}
+@keyframes rv{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.bot{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.nav{display:none}.page{padding:24px 22px 96px}.page::before{display:none}.page>*{max-width:none}.label{display:none}.plates{grid-template-columns:1fr 1fr}.plates>:first-child{grid-column:1/-1}
+ .bot{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:6}
+ .bot a{position:relative;min-height:56px;display:flex;align-items:center;justify-content:center;font:700 14px/1.3 var(--sans);color:var(--ink);text-decoration:none;text-align:center}
+ .bot a[aria-current=page]{color:var(--a1)}.bot a[aria-current=page]::before{content:"";position:absolute;top:0;left:20%;right:20%;height:4px;background:var(--a1)}}
+@media(max-width:560px){.plates{grid-template-columns:1fr}.band{grid-template-columns:1fr;gap:8px}.top{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><span class="sq">ฬ</span><b>ฬานนท์ แอนด์ พาร์ทเนอร์ส</b></header>
+<div class="app">
+  <nav class="nav" aria-label="หลัก"><a href="#top" aria-current="page">ภาพรวมเอกสาร</a><a href="#evid">หลักฐาน</a><a href="#tbl">รายการงบ</a><a href="#form">ส่งข้อเสนอ</a></nav>
+  <main class="page" id="top">
+    <span class="label">กลยุทธ์ · 2570</span>
+    <h1>ลูกค้าพร้อมจ่ายเพิ่ม <em>เพื่อบริการต่อเนื่อง</em></h1>
+    <p class="lead">เอกสารเสนอผู้บริหาร ใช้ตัดสินใจเรื่องงบโครงการนำร่องปี 2570 ข้อมูลทั้งหมดเป็นตัวอย่างสมมติ</p>
+
+    <section id="evid" style="margin-top:0">
+      <div class="plates">
+        <a class="plate pick" href="#tbl"><b>78%</b><span>ลูกค้าเดิมสนใจสัญญารายปี ฐานตัวอย่าง 120 ราย ไตรมาส 1 ปี 2570</span></a>
+        <a class="plate" href="#tbl"><h3>รายได้ประจำ</h3><b>6 ล.</b><span>บาทต่อปี</span></a>
+        <a class="plate" href="#tbl"><h3>แนวโน้ม</h3><b>+31%</b><span>เทียบปี 2569</span></a>
+      </div>
+    </section>
+
+    <section><div class="band"><div class="n">2570</div><div><h3 style="color:#fff">เสนออนุมัติโครงการนำร่อง 6 ล้านบาท</h3><p>เริ่มจากลูกค้า 20 ราย ประเมินผลใน 6 เดือน เอกสารนี้ยังไม่ใช่มติ จนกว่าจะได้รับอนุมัติเป็นลายลักษณ์อักษร</p>
+      <div class="row"><button class="btn white" id="openDlg">อนุมัติงบ</button><button class="btn white" id="toastBtn" style="background:none;color:#fff">บันทึกร่าง</button></div></div></div></section>
+
+    <section><h2>ปุ่มทั้งหมด</h2>
+      <div class="row" style="margin-top:0"><button class="btn">ส่งข้อเสนอ</button><button class="btn alt">บันทึกร่าง</button><button class="btn txt">ดูประวัติแก้ไข</button><button class="btn" disabled>ส่งข้อเสนอ (ยังไม่ครบ)</button></div></section>
+
+    <section id="form"><h2>ข้อมูลข้อเสนอ</h2>
+      <form class="form" onsubmit="return false">
+        <div><label for="n">ชื่อโครงการ</label><input class="in" id="n" value="บริการข้อมูลธุรกิจรายปี"><p class="help">ใช้ชื่อที่ผู้อนุมัติเห็นในมติ</p></div>
+        <div><label for="s">ตลาดเป้าหมาย</label><select class="in" id="s"><option>ธุรกิจขนาดกลาง</option><option>ภาครัฐ</option><option>สถาบันการเงิน</option></select></div>
+        <div><label for="b">งบประมาณ (บาท)</label><input class="in" id="b" value="-500" aria-invalid="true" aria-describedby="be"><p class="help bad" id="be">งบต้องมากกว่า 0 บาท และไม่เกิน 6,000,000 บาท</p></div>
+        <div><label class="chk"><input type="checkbox" checked>ฝ่ายการเงินตรวจตัวเลขแล้ว</label></div>
+      </form></section>
+
+    <section id="tbl"><h2>รายการงบตามตลาด</h2>
+      <div class="scroll" tabindex="0" aria-label="ตารางงบ"><table>
+        <thead><tr><th>ตลาด</th><th class="r">งบ (ล้านบาท)</th><th class="r">ร้อยละ</th><th>สถานะ</th></tr></thead>
+        <tbody>
+          <tr><td>ธุรกิจขนาดกลาง</td><td class="r">2.4</td><td class="r">40</td><td><span class="tag ok">อนุมัติแล้ว</span></td></tr>
+          <tr><td>ภาครัฐ</td><td class="r">1.8</td><td class="r">30</td><td><span class="tag run">ดำเนินการ</span></td></tr>
+          <tr><td>สถาบันการเงิน</td><td class="r">1.2</td><td class="r">20</td><td><span class="tag w">รอพิจารณา</span></td></tr>
+          <tr><td>สตาร์ทอัพ</td><td class="r">0.6</td><td class="r">10</td><td><span class="tag no">ไม่ผ่าน</span></td></tr>
+        </tbody></table></div></section>
+
+    <section><h2>มุมมองแผน</h2>
+      <div class="tabs" role="tablist" aria-label="มุมมองแผน">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">ความเสี่ยง</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">ผู้รับผิดชอบ</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">ตัวชี้วัด</button>
+      </div>
+      <div role="tabpanel" id="p1" aria-labelledby="t1"><p>ความเสี่ยงหลักคือลูกค้าไม่ต่อสัญญา ประเมินไว้ร้อยละ 15 จากข้อมูลปี 2569</p></div>
+      <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>คุณสมชาย ตัวอย่าง รับผิดชอบงบ ฝ่ายขายรับผิดชอบรายชื่อลูกค้า</p></div>
+      <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>วัดจากสัญญารายปีที่เซ็นแล้ว 20 ราย ภายในเดือนธันวาคม 2570</p></div>
+    </section>
+
+    <section class="two">
+      <div class="empty"><div><h3 style="font-size:21px">ยังไม่มีข้อเสนอ</h3><p class="help" style="margin:0 0 12px">เริ่มจากสร้างข้อเสนอแรกของปีนี้</p><button class="btn">สร้างข้อเสนอ</button></div><i aria-hidden="true"></i></div>
+      <div class="empty load" role="status" style="display:block"><p class="help" style="margin:0 0 8px">กำลังรวมตัวเลข</p><div class="blk"></div></div>
+    </section>
+  </main>
+</div>
+<nav class="bot" aria-label="เมนูล่าง"><a href="#top" aria-current="page">ภาพรวม</a><a href="#evid">หลักฐาน</a><a href="#tbl">งบ</a><a href="#form">ส่ง</a></nav>
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="bd"><h2 id="dt">ยืนยันงบ 6 ล้านบาทใช่ไหม</h2><p style="margin:0">งบนี้จะถูกกันไว้สำหรับโครงการนำร่อง 20 ราย และยกเลิกได้ก่อนวันที่ 31 มกราคม 2570</p></div>
+  <div class="ft"><button class="btn white" id="no" style="background:none;color:#fff">ยกเลิก</button><button class="btn white" id="yes">อนุมัติ</button></div>
+</dialog>
+<div id="toast" role="status"><b>6</b><span id="tm">บันทึกร่างแล้ว</span></div>
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),toast=$('#toast');
+function say(m){$('#tm').textContent=m;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),6000)}
+$('#openDlg').onclick=()=>dlg.showModal();$('#no').onclick=()=>dlg.close();
+$('#yes').onclick=()=>{dlg.close();say('อนุมัติงบ 6 ล้านบาทแล้ว')};$('#toastBtn').onclick=()=>say('บันทึกร่างแล้ว');
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=!on});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();pick((i+k+tabs.length)%tabs.length)}}});
+</script>
+</body>
+</html>

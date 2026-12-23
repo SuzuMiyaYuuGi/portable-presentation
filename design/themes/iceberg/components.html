@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ต้นทุนจริงอยู่ใต้ผิวน้ำ · FROSTLINE ADVISORY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Prompt:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#dff1f7;--bg1:#f7fcfe;--ink:#0b3a53;--muted:#1d546d;--a1:#0f6b8a;--a2:#ff7a45;--a3:#f7fcfe;--soft:#cfe8f1;--line:rgba(11,58,83,.25);--display:"Aboreto","Prompt",sans-serif;--sans:"Prompt","Leelawadee UI",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg0)}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.55 var(--sans)}
+img{display:block;max-width:100%}
+a{color:var(--a1);text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{width:min(1240px,calc(100% - 48px));margin:auto}
+.top{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none}
+.brand svg{width:32px;height:32px;color:var(--a2);flex:none}
+.brand b{font:400 16px/1.25 var(--display);letter-spacing:.09em}
+.brand span{display:block;font:500 14px/1.4 var(--sans);color:var(--muted)}
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 13px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600}
+nav a:hover{background:var(--soft)}
+nav a[aria-current=page]{color:var(--a1);box-shadow:inset 0 -4px 0 var(--a2)}
+.hero{position:relative;height:560px;overflow:hidden;background:var(--bg0)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.hero-copy{position:absolute;left:0;top:0;bottom:0;z-index:1;width:500px;display:flex;flex-direction:column}
+.hero-top{flex:0 0 56%;background:var(--bg0);padding:34px 42px 18px 56px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-bottom{flex:1;background:#0b3a53;padding:20px 42px 24px 56px;display:flex;flex-direction:column;justify-content:flex-start}
+.kicker{font:400 15px/1.45 var(--display);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.hero h1{font:200 72px/1.34 var(--sans);letter-spacing:-.02em;margin:8px 0 0}
+.hero-bottom .lead{font-size:19px;line-height:1.55;max-width:390px;margin:0 0 20px;color:var(--bg1)}
+.hero-bottom .btn:not(.primary){color:var(--bg1);border-color:var(--bg1)}
+.hero-bottom .btn:not(.primary):hover{background:#13445c}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--a1);border-color:var(--a1);color:var(--bg1)}
+.btn.primary:hover{background:#0b5975}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed}
+.visible{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid var(--line)}
+.fact{padding:24px 24px 24px 0;border-right:1px solid var(--line)}
+.fact:nth-child(2),.fact:nth-child(3){padding-left:24px}.fact:last-child{border-right:0}
+.fact span{display:block;font-size:15px;font-weight:500;color:var(--muted)}
+.fact b{display:block;font:400 54px/1.1 var(--display);margin-top:4px;white-space:nowrap}
+.fact small{font:500 18px/1.4 var(--sans);margin-left:8px;color:var(--muted)}
+.deep{background:#0b3a53;color:var(--bg1);padding:44px 0 50px}
+.deep .section-head h2,.deep .section-head p{color:var(--bg1)}
+.deep .section-head p{color:#c3e2ee}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.section-head h2{font:300 46px/1.34 var(--sans);margin:0}
+.section-head p{max-width:540px;margin:0;color:var(--muted)}
+.dive{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:32px;align-items:start}
+.dive-copy h3{font:300 30px/1.34 var(--sans);margin:0 0 8px}
+.dive-copy p{margin:0 0 16px;color:#c3e2ee}
+.underwater{position:relative;height:390px;overflow:hidden;border-radius:14px;background:#081f2b;margin:20px 0}
+.underwater img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s ease}
+.underwater .deep-img{opacity:0}
+.underwater.deep .deep-img{opacity:1}
+.underwater.deep .shallow-img{opacity:0}
+.underwater figcaption{position:absolute;left:14px;bottom:14px;z-index:1;background:#0b3a53;color:#c3e2ee;padding:5px 12px;border-radius:14px;font-size:14px}
+.depth-grid{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:18px;align-items:stretch}
+.ledger{display:grid;gap:8px}
+.layer{display:grid;grid-template-columns:68px minmax(0,1fr) 92px;gap:10px;align-items:center;min-height:42px;padding:0 10px;border-left:3px solid rgba(223,241,247,.2);color:#c3dfec}
+.layer.on{border-left-color:var(--a2);color:var(--bg1);background:rgba(255,122,69,.08)}
+.layer .dpt{font-size:14px;color:#b9d6e2}.layer .nm{font-size:16px}.layer .amt{text-align:right;font:400 20px/1.2 var(--display)}
+.layer.on .amt{color:#ffd0b8}
+.total{margin-top:18px;padding-top:14px;border-top:1px solid rgba(223,241,247,.26)}
+.total span{display:block;font-size:15px;color:#c3e2ee}.total b{display:block;font:400 56px/1.05 var(--display);color:var(--bg1)}.total b small{font:500 18px/1.4 var(--sans);margin-left:8px}
+.total p{margin:4px 0 0;color:#c3e2ee}
+.rail{position:relative;height:234px;margin-top:4px;touch-action:none;cursor:ns-resize}
+.rail::before{content:"";position:absolute;left:24px;top:0;width:4px;height:234px;border-radius:2px;background:linear-gradient(180deg,#dff1f7,#4f97b0 55%,#0b3a53)}
+.rail::after{content:"";position:absolute;left:12px;top:0;width:28px;height:234px;background:repeating-linear-gradient(180deg,rgba(223,241,247,.5) 0 2px,transparent 2px 19.5px)}
+.knob{position:absolute;left:4px;top:calc(var(--y,58.5px) - 22px);width:44px;height:44px;border-radius:50%;background:var(--a2);border:3px solid var(--bg1);box-shadow:0 0 0 8px rgba(255,122,69,.28);z-index:2}
+.knob::after{content:"";position:absolute;left:11px;right:11px;top:15px;height:5px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.rail:focus-visible{outline:3px solid var(--bg1);outline-offset:4px}
+.rail-labels{display:flex;justify-content:space-between;color:#c3e2ee;font-size:14px;margin-top:8px}
+.underwater-note{color:#c3e2ee;font-size:14px;margin:0}
+.section{padding:44px 0;border-bottom:1px solid var(--line)}
+.year{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center}
+.year figure{margin:0;height:320px;overflow:hidden;border-radius:14px;background:var(--soft)}
+.year img{width:100%;height:100%;object-fit:cover}
+.year h2{font:300 44px/1.34 var(--sans);margin:0 0 12px}
+.year p{margin:0 0 16px;color:var(--muted)}
+.year-total{font:400 68px/1.1 var(--display)}
+.year-total small{font:500 18px/1.4 var(--sans);margin-left:8px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+.field{display:grid;gap:7px}
+.field label{font-size:15px;font-weight:500}
+.field input,.field select{min-height:44px;width:100%;padding:0 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg1);color:var(--ink)}
+.field input[aria-invalid=true]{border:2px solid var(--a2)}
+.help{font-size:14px;color:var(--muted);margin:0}
+.error{font-size:14px;color:var(--ink);margin:0}
+.check{display:flex;align-items:center;gap:10px;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--a2)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:540px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:15px;font-weight:500}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+td.num{font-family:var(--display)}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:22px 0 18px;overflow-x:auto}
+.tabs button{min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--ink);font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--a1);border-bottom-color:var(--a2)}
+.tab-panel{padding:4px 0;min-height:88px}
+.status{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 13px;border:1px solid var(--a1);border-radius:999px;background:var(--bg1);font-size:15px}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a1);flex:none}
+.notice{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0}
+.empty{display:flex;align-items:center;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.empty-mark{width:74px;height:74px;border:1px solid var(--a1);border-radius:50%;position:relative;flex:none}
+.empty-mark::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--a2)}
+.empty h3{font:300 26px/1.35 var(--sans);margin:0 0 4px}.empty p{margin:0;color:var(--muted)}
+.loading{display:flex;align-items:center;gap:12px;padding:20px 0;color:var(--muted);border-top:1px solid var(--line)}
+.spinner{width:24px;height:24px;border:2px solid var(--line);border-top-color:var(--a2);border-radius:50%;animation:spin 1.2s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;right:18px;bottom:18px;z-index:5;background:var(--bg1);border-left:3px solid var(--a2);border-radius:14px;padding:14px 18px;box-shadow:0 10px 24px rgba(11,58,83,.16);font-size:15px;max-width:340px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+dialog{width:min(560px,calc(100% - 32px));border:1px solid var(--line);border-radius:14px;background:var(--bg1);color:var(--ink);padding:32px;box-shadow:0 18px 44px rgba(11,58,83,.16)}
+dialog::backdrop{background:rgba(11,58,83,.4)}
+dialog h2{font:300 34px/1.34 var(--sans);margin:0 0 12px}
+dialog p{color:var(--muted);line-height:1.6}
+.dialog-actions{display:flex;justify-content:flex-end;margin-top:22px}
+@media(max-width:900px){.dive,.year{grid-template-columns:1fr}}
+@media(max-width:720px){.wrap{width:min(100% - 40px,1240px)}.top{align-items:flex-start;padding:12px 0;gap:10px}.brand span{display:none}nav{justify-content:flex-end}.hero{height:auto}.hero-img{position:relative;height:260px}.hero-copy{position:relative;width:100%;display:block}.hero-top{flex:none;padding:22px 22px 16px}.hero-bottom{padding:18px 22px 24px}.hero h1{font-size:48px}.hero-bottom .lead{font-size:17px;max-width:none}.visible{grid-template-columns:1fr}.fact,.fact:nth-child(2),.fact:nth-child(3){padding:16px 0;border-right:0;border-bottom:1px solid var(--line)}.fact:last-child{border-bottom:0}.depth-grid{grid-template-columns:1fr}.rail{height:180px;margin:0 0 24px}.rail::before{height:180px}.rail::after{height:180px}.form-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:10px}.toast{left:16px;right:16px;max-width:none}.empty{align-items:flex-start}.notice{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <a class="brand" href="#top" aria-label="FROSTLINE ADVISORY หน้าแรก">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 30 30H21l-5-11-5 11H2z" fill="currentColor"/></svg>
+      <span><b>FROSTLINE ADVISORY</b><span>คำแนะนำด้านต้นทุนโครงการ</span></span>
+    </a>
+    <nav aria-label="การนำทางหลัก">
+      <a href="#review" aria-current="page">ทบทวนต้นทุน</a>
+      <a href="#years">ห้าปี</a>
+      <a href="#memo">ส่งสรุป</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-img" src="assets/canvas-01-s1.webp" alt="ภูเขาน้ำแข็งก้อนเดียวในทะเลสีน้ำเงินเข้ม">
+    <div class="hero-copy">
+      <div class="hero-top"><span class="kicker">ทบทวนต้นทุนโครงการเปลี่ยนระบบจัดซื้อ</span><h1 id="hero-title">ต้นทุนจริง<br>อยู่ใต้ผิวน้ำ</h1></div>
+      <div class="hero-bottom"><p class="lead">ตัวเลขที่อนุมัติเป็นเพียงน้ำแข็งส่วนที่เห็น ส่วนที่เหลือจะโผล่เมื่อเราดำลงไปทีละชั้น</p><div class="actions"><button class="btn primary" type="button" data-open-dialog>ดูสมมติฐานตัวเลข</button><a class="btn" href="#review">เริ่มดำน้ำ</a></div></div>
+    </div>
+  </section>
+
+  <section class="wrap visible" aria-label="ตัวเลขที่มองเห็น">
+    <div class="fact"><span>งบที่อนุมัติในสัญญา</span><b>42<small>ล้านบาท</small></b></div>
+    <div class="fact"><span>เวลาที่ตกลงไว้</span><b>10<small>เดือน</small></b></div>
+    <div class="fact"><span>ทีมหลักที่ปล่อยลงงาน</span><b>18<small>คน</small></b></div>
+  </section>
+
+  <section id="review" class="deep" aria-labelledby="review-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="review-title">ยิ่งดำลึก ยิ่งเห็นต้นทุน</h2><p>เลื่อนความลึกจากผิวน้ำถึง 120 เมตร ชั้นที่ผ่านจะถูกบวกเข้ายอดรวม และภาพด้านล่างจะเปลี่ยนตามระดับ</p></div>
+      <div class="dive">
+        <div class="dive-copy">
+          <h3>ภาพตัดขวางต้นทุน</h3>
+          <p>เริ่มจาก 42 ล้านบาทที่มองเห็น แล้วเพิ่มรายการที่ซ่อนอยู่ตามความลึก</p>
+          <figure class="underwater" id="underwater"><img class="shallow-img" src="assets/canvas-03-s3.webp" alt="ผนังภูเขาน้ำแข็งตัดขวางกับชั้นความลึก"><img class="deep-img" src="assets/canvas-06-s6.webp" alt="ผนังน้ำลึกกับจุดที่พบต้นทุนซ่อนอยู่"><figcaption id="underwater-caption">ชั้นตื้น · ต้นทุนซ่อนเริ่มโผล่</figcaption></figure>
+          <p class="underwater-note">ภาพเป็นแบบจำลองของโครงการ ไม่ใช่ภาพถ่ายจริง</p>
+        </div>
+        <div>
+          <div class="depth-grid">
+            <div>
+              <div class="ledger" id="ledger">
+                <div class="layer" data-depth="12"><span class="dpt">12 ม.</span><span class="nm">ย้ายข้อมูลสองรอบ</span><span class="amt">—</span></div>
+                <div class="layer" data-depth="30"><span class="dpt">30 ม.</span><span class="nm">ตรวจรับเพิ่มสองรอบ</span><span class="amt">—</span></div>
+                <div class="layer" data-depth="50"><span class="dpt">50 ม.</span><span class="nm">ทีมหลักถูกดึงไปประคอง</span><span class="amt">—</span></div>
+                <div class="layer" data-depth="70"><span class="dpt">70 ม.</span><span class="nm">เปิดสองระบบคู่กัน</span><span class="amt">—</span></div>
+                <div class="layer" data-depth="90"><span class="dpt">90 ม.</span><span class="nm">หนี้เทคนิคยกไปทั้งก้อน</span><span class="amt">—</span></div>
+                <div class="layer" data-depth="110"><span class="dpt">110 ม.</span><span class="nm">เผื่องานหยุดชะงัก</span><span class="amt">—</span></div>
+              </div>
+              <div class="total" aria-live="polite"><span>ต้นทุนรวม ณ ความลึก <em id="depth-now" style="font-style:normal;font-weight:600">30</em> ม.</span><b id="total-cost">58<small>ล้านบาท</small></b><p id="cost-note">เห็น 42 · ซ่อน 16 · เจอ 2/6 ชั้น</p></div>
+            </div>
+            <div>
+              <div class="rail" id="depth-rail" tabindex="0" role="slider" aria-label="ความลึกของต้นทุนที่ซ่อนอยู่" aria-valuemin="0" aria-valuemax="120" aria-valuenow="90" aria-valuetext="ความลึก 30 เมตร"><div class="knob"></div></div>
+              <div class="rail-labels"><span>ผิวน้ำ</span><span>120 ม.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="years" class="wrap section" aria-labelledby="years-title">
+    <div class="year">
+      <figure><img src="assets/canvas-04-s4.webp" alt="แกนน้ำแข็งห้าปีแบ่งเป็นชั้นต้นทุนห้าช่วง"></figure>
+      <div>
+        <h2 id="years-title">ห้าปีของต้นทุน</h2>
+        <p>งบรวมทั้งห้าปีอยู่ที่ 100 ล้านบาท แบ่งเป็น 12, 20, 24, 26 และ 18 ล้านบาทตามลำดับ</p>
+        <div class="year-total">100<small>ล้านบาท</small></div>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="รายละเอียดต้นทุน">
+      <button type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">สมมติฐาน</button>
+      <button type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">แผนห้าปี</button>
+      <button type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">ความเสี่ยง</button>
+    </div>
+    <div class="tab-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1"><div class="table-wrap"><table><thead><tr><th>รายการ</th><th class="num">จำนวน</th><th>หมายเหตุ</th></tr></thead><tbody><tr><td>งบที่อนุมัติ</td><td class="num">42 ล้านบาท</td><td>ในสัญญา</td></tr><tr><td>ต้นทุนซ่อนทั้งหมด</td><td class="num">58 ล้านบาท</td><td>หกชั้น</td></tr><tr><td>รวมทั้งโครงการ</td><td class="num">100 ล้านบาท</td><td>ห้าปี</td></tr></tbody></table></div></div>
+    <div class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden><p>ปีที่ 1 วางรากฐาน 12 ล้านบาท, ปีที่ 2 ย้ายข้อมูล 20 ล้านบาท, ปีที่ 3 ทดสอบแก้ไข 24 ล้านบาท, ปีที่ 4 ประคองระบบ 26 ล้านบาท และปีที่ 5 รื้อระบบเดิม 18 ล้านบาท</p></div>
+    <div class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden><p>ความเสี่ยงหลักคือข้อมูลซ้ำ สคริปต์เก่า ทีมหลักถูกดึงไปประคอง และหนี้เทคนิคที่ยกไปทั้งก้อน</p></div>
+  </section>
+
+  <section id="memo" class="wrap section" aria-labelledby="memo-title">
+    <div class="section-head"><h2 id="memo-title">ส่งสรุปให้คณะกรรมการ</h2><p>บันทึกฉบับร่างเพื่อแนบกับวาระประชุมครั้งถัดไป</p></div>
+    <form class="form-grid" novalidate>
+      <div class="field"><label for="name">ชื่อผู้ส่ง</label><input id="name" type="text" value="คุณอรุณี" placeholder="ชื่อและนามสกุล"></div>
+      <div class="field"><label for="role">บทบาทในโครงการ</label><select id="role"><option>ผู้บริหารโครงการ</option><option>ผู้ตรวจสอบภายใน</option><option>ผู้สนับสนุนงบประมาณ</option></select></div>
+      <div class="field"><label for="email">อีเมลผู้รับ</label><input id="email" type="text" aria-invalid="true" aria-describedby="email-error" value="board@"><p class="error" id="email-error">ไม่ผ่าน · ต้องมีชื่อโดเมนหลังเครื่องหมาย @</p></div>
+      <div class="field"><label for="date">วันที่ประชุม</label><input id="date" type="text" value="18 มกราคม 2570"></div>
+      <label class="check"><input type="checkbox" checked> แนบตารางต้นทุนห้าปี</label>
+      <div class="actions"><button class="btn primary" type="button">บันทึกฉบับร่าง</button><button class="btn" type="button" disabled>ส่งเข้าคณะกรรมการ</button></div>
+    </form>
+    <div class="notice"><p class="status" role="status" aria-live="polite">ฉบับร่างพร้อมตรวจสอบ · ยังไม่ส่ง</p><button class="btn" type="button" data-open-dialog>เปิดสมมติฐานตัวเลข</button></div>
+    <div class="empty"><div class="empty-mark" aria-hidden="true"></div><div><h3>ยังไม่มีการเปรียบเทียบกรณี</h3><p>บันทึกความลึกแรกเพื่อเก็บยอดรวมไว้เทียบกับทางเลือกอื่น</p></div></div>
+    <div class="loading" aria-busy="true"><span class="spinner" aria-hidden="true"></span><span>กำลังรวมชั้นต้นทุนห้าปี</span></div>
+  </section>
+</main>
+<footer class="wrap"><span>FROSTLINE ADVISORY · ข้อมูลโครงการเพื่อการตัดสินใจ</span><span>2569</span></footer>
+<div class="toast" role="status" aria-live="polite">บันทึกฉบับร่างแล้ว · ยอดรวม 100 ล้านบาท</div>
+<dialog id="assumption-dialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title">สมมติฐานตัวเลข</h2>
+  <p>ยอด 42 ล้านบาทคืองบในสัญญา ต้นทุนที่ซ่อนอีก 58 ล้านบาทมาจากการย้ายข้อมูล ตรวจรับเพิ่ม ประคองระบบ เปิดสองระบบ หนี้เทคนิค และการเผื่องานหยุดชะงัก</p>
+  <div class="dialog-actions"><button class="btn primary" type="button" data-close-dialog>เข้าใจแล้ว</button></div>
+</dialog>
+<script>
+const rail=document.getElementById('depth-rail'),knob=rail.querySelector('.knob'),layers=[...document.querySelectorAll('.layer')],dep=document.getElementById('depth-now'),total=document.getElementById('total-cost'),note=document.getElementById('cost-note'),underwater=document.getElementById('underwater'),caption=document.getElementById('underwater-caption');
+const LAY=[[12,9],[30,7],[50,11],[70,14],[90,9],[110,8]];
+let value=90,dragging=false;
+function paint(v){value=Math.max(0,Math.min(120,Math.round(v)));const d=120-value;rail.style.setProperty('--y',(d/120*234)+'px');rail.setAttribute('aria-valuenow',value);rail.setAttribute('aria-valuetext','ความลึก '+d+' เมตร');let hidden=0,found=0;layers.forEach((row,i)=>{const on=d>=LAY[i][0];row.classList.toggle('on',on);row.querySelector('.amt').textContent=on?'+'+LAY[i][1]:'—';if(on){hidden+=LAY[i][1];found++;}});dep.textContent=d;total.innerHTML=(42+hidden)+'<small>ล้านบาท</small>';note.textContent='เห็น 42 · ซ่อน '+hidden+' · เจอ '+found+'/6 ชั้น';underwater.classList.toggle('deep',d>=70);caption.textContent=d>=70?'ชั้นลึก · ต้นทุนส่วนที่เหลือซ่อนอยู่ในสี่จุด':'ชั้นตื้น · ต้นทุนซ่อนเริ่มโผล่';}
+function fromPointer(e){const r=rail.getBoundingClientRect();return 120-(e.clientY-r.top)/r.height*120;}
+rail.addEventListener('pointerdown',e=>{if(e.button)return;dragging=true;rail.setPointerCapture(e.pointerId);paint(fromPointer(e));rail.focus({preventScroll:true});});
+rail.addEventListener('pointermove',e=>{if(dragging)paint(fromPointer(e));});
+for(const n of ['pointerup','pointercancel'])rail.addEventListener(n,()=>{dragging=false;});
+rail.addEventListener('keydown',e=>{const map={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:10,PageDown:-10};if(e.key in map){e.preventDefault();paint(value+map[e.key]);}else if(e.key==='Home'){e.preventDefault();paint(0);}else if(e.key==='End'){e.preventDefault();paint(120);}});
+const tabs=[...document.querySelectorAll('[role=tab]')];function selectTab(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});}tabs.forEach((t,i)=>{t.addEventListener('click',()=>selectTab(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const j=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[j].focus();selectTab(j);}});});
+const dialog=document.getElementById('assumption-dialog');document.querySelectorAll('[data-open-dialog]').forEach(b=>b.addEventListener('click',()=>dialog.showModal()));document.querySelectorAll('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>dialog.close()));
+setTimeout(()=>{document.querySelector('.loading').textContent='รวมชั้นต้นทุนเสร็จแล้ว · พร้อมตรวจ';document.querySelector('.loading').removeAttribute('aria-busy');},1800);
+paint(90);
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* Comic Panel: tokens for any UI. Generated from implement/assets/templates/comicpanel.html */
+:root {
+  --a1: #e11d48;
+  --a2: #0f172a;
+  --a3: #facc15;
+  --grad: linear-gradient(#e11d48,#e11d48);
+  --bg0: #fff7ed;
+  --bg1: #fffdf5;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #0f172a;
+  --glass: #fffdf5;
+  --soft: #ffe4e6;
+  --slide-bg: #fff7ed;
+  --hdr-ink: #0f172a;
+  --hdr-muted: #475569;
+  --sans: "Mitr","Leelawadee UI",sans-serif;
+  --display: "Mitr","Bangers",sans-serif;
+}

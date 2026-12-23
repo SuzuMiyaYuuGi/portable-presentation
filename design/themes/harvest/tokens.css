@@ -1,0 +1,24 @@
+/* Harvest Field: tokens for any UI. Generated from implement/assets/templates/harvest.html */
+:root {
+  --a1: #356a45;
+  --a2: #c69a4c;
+  --a3: #7b4c2e;
+  --grad: linear-gradient(90deg,#c69a4c,#c69a4c);
+  --bg0: #f5f2e1;
+  --bg1: #fbf7e8;
+  --ink: #1f2d1e;
+  --muted: #46553f;
+  --line: #cfd3b4;
+  --glass: #fbf7e8;
+  --soft: #dce3c4;
+  --on-a1: #fff9eb;
+  --slide-bg: #f5f2e1;
+  --media-r: 0;
+  --th-ink: #fff9ea;
+  --hv-green: #2f6040;
+  --hv-straw: #b2822f;
+  --hv-zebra: #e9ead2;
+  --sans: "Hanken Grotesk","KoHo","Leelawadee UI",sans-serif;
+  --display: "KoHo","Hanken Grotesk","Leelawadee UI",sans-serif;
+  --thai: "KoHo","Leelawadee UI",sans-serif;
+}

@@ -1,0 +1,19 @@
+/* Fintech Terminal: tokens for any UI. Generated from implement/assets/templates/fintechterminal.html */
+:root {
+  --a1: #22c55e;
+  --a2: #111b2e;
+  --a3: #f59e0b;
+  --grad: linear-gradient(#22c55e,#22c55e);
+  --bg0: #0b1220;
+  --bg1: #111b2e;
+  --ink: #e7eef9;
+  --muted: #9fb0c8;
+  --line: #24324a;
+  --glass: #111b2e;
+  --soft: #16233a;
+  --slide-bg: #0b1220;
+  --hdr-ink: #e7eef9;
+  --hdr-muted: #9fb0c8;
+  --sans: "Noto Sans Thai","Azeret Mono",sans-serif;
+  --display: "Noto Sans Thai",sans-serif;
+}

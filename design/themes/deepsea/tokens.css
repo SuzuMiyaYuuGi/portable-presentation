@@ -1,0 +1,18 @@
+/* Deep Sea Observatory: tokens for any UI. Generated from implement/assets/templates/deepsea.html */
+:root {
+  --a1: #43e6d8;
+  --a2: #7c6cff;
+  --a3: #b9f7ff;
+  --grad: linear-gradient(90deg,#43e6d8,#7c6cff);
+  --bg0: #020b1b;
+  --bg1: #061a32;
+  --ink: #e6fbff;
+  --muted: #9fc4d3;
+  --line: rgba(67,230,216,.3);
+  --glass: #0a2742;
+  --soft: #123653;
+  --sans: "Krona One","Prompt","Leelawadee UI",sans-serif;
+  --display: "Krona One","Prompt","Leelawadee UI",sans-serif;
+  --raster-hero: .62;
+  --raster-rest: .14;
+}

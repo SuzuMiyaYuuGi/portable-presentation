@@ -1,0 +1,19 @@
+/* Real Estate Brochure: tokens for any UI. Generated from implement/assets/templates/realestatebrochure.html */
+:root {
+  --a1: #1d4ed8;
+  --a2: #334155;
+  --a3: #b45309;
+  --grad: linear-gradient(#1d4ed8,#1d4ed8);
+  --bg0: #f5f2eb;
+  --bg1: #fffdf8;
+  --ink: #27364a;
+  --muted: #4f5b6a;
+  --line: rgba(39,54,74,.2);
+  --glass: #fffdf8;
+  --soft: #e6dfd1;
+  --slide-bg: #f5f2eb;
+  --hdr-ink: #27364a;
+  --hdr-muted: #4f5b6a;
+  --sans: "Noto Serif Thai","Leelawadee UI",serif;
+  --display: "Gilda Display","Noto Serif Thai",serif;
+}

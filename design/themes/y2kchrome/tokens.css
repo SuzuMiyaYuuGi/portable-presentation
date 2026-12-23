@@ -1,0 +1,19 @@
+/* Y2K Chrome: tokens for any UI. Generated from implement/assets/templates/y2kchrome.html */
+:root {
+  --a1: #00e5ff;
+  --a2: #ff4ecd;
+  --a3: #8cff00;
+  --grad: linear-gradient(#00e5ff,#00e5ff);
+  --bg0: #0b1020;
+  --bg1: #111a36;
+  --ink: #eef7ff;
+  --muted: #c4d2ea;
+  --line: rgba(0,229,255,.35);
+  --glass: #111a36;
+  --soft: #1b2547;
+  --slide-bg: #0b1020;
+  --hdr-ink: #eef7ff;
+  --hdr-muted: #c4d2ea;
+  --sans: "Kanit","Leelawadee UI",sans-serif;
+  --display: "Michroma","Kanit",sans-serif;
+}

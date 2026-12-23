@@ -1,0 +1,219 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NORTHLIGHT LAB · พยากรณ์แสงเหนือ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap">
+<style>
+:root {
+  --a1: #2563eb; --a2: #0f766e; --a3: #8b5cf6;
+  --grad: linear-gradient(#2563eb,#2563eb);
+  --bg0: #eaf3ff; --bg1: #ffffff; --ink: #102a43; --muted: #46637f;
+  --line: rgba(37,99,235,.2); --glass: #ffffff; --soft: #dce9ff;
+  --slide-bg: #eaf3ff; --hdr-ink: #102a43; --hdr-muted: #46637f;
+  --sans: "Noto Sans Thai","DM Sans",sans-serif;
+  --display: "DM Sans","Noto Sans Thai",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#e3eefc,#f3f8ff 70%,#eaf3ff);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:hidden;min-height:100vh}
+h1,h2,h3,p{margin:0}
+.ribbon{position:absolute;left:0;top:0;width:100%;height:340px;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 24px 120px}
+nav.cap{position:sticky;top:16px;z-index:10;display:flex;align-items:center;gap:6px;min-height:56px;padding:0 8px 0 8px;border-radius:30px;background:rgba(255,255,255,.9);box-shadow:0 2px 10px rgba(37,99,235,.18);margin-top:16px;flex-wrap:wrap}
+.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--a3);box-shadow:0 2px 10px rgba(37,99,235,.18);font-size:18px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 14px/1.5 var(--display);letter-spacing:.08em;padding-right:12px}
+nav.cap a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;font:600 15px/1.5 var(--sans);color:var(--ink);text-decoration:none;transition:background .2s}
+nav.cap a:hover{background:var(--soft)}
+nav.cap a[aria-current=page]{background:#fff;color:var(--a1);box-shadow:0 2px 10px rgba(37,99,235,.18)}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:2px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+header.hd{padding:72px 0 40px;position:relative}
+.giant{position:absolute;right:-8px;top:0;font:700 150px/1 var(--display);letter-spacing:-.04em;color:rgba(37,99,235,.2);pointer-events:none;user-select:none}
+.en{font:600 14px/1.5 var(--display);letter-spacing:.16em;color:#0b5f59;text-transform:uppercase}
+h1{font:700 44px/1.34 var(--display);max-width:640px;margin:8px 0 12px}
+.lead{font-size:17px;max-width:520px;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{min-height:48px;padding:0 24px;border:0;border-radius:99px;background:var(--a1);color:#fff;font:600 16px/1.5 var(--sans);box-shadow:0 10px 24px rgba(37,99,235,.25);cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+.btn:hover{background:#1d4fc4;transform:translateY(-1px)}
+.btn:active{background:#1d4fc4;transform:translateY(1px);box-shadow:none}
+.btn.alt{background:rgba(255,255,255,.88);color:var(--ink);border:1.5px solid #fff;box-shadow:0 24px 60px rgba(37,99,235,.12)}
+.btn.alt:hover{background:#fff}.btn.alt:active{background:var(--soft)}
+.btn.txt{background:none;box-shadow:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:0 12px}
+.btn.txt:hover{background:none;text-decoration:underline;color:var(--ink);transform:none}
+.btn:disabled{background:var(--soft);color:var(--muted);box-shadow:none;transform:none;cursor:not-allowed}
+section{margin-top:56px}
+h2{font:700 32px/1.34 var(--display);margin-bottom:16px}
+.sheet{border-radius:30px;padding:30px;background:rgba(255,255,255,.86);border:1.5px solid #fff;box-shadow:0 20px 44px rgba(37,99,235,.16)}
+.sheet.top{background:#fff;box-shadow:0 30px 70px rgba(37,99,235,.2)}
+.sheet h3{font:700 22px/1.35 var(--display)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.layer{padding-left:18px;border-left:4px solid var(--c)}
+.layer p{font-size:16px;color:var(--muted);margin-top:4px}
+a.sheet{display:block;color:inherit;text-decoration:none;transition:transform .2s,background .2s}
+a.sheet:hover{background:#fff;transform:translateY(-2px)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label,.f .l{font-weight:600;font-size:15px}
+.help{font-size:14px;color:var(--muted)}
+.input{min-height:48px;width:100%;padding:0 16px;border:1.5px solid #6b839c;border-radius:14px;background:#fff;color:var(--ink);font:400 16px/1.5 var(--sans)}
+.input:hover{border-color:var(--ink)}
+.input:focus{border:2px solid var(--a1)}
+.input[aria-invalid=true]{border-color:#b8234d}
+.err{display:flex;gap:8px;font-size:14px;color:#b8234d;font-weight:600}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--a1);margin:0}
+.scrollbox{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:560px;text-align:center;font-family:var(--display)}
+th{font:600 14px/1.5 var(--sans);color:var(--muted);padding:8px 12px}
+td{height:52px;font-size:17px;padding:0 12px}
+td.l,th.l{text-align:left;font-family:var(--sans);font-weight:600}
+td.hot{background:#fff;font-weight:700;color:#6d3fd6;box-shadow:inset 0 0 0 2px rgba(37,99,235,.35)}
+td.hot.a{border-radius:26px 26px 0 0}td.hot.z{border-radius:0 0 26px 26px}
+.st{display:inline-flex;align-items:center;gap:12px;font-family:var(--sans)}
+.halo{width:10px;height:10px;border-radius:50%;background:var(--c);outline:6px solid color-mix(in srgb,var(--c) 18%,transparent);margin:0 6px}
+.seg{display:inline-flex;padding:4px;border-radius:99px;background:rgba(255,255,255,.5)}
+[role=tab]{min-height:44px;padding:0 24px;border:0;border-radius:99px;background:none;color:var(--muted);font:600 16px/1.5 var(--sans);cursor:pointer;transition:background .2s}
+[role=tab]:hover{background:rgba(255,255,255,.7)}
+[role=tab][aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(37,99,235,.18)}
+.panel{margin-top:20px}
+.states{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.states .sheet{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:30px}
+.states svg{width:200px;height:auto}
+.beam{opacity:.4}
+.load .beam{animation:b 1.2s ease-in-out infinite alternate}
+.load .beam:nth-of-type(2){animation-delay:.15s}.load .beam:nth-of-type(3){animation-delay:.3s}.load .beam:nth-of-type(4){animation-delay:.45s}
+@keyframes b{from{opacity:.1}to{opacity:.85}}
+dialog{border:1.5px solid #fff;border-radius:30px;padding:32px;max-width:560px;width:calc(100% - 32px);background:#fff;color:var(--ink);box-shadow:0 30px 70px rgba(37,99,235,.2)}
+dialog::backdrop{background:rgba(16,42,67,.35)}
+dialog h2{font-size:26px}
+dialog .acts{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 24px 8px 20px;border-radius:99px;background:#fff;box-shadow:0 30px 70px rgba(37,99,235,.2);transition:.4s;z-index:30;max-width:calc(100% - 24px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:720px){
+  .ribbon{height:420px}
+  .wrap{padding:0 22px 140px}
+  .giant{display:none}
+  h1{font-size:29px}h2{font-size:26px}
+  header.hd{padding-top:40px}
+  .grid3,.form,.states{grid-template-columns:1fr}
+  .sheet{padding:22px;border-radius:24px}
+  nav.cap{position:fixed;left:22px;right:22px;top:auto;bottom:12px;min-height:64px;justify-content:space-around}
+  nav.cap .brand{display:none}
+  nav.cap a{padding:0 10px;font-size:14px}
+  #toast{bottom:90px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.load .beam{opacity:.4}}
+</style>
+</head>
+<body>
+<svg class="ribbon" viewBox="0 0 1280 340" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22c3a0" stop-opacity="0"/><stop offset=".7" stop-color="#22c3a0" stop-opacity=".32"/><stop offset="1" stop-color="#22c3a0" stop-opacity=".6"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0"/><stop offset=".7" stop-color="#8b5cf6" stop-opacity=".32"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".6"/></linearGradient>
+    <filter id="bl" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <g filter="url(#bl)">
+    <g stroke="#22c3a0" stroke-opacity=".22" stroke-width="7"><path d="M53 190v-120M106 195v-100M159 190v-130M212 185v-110M265 180v-120M318 175v-105M371 170v-120M424 168v-95M477 172v-115M530 180v-120M583 188v-100M636 195v-125M689 198v-110M742 195v-100M795 190v-120M848 185v-105M901 180v-115M954 176v-100M1007 172v-125M1060 175v-110M1113 182v-100M1166 190v-120M1219 194v-105"/></g>
+    <path d="M0 110C150 80 280 160 440 130S760 70 900 120 1160 170 1280 120V200C1160 240 1040 190 900 210S600 270 440 220 150 180 0 210Z" fill="url(#g1)"/>
+    <path d="M0 190C160 160 300 240 460 210S780 150 920 200 1170 250 1280 200V280C1170 320 1050 270 920 290S620 340 460 300 160 260 0 290Z" fill="url(#g2)"/>
+  </g>
+</svg>
+<div class="wrap">
+<nav class="cap" aria-label="เมนูหลัก">
+  <div class="brand"><span class="mark" aria-hidden="true">✦</span>NORTHLIGHT LAB</div>
+  <a href="#" aria-current="page">พยากรณ์</a><a href="#">ทริปอินาริ</a><a href="#">บันทึกภาพ</a><a href="#">ช่วยเหลือ</a>
+</nav>
+
+<header class="hd">
+  <div class="giant" aria-hidden="true">NORTH</div>
+  <div class="en">INARI · 12–19 FEB 2570</div>
+  <h1>คืนไหนฟ้าเปิด ดูได้จากตารางนี้</h1>
+  <p class="lead">ค่า Kp บอกความแรงของแสงเหนือจาก 0 ถึง 9 ยิ่งสูงยิ่งเห็นไกลลงใต้ ตัวเลขทั้งหมดเป็นข้อมูลตัวอย่าง</p>
+  <div class="btns">
+    <button class="btn" id="open">ตั้งการแจ้งเตือน</button>
+    <button class="btn alt" id="tst">บันทึกคืนนี้</button>
+    <button class="btn txt">อ่านวิธีดูค่า Kp</button>
+    <button class="btn" disabled>ส่งรายงาน</button>
+  </div>
+</header>
+
+<section aria-labelledby="s1">
+  <h2 id="s1">สามคืนที่ควรเฝ้า</h2>
+  <div class="grid3">
+    <a class="sheet" href="#" style="--c:#22c3a0"><div class="layer"><h3>คืนที่ 2 · 13 ก.พ.</h3><p>Kp 3 ฟ้าโปร่ง 70% เริ่ม 22:00 น.</p></div></a>
+    <a class="sheet top" href="#" style="--c:#8b5cf6"><div class="layer"><h3>คืนที่ 3 · 14 ก.พ.</h3><p>Kp 6 ฟ้าโปร่ง 85% เริ่ม 21:30 น.</p></div></a>
+    <a class="sheet" href="#" style="--c:#e0457b"><div class="layer"><h3>คืนที่ 5 · 16 ก.พ.</h3><p>Kp 4 เมฆบางหลังเที่ยงคืน</p></div></a>
+  </div>
+</section>
+
+<section aria-labelledby="s2">
+  <h2 id="s2">ตารางค่า Kp รายชั่วโมง</h2>
+  <div class="sheet scrollbox">
+    <table>
+      <thead><tr><th class="l">คืน</th><th>22:00</th><th>23:00</th><th>00:00</th><th>01:00</th><th>สถานะ</th></tr></thead>
+      <tbody>
+        <tr><td class="l">13 ก.พ.</td><td>3</td><td>3</td><td>2</td><td>2</td><td><span class="st" style="--c:#0f766e"><i class="halo"></i>เห็นชัด</span></td></tr>
+        <tr><td class="l">14 ก.พ.</td><td>4</td><td class="hot a">6</td><td class="hot z">6</td><td>5</td><td><span class="st" style="--c:#2563eb"><i class="halo"></i>กำลังวัด</span></td></tr>
+        <tr><td class="l">15 ก.พ.</td><td>2</td><td>2</td><td>3</td><td>3</td><td><span class="st" style="--c:#d08a00"><i class="halo"></i>เมฆบัง</span></td></tr>
+        <tr><td class="l">16 ก.พ.</td><td>1</td><td>1</td><td>1</td><td>2</td><td><span class="st" style="--c:#b8234d"><i class="halo"></i>ปิดรับ</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="s3">
+  <h2 id="s3">ตั้งค่าการแจ้งเตือน</h2>
+  <form class="sheet top form" onsubmit="return false" novalidate>
+    <div class="f"><label for="nm">ชื่อผู้รับ</label><input class="input" id="nm" type="text" value="ครูพิมพ์ใจ ตัวอย่าง"><span class="help">แสดงในอีเมลแจ้งเตือน</span></div>
+    <div class="f"><label for="pl">จุดสังเกต</label><select class="input" id="pl"><option>อินาริ ทะเลสาบ</option><option>ซาริเซลกา</option><option>ลาปแลนด์เหนือ</option></select></div>
+    <div class="f"><label for="kp">แจ้งเมื่อค่า Kp ตั้งแต่</label><input class="input" id="kp" type="text" value="สิบ" aria-invalid="true" aria-describedby="kp-e"><span class="err" id="kp-e">⚠ ใส่เป็นตัวเลข 0 ถึง 9 เช่น 5</span></div>
+    <div class="f"><span class="l">ช่องทาง</span><div class="chk"><input id="em" type="checkbox" checked><label for="em">อีเมลก่อนฟ้าเปิด 1 ชั่วโมง</label></div></div>
+  </form>
+</section>
+
+<section aria-labelledby="s4">
+  <h2 id="s4">เลือกช่วงดู</h2>
+  <div class="seg" role="tablist" aria-label="ช่วงเวลา">
+    <button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0">คืนนี้</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">สัปดาห์นี้</button>
+    <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">เดือนนี้</button>
+  </div>
+  <div class="panel sheet" role="tabpanel" id="p1" aria-labelledby="t1"><p>คืนนี้ค่า Kp สูงสุด 5 ช่วง 23:00 ถึง 00:00 ฟ้าโปร่ง 80% อุณหภูมิ −18 °C</p></div>
+  <div class="panel sheet" role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>สัปดาห์นี้มี 3 คืนที่ค่า Kp ตั้งแต่ 4 ขึ้นไป และคืนที่ 3 เป็นคืนที่รอ</p></div>
+  <div class="panel sheet" role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>เดือนนี้ยังไม่มีข้อมูลพยากรณ์ล่วงหน้าเกิน 14 วัน</p></div>
+</section>
+
+<section aria-labelledby="s5">
+  <h2 id="s5">สถานะหน้าจอ</h2>
+  <div class="states">
+    <div class="sheet">
+      <svg viewBox="0 0 200 130" aria-hidden="true"><polygon points="100,20 140,100 60,100" fill="#e3edff" stroke="#fff" stroke-width="4"/><polygon points="100,20 140,100 60,100" fill="none" stroke="#2563eb" stroke-opacity=".35" stroke-width="2"/><path d="M0 70H80" stroke="#102a43" stroke-width="6" stroke-linecap="round"/></svg>
+      <h3>ยังไม่มีข้อมูลคืนนี้</h3><p class="help">ระบบจะอัปเดตทุก 15 นาที</p><button class="btn">ตรวจอีกครั้ง</button>
+    </div>
+    <div class="sheet load">
+      <svg viewBox="0 0 200 130" aria-hidden="true"><polygon points="70,20 110,100 30,100" fill="#e3edff" stroke="#fff" stroke-width="4"/><path d="M0 70H50" stroke="#102a43" stroke-width="6" stroke-linecap="round"/><path class="beam" d="M95 60L200 20" stroke="#8b5cf6" stroke-width="8"/><path class="beam" d="M97 65L200 55" stroke="#2563eb" stroke-width="8"/><path class="beam" d="M99 70L200 90" stroke="#0f766e" stroke-width="7"/><path class="beam" d="M101 75L200 125" stroke="#e0457b" stroke-width="6"/></svg>
+      <h3>กำลังคำนวณ</h3><p class="help">กำลังรวมข้อมูลเมฆและค่า Kp</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt">เปิดการแจ้งเตือนคืนที่ 3</h2>
+  <p>เราจะส่งอีเมลเมื่อค่า Kp ตั้งแต่ 5 และฟ้าโปร่งเกิน 70% ในช่วง 21:30 ถึง 01:00 น.</p>
+  <div class="acts"><button class="btn alt" id="no">ยกเลิก</button><button class="btn" id="ok">เปิดการแจ้งเตือน</button></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),t=$('#toast');let tm;
+function toast(m){t.innerHTML='<i class="halo" style="--c:#22c3a0"></i><span></span>';t.lastChild.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+$('#open').onclick=()=>dlg.showModal();$('#no').onclick=()=>dlg.close();
+$('#ok').onclick=()=>{dlg.close();toast('เปิดการแจ้งเตือนแล้ว')};
+$('#tst').onclick=()=>toast('บันทึกคืนนี้แล้ว');
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(i){tabs.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=i!==j});tabs[i].focus()}
+tabs.forEach((b,i)=>{b.onclick=()=>sel(i);b.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel((i+k+tabs.length)%tabs.length)}}});
+</script>
+</body>
+</html>

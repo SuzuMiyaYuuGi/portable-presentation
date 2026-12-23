@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUESTLAND ACADEMY · เส้นทางห้าด่าน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#1b1c3a;--bg1:#11132b;--ink:#f7f7ff;--muted:#bfc6e6;--a1:#f5d547;--a2:#e4572e;--a3:#5bc0eb;--soft:#252857;--line:rgba(245,213,71,.42);--display:"Press Start 2P","Chakra Petch",monospace;--sans:"Chakra Petch","Leelawadee UI",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg0)}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.5 var(--sans)}
+img{display:block;max-width:100%;image-rendering:pixelated}
+a{color:var(--a3);text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--a1);outline-offset:4px}
+.wrap{width:min(1240px,calc(100% - 48px));margin:auto}
+.top{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:4px solid var(--ink);box-shadow:0 4px 0 var(--a1)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.brand svg{width:28px;height:28px;color:var(--a1);flex:none}
+.brand b{font:400 14px/1.35 var(--display)}
+.brand span{display:block;font:400 14px/1.4 var(--sans);color:var(--muted)}
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;color:var(--ink);text-decoration:none;font-weight:400}
+nav a:hover{background:var(--soft)}
+nav a[aria-current=page]{color:var(--a1);box-shadow:inset 0 -4px 0 var(--a1)}
+.hero{position:relative;height:560px;overflow:hidden;background:#10152f}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 50%}
+.hero-copy{position:relative;z-index:1;padding:76px 0 0 56px;max-width:650px}
+.kicker{font:400 17px/1.45 var(--display);letter-spacing:.04em;color:var(--a1)}
+.hero h1{font:400 78px/1.34 var(--sans);letter-spacing:-.025em;margin:12px 0 14px;text-shadow:4px 4px 0 #0b0d23}
+.lead{font-size:19px;line-height:1.58;max-width:470px;margin:0 0 24px;color:#edf0ff}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 20px;border:3px solid var(--ink);border-radius:0;background:#262a61;color:var(--ink);box-shadow:0 5px 0 #060817;font-weight:400;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--a1);border-color:var(--a1);color:var(--bg0)}
+.btn.primary:hover{background:#ffe37a}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #060817}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);box-shadow:none;cursor:not-allowed}
+.route{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-bottom:4px solid var(--ink)}
+.stage{padding:24px 18px;border-right:4px solid var(--ink);background:#11132b}
+.stage:last-child{border-right:0}
+.stage b{display:block;font:400 30px/1.2 var(--display);color:var(--a1)}
+.stage span{display:block;margin-top:7px;color:var(--ink);font-size:17px}.stage small{display:block;color:var(--muted);font-size:14px}
+.section{padding:44px 0;border-bottom:4px solid var(--ink)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.section-head h2{font:400 46px/1.34 var(--sans);margin:0;text-shadow:3px 3px 0 #0b0d23}
+.section-head p{max-width:540px;margin:0;color:var(--muted)}
+.world{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:30px;align-items:center}
+.world figure{margin:0;height:390px;overflow:hidden;border:4px solid var(--ink);box-shadow:0 0 0 4px #070918,8px 8px 0 4px rgba(6,7,22,.72);background:#12152f}
+.world img{width:100%;height:100%;object-fit:cover;object-position:left center}
+.world h3{font:400 32px/1.34 var(--sans);margin:0 0 10px}
+.world p{margin:0 0 14px;color:var(--muted)}
+.quest{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.65fr);gap:30px;align-items:start}
+.tile-wrap{position:relative;height:430px;border:4px solid var(--ink);box-shadow:0 0 0 4px #070918,8px 8px 0 4px rgba(6,7,22,.72);background:#12152f;overflow:hidden}
+.tile-wrap>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+.token{position:absolute;width:18px;height:24px;transform:translate(-50%,-50%);z-index:2;transition:left .12s steps(3),top .12s steps(3)}
+.token::before{content:"";position:absolute;left:3px;top:0;width:12px;height:7px;background:#cbd2f2;box-shadow:0 7px 0 #5bc0eb,0 14px 0 #f5d547}
+.token::after{content:"";position:absolute;left:3px;top:21px;width:4px;height:4px;background:#090b22;box-shadow:8px 0 #090b22}
+.sign{position:absolute;width:20px;height:24px;transform:translate(-50%,-50%);z-index:2;background:#2a3160;border:2px solid var(--ink);box-shadow:0 0 0 2px #070918}
+.sign::after{content:"";position:absolute;left:7px;top:22px;width:4px;height:12px;background:#74462a}
+.sign[data-found=true]{background:var(--a1);border-color:var(--a2)}
+.score{font:400 42px/1.2 var(--display);color:var(--ink);text-shadow:3px 3px 0 #090a1d}
+.score small{display:block;margin-top:8px;font:400 16px/1.4 var(--sans);color:var(--a1);text-shadow:none}
+.dialog{background:#12152f;border:4px solid var(--ink);box-shadow:0 0 0 4px #070918,8px 8px 0 4px rgba(6,7,22,.72);outline:2px solid var(--a3);outline-offset:-10px;padding:26px}
+.dialog h3{font:400 28px/1.35 var(--sans);margin:0;color:var(--a1)}
+.dialog p{margin:8px 0 0;color:var(--ink)}
+.dpad{width:220px;height:156px;position:relative;background:#12152f;border:4px solid var(--ink);box-shadow:0 0 0 4px #070918,8px 8px 0 4px rgba(6,7,22,.72);outline:2px solid var(--a3);outline-offset:-10px;margin:20px 0 0}
+.dpad button{position:absolute;width:48px;height:48px;padding:0;border:3px solid var(--ink);background:#262a61;color:var(--ink);box-shadow:0 5px 0 #060817}
+.dpad button:active{transform:translateY(4px);box-shadow:0 1px 0 #060817}
+.dpad .up{left:86px;top:34px}.dpad .left{left:30px;top:86px}.dpad .down{left:86px;top:86px}.dpad .right{left:142px;top:86px}
+.toolbelt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:30px;align-items:start}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px;border:4px solid var(--ink);box-shadow:0 0 0 4px #070918,8px 8px 0 4px rgba(6,7,22,.72);background:rgba(12,15,39,.72)}
+.slot{min-height:84px;padding:10px;border:3px solid #7279ae;background:#12152f;color:var(--ink);text-align:left}
+.slot[aria-pressed=true]{border-color:var(--a1);box-shadow:inset 0 0 0 3px var(--a2);background:#313872}
+.slot b{display:block;font-weight:400}.slot span{display:block;margin-top:4px;font:400 14px/1.3 var(--display);color:var(--a1)}
+.tool-detail{background:#12152f;border:4px solid var(--ink);box-shadow:0 0 0 4px #070918,8px 8px 0 4px rgba(6,7,22,.72);outline:2px solid var(--a3);outline-offset:-10px;padding:26px}
+.tool-detail h3{font:400 28px/1.35 var(--sans);margin:0;color:var(--a1)}.tool-detail p{margin:8px 0 0;color:var(--ink)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+.field{display:grid;gap:7px}
+.field label{font-size:15px;font-weight:400}
+.field input,.field select{min-height:44px;width:100%;padding:0 12px;border:3px solid var(--ink);border-radius:0;background:#12152f;color:var(--ink)}
+.field input[aria-invalid=true]{border-color:var(--a2)}
+.help{font-size:14px;color:var(--muted);margin:0}
+.error{font-size:14px;color:var(--ink);margin:0}
+.check{display:flex;align-items:center;gap:10px;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--a1)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:12px 10px;border-bottom:2px dashed var(--line);text-align:left}
+th{font-size:15px;font-weight:400}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+td.num{font-family:var(--display)}
+.tabs{display:flex;gap:6px;border-bottom:4px solid var(--ink);margin:22px 0 18px;overflow-x:auto}
+.tabs button{min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--ink);border-bottom:4px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--a1);border-bottom-color:var(--a1)}
+.tab-panel{padding:4px 0;min-height:88px}
+.status{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;border:3px solid var(--ink);border-radius:0;background:#12152f;font-size:15px}
+.status::before{content:"";width:8px;height:8px;background:var(--a1);flex:none}
+.notice{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0}
+.empty{display:flex;align-items:center;gap:18px;padding:22px 0;border-top:4px solid var(--ink)}
+.empty-mark{width:74px;height:74px;border:4px solid var(--ink);background:#12152f;position:relative;flex:none;box-shadow:5px 5px 0 #070918}
+.empty-mark::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;background:var(--a1)}
+.empty h3{font:400 26px/1.35 var(--sans);margin:0 0 4px}.empty p{margin:0;color:var(--muted)}
+.loading{display:flex;align-items:center;gap:12px;padding:20px 0;color:var(--muted);border-top:4px solid var(--ink)}
+.spinner{width:24px;height:24px;border:3px solid var(--ink);border-top-color:var(--a1);animation:spin 1s steps(4) infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;right:18px;bottom:18px;z-index:5;background:#11132b;border:4px solid var(--ink);border-left:8px solid var(--a1);padding:14px 18px;box-shadow:5px 5px 0 #070918;font-size:15px;max-width:340px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+dialog{width:min(560px,calc(100% - 32px));border:4px solid var(--ink);border-radius:0;background:#12152f;color:var(--ink);padding:32px;box-shadow:8px 8px 0 4px rgba(6,7,22,.72)}
+dialog::backdrop{background:rgba(7,8,23,.8)}
+dialog h2{font:400 34px/1.34 var(--sans);margin:0 0 12px;color:var(--a1)}
+dialog p{color:var(--ink);line-height:1.6}
+.dialog-actions{display:flex;justify-content:flex-end;margin-top:22px}
+@media(max-width:900px){.world,.quest,.toolbelt{grid-template-columns:1fr}.hero-copy{padding-left:28px;max-width:560px}}
+@media(max-width:720px){.wrap{width:min(100% - 40px,1240px)}.top{align-items:flex-start;padding:12px 0;gap:10px}.brand span{display:none}nav{justify-content:flex-end}.hero{height:510px}.hero-img{object-position:60% 50%}.hero-copy{padding:34px 0 0 22px;max-width:410px}.hero h1{font-size:48px}.lead{font-size:17px;max-width:350px}.route{grid-template-columns:1fr 1fr}.stage{border-right:0;border-bottom:4px solid var(--ink)}.tile-wrap{height:300px}.form-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:10px}.slots{grid-template-columns:1fr 1fr}.toast{left:16px;right:16px;max-width:none}.empty{align-items:flex-start}.notice{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <a class="brand" href="#top" aria-label="QUESTLAND ACADEMY หน้าแรก">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="10" width="24" height="14" rx="0" fill="currentColor"/><rect x="8" y="5" width="16" height="5" fill="#1b1c3a"/><rect x="12" y="13" width="3" height="3" fill="#1b1c3a"/><rect x="19" y="13" width="3" height="3" fill="#1b1c3a"/></svg>
+      <span><b>QUESTLAND ACADEMY</b><span>เส้นทางห้าด่าน</span></span>
+    </a>
+    <nav aria-label="การนำทางหลัก">
+      <a href="#quest" aria-current="page">ด่านวันนี้</a>
+      <a href="#tools">เครื่องมือ</a>
+      <a href="#enroll">สมัคร</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-img" src="assets/canvas-01-s1.webp" alt="ป้อมคำตอบและตัวละครเล็กในโลกพิกเซลยามค่ำ">
+    <div class="hero-copy">
+      <span class="kicker">QUESTLAND / TURN 01</span>
+      <h1 id="hero-title">ป้อมคำตอบ</h1>
+      <p class="lead">ทุกคำถามคือประตู ทุกคำตอบที่ตรวจแล้วคือกุญแจ เดินผ่านห้าด่าน เก็บหลักฐาน และปลดล็อกเข็มกลัดจบเส้นทาง</p>
+      <div class="actions">
+        <button class="btn primary" type="button" data-open-dialog>ดูกติกาการเล่น</button>
+        <a class="btn" href="#quest">เริ่มเดิน</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap route" aria-label="เส้นทางห้าด่าน">
+    <div class="stage"><b>01</b><span>ตั้งคำถาม</span><small>20 คะแนน</small></div>
+    <div class="stage"><b>02</b><span>ยกตัวอย่าง</span><small>20 คะแนน</small></div>
+    <div class="stage"><b>03</b><span>ลองทำ</span><small>20 คะแนน</small></div>
+    <div class="stage"><b>04</b><span>ตรวจคำตอบ</span><small>20 คะแนน</small></div>
+    <div class="stage"><b>05</b><span>สอนต่อ</span><small>20 คะแนน</small></div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="map-title">
+    <div class="section-head"><h2 id="map-title">ห้าด่านหนึ่งเส้นทาง</h2><p>ทุกด่านเพิ่มเครื่องมือหนึ่งชิ้น ก่อนจะผ่านประตูหน้าได้</p></div>
+    <div class="world">
+      <figure><img src="assets/canvas-02-s2.webp" alt="แผนที่โลกพิกเซลที่มีห้าด่านและแม่น้ำ"></figure>
+      <div>
+        <h3>ออกเดินทางด้วยคำถามหนึ่งข้อ</h3>
+        <p>แผนที่นี้คือหลักสูตรทั้งเส้นทาง แต่ละด่านมีคะแนน 20 คะแนน และปลดล็อกเครื่องมือหนึ่งชิ้นเมื่อผ่าน</p>
+        <p>ผู้เรียนเห็นตำแหน่งของตัวเองบนแผนที่ก่อนกดปุ่มทิศทางบนกระดานด้านล่าง</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quest" class="wrap section" aria-labelledby="quest-title">
+    <div class="section-head"><h2 id="quest-title">เดินเก็บห้าป้าย</h2><p>กดปุ่มทิศทางหรือใช้ลูกศรเมื่อปุ่มใดปุ่มหนึ่งมีโฟกัส ป้ายที่เก็บแล้วจะเปลี่ยนเป็นสีทอง</p></div>
+    <div class="quest">
+      <div class="tile-wrap" id="tile-wrap">
+        <img src="assets/canvas-03-s3.webp" alt="แผนที่กระเบื้องพิกเซลสำหรับเดินเก็บป้าย">
+        <div class="token" id="token" aria-hidden="true"></div>
+      </div>
+      <div>
+        <div class="score" aria-live="polite"><span id="score">20</span><small id="found">พบแล้ว 1 / 5 ป้าย</small></div>
+        <div class="dialog" aria-live="polite"><h3 id="lesson-name">ตั้งคำถาม</h3><p id="lesson-copy">เห็นช่องว่างก่อน แล้วค่อยตั้งคำถามที่ตรวจได้</p></div>
+        <div class="dpad" role="group" aria-label="ทิศทางการเดิน">
+          <button type="button" class="up" data-dir="up" aria-label="เดินขึ้น">▲</button>
+          <button type="button" class="left" data-dir="left" aria-label="เดินซ้าย">◀</button>
+          <button type="button" class="down" data-dir="down" aria-label="เดินลง">▼</button>
+          <button type="button" class="right" data-dir="right" aria-label="เดินขวา">▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" class="wrap section" aria-labelledby="tools-title">
+    <div class="section-head"><h2 id="tools-title">กระเป๋าเครื่องมือ</h2><p>ของหกชิ้นช่วยให้การคิดช้าลงพอจะเห็นร่องรอยที่กำลังมองข้าม</p></div>
+    <div class="toolbelt">
+      <div class="slots" id="slots" role="group" aria-label="เครื่องมือในกระเป๋า">
+        <button class="slot" type="button" aria-pressed="true"><b>สมุดบันทึก</b><span>34</span></button>
+        <button class="slot" type="button" aria-pressed="false"><b>หลอดไอเดีย</b><span>52</span></button>
+        <button class="slot" type="button" aria-pressed="false"><b>แว่นตรวจทาน</b><span>74</span></button>
+        <button class="slot" type="button" aria-pressed="false"><b>เข็มทิศ</b><span>48</span></button>
+        <button class="slot" type="button" aria-pressed="false"><b>กุญแจเก่า</b><span>88</span></button>
+        <button class="slot" type="button" aria-pressed="false"><b>แผนที่พับ</b><span>62</span></button>
+      </div>
+      <div class="tool-detail" aria-live="polite"><h3 id="tool-name">สมุดบันทึก</h3><p id="tool-use">จดหลักฐานทีละข้อ</p><p id="tool-note">เพิ่มความจำระยะสั้นและทำให้ตรวจย้อนกลับได้</p></div>
+    </div>
+  </section>
+
+  <section id="enroll" class="wrap section" aria-labelledby="enroll-title">
+    <div class="section-head"><h2 id="enroll-title">สมัครเส้นทาง</h2><p>เลือกกลุ่มเรียนและกรอกข้อมูลเพื่อบันทึกความคืบหน้า</p></div>
+    <form class="form-grid" novalidate>
+      <div class="field"><label for="name">ชื่อผู้เรียน</label><input id="name" type="text" value="คุณอรุณี" placeholder="ชื่อและนามสกุล"></div>
+      <div class="field"><label for="cohort">กลุ่มเรียน</label><select id="cohort"><option>เสาร์ที่ 23 มกราคม 2570</option><option>อาทิตย์ที่ 24 มกราคม 2570</option></select></div>
+      <div class="field"><label for="email">อีเมลรับบันทึกด่าน</label><input id="email" type="text" aria-invalid="true" aria-describedby="email-error" value="quest@"><p class="error" id="email-error">ไม่ผ่าน · ต้องมีชื่อโดเมนหลังเครื่องหมาย @</p></div>
+      <div class="field"><label for="seat">ที่นั่ง</label><input id="seat" type="text" value="2"></div>
+      <label class="check"><input type="checkbox" checked> รับเข็มกลัดเมื่อผ่านครบห้าด่าน</label>
+      <div class="actions"><button class="btn primary" type="button">บันทึกความคืบหน้า</button><button class="btn" type="button" disabled>ยืนยันการสมัคร</button></div>
+    </form>
+    <div class="notice"><p class="status" role="status" aria-live="polite">ความคืบหน้า 20 / 100 · ยังไม่ยืนยัน</p><button class="btn" type="button" data-open-dialog>ดูกติกาการเล่น</button></div>
+    <div class="empty"><div class="empty-mark" aria-hidden="true"></div><div><h3>ยังไม่มีเข็มกลัดที่ปลดล็อก</h3><p>ผ่านครบห้าด่านเพื่อรับเข็มกลัดจบเส้นทางและบันทึกในกระเป๋าเครื่องมือ</p></div></div>
+    <div class="loading" aria-busy="true"><span class="spinner" aria-hidden="true"></span><span>กำลังโหลดด่านถัดไป</span></div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="plan-title">
+    <div class="section-head"><h2 id="plan-title">แผนการเรียน</h2><p>คะแนนและเวลาของแต่ละด่านตรวจสอบย้อนหลังได้</p></div>
+    <div class="tabs" role="tablist" aria-label="ข้อมูลหลักสูตร">
+      <button type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">ด่านและคะแนน</button>
+      <button type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">สิ่งที่ต้องเตรียม</button>
+      <button type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">ใบรับรอง</button>
+    </div>
+    <div class="tab-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1"><div class="table-wrap"><table><thead><tr><th>ด่าน</th><th class="num">คะแนน</th><th class="num">เวลา</th></tr></thead><tbody><tr><td>ตั้งคำถาม</td><td class="num">20</td><td class="num">15 นาที</td></tr><tr><td>ยกตัวอย่าง</td><td class="num">20</td><td class="num">20 นาที</td></tr><tr><td>ลองทำ</td><td class="num">20</td><td class="num">25 นาที</td></tr><tr><td>ตรวจคำตอบ</td><td class="num">20</td><td class="num">20 นาที</td></tr><tr><td>สอนต่อ</td><td class="num">20</td><td class="num">20 นาที</td></tr></tbody></table></div></div>
+    <div class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden><p>เตรียมสมุดหรือโน้ตดิจิทัลหนึ่งเล่ม และเลือกคำถามจริงหนึ่งข้อที่จะใช้ตลอดเส้นทาง</p></div>
+    <div class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden><p>ผู้เรียนจะได้รับบันทึกคะแนน 100 คะแนนและเข็มกลัดดิจิทัลเมื่อผ่านครบห้าด่าน</p></div>
+  </section>
+</main>
+<footer class="wrap"><span>QUESTLAND ACADEMY · เส้นทางห้าด่าน</span><span>2026</span></footer>
+<div class="toast" role="status" aria-live="polite">บันทึกความคืบหน้าแล้ว · 20 / 100 คะแนน</div>
+<dialog id="rules-dialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title">กติกาการเล่น</h2>
+  <p>เดินบนกระดาน 8×5 ช่อง เก็บป้ายทั้งห้า ป้ายละ 20 คะแนน ป้ายเดิมให้คะแนนครั้งเดียว และคะแนนสูงสุดคือ 100</p>
+  <div class="dialog-actions"><button class="btn primary" type="button" data-close-dialog>เข้าใจแล้ว</button></div>
+</dialog>
+<script>
+const token=document.getElementById('token'),score=document.getElementById('score'),found=document.getElementById('found'),lessonName=document.getElementById('lesson-name'),lessonCopy=document.getElementById('lesson-copy');
+const signs=[[2,1,'ตั้งคำถาม','เห็นช่องว่างก่อน แล้วค่อยตั้งคำถามที่ตรวจได้'],[4,2,'ยกตัวอย่าง','ตัวอย่างจริงช่วยให้ข้อคิดนามธรรมจับต้องได้'],[6,1,'ลองทำ','ลงมือหนึ่งครั้งเห็นผลมากกว่านิยามสิบครั้ง'],[3,3,'ตรวจคำตอบ','เทียบกับหลักฐานและลองหาคำตอบที่ขัดกัน'],[6,4,'สอนต่อ','เมื่ออธิบายให้คนอื่นได้ ความเข้าใจจึงปิดวง']];
+const seen=new Set([0]);let pos=[2,1];
+function render(){token.style.left=((pos[0]+.5)/8*100)+'%';token.style.top=((pos[1]+.5)/5*100)+'%';document.querySelectorAll('.sign').forEach((s,i)=>s.dataset.found=String(seen.has(i)));score.textContent=String(seen.size*20);found.textContent='พบแล้ว '+seen.size+' / 5 ป้าย';}
+signs.forEach((s,i)=>{const el=document.createElement('div');el.className='sign';el.style.left=((s[0]+.5)/8*100)+'%';el.style.top=((s[1]+.5)/5*100)+'%';el.dataset.found=String(seen.has(i));el.setAttribute('aria-label',s[2]);document.getElementById('tile-wrap').appendChild(el);});
+function move(dx,dy){pos=[Math.max(0,Math.min(7,pos[0]+dx)),Math.max(0,Math.min(4,pos[1]+dy))];const hit=signs.findIndex(s=>s[0]===pos[0]&&s[1]===pos[1]);if(hit>=0){seen.add(hit);lessonName.textContent=signs[hit][2];lessonCopy.textContent=signs[hit][3];}render();}
+document.querySelectorAll('.dpad button').forEach(b=>{const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};b.addEventListener('click',()=>move(...dirs[b.dataset.dir]));});
+document.querySelector('.dpad').addEventListener('keydown',e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};if(m[e.key]){e.preventDefault();move(...m[e.key]);}});
+const tools=[['สมุดบันทึก','จดหลักฐานทีละข้อ','เพิ่มความจำระยะสั้นและทำให้ตรวจย้อนกลับได้'],['หลอดไอเดีย','เชื่อมเรื่องให้เห็นภาพ','ทำให้ความคิดที่กระจัดกระจายกลายเป็นเส้นเดียว'],['แว่นตรวจทาน','ตรวจหาจุดที่ยังไม่ตรง','ใช้เมื่อคำตอบดูดีเกินกว่าจะเชื่อ'],['เข็มทิศ','หาเส้นทางที่สั้นกว่า','ใช้เลือกเส้นทางถัดไปเมื่อมีหลายทาง'],['กุญแจเก่า','เปิดทางที่ยังติดอยู่','ปลดล็อกด่านที่ค้างด้วยหลักฐานเดิม'],['แผนที่พับ','ทบทวนก่อนส่งงาน','เห็นทั้งเส้นทางก่อนตัดสินใจเดินต่อ']];
+const slots=[...document.querySelectorAll('.slot')],toolName=document.getElementById('tool-name'),toolUse=document.getElementById('tool-use'),toolNote=document.getElementById('tool-note');
+function selectTool(i){slots.forEach((s,j)=>s.setAttribute('aria-pressed',String(i===j)));toolName.textContent=tools[i][0];toolUse.textContent=tools[i][1];toolNote.textContent=tools[i][2];}
+slots.forEach((s,i)=>{s.addEventListener('click',()=>selectTool(i));s.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();const d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1;const j=(i+d+slots.length)%slots.length;slots[j].focus();selectTool(j);}});});
+const tabs=[...document.querySelectorAll('[role=tab]')];function selectTab(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});}tabs.forEach((t,i)=>{t.addEventListener('click',()=>selectTab(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const j=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[j].focus();selectTab(j);}});});
+const dialog=document.getElementById('rules-dialog');document.querySelectorAll('[data-open-dialog]').forEach(b=>b.addEventListener('click',()=>dialog.showModal()));document.querySelectorAll('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>dialog.close()));
+setTimeout(()=>{document.querySelector('.loading').textContent='ด่านถัดไปพร้อมแล้ว · ลองทำ';document.querySelector('.loading').removeAttribute('aria-busy');},1800);
+render();
+</script>
+</body>
+</html>

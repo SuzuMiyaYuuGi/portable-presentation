@@ -1,0 +1,25 @@
+/* Research Lab: tokens for any UI. Generated from implement/assets/templates/lab.html */
+:root {
+  --a1: #2148d8;
+  --a2: #41bf67;
+  --a3: #111318;
+  --grad: linear-gradient(90deg,#2148d8,#2148d8);
+  --bg0: #f6f8fb;
+  --bg1: #ffffff;
+  --ink: #111318;
+  --muted: #475061;
+  --line: #cfd6e2;
+  --glass: #ffffff;
+  --soft: #eef2f8;
+  --on-a1: #ffffff;
+  --slide-bg: #f8fafc;
+  --th-ink: #ffffff;
+  --media-r: 2px;
+  --lr-cobalt: #2148d8;
+  --lr-green: #1f8a45;
+  --lr-mark2: #41bf67;
+  --lr-zebra: #eef2f8;
+  --sans: "IBM Plex Serif","Noto Sans Thai","Leelawadee UI",Georgia,serif;
+  --display: var(--sans);
+  --mono: "IBM Plex Mono","Noto Sans Thai",monospace;
+}

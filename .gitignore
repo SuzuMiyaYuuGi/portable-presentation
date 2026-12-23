@@ -1,0 +1,9 @@
+# Local dependency installs
+implement/node_modules/
+
+# Temporary gallery test directories
+implement/scripts/.gallery-test-*/
+
+# Local QA output
+qa/
+shots/

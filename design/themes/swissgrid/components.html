@@ -1,0 +1,161 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NORD · ตารางเดินรถและแผนการเดินทาง</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+Thai:wght@400;700&display=swap">
+<style>
+:root{--a1:#d42a3c;--a2:#111827;--a3:#2f6690;--grad:linear-gradient(#d42a3c,#d42a3c);--bg0:#f1f3f5;--bg1:#ffffff;--ink:#111827;--muted:#475569;--line:rgba(17,24,39,.18);--glass:#ffffff;--soft:#e2e8f0;--slide-bg:#f1f3f5;--hdr-ink:#111827;--hdr-muted:#475569;--sans:"Noto Sans Thai","Space Grotesk",sans-serif;--display:"Space Grotesk","Noto Sans Thai",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--sans)}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.red :is(a,button,input):focus-visible{outline-color:#fff}
+a{color:var(--ink);text-underline-offset:4px}a:hover{color:var(--a1)}
+.g{display:grid;grid-template-columns:repeat(12,1fr);column-gap:20px;max-width:1280px;padding-inline:40px}
+.show{--l:rgba(17,24,39,.11);background:linear-gradient(90deg,var(--l) 0 1px,transparent 1px calc(100% - 20px),var(--l) calc(100% - 20px) calc(100% - 19px),transparent 0) content-box 0 0/calc((100% + 20px)/12) 100%}
+.top{background:var(--ink);color:#fff;min-height:56px}
+.top .g{align-items:center;min-height:56px;max-width:1280px}
+.brand{grid-column:1/3;display:flex;align-items:center;gap:10px;font:700 18px var(--display);color:#fff;text-decoration:none}
+.sq{width:22px;height:22px;background:var(--a1);display:grid;place-items:center}.sq svg{width:13px;height:13px}
+.top nav{grid-column:3/-1}.top ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.top a.l{position:relative;display:inline-flex;align-items:center;min-height:56px;color:#fff;text-decoration:none}
+.top a.l:hover::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#fff}
+.top a[aria-current=page]::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--a1)}
+.hero{padding-top:56px;padding-bottom:40px}
+.num{grid-column:1/10;font:700 clamp(150px,26vw,360px)/1 var(--display);letter-spacing:-.04em;margin:0 0 0 -.04em}
+.num span{color:var(--a1);font-size:.33em;letter-spacing:0}
+.side{grid-column:10/13;align-self:end;padding-bottom:20px}
+.title{font:700 40px/1.34 var(--sans);margin:0 0 14px}
+h2{font:700 28px/1.34 var(--sans);margin:0 0 20px}
+h3{font:700 20px/1.4 var(--sans);margin:0 0 6px}
+p{margin:0 0 10px}.lab{font:500 15px/1.45 var(--display);letter-spacing:.06em;color:var(--muted)}
+.rule{padding-top:14px;border-top:6px solid var(--a1);font:500 15px/1.45 var(--display)}
+section.g{padding-top:56px}
+.c{grid-column:1/-1}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0}
+.btn{position:relative;min-height:48px;padding:0 56px 0 16px;border:0;border-radius:0;background:var(--ink);color:#fff;text-align:left;font:700 16px/1.5 var(--sans);cursor:pointer}
+.btn::after{content:"→";position:absolute;right:16px;transition:transform .08s}
+.btn:hover{background:var(--a1)}.btn:hover::after{transform:translateX(4px)}.btn:active{background:#b01e2d}
+.btn.alt{background:none;color:var(--ink);border-top:2px solid var(--ink)}.btn.alt:hover{background:none;border-top:6px solid var(--a1)}.btn.alt:active{border-top-color:#b01e2d;background:none}
+.btn.txt{background:none;color:var(--ink);padding-right:48px}.btn.txt:hover{background:none;color:var(--ink)}.btn.txt::after{color:var(--ink)}.btn.txt:hover::after{color:var(--a1)}
+.btn:disabled{background:var(--soft);color:var(--muted);cursor:not-allowed}.btn:disabled::after{display:none}
+.btn.alt:disabled{background:none;border-top:1px solid var(--muted)}.btn.txt:disabled{background:none}.btn.txt:disabled::after{display:none}
+.row{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:start;margin-bottom:22px}
+.row>label,.row>legend{grid-column:1/4;font-weight:700;padding-top:10px}
+.row>.f{grid-column:4/10}
+.help{display:block;font-size:15px;color:var(--muted)}
+.in{width:100%;min-height:48px;padding:0 12px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:400 16px/1.5 var(--sans)}
+.in:focus{border-bottom-width:6px}
+.bad .in{border-bottom:6px solid #b01e2d}.msg{color:#b01e2d;font-weight:700;margin:6px 0 0}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px}.chk input{width:22px;height:22px;accent-color:var(--ink);border-radius:0}
+.st{grid-column:span 4}.st b{display:block;font:700 56px/1.2 var(--display);color:var(--a1)}
+.tw{overflow-x:auto;grid-column:1/-1}
+table{border-collapse:collapse;width:100%;min-width:640px;font:400 18px/1.45 var(--sans)}
+caption{text-align:left;padding-bottom:10px}
+th{text-align:left;padding:0 12px 10px 0;font:500 15px/1.4 var(--display);color:var(--muted)}
+td{padding:6px 12px 6px 0;height:44px;vertical-align:baseline}
+td.t,td.p{font:700 26px/1.3 var(--display);font-variant-numeric:tabular-nums}td.p{text-align:left}
+.no{font:500 14px var(--display);color:var(--muted);margin-left:12px}
+.late{color:#b01e2d;font-weight:700}.cx{color:#b01e2d;font-weight:700}.cx s{font-weight:400}
+tbody tr:hover{background:#fff}
+tbody tr.sel{background:var(--ink);color:#fff}tbody tr.sel .no{color:#cbd5e1}
+.disc{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--a1);color:#fff;font:700 16px var(--display);margin-left:8px}
+[role=tablist]{display:flex;gap:0 8px;grid-column:1/-1}
+[role=tab]{min-height:48px;padding:0 28px 0 0;margin-right:20px;border:0;border-top:1px solid var(--ink);background:none;font:700 20px var(--sans);color:var(--ink);cursor:pointer;border-radius:0;text-align:left}
+[role=tab]:hover{border-top:3px solid var(--a1)}
+[role=tab][aria-selected=true]{border-top:6px solid var(--a1)}
+[role=tabpanel]{grid-column:1/8;padding-top:16px}
+.zero{font:700 clamp(120px,20vw,240px)/1 var(--display);letter-spacing:-.05em;grid-column:1/5}
+.art{width:100%;display:block;height:auto}
+.load{font:700 26px var(--display);letter-spacing:.04em}
+.band{background:var(--a1);color:#fff;padding:56px 0}
+.band h2{color:#fff}
+.band .btn{background:#fff;color:var(--ink)}.band .btn:hover{background:var(--ink);color:#fff}
+dialog{margin:auto auto 0 max(0px,calc((100vw - 1280px)/2 + 40px));width:min(488px,calc(100% - 32px));padding:30px 32px 34px;border:0;border-radius:0;background:#fff;color:var(--ink);margin-bottom:32px}
+dialog::backdrop{background:rgba(17,24,39,.72)}dialog h2{margin-bottom:14px}
+dialog dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:0 0 20px}dialog dd{margin:0;font-weight:700}
+dialog .btns{flex-direction:column;align-items:flex-start;margin-bottom:0}
+#toast{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;min-height:56px;background:var(--ink);color:#fff;align-items:center;gap:20px;padding:0 40px}
+#toast.on{display:flex}#toast b{font:700 18px var(--display)}
+footer{padding:24px 0 40px;font-size:13px;color:var(--muted)}footer .g{display:flex;justify-content:space-between}
+@media(max-width:1000px){.g{grid-template-columns:repeat(6,1fr)}.num{grid-column:1/-1}.side{grid-column:1/-1}.row>label,.row>legend,.row>.f{grid-column:1/-1}.c3,.c4,.c6,.st{grid-column:1/-1}.brand{grid-column:1/-1}.top nav{grid-column:1/-1}[role=tabpanel]{grid-column:1/-1}.zero{grid-column:1/-1}}
+@media(max-width:720px){.g{display:block;padding-inline:22px}.show{background:none}.title{font-size:30px}.top .g{padding-block:8px}.top ul{gap:0 20px}.top a.l{min-height:48px}table{font-size:15px}td.t,td.p{font-size:18px}#toast{padding:0 22px}.st{margin-bottom:20px}.num{font-size:150px}.hero{padding-top:32px}[role=tab]{padding-right:8px;font-size:18px;margin-right:12px}.row>label,.row>legend{padding-top:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="g">
+ <a class="brand" href="#"><span class="sq" aria-hidden="true"><svg viewBox="0 0 13 13" fill="none" stroke="#fff"><path d="M1 1h11v11H1zM6.5 1v11M1 6.5h11"/></svg></span>NORD</a>
+ <nav aria-label="เมนูหลัก"><ul><li><a class="l" href="#" aria-current="page">ตารางเดินรถ</a></li><li><a class="l" href="#">วางแผนเดินทาง</a></li><li><a class="l" href="#">ประกาศ</a></li><li><a class="l" href="#">ติดต่อ</a></li></ul></nav>
+</div></header>
+<main>
+<div class="g show hero">
+ <div class="num" role="img" aria-label="96 เปอร์เซ็นต์">96<span>%</span></div>
+ <div class="side"><h1 class="title">ถึงตรงเวลา เกือบทุกขบวน</h1><p>ขบวนที่ออกตามตารางในเดือนมกราคม 2570 ข้อมูลตัวอย่าง</p></div>
+</div>
+
+<section class="g show"><div class="c"><h2>การกระทำ</h2></div>
+ <div class="c btns"><button class="btn" id="open" type="button">จองที่นั่ง</button><button class="btn alt" id="save" type="button">บันทึกเส้นทาง</button><button class="btn txt" type="button">ดูตารางเต็ม</button><button class="btn" type="button" disabled>พิมพ์ตั๋ว</button></div>
+</section>
+
+<section class="g show"><div class="c"><h2>วางแผนเดินทาง</h2></div>
+ <form class="c g" style="padding:0;display:grid;max-width:none" onsubmit="return false" novalidate>
+  <div class="row"><label for="fr">ต้นทาง</label><div class="f"><span class="help" id="fh">ชื่อสถานี เช่น Tha Nuea</span><input class="in" id="fr" type="text" aria-describedby="fh" value="Tha Nuea"></div></div>
+  <div class="row"><label for="ln">สายที่ต้องการ</label><div class="f"><select class="in" id="ln"><option>สายเหนือ</option><option>สายใต้</option><option>สายกลางคืน</option></select></div></div>
+  <div class="row bad"><label for="tm">เวลาออก</label><div class="f"><span class="help">รูปแบบ 24 ชั่วโมง เช่น 05:40</span><input class="in" id="tm" type="text" value="5.4" aria-invalid="true" aria-describedby="te"><p class="msg" id="te">ใส่เวลาเป็น 05:40 สองหลักทั้งชั่วโมงและนาที</p></div></div>
+  <div class="row"><label>ตัวเลือก</label><div class="f"><label class="chk"><input type="checkbox" checked>ต้องการทางขึ้นลงสำหรับรถเข็น</label></div></div>
+ </form></section>
+
+<section class="g show"><div class="c"><h2>เรื่องที่ต้องรู้</h2></div>
+ <div class="st rule"><b>12</b><h3>สถานีปรับชานชาลา</h3><p>เริ่ม 1 มีนาคม 2570 ป้ายใหม่ใช้ตารางเดียวกันทุกสถานี</p></div>
+ <div class="st rule"><b>05:40</b><h3>ขบวนแรกของสายเหนือ</h3><p>เพิ่มจากเดิม 20 นาที ทุกวันทำการ</p></div>
+ <div class="st rule"><b>1,664</b><h3>เที่ยวที่ช้าเกิน 5 นาที</h3><p>ไม่ถึงร้อยละ 4 ของเที่ยวทั้งหมดในเดือนนี้</p></div>
+</section>
+
+<section class="g show"><div class="c"><h2>ขบวนที่ออกจาก Tha Nuea</h2></div>
+ <div class="tw" tabindex="0" role="region" aria-label="ตารางขบวนรถ"><table>
+  <caption class="lab">ข้อมูลตัวอย่าง · วันที่ 15 ม.ค. 2570</caption>
+  <thead><tr><th>เวลา</th><th>ปลายทาง</th><th>ชานชาลา</th><th>สถานะ</th></tr></thead>
+  <tbody>
+   <tr><td class="t">05:40</td><td>Night Line<span class="no">N 101</span></td><td class="p">3</td><td>ตรงเวลา</td></tr>
+   <tr class="sel"><td class="t">06:05</td><td>Tha Tai<span class="no">N 103</span></td><td class="p">1</td><td>ตรงเวลา</td></tr>
+   <tr><td class="t">06:30</td><td>Ban Lek<span class="no">N 105</span></td><td class="p">4</td><td class="late">ช้า 4 นาที</td></tr>
+   <tr><td class="t">07:10</td><td>Tha Tai<span class="no">N 107</span></td><td class="p">2<span class="disc" aria-label="เปลี่ยนเป็นชานชาลา 6">6</span></td><td class="cx"><s>ยกเลิก</s> เปลี่ยนชานชาลา</td></tr>
+  </tbody></table></div></section>
+
+<section class="g show"><div class="c"><h2>สรุปตามเดือน</h2></div>
+ <div class="c"><div role="tablist" aria-label="ข้อมูล">
+  <button role="tab" id="t1" aria-selected="true" aria-controls="p1">ผู้โดยสาร</button>
+  <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">ความตรงเวลา</button>
+  <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">เหตุขัดข้อง</button></div></div>
+ <div role="tabpanel" id="p1" aria-labelledby="t1"><img class="art" src="assets/art-02-s6.svg" alt="แผนภูมิแท่งผู้โดยสารรายเดือน หน่วยพันเที่ยว"><p class="lab">หน่วยในกราฟเป็นพันเที่ยว</p></div>
+ <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>ร้อยละ 96 ถึงปลายทางตรงเวลา เป้าหมายคือร้อยละ 95</p></div>
+ <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>เหตุขัดข้อง 7 ครั้ง เสร็จภายใน 30 นาที 6 ครั้ง</p></div>
+</section>
+
+<section class="g show"><div class="c"><h2>ป้ายสถานี</h2></div>
+ <div class="c6" style="grid-column:1/7"><img class="art" src="assets/art-03-s3.svg" alt="ป้ายชานชาลา 3 สถานี Tha Nuea"></div>
+ <div class="c6" style="grid-column:7/13"><img class="art" src="assets/art-01-s5.svg" alt="ป้ายสายกลางคืน เวลา 05:40 ถึง 23:40"></div></section>
+
+<section class="g show"><div class="zero" role="img" aria-label="0">0</div>
+ <div style="grid-column:6/12;align-self:end;padding-bottom:20px"><h3>ยังไม่มีขบวนในช่วงนี้</h3><button class="btn txt" type="button">ดูเวลาถัดไป</button></div>
+ <div class="c" style="margin-top:32px"><p class="load" role="status">--:-- <span style="font:400 16px var(--sans);letter-spacing:0">กำลังปรับเวลา</span></p></div>
+</section>
+</main>
+<div class="band"><div class="g"><div class="c6" style="grid-column:1/8"><h2>ขอความเห็นชอบ ภายใน 31 มกราคม</h2><p>ตารางใหม่จะเริ่มใช้ 1 มีนาคม 2570</p><button class="btn" type="button" id="open2">ส่งความเห็น</button></div></div></div>
+<footer><div class="g"><span>NORD สายและตัวเลขทั้งหมดเป็นข้อมูลสมมติ</span><span>อัปเดต 05:40</span></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">ยืนยันการจอง</h2><dl><dt class="lab">ขบวน</dt><dd>06:05 Tha Tai</dd><dt class="lab">ชานชาลา</dt><dd>1</dd><dt class="lab">ที่นั่ง</dt><dd>2</dd></dl><div class="btns"><button class="btn" id="ok" type="button">ยืนยัน</button><button class="btn alt" id="no" type="button">ยกเลิก</button></div></dialog>
+<div id="toast" role="status"><b>05:41</b><span>จองที่นั่งแล้ว</span></div>
+<script>
+const $=s=>document.querySelector(s),d=$('#dlg'),t=$('#toast');let k;
+const say=()=>{t.classList.add('on');clearTimeout(k);k=setTimeout(()=>t.classList.remove('on'),6000)};
+$('#open').onclick=()=>d.showModal();$('#open2').onclick=say;$('#no').onclick=()=>d.close();$('#ok').onclick=()=>{d.close();say()};$('#save').onclick=say;
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(i){tabs.forEach((x,j)=>{const on=i===j;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});tabs[i].focus()}
+tabs.forEach((x,i)=>{x.onclick=()=>pick(i);x.onkeydown=e=>{const v={ArrowRight:1,ArrowLeft:-1}[e.key];if(v){e.preventDefault();pick((i+v+tabs.length)%tabs.length)}}});
+</script>
+</body>
+</html>

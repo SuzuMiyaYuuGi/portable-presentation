@@ -1,0 +1,23 @@
+/* Ministry Briefing: tokens for any UI. Generated from implement/assets/templates/ministry.html */
+:root {
+  --a1: #1d3f7a;
+  --a2: #b08a35;
+  --a3: #0c2550;
+  --grad: linear-gradient(90deg,#b08a35,#b08a35);
+  --bg0: #f7f4ec;
+  --bg1: #ffffff;
+  --ink: #0c2550;
+  --muted: #3f4a63;
+  --line: #d6cdb5;
+  --glass: #ffffff;
+  --soft: #ece6d6;
+  --on-a1: #ffffff;
+  --slide-bg: #f7f4ec;
+  --th-ink: #ffffff;
+  --media-r: 0px;
+  --mn-gold: #b08a35;
+  --mn-acc: #7a5812;
+  --mn-zebra: #ece6d6;
+  --sans: "IBM Plex Sans","Sarabun","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Sarabun","IBM Plex Sans","Leelawadee UI",sans-serif;
+}

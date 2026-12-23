@@ -1,0 +1,19 @@
+/* Product Hunt Launch: tokens for any UI. Generated from implement/assets/templates/producthuntlaunch.html */
+:root {
+  --a1: #c2410c;
+  --a2: #1d4ed8;
+  --a3: #0f766e;
+  --grad: linear-gradient(#c2410c,#c2410c);
+  --bg0: #fff7ed;
+  --bg1: #ffffff;
+  --ink: #1e293b;
+  --muted: #56657a;
+  --line: #ead8c4;
+  --glass: #ffffff;
+  --soft: #ffe4d0;
+  --slide-bg: #fff7ed;
+  --hdr-ink: #1e293b;
+  --hdr-muted: #56657a;
+  --sans: "Sarabun","Leelawadee UI",sans-serif;
+  --display: "Outfit","Sarabun",sans-serif;
+}

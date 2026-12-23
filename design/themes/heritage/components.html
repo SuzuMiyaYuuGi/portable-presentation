@@ -1,0 +1,196 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คลังภาพ · บ้านกล้องตัวอย่าง</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&family=Pridi:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --a1: #7d3948;
+  --a2: #35493f;
+  --a3: #9a743e;
+  --grad: linear-gradient(90deg,#7d3948,#7d3948);
+  --bg0: #d8c7a5;
+  --bg1: #eadfc8;
+  --ink: #302b25;
+  --muted: #655b4e;
+  --line: rgba(48,43,37,.34);
+  --glass: #eadfc8;
+  --soft: #cbb994;
+  --sans: "Old Standard TT","Pridi","Noto Serif Thai",serif;
+  --display: "Old Standard TT","Pridi","Noto Serif Thai",serif;
+  --raster-hero: .24;
+  --raster-rest: .06;
+  --raster-saturation: .75;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:500 16px/1.6 "Pridi","Old Standard TT",serif}
+a{color:var(--a1)}
+.app{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
+.cab{background:var(--soft);border-right:1px solid rgba(48,43,37,.34);padding:24px 0 24px 16px}
+.brand{display:flex;align-items:center;gap:14px;margin:0 16px 24px 0;font:700 17px/1.4 "Pridi",serif}
+.sq{width:44px;height:44px;background:var(--a1);color:var(--bg1);box-shadow:4px 4px 0 var(--a3);display:grid;place-items:center;flex:none;font:700 18px "Old Standard TT",serif}
+.cab ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cab a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;background:var(--bg1);border:1px solid #8f7f65;color:var(--ink);text-decoration:none;font-size:16px;margin-right:16px}
+.cab a:hover{border-left:7px solid var(--ink)}
+.cab a b{font:700 15px "Old Standard TT",serif;font-variant-numeric:tabular-nums}
+.cab a[aria-current=page]{margin-right:-12px;border-left:7px solid var(--a1);position:relative}
+.sheet{position:relative;padding:46px 66px 40px;min-width:0}
+.sheet::before{content:"";position:absolute;inset:18px 30px;border:1px solid rgba(48,43,37,.18);box-shadow:0 0 0 18px rgba(234,223,200,.45);pointer-events:none}
+.sheet>*{position:relative}
+.rule{height:1px;background:var(--a1);margin:0 0 20px}
+.rec-no{font:700 15px/1.4 "Old Standard TT",serif;font-variant-numeric:tabular-nums;margin:0}
+h1{font:700 48px/1.34 "Pridi",serif;margin:4px 0 8px;max-width:640px}h1 span{color:var(--a1)}
+h2{font:700 24px/1.34 "Pridi",serif;margin:0 0 14px}
+.lead{font-size:20px;line-height:1.5;margin:0;max-width:600px}
+.scraps{position:absolute;right:0;top:0;width:300px;height:200px;opacity:.12;-webkit-mask-image:linear-gradient(to left,#000 0,#000 30%,transparent 72%);mask-image:linear-gradient(to left,#000 0,#000 30%,transparent 72%);pointer-events:none}
+.head{position:relative;margin-bottom:12px}
+section{margin:40px 0}
+.rec,.panel{background:var(--bg1);border:1px solid #8f7f65;padding:22px 24px;box-shadow:4px 6px 12px rgba(48,43,37,.16)}
+.rec{border-top:7px solid var(--a1)}
+.rec b{display:block;font:700 52px/1.3 "Old Standard TT",serif;color:var(--a1)}
+.rec h3{font:700 18px/1.4 "Pridi",serif;margin:0 0 6px}
+.rec small{display:block;margin-top:10px;font-size:15px;color:var(--muted);line-height:1.5}
+.rec a{text-decoration:none;color:inherit;display:block}.rec:hover{border-color:var(--ink)}.rec:hover h3{text-decoration:underline}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.label{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:24px 28px;background:var(--a2);border:1px solid var(--ink);color:#f2e7d1;box-shadow:6px 6px 0 var(--a3);margin-top:34px}
+.label .nm{font:400 52px/1.2 "Old Standard TT",serif}.label h3{margin:0;font:700 21px/1.4 "Pridi",serif}.label p{margin:2px 0 0;font-size:15.5px}
+.btns{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{min-height:48px;padding:0 24px;border:0;border-radius:0;background:var(--a1);color:#f2e7d1;font:700 16px/1.5 "Pridi",serif;box-shadow:4px 4px 0 var(--a3);cursor:pointer}
+.btn:hover{background:var(--ink)}.btn:active{transform:translate(4px,4px);box-shadow:none}
+.btn.alt{border:1px solid var(--ink);background:var(--bg1);color:var(--ink);box-shadow:none}.btn.alt:hover{border-color:var(--a1);color:var(--a1)}.btn.alt:active{background:var(--soft);transform:none}
+.btn.txt{background:none;color:var(--a1);box-shadow:none;text-decoration:underline 1px;text-underline-offset:4px;padding:0 10px}.btn.txt:hover{background:none;color:var(--ink);text-decoration-thickness:2px}.btn.txt:active{transform:none}
+.btn:disabled{background:var(--soft);color:var(--ink);font-weight:500;box-shadow:none;cursor:not-allowed}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn:focus-visible{outline-offset:7px}
+.label :is(a,button):focus-visible{outline-color:#f2e7d1}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 24px;align-items:start}
+label,.lbl{display:block;font-weight:700;margin-bottom:4px}
+.input,select{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--muted);border-bottom:2px solid var(--ink);border-radius:0;background:var(--bg1);color:var(--ink);font:500 16px/1.5 "Pridi",serif}
+.input:focus,select:focus{border-bottom-color:var(--a1)}
+.help{font-size:14px;color:var(--muted);margin:4px 0 0}
+.help.on{background:var(--bg1);padding:2px 0}
+.note{margin-top:6px;border-left:7px solid var(--a1);background:var(--bg1);padding:6px 12px;font-size:14px;line-height:1.5}
+[aria-invalid=true]{border-color:var(--a1);border-bottom-color:var(--a1)}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:500}.chk input{width:24px;height:24px;accent-color:var(--a1)}
+.scroll{overflow-x:auto}
+.reg{width:100%;min-width:620px;border-collapse:collapse;background:var(--bg1)}
+.reg th{background:var(--soft);text-align:left;font-weight:700;padding:10px 14px}
+.reg td{padding:10px 14px;border-bottom:1px solid var(--line);height:48px}
+.reg td:nth-child(2){font-weight:700}.reg td:first-child{font:700 15px "Old Standard TT",serif}
+.reg .panel{padding:0}
+.stamp{display:inline-block;border:1px solid var(--ink);padding:0 8px;font-size:14px;line-height:1.6;background:var(--bg1)}.stamp.bad{border-color:var(--a1);color:var(--a1)}
+.tabwrap{background:var(--bg1)}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:4px;padding-left:4px}
+[role=tab]{min-height:44px;padding:0 20px;background:var(--soft);border:1px solid #8f7f65;border-bottom:0;border-radius:0;font:700 16px/1.5 "Pridi",serif;color:var(--ink);cursor:pointer;margin-bottom:-4px;position:relative}
+[role=tab]:hover{background:#c0ac83}
+[role=tab][aria-selected=true]{background:var(--bg1);border-top:7px solid var(--a1);z-index:1;padding-bottom:4px}
+[role=tabpanel]{background:var(--bg1);border:1px solid #8f7f65;padding:22px 24px}
+dialog{width:min(560px,calc(100% - 32px));padding:32px;border:1px solid #8f7f65;border-top:7px solid var(--a1);border-radius:0;background:var(--bg1);color:var(--ink);box-shadow:8px 12px 32px rgba(48,43,37,.35)}
+dialog::backdrop{background:rgba(48,43,37,.6)}
+dialog .no{position:absolute;top:18px;right:24px;font:700 15px "Old Standard TT",serif}
+dialog h2{margin-top:0}
+.toast{position:fixed;left:16px;bottom:16px;width:min(340px,calc(100% - 32px));background:var(--a2);color:#f2e7d1;box-shadow:4px 4px 0 var(--a3);padding:14px 18px;z-index:5}
+.toast[hidden]{display:none}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.empty .ph{width:200px;height:140px;border:1px solid var(--muted);margin-bottom:12px;position:relative}
+.empty .ph::before,.empty .ph::after{content:"";position:absolute;width:14px;height:14px;border:solid var(--muted);border-width:0}
+.empty .ph::before{left:6px;top:6px;border-width:2px 0 0 2px}.empty .ph::after{right:6px;bottom:6px;border-width:0 2px 2px 0}
+.ld i{display:block;height:12px;background:var(--soft);margin:10px 0}
+footer{margin-top:46px;display:flex;justify-content:space-between;gap:12px;font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:860px){.app{grid-template-columns:1fr}.cab{border-right:0;border-bottom:1px solid rgba(48,43,37,.34);padding:16px 22px}.cab ul{grid-auto-flow:row}.cab a{margin-right:0}.cab a[aria-current=page]{margin-right:0}}
+@media(max-width:720px){.sheet{padding:24px 22px}.sheet::before{display:none}.scraps{display:none}h1{font-size:32px}.label{grid-template-columns:1fr;gap:6px}.rec b{font-size:40px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="cab"><div class="brand"><span class="sq" aria-hidden="true">บก</span>บ้านกล้องตัวอย่าง</div>
+ <nav aria-label="ลิ้นชักคลัง"><ul>
+  <li><a href="#"><b>01</b>ภาพถ่ายครอบครัว</a></li>
+  <li><a href="#" aria-current="page"><b>02</b>คลังภาพฟิล์มแก้ว</a></li>
+  <li><a href="#"><b>03</b>สมุดบัญชีลูกค้า</a></li>
+  <li><a href="#"><b>04</b>อุปกรณ์ห้องมืด</a></li>
+ </ul></nav></aside>
+<main class="sheet">
+ <div class="head">
+  <svg class="scraps" viewBox="0 0 300 200" aria-hidden="true"><g fill="#eadfc8" stroke="#302b25"><rect x="150" y="30" width="110" height="140" transform="rotate(6 205 100)"/><rect x="100" y="50" width="90" height="110" fill="#cbb994" transform="rotate(-5 145 105)"/></g><g stroke="#7d3948"><path d="M110 70h70M110 90h70M110 110h70"/></g></svg>
+  <div class="rule"></div>
+  <p class="rec-no">คลังภาพหมายเลข 080 · 2530–2549</p>
+  <h1>ภาพฟิล์มแก้วที่ <span>เก็บไว้ครบทุกกล่อง</span></h1>
+  <p class="lead">ทำความสะอาดแล้ว 320 ภาพ เหลืออีก 40 ภาพ ทุกภาพมีเลข วันที่ และผู้เก็บรักษา</p>
+ </div>
+
+ <section aria-labelledby="h1a"><h2 id="h1a">บันทึกในลิ้นชักนี้</h2>
+  <div class="cards">
+   <article class="rec"><a href="#"><b>0412</b><h3>ร้านขายผ้า ถนนท่าเตียน</h3><small>ฟิล์มแก้ว พ.ศ. 2534 ผู้ถือ: ครอบครัวสมบัติ สภาพ: ตรวจแล้ว</small></a></article>
+   <article class="rec"><a href="#"><b>0413</b><h3>งานบุญประจำปี หน้าวัด</h3><small>ฟิล์มแก้ว ไม่ทราบปี ผู้ถือ: บ้านกล้องตัวอย่าง สภาพ: รอซ่อม</small></a></article>
+   <article class="rec"><a href="#"><b>0414</b><h3>ช่างภาพกับกล้องไม้</h3><small>ภาพพิมพ์เงิน พ.ศ. 2528 ผู้ถือ: ห้องสมุดเมือง สภาพ: ยืมออก</small></a></article>
+  </div>
+  <div class="label"><span class="nm">320</span><div><h3>ทำความสะอาดแล้ว 320 ภาพ</h3><p>เหลืออีก 40 ภาพ คาดว่าเสร็จในวันที่ 28 กุมภาพันธ์ 2570</p></div></div>
+ </section>
+
+ <section aria-labelledby="h2a"><h2 id="h2a">ทะเบียนภาพ</h2>
+  <div class="panel scroll" tabindex="0" role="region" aria-label="ทะเบียนภาพ" style="padding:0"><table class="reg">
+   <thead><tr><th>เลขที่</th><th>รายการ</th><th>สถานะ</th></tr></thead>
+   <tbody>
+    <tr><td>0412</td><td>ร้านขายผ้า ถนนท่าเตียน</td><td><span class="stamp">ตรวจแล้ว</span> 12 ธ.ค. 2569</td></tr>
+    <tr><td>0413</td><td>งานบุญประจำปี หน้าวัด</td><td><span class="stamp bad">รอซ่อม</span> 14 ธ.ค. 2569</td></tr>
+    <tr><td>0414</td><td>ช่างภาพกับกล้องไม้</td><td><span class="stamp">ยืมออก</span> 2 ธ.ค. 2569</td></tr>
+    <tr><td>0415</td><td>กลุ่มเด็กนักเรียนหน้าอาคารไม้</td><td><span class="stamp">ไม่ทราบที่มา</span> ไม่ทราบปี</td></tr>
+   </tbody></table></div>
+ </section>
+
+ <section aria-labelledby="h3a"><h2 id="h3a">รายละเอียดภาพ 0412</h2>
+  <div role="tablist" aria-label="รายละเอียดภาพ">
+   <button role="tab" id="t1" aria-selected="true" aria-controls="p1">บันทึก</button>
+   <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">ที่มา</button>
+   <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">สภาพ</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1"><p style="margin:0">ร้านขายผ้าริมถนนท่าเตียน ถ่ายจากฝั่งตรงข้าม เห็นป้ายร้านเขียนด้วยมือครึ่งหนึ่ง ฟิล์มแก้วขนาด 4×5 นิ้ว</p></div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p style="margin:0">รับมอบจากครอบครัวสมบัติ เมื่อ 3 มีนาคม 2562 พร้อมหนังสือยินยอมให้แสดงภาพ</p></div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p style="margin:0">มุมขวาล่างมีรอยร้าวยาว 2 เซนติเมตร ผิวไม่หลุดลอก</p></div>
+ </section>
+
+ <section aria-labelledby="h4a"><h2 id="h4a">รับภาพเข้าคลัง</h2>
+  <form class="form panel" onsubmit="return false">
+   <div><label for="no">ชื่อภาพ</label><input class="input" id="no" type="text" value="ตลาดเช้าริมคลอง"><p class="help">เขียนสิ่งที่เห็น ไม่ต้องตั้งชื่อใหม่</p></div>
+   <div><label for="ty">ประเภทต้นฉบับ</label><select id="ty"><option>ฟิล์มแก้ว</option><option>ภาพพิมพ์เงิน</option><option>สมุดบัญชี</option></select></div>
+   <div><label for="yr">ปีที่ถ่าย</label><input class="input" id="yr" type="text" aria-invalid="true" aria-describedby="ye" value="ราวสมัยปู่"><p class="note" id="ye">ข้อมูลยังไม่ครบ: ใส่ปี พ.ศ. หรือ ประมาณ พ.ศ. 2530 ถ้าไม่ทราบให้เขียน ไม่ทราบปี</p></div>
+   <div><span class="lbl">การยินยอม</span><label class="chk"><input type="checkbox"> เจ้าของภาพยินยอมให้แสดงภาพที่เห็นบุคคล</label></div>
+  </form>
+  <div class="btns" style="margin-top:24px">
+   <button class="btn" type="button" id="openDlg">รับเข้าคลัง</button>
+   <button class="btn alt" type="button" id="toastBtn">บันทึกภาพ</button>
+   <button class="btn txt" type="button" id="loadBtn">ค้นในคลังอีกครั้ง</button>
+   <button class="btn" type="button" disabled>พิมพ์ป้ายกล่อง</button>
+  </div>
+ </section>
+
+ <section class="states" aria-label="สถานะหน้า">
+  <div class="empty"><div class="ph"></div><h3 style="margin:0">ยังไม่มีภาพในลิ้นชักนี้</h3><p class="help on">นำฟิล์มหรือภาพพิมพ์มาที่เคาน์เตอร์ แล้วบันทึกเลขที่ก่อน</p><button class="btn" type="button" style="margin-top:12px">รับภาพแรก</button></div>
+  <div class="ld rec" id="loading" role="status"><b style="font-size:32px">0416</b><p style="margin:0">กำลังค้นในคลัง</p><i style="width:90%"></i><i style="width:60%"></i></div>
+ </section>
+ <footer><span>บ้านกล้องตัวอย่างและตัวเลขทั้งหมดเป็นข้อมูลสมมติ</span><span>หน้า 02</span></footer>
+</main></div>
+<dialog id="dlg" aria-labelledby="dt"><span class="no">คลังภาพหมายเลข 080</span><h2 id="dt">รับภาพเข้าคลัง</h2><p>ระบบจะกำหนดเลขที่ถัดไปคือ 0416 และบันทึกว่าได้รับเมื่อวันนี้ ตรวจสภาพภายใน 7 วัน</p>
+ <div class="btns"><button class="btn" data-close>รับเข้าคลัง</button><button class="btn alt" data-close>ยกเลิก</button></div></dialog>
+<div class="toast" id="toast" role="status" hidden>บันทึกภาพหมายเลข 0412 แล้ว</div>
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();pick(tabs[(i+k+tabs.length)%tabs.length])}if(e.key==='Home'){e.preventDefault();pick(tabs[0])}if(e.key==='End'){e.preventDefault();pick(tabs[tabs.length-1])}}});
+const dlg=document.getElementById('dlg');
+document.getElementById('openDlg').onclick=()=>dlg.showModal();
+dlg.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>dlg.close());
+const toast=document.getElementById('toast');let tm;
+document.getElementById('toastBtn').onclick=()=>{toast.hidden=false;clearTimeout(tm);tm=setTimeout(()=>toast.hidden=true,6000)};
+const ld=document.getElementById('loadBtn');
+if(ld)ld.onclick=()=>{const s=document.getElementById('loading');s.setAttribute('aria-busy','true');s.dataset.on='1';setTimeout(()=>{s.removeAttribute('aria-busy');delete s.dataset.on},2400)};
+
+</script>
+</body>
+</html>

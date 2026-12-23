@@ -1,0 +1,19 @@
+/* Kinetic Type: tokens for any UI. Generated from implement/assets/templates/kinetictype.html */
+:root {
+  --a1: #fff8ee;
+  --a2: #111111;
+  --a3: #ffd9c9;
+  --grad: linear-gradient(#fff8ee,#fff8ee);
+  --bg0: #ff4b1f;
+  --bg1: #111111;
+  --ink: #111111;
+  --muted: #111111;
+  --line: rgba(17,17,17,.25);
+  --glass: #111111;
+  --soft: #ffd9c9;
+  --slide-bg: #ff4b1f;
+  --hdr-ink: #111111;
+  --hdr-muted: #111111;
+  --sans: "Kanit","Leelawadee UI",sans-serif;
+  --display: "Kanit","Leelawadee UI",sans-serif;
+}

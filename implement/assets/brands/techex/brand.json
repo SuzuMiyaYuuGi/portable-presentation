@@ -1,0 +1,11 @@
+{
+  "name": "TechEx",
+  "tagline": "Code to Impact",
+  "logo": "logo-on-dark.png",
+  "logoOnDark": "logo-on-dark.png",
+  "colors": { "a1": "#ffd000", "a2": "#101010", "a3": "#c9a300" },
+  "neutrals": { "carbon": "#070707", "ink": "#101010", "warmWhite": "#f4f0e8", "rule": "#c9c3b6", "muted": "#6b665c" },
+  "font": "Anuphan",
+  "voice": "เริ่มจากการเข้าใจกระบวนการ ข้อมูล และข้อจำกัดจริงขององค์กร แล้วจึงสร้างระบบ ข้อมูล และ AI ที่ใช้งานได้จริง",
+  "source": "https://www.techex.co.th/ (logo /assets/brand/techex-mark-on-dark-tight.png, colors from /assets/app.css), fetched 2026-11-12"
+}

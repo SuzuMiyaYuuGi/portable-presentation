@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คืนนี้ผืนกาลอวกาศจะยุบตรงไหน · หอดูดาวตัวอย่าง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Megrim&family=Anuphan:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#05060f;--bg1:#0c1030;--ink:#f2f4ff;--muted:#aab4dd;--a1:#7aa2ff;--a2:#ff8a3d;--a3:#c9d6ff;--line:rgba(122,162,255,.3);--soft:#141a44;--sans:"Anuphan","Leelawadee UI",sans-serif;--display:"Megrim","Anuphan",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg0)}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--sans)}
+img{display:block;max-width:100%}
+a{color:var(--a1);text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--a2);outline-offset:4px}
+.wrap{width:min(1240px,calc(100% - 48px));margin:auto}
+.top{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none}
+.brand svg{width:28px;height:28px;color:var(--a2);flex:none}
+.brand b{font:600 14px/1.4 var(--sans);letter-spacing:.03em}
+.brand span{display:block;font:400 13px/1.4 var(--sans);color:var(--muted)}
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 13px;border-radius:16px;text-decoration:none;color:var(--ink);font-weight:600}
+nav a:hover{background:var(--soft)}
+nav a[aria-current=page]{color:var(--a1);box-shadow:inset 0 -2px 0 var(--a1)}
+.hero{position:relative;height:560px;overflow:hidden;background:var(--bg0)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%}
+.hero-copy{position:relative;z-index:1;padding:76px 0 0 56px;max-width:650px}
+.kicker{font:400 30px/1.3 var(--display);letter-spacing:.14em;color:var(--a1);text-transform:uppercase}
+h1{font:300 68px/1.34 var(--sans);letter-spacing:-.02em;margin:12px 0 14px}
+.lead{font-size:19px;line-height:1.6;color:var(--a3);max-width:470px;margin:0 0 24px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:16px;background:transparent;color:var(--ink);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--a1);border-color:var(--a1);color:var(--bg0)}
+.btn.primary:hover{background:#95b4ff}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--bg1);border-color:var(--bg1);color:var(--muted);cursor:not-allowed}
+.night-strip{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.night-strip b{display:block;font:300 34px/1.3 var(--sans)}
+.night-strip span{color:var(--muted)}
+.night-strip p{margin:0;text-align:right;color:var(--muted)}
+.topic{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:32px;padding:44px 0;border-bottom:1px solid var(--line)}
+.topic h2{font:300 44px/1.34 var(--sans);margin:0 0 12px}
+.topic p{margin:0 0 14px;color:var(--muted)}
+.rail-wrap{display:grid;gap:10px}
+.rail{position:relative;height:48px;touch-action:none;cursor:grab;margin-top:8px}
+.rail[data-dragging=true]{cursor:grabbing}
+.rail::before{content:"";position:absolute;left:0;right:0;top:23px;height:2px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.rail .tick{position:absolute;top:16px;width:2px;height:16px;background:var(--muted)}
+.rail .knob{position:absolute;left:var(--p,0%);top:2px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--a2);box-shadow:0 0 0 8px rgba(255,138,61,.22)}
+.rail:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+.rail-labels{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:14px}
+.topic-ticket{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:22px;align-items:stretch;background:var(--bg1);border-top:1px solid var(--a1);border-radius:16px;padding:22px}
+.topic-ticket figure{margin:0;height:260px;overflow:hidden;border-radius:8px;background:var(--bg0)}
+.topic-ticket img{width:100%;height:100%;object-fit:cover}
+.ticket-copy{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.ticket-copy small{font-size:14px;color:var(--muted)}
+.ticket-copy h3{font:300 32px/1.34 var(--sans);margin:0}
+.ticket-copy p{margin:0;color:var(--muted)}
+.ticket-price{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
+.ticket-price span{font-size:14px;color:var(--muted)}.ticket-price b{font:300 34px/1.3 var(--sans);font-variant-numeric:tabular-nums}
+.section{padding:44px 0;border-bottom:1px solid var(--line)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.section-head h2{font:300 44px/1.34 var(--sans);margin:0}
+.section-head p{max-width:520px;margin:0;color:var(--muted)}
+.schedule{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px}
+.night-list{position:relative;padding-left:26px}
+.night-list::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--muted)}
+.slot{position:relative;display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.slot::before{content:"";position:absolute;left:-25px;top:25px;width:12px;height:12px;border-radius:50%;background:var(--a1)}
+.slot b{font:300 28px/1.3 var(--sans)}.slot span{display:block;color:var(--muted)}
+.slot p{margin:0}
+.extra{background:var(--bg1);border-top:1px solid var(--a1);border-radius:16px;padding:18px}
+.extra figure{margin:0 0 14px;height:210px;overflow:hidden;border-radius:8px;background:var(--bg0)}
+.extra img{width:100%;height:100%;object-fit:cover}
+.extra h3{font:300 28px/1.34 var(--sans);margin:0 0 6px}.extra p{margin:0;color:var(--muted)}
+.booking{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:32px;align-items:start}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+.field{display:grid;gap:7px}
+.field label{font-size:15px;font-weight:600}
+.field input,.field select{min-height:44px;width:100%;padding:0 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg1);color:var(--ink)}
+.field input[aria-invalid=true]{border:2px solid var(--a2)}
+.help{font-size:14px;color:var(--muted);margin:0}
+.error{font-size:14px;color:var(--a2);margin:0}
+.check{display:flex;align-items:center;gap:10px;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--a2)}
+.slip{background:var(--bg1);border-top:1px solid var(--a1);border-radius:16px;padding:24px}
+.slip h3{font:300 30px/1.34 var(--sans);margin:0 0 14px}
+.slip dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0 0 18px}
+.slip dt{color:var(--muted)}.slip dd{margin:0;text-align:right;font-weight:600}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:15px;font-weight:600}
+td.num{text-align:right;font:300 18px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:22px 0 18px;overflow-x:auto}
+.tabs button{min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--ink);font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--a1);border-bottom-color:var(--a2)}
+.tab-panel{padding:4px 0;min-height:88px}
+.status{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 13px;border:1px solid var(--a1);border-radius:999px;background:var(--bg0);font-size:15px}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a1);flex:none}
+.notice{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0}
+.empty{display:flex;align-items:center;gap:18px;padding:22px 0;border-top:1px solid var(--a1)}
+.empty-mark{width:74px;height:74px;border:1px solid var(--a1);border-radius:50%;position:relative;flex:none}
+.empty-mark::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--a2)}
+.empty h3{font:300 26px/1.35 var(--sans);margin:0 0 4px}.empty p{margin:0;color:var(--muted)}
+.loading{display:flex;align-items:center;gap:12px;padding:20px 0;color:var(--muted);border-top:1px solid var(--line)}
+.spinner{width:24px;height:24px;border:2px solid var(--line);border-top-color:var(--a2);border-radius:50%;animation:spin 1.2s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;right:18px;bottom:18px;z-index:5;background:var(--bg1);border-left:2px solid var(--a1);border-radius:12px;padding:14px 18px;box-shadow:0 10px 24px rgba(0,0,0,.4);font-size:15px;max-width:340px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+dialog{width:min(560px,calc(100% - 32px));border:1px solid var(--line);border-radius:16px;background:var(--bg1);color:var(--ink);padding:32px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(5,6,15,.72)}
+dialog h2{font:300 34px/1.34 var(--sans);margin:0 0 12px}
+dialog p{color:var(--muted);line-height:1.6}
+.dialog-actions{display:flex;justify-content:flex-end;margin-top:22px}
+@media(max-width:900px){.topic,.schedule,.booking{grid-template-columns:1fr}.topic-ticket{grid-template-columns:1fr}.hero-copy{padding-left:28px;max-width:560px}}
+@media(max-width:720px){.wrap{width:min(100% - 40px,1240px)}.top{align-items:flex-start;padding:12px 0;gap:10px}.brand span{display:none}nav{justify-content:flex-end}.hero{height:510px}.hero-img{object-position:66% 50%}.hero-copy{padding:34px 0 0 22px;max-width:410px}h1{font-size:48px}.lead{font-size:17px;max-width:350px}.night-strip{grid-template-columns:1fr}.night-strip p{text-align:left}.form-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:10px}.toast{left:16px;right:16px;max-width:none}.notice{align-items:flex-start;flex-direction:column}.empty{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <a class="brand" href="#top" aria-label="หอดูดาวตัวอย่าง หน้าแรก">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="currentColor"/><circle cx="23" cy="9" r="2.5" fill="#05060f"/></svg>
+      <span><b>หอดูดาวตัวอย่าง</b><span>คอร์สบรรยายกลางคืน</span></span>
+    </a>
+    <nav aria-label="การนำทางหลัก">
+      <a href="#booking" aria-current="page">จองที่นั่ง</a>
+      <a href="#night">รอบบรรยาย</a>
+      <a href="#visit">ก่อนมา</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-img" src="assets/canvas-01-s1.webp" alt="หลุมดำกับจานสว่างบนผืนกาลอวกาศในห้องฉายดาว">
+    <div class="hero-copy">
+      <span class="kicker">GRAVITY WELL · คืนวันเสาร์</span>
+      <h1 id="hero-title">คืนนี้ผืนกาลอวกาศ<br>จะยุบตรงไหน</h1>
+      <p class="lead">บีบดาวบนจอเพื่อเลือกหัวข้อของคืนนี้ ตั้งแต่ดวงอาทิตย์ที่เราคุ้นเคย ไปจนถึงขอบฟ้าเหตุการณ์</p>
+      <div class="actions">
+        <button class="btn primary" type="button" data-open-dialog>ดูผังที่นั่ง</button>
+        <a class="btn" href="#topic">เลือกหัวข้อ</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap night-strip" aria-label="รอบบรรยาย">
+    <div><b>เสาร์ที่ 23 มกราคม 2570</b><span>ห้องฉายดาวชั้น 2 · ประตูเปิด 18:30</span></div>
+    <p>รอบหลัก 19:30 · ใช้เวลา 75 นาที<br>บรรยายไทย · มีคำถามท้ายรอบ</p>
+  </section>
+
+  <section id="topic" class="wrap topic" aria-labelledby="topic-title">
+    <div class="rail-wrap">
+      <h2 id="topic-title">บีบดาวเพื่อเลือกหัวข้อ</h2>
+      <p>เลื่อนจากขนาดจริงไปจนถึงหลุมดำ หัวข้อ รูปประกอบ ราคา และเวลาบรรยายจะเปลี่ยนตามค่าที่ตั้ง</p>
+      <div class="rail" id="mass-rail" tabindex="0" role="slider" aria-label="บีบดาวเพื่อเลือกหัวข้อบรรยาย" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="หัวข้อ ดวงอาทิตย์อย่างที่เป็น"><span class="tick" style="left:26%"></span><span class="tick" style="left:51%"></span><span class="tick" style="left:76%"></span><span class="knob"></span></div>
+      <div class="rail-labels"><span>ขนาดจริง</span><span>ขอบฟ้าเหตุการณ์</span></div>
+      <p class="help">ใช้ปุ่มลูกศรเพื่อขยับทีละขั้น และ Home/End เพื่อไปปลายทาง</p>
+    </div>
+    <div class="topic-ticket">
+      <figure><img id="topic-img" src="assets/canvas-02-s2.webp" alt="หลุมความโน้มถ่วงสามระดับในผืนกาลอวกาศ"></figure>
+      <div class="ticket-copy">
+        <small id="topic-time">รอบ 19:30 · 75 นาที</small>
+        <h3 id="topic-name">ดวงอาทิตย์อย่างที่เป็น</h3>
+        <p id="topic-desc">มวลเท่าเดิม แค่ทำให้เล็กลง ดูว่าผืนรอบตัวจะลึกลงแค่ไหน</p>
+        <div class="ticket-price"><span>ตั๋วทั่วไป</span><b id="topic-price">320 บาท</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="night" class="wrap section" aria-labelledby="night-title">
+    <div class="section-head"><h2 id="night-title">รอบบรรยายคืนนี้</h2><p>เลือกเวลาที่ต้องการแล้วรายละเอียดจะไปอยู่ในใบจองด้านล่าง</p></div>
+    <div class="schedule">
+      <div class="night-list">
+        <div class="slot"><b>18:30</b><div><span>รอบนำชม</span><p>ดูหน้าจอฉายดาวและอุปกรณ์ก่อนเข้าห้องบรรยาย</p></div></div>
+        <div class="slot"><b>19:30</b><div><span>รอบหลัก</span><p>หัวข้อที่เลือกจากตัวเลื่อนบีบดาว</p></div></div>
+        <div class="slot"><b>20:30</b><div><span>รอบถามตอบ</span><p>เปิดคำถามเรื่องเวลา แสง และแรงโน้มถ่วง</p></div></div>
+      </div>
+      <article class="extra">
+        <figure><img src="assets/canvas-05-s5.webp" alt="ดาวคู่วนเข้าหากันและส่งคลื่นบนผืนกาลอวกาศ"></figure>
+        <h3>รอบพิเศษ: ดาวคู่ชนกัน</h3>
+        <p>เพิ่มรอบเมื่อมีผู้จองครบ 12 คน ภาพและคำอธิบายเป็นแบบจำลอง ไม่ใช่ภาพถ่ายจริง</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="booking" class="wrap section" aria-labelledby="booking-title">
+    <div class="section-head"><h2 id="booking-title">ใบจองที่นั่ง</h2><p>กรอกข้อมูลผู้เข้าฟัง เลือกรอบและจำนวนที่นั่งก่อนยืนยัน</p></div>
+    <div class="booking">
+      <form class="form-grid" novalidate>
+        <div class="field"><label for="name">ชื่อผู้เข้าฟัง</label><input id="name" type="text" value="คุณอรุณี" placeholder="ชื่อและนามสกุล"></div>
+        <div class="field"><label for="session">รอบบรรยาย</label><select id="session"><option>19:30 · รอบหลัก</option><option>18:30 · รอบนำชม</option><option>20:30 · ถามตอบ</option></select></div>
+        <div class="field"><label for="email">อีเมลรับตั๋ว</label><input id="email" type="text" aria-invalid="true" aria-describedby="email-error" value="ticket@"><p class="error" id="email-error">ไม่ผ่าน · ต้องมีชื่อโดเมนหลังเครื่องหมาย @</p></div>
+        <div class="field"><label for="seats">จำนวนที่นั่ง</label><input id="seats" type="text" value="2"></div>
+        <label class="check"><input type="checkbox" checked> รับชุดหูฟังบรรยายไทย</label>
+        <div class="actions"><button class="btn primary" type="button">จองรอบนี้</button><button class="btn" type="button" disabled>ยืนยันการจอง</button></div>
+      </form>
+      <aside class="slip" aria-label="สรุปการจอง">
+        <h3>สรุปการจอง</h3>
+        <dl><dt>วันที่</dt><dd>23 ม.ค. 2570</dd><dt>รอบ</dt><dd>19:30</dd><dt>หัวข้อ</dt><dd id="slip-topic">ดวงอาทิตย์อย่างที่เป็น</dd><dt>ที่นั่ง</dt><dd>2 ที่</dd><dt>รวม</dt><dd id="slip-total">640 บาท</dd></dl>
+        <p class="status" role="status" aria-live="polite">เหลือที่นั่ง 12 ที่ · ยังไม่ยืนยัน</p>
+      </aside>
+    </div>
+    <div class="notice"><button class="btn" type="button" data-open-dialog>เปิดผังที่นั่ง</button><p class="help">ที่นั่งทุกแถวเข้าถึงด้วยรถเข็น</p></div>
+    <div class="empty"><div class="empty-mark" aria-hidden="true"></div><div><h3>ยังไม่มีการจองในบัญชีนี้</h3><p>เมื่อยืนยันแล้ว ตั๋วและรายละเอียดการเดินทางจะปรากฏที่นี่</p></div></div>
+    <div class="loading" aria-busy="true"><span class="spinner" aria-hidden="true"></span><span>กำลังตรวจที่นั่งว่างรอบ 19:30</span></div>
+  </section>
+
+  <section id="visit" class="wrap section" aria-labelledby="visit-title">
+    <div class="section-head"><h2 id="visit-title">ก่อนมาหอดูดาว</h2><p>ข้อมูลตั๋ว การเดินทาง และสิ่งที่ควรเตรียม</p></div>
+    <div class="tabs" role="tablist" aria-label="ข้อมูลก่อนเข้าฟัง">
+      <button type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">ตั๋ว</button>
+      <button type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">การเดินทาง</button>
+      <button type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">สิ่งที่ควรรู้</button>
+    </div>
+    <div class="tab-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1"><div class="table-wrap"><table><thead><tr><th>ประเภทตั๋ว</th><th>ราคา</th><th>หมายเหตุ</th></tr></thead><tbody><tr><td>ตั๋วทั่วไป</td><td class="num">320 บาท</td><td>รวมรอบหลัก</td></tr><tr><td>นักเรียนและนักศึกษา</td><td class="num">180 บาท</td><td>แสดงบัตร</td></tr><tr><td>ผู้สูงอายุ 60 ปีขึ้นไป</td><td class="num">180 บาท</td><td>แสดงบัตร</td></tr><tr><td>รอบพิเศษดาวคู่</td><td class="num">420 บาท</td><td>เมื่อครบ 12 คน</td></tr></tbody></table></div></div>
+    <div class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden><div class="grid-2"><p>รถไฟฟ้าถึงสถานีใกล้สุด เดินต่อ 8 นาที มีลานจอดและทางลาดสำหรับรถเข็น</p><p>ประตูเปิด 30 นาทีก่อนรอบแรก และมีเจ้าหน้าที่บริเวณลิฟต์ทุกคืนวันเสาร์</p></div></div>
+    <div class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden><p>ห้องฉายดาวมืดและเย็น แนะนำเสื้อแขนยาว งดใช้ไฟแฟลช และเก็บเครื่องดื่มไว้บริเวณโถง</p></div>
+  </section>
+</main>
+<footer class="wrap"><span>หอดูดาวตัวอย่าง · แบบจำลองเพื่อการศึกษา</span><span>Gravity Well · 2026</span></footer>
+<div class="toast" role="status" aria-live="polite">เหลือที่นั่ง 12 ที่ในรอบ 19:30</div>
+<dialog id="seat-dialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title">ผังที่นั่งห้องฉายดาว</h2>
+  <p>ที่นั่งแถว A ถึง C อยู่ใกล้จอฉายดาว แถว D ถึง F อยู่หลังทางเดินกลาง ทุกแถวมีทางลาดและที่นั่งสำหรับรถเข็นสองที่ทางซ้าย</p>
+  <div class="dialog-actions"><button class="btn primary" type="button" data-close-dialog>เข้าใจแล้ว</button></div>
+</dialog>
+<script>
+const rail=document.getElementById('mass-rail'),knob=rail.querySelector('.knob'),topicImg=document.getElementById('topic-img'),topicName=document.getElementById('topic-name'),topicDesc=document.getElementById('topic-desc'),topicPrice=document.getElementById('topic-price'),topicTime=document.getElementById('topic-time'),slipTopic=document.getElementById('slip-topic'),slipTotal=document.getElementById('slip-total');
+const topics=[{max:25,name:'ดวงอาทิตย์อย่างที่เป็น',desc:'มวลเท่าเดิม แค่ทำให้เล็กลง ดูว่าผืนรอบตัวจะลึกลงแค่ไหน',price:320,time:'75 นาที',img:'assets/canvas-02-s2.webp',alt:'หลุมความโน้มถ่วงสามระดับ'},{max:50,name:'ดาวแคระขาว',desc:'หนึ่งดวงอาทิตย์ในขนาดเท่าโลก แสงและเวลาเปลี่ยนไปอย่างไร',price:390,time:'90 นาที',img:'assets/canvas-03-s3.webp',alt:'ดาวที่ถูกบีบอยู่บนผืนกาลอวกาศ'},{max:75,name:'หนึ่งช้อนชาหนักเท่าไร',desc:'จากน้ำถึงดาวนิวตรอน เปรียบเทียบความหนาแน่นในช้อนเดียว',price:460,time:'105 นาที',img:'assets/canvas-06-s6.webp',alt:'หลุมความหนาแน่นที่ลึกลงตามวัสดุ'},{max:100,name:'ขอบฟ้าเหตุการณ์',desc:'เมื่อรัศมีเล็กกว่าขอบเขตที่แสงหนีออกไม่ได้ ผืนกาลอวกาศจะกลายเป็นหลุมดำ',price:540,time:'120 นาที',img:'assets/canvas-01-s1.webp',alt:'หลุมดำกับจานสว่าง'}];
+let value=0,dragging=false;
+function baht(n){return new Intl.NumberFormat('th-TH',{maximumFractionDigits:0}).format(n)+' บาท';}
+function paint(v){value=Math.max(0,Math.min(100,Math.round(v)));rail.style.setProperty('--p',value+'%');rail.setAttribute('aria-valuenow',value);const t=topics.find(x=>value<=x.max)||topics[topics.length-1];rail.setAttribute('aria-valuetext','หัวข้อ '+t.name);topicName.textContent=t.name;topicDesc.textContent=t.desc;topicPrice.textContent=baht(t.price);topicTime.textContent='รอบ 19:30 · '+t.time;topicImg.src=t.img;topicImg.alt=t.alt;slipTopic.textContent=t.name;slipTotal.textContent=baht(t.price*2);}
+function fromPointer(e){const r=rail.getBoundingClientRect();return (e.clientX-r.left)/r.width*100;}
+rail.addEventListener('pointerdown',e=>{if(e.button)return;dragging=true;rail.dataset.dragging='true';rail.setPointerCapture(e.pointerId);paint(fromPointer(e));rail.focus({preventScroll:true});});
+rail.addEventListener('pointermove',e=>{if(dragging)paint(fromPointer(e));});
+for(const n of ['pointerup','pointercancel'])rail.addEventListener(n,()=>{dragging=false;rail.dataset.dragging='false';});
+rail.addEventListener('keydown',e=>{const map={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:10,PageDown:-10};if(e.key in map){e.preventDefault();paint(value+map[e.key]);}else if(e.key==='Home'){e.preventDefault();paint(0);}else if(e.key==='End'){e.preventDefault();paint(100);}});
+const tabs=[...document.querySelectorAll('[role=tab]')];function selectTab(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});}tabs.forEach((t,i)=>{t.addEventListener('click',()=>selectTab(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const j=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[j].focus();selectTab(j);}});});
+const dialog=document.getElementById('seat-dialog');document.querySelectorAll('[data-open-dialog]').forEach(b=>b.addEventListener('click',()=>dialog.showModal()));document.querySelectorAll('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>dialog.close()));
+setTimeout(()=>{document.querySelector('.loading').textContent='รอบ 19:30 เหลือ 12 ที่นั่ง';document.querySelector('.loading').removeAttribute('aria-busy');},1800);
+paint(0);
+</script>
+</body>
+</html>

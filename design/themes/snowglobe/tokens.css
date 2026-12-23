@@ -1,0 +1,19 @@
+/* Snow Globe: tokens for any UI. Generated from implement/assets/templates/snowglobe.html */
+:root {
+  --a1: #8fc1d9;
+  --a2: #f0c35a;
+  --a3: #f5fbff;
+  --grad: linear-gradient(#8fc1d9,#8fc1d9);
+  --bg0: #123047;
+  --bg1: #0b2537;
+  --ink: #f5fbff;
+  --muted: #b9d6de;
+  --line: rgba(143,193,217,.42);
+  --glass: #0b2537;
+  --soft: #173b4d;
+  --slide-bg: #123047;
+  --hdr-ink: #f5fbff;
+  --hdr-muted: #b9d6de;
+  --sans: "Kodchasan","Leelawadee UI",sans-serif;
+  --display: "Kodchasan","Leelawadee UI",sans-serif;
+}

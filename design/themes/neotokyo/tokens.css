@@ -1,0 +1,19 @@
+/* Neo Tokyo: tokens for any UI. Generated from implement/assets/templates/neotokyo.html */
+:root {
+  --a1: #ff3b30;
+  --a2: #101820;
+  --a3: #00d4ff;
+  --grad: linear-gradient(#ff3b30,#ff3b30);
+  --bg0: #101820;
+  --bg1: #16232d;
+  --ink: #f1f5f9;
+  --muted: #a6b7c3;
+  --line: rgba(0,212,255,.28);
+  --glass: #16232d;
+  --soft: #20343f;
+  --slide-bg: #101820;
+  --hdr-ink: #f1f5f9;
+  --hdr-muted: #a6b7c3;
+  --sans: "IBM Plex Sans Thai",sans-serif;
+  --display: "Rajdhani","IBM Plex Sans Thai",sans-serif;
+}

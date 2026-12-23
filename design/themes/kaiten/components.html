@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ซูชิสายพานฮารุ · บิลกลางบนสายพาน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Prompt:wght@400;500;600&display=swap">
+<style>
+:root{--bg0:#f7f4ee;--bg1:#f0ebe2;--ink:#1f2a30;--muted:#526267;--a1:#e4572e;--a2:#5b9279;--a3:#f0b429;--line:rgba(31,42,48,.22);--soft:#e9e1d5;--sans:"Prompt","Leelawadee UI",sans-serif;--display:"Dela Gothic One","Prompt",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg0)}
+body{margin:0;overflow-x:clip;background:var(--bg1);color:var(--ink);font:400 16px/1.62 var(--sans)}
+img{display:block;max-width:100%}
+a{color:var(--ink)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--a1);outline-offset:4px}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.skip{position:absolute;left:-9999px;top:8px;z-index:40;padding:10px 14px;background:var(--ink);color:var(--bg0);text-decoration:none}
+.skip:focus{left:10px}
+.inner{width:min(1120px,calc(100% - 44px));margin-inline:auto}
+.oval-shell{position:relative;margin:22px 18px;padding:112px 20px 84px;background:var(--bg0);border:22px solid var(--ink);border-radius:50% / 110px;box-shadow:inset 0 0 0 5px var(--a1),inset 0 0 0 8px var(--bg0),0 0 0 4px var(--a2)}
+.oval-shell::before{content:"";position:absolute;inset:-20px;z-index:5;border:20px dashed rgba(247,244,238,.64);border-radius:inherit;pointer-events:none}
+.rider{position:absolute;z-index:6;width:52px;height:52px;border:3px solid var(--ink);border-radius:50%;background:var(--bg0);box-shadow:0 7px 0 rgba(31,42,48,.2);display:grid;place-items:center}
+.rider::before{content:"";width:30px;height:18px;border-radius:50%;background:var(--bg0);border:1px solid rgba(31,42,48,.45);box-shadow:inset 0 0 0 3px var(--rim)}
+.rider::after{content:"";position:absolute;width:15px;height:6px;border-radius:50%;background:var(--food)}
+.rider.top{top:-28px;left:16%;--rim:#f0b429;--food:#e4572e;animation:rideTop 9s ease-in-out infinite alternate}
+.rider.left{left:-8px;top:27%;--rim:#e4572e;--food:#5b9279;animation:rideSide 10s ease-in-out infinite alternate}
+.rider.right{right:-8px;top:44%;--rim:#5b9279;--food:#c9d6df;animation:rideSide 12s ease-in-out infinite alternate-reverse}
+.rider.bottom{bottom:-28px;left:31%;--rim:#c9d6df;--food:#f0b429;animation:rideTop 11s ease-in-out infinite alternate-reverse}
+.rider.lowright{bottom:-28px;right:18%;--rim:#1f2a30;--food:#e4572e;animation:rideTop 8s ease-in-out infinite alternate}
+@keyframes rideTop{to{transform:translateX(120px) rotate(8deg)}}
+@keyframes rideSide{to{transform:translateY(130px) rotate(-7deg)}}
+.counter-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;width:min(880px,calc(100% - 24px));margin:0 auto 30px;padding:8px 0 16px;border-bottom:2px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand-mark{width:38px;height:38px;flex:none;border:3px solid var(--ink);border-radius:50%;background:var(--a1);position:relative}
+.brand-mark::after{content:"";position:absolute;inset:8px 4px;border-radius:50%;background:var(--bg0);border:1px solid var(--ink)}
+.brand span{display:block;font:600 15px/1.35 var(--sans)}
+.brand small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+nav{display:flex;justify-content:center;align-items:center;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;text-decoration:none;white-space:nowrap;font-weight:600;border-bottom:3px solid transparent}
+nav a[aria-current=page]{border-bottom-color:var(--a1)}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border:1px solid var(--ink);border-radius:12px;background:var(--bg0);color:var(--ink);font-weight:600;text-decoration:none}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--ink);color:var(--bg0)}
+.btn.primary:hover{background:#314249}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed}
+.btn.small{min-height:44px;padding:0 14px;font-size:15px;border-radius:8px}
+.hero{position:relative;height:560px;overflow:hidden;border:2px solid var(--ink);border-radius:140px 140px 18px 18px;background:var(--bg1)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.hero-ticket{position:absolute;left:24px;bottom:22px;width:min(540px,calc(100% - 48px));padding:24px 26px 25px;background:var(--bg0);border:2px solid var(--ink);border-left:10px solid var(--a1);border-radius:0 18px 18px 0}
+.eyebrow{display:block;margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.45;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h1{margin-bottom:10px;font:400 clamp(42px,5vw,66px)/1.34 var(--display);letter-spacing:-.02em}
+.hero-ticket p{margin-bottom:18px;max-width:440px;color:var(--muted);font-size:17px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.section{margin-top:48px}
+.section-head{text-align:center;max-width:700px;margin:0 auto 24px}
+.section-head h2{margin:0 0 8px;font:400 clamp(31px,4vw,48px)/1.34 var(--display)}
+.section-head p{margin:0;color:var(--muted)}
+.bill-stage{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:20px;align-items:stretch}
+.stack-room{position:relative;min-width:0;min-height:470px;padding:24px;border:2px solid var(--ink);border-radius:160px 160px 18px 18px;background:var(--bg1);overflow:hidden}
+.stack-room::before{content:"";position:absolute;left:0;right:0;bottom:76px;height:28px;background:repeating-linear-gradient(90deg,var(--ink) 0 36px,#435054 36px 40px);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.stack-room::after{content:"";position:absolute;left:0;right:0;bottom:104px;height:28px;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.stack-top{position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-left:40px}
+.stack-top h2{max-width:360px;margin:0;font:400 clamp(27px,3vw,38px)/1.34 var(--display)}
+.stack-count{flex:none;min-width:112px;padding:8px 12px;background:var(--bg0);border:1px solid var(--ink);text-align:center}
+.stack-count span{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.stack-count b{display:block;font:400 34px/1.25 var(--display);font-variant-numeric:tabular-nums}
+.plate-pile{position:absolute;z-index:3;left:50%;bottom:98px;width:min(370px,76%);height:250px;transform:translateX(-50%)}
+.pile-plate{position:absolute;left:50%;bottom:calc(var(--i) * 12px);width:calc(240px - var(--i) * 7px);height:54px;margin-left:calc(-120px + var(--i) * 3.5px);border:2px solid var(--ink);border-radius:50%;background:var(--bg0);box-shadow:inset 0 0 0 10px var(--rim),0 8px 0 rgba(31,42,48,.16);transform:translateY(calc(var(--i) * -8px))}
+.pile-plate::after{content:"";position:absolute;inset:15px 28px;border-radius:50%;background:var(--bg1);border:1px solid rgba(31,42,48,.35)}
+.pile-more{position:absolute;z-index:5;right:22px;bottom:132px;padding:5px 10px;background:var(--ink);color:var(--bg0);font-weight:600;font-size:14px;border-radius:8px}
+.stack-stats{position:absolute;z-index:4;left:24px;right:24px;bottom:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stack-stats div{min-width:0;padding:10px 8px;background:var(--bg0);border:1px solid var(--line);text-align:center}
+.stack-stats span{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.stack-stats b{display:block;font-size:19px;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums}
+.receipt{min-width:0;padding:22px 22px 24px;background:var(--bg0);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--a2)}
+.receipt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:14px;border-bottom:2px dashed var(--ink)}
+.receipt-head span{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+.receipt-head b{display:block;font:400 24px/1.36 var(--display)}
+.receipt-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.receipt-total span{font-weight:600}
+.receipt-total strong{font:400 36px/1.25 var(--display);white-space:nowrap;font-variant-numeric:tabular-nums}
+.receipt-total small{font:400 15px/1.4 var(--sans)}
+.receipt table{width:100%;border-collapse:collapse;table-layout:fixed}
+.receipt caption{text-align:left}
+.receipt th,.receipt td{padding:8px 5px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;line-height:1.45}
+.receipt th{font-weight:600}
+.receipt .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.receipt .dish-col{width:35%}.receipt .count-col{width:17%}.receipt .energy-col{width:25%}.receipt .price-col{width:23%}
+.receipt-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.receipt-foot div{padding:9px 10px;background:var(--bg1);border-left:4px solid var(--a3)}
+.receipt-foot span{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.receipt-foot b{display:block;font-size:18px;line-height:1.35;white-space:nowrap}
+.receipt-note{margin:14px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.menu-belt{margin-top:28px}
+.menu-rail{display:flex;gap:14px;overflow-x:auto;padding:24px 6px 30px;scroll-snap-type:x mandatory;scrollbar-color:var(--ink) var(--bg1)}
+.menu-rail::-webkit-scrollbar{height:8px}
+.menu-rail::-webkit-scrollbar-thumb{background:var(--ink)}
+.dish{flex:0 1 205px;min-width:174px;min-height:204px;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:6px;padding:14px 10px 12px;border:2px solid var(--ink);border-radius:16px;background:var(--bg1);color:var(--ink);scroll-snap-align:start}
+.dish:hover{transform:translateY(-4px);background:var(--bg0)}
+.dish[aria-pressed=true]{border-color:var(--a1);box-shadow:inset 0 0 0 3px var(--a1)}
+.dish svg{width:100%;height:108px;display:block}
+.dish-name{font-weight:600;line-height:1.4;text-align:center}
+.price-pill{display:inline-flex;align-items:center;justify-content:center;min-width:97px;min-height:32px;padding:2px 10px;border:1px solid var(--ink);border-radius:999px;background:var(--bg0);font-size:14px;line-height:1.4;font-weight:600;white-space:nowrap}
+.menu-legend{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:0;color:var(--muted);font-size:14px}
+.menu-legend b{color:var(--ink)}
+.belt-rule{height:22px;margin:0 0 20px;background:repeating-linear-gradient(90deg,var(--ink) 0 46px,#435054 46px 54px,var(--a3) 54px 59px,var(--ink) 59px 105px);border-block:3px solid var(--ink);background-size:105px 100%;animation:beltRun 4s linear infinite}
+@keyframes beltRun{to{background-position:105px 0}}
+.service-sign{width:min(760px,100%);margin:48px auto 22px;padding:18px 24px;background:var(--ink);color:var(--bg0);text-align:center;border-radius:8px}
+.service-sign span{display:block;margin-bottom:8px;color:var(--bg0);font-size:13px;line-height:1.4;letter-spacing:.08em}
+.service-sign h2{margin:0;font:400 clamp(28px,4vw,42px)/1.34 var(--display)}
+.service-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:stretch}
+.service-photo{margin:0;min-width:0;display:flex;flex-direction:column;background:var(--bg1);border:2px solid var(--ink);border-radius:18px;overflow:hidden}
+.service-photo img{width:100%;height:auto;min-height:0;flex:1 1 360px;object-fit:cover;object-position:center}
+.service-photo figcaption{padding:11px 14px;background:var(--bg0);color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.station-board{min-width:0;padding:20px;background:var(--bg0);border:2px solid var(--ink);border-radius:18px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:14px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+[role=tab]{min-height:44px;flex:none;padding:0 14px;border:1px solid var(--ink);border-radius:8px;background:var(--bg0);color:var(--ink);font-weight:600;white-space:nowrap}
+[role=tab][aria-selected=true]{background:var(--ink);color:var(--bg0)}
+.tab-panel{padding-top:18px;min-height:272px}
+.temp-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.temp-list div{min-width:0;padding:13px 8px;border-top:5px solid var(--a1);background:var(--bg1);text-align:center}
+.temp-list strong{display:block;font:400 29px/1.3 var(--display);white-space:nowrap}
+.temp-list span{display:block;margin-top:5px;font-size:14px;line-height:1.45}
+.tab-copy{margin:14px 0 0;color:var(--muted);font-size:15px}
+.loading-box{padding:6px 0 0}
+.loading-box p{margin:0 0 14px;color:var(--muted)}
+.loading-belt{position:relative;height:94px;overflow:hidden;background:repeating-linear-gradient(90deg,var(--ink) 0 38px,#435054 38px 44px);border-block:3px solid var(--ink)}
+.loading-belt i{position:absolute;bottom:15px;width:56px;height:24px;border:3px solid var(--ink);border-radius:50%;background:var(--bg0);box-shadow:inset 0 0 0 7px var(--rim);animation:passPlate 2.4s linear infinite}
+.loading-belt i:nth-child(1){--rim:#c9d6df;animation-delay:0s}.loading-belt i:nth-child(2){--rim:#f0b429;animation-delay:-.8s}.loading-belt i:nth-child(3){--rim:#e4572e;animation-delay:-1.6s}
+@keyframes passPlate{from{left:-70px}to{left:calc(100% + 20px)}}
+.loading-note{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.loading-note b{font-weight:600}.loading-note span{color:var(--muted);font-size:14px}
+.empty-tray{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;padding:18px;background:var(--bg1);border:1px solid var(--line)}
+.empty-tray-mark{height:94px;border:2px dashed var(--ink);border-radius:44px 44px 12px 12px;position:relative}
+.empty-tray-mark::before,.empty-tray-mark::after{content:"";position:absolute;top:23px;width:34px;height:44px;border:2px solid var(--line);background:var(--bg0)}
+.empty-tray-mark::before{left:16px}.empty-tray-mark::after{right:16px}
+.empty-tray h3{margin:0 0 5px;font:400 22px/1.35 var(--display)}
+.empty-tray p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.night-floor{margin-top:48px}
+.night-photo{position:relative;margin:0;border:2px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--bg1)}
+.night-photo img{width:100%;height:360px;object-fit:cover;object-position:center}
+.night-photo figcaption{position:absolute;right:14px;top:14px;max-width:280px;padding:7px 11px;background:var(--bg0);border:1px solid var(--ink);color:var(--muted);font-size:13px;line-height:1.45}
+.night-note{position:relative;z-index:2;width:min(1020px,calc(100% - 28px));margin:-44px auto 0;padding:22px 24px 24px;background:var(--bg0);border:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px}
+.night-note h2{margin:0 0 7px;font:400 clamp(27px,3.4vw,38px)/1.34 var(--display)}
+.night-note p{margin:0;color:var(--muted)}
+.table-counts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:0}
+.table-counts li{list-style:none;min-width:0;padding:9px 5px;border-top:5px solid var(--a2);background:var(--bg1);text-align:center}
+.table-counts span{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.table-counts b{display:block;font:400 24px/1.3 var(--display);font-variant-numeric:tabular-nums}
+.table-counts small{display:block;font-size:13px;line-height:1.4}
+.takeaway{margin-top:48px}
+.slip-photo{width:150px;height:78px;flex:none;object-fit:cover;object-position:center;border:1px solid var(--ink);border-radius:8px}
+.pickup-slip{position:relative;width:min(920px,calc(100% - 28px));margin:0 auto;padding:24px 30px 30px;background:var(--bg0);border:2px solid var(--ink);border-left:8px dashed var(--a1);border-right:8px dashed var(--a1);box-shadow:0 8px 0 var(--soft)}
+.slip-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:14px;border-bottom:2px dashed var(--ink)}
+.slip-head h2{margin:0 0 6px;font:400 clamp(28px,3.5vw,40px)/1.34 var(--display)}
+.slip-head p{margin:0;color:var(--muted)}
+.slip-stamp{flex:none;padding:7px 10px;border:2px solid var(--a2);color:var(--ink);font-weight:600;font-size:14px;line-height:1.4;white-space:nowrap;transform:rotate(-2deg)}
+.slip-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;padding:20px 0 22px}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-weight:600;line-height:1.45}
+.field input,.field select{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg0);color:var(--ink);font:400 16px/1.5 var(--sans)}
+.field input[aria-invalid=true]{border:2px solid var(--ink);box-shadow:inset 4px 0 var(--a1)}
+.field small{color:var(--muted);font-size:13px;line-height:1.45}
+.err{margin:0;color:var(--ink);font-weight:600;font-size:14px;line-height:1.45}
+.check{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:48px;font-weight:500}
+.check input{width:20px;height:20px;flex:none;accent-color:var(--a2)}
+.slip-summary{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.slip-summary span{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+.slip-summary b{display:block;font-size:20px;line-height:1.4;white-space:nowrap}
+.slip-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;padding-bottom:24px}
+.slip-status{margin:0;padding:12px 14px;background:var(--bg1);border-left:5px solid var(--a3);font-weight:600}
+footer{padding:22px 0 12px;color:var(--muted);font-size:13px;line-height:1.55;text-align:center}
+dialog{width:min(560px,calc(100vw - 32px));padding:26px;border:2px solid var(--ink);border-top:8px solid var(--a1);border-radius:10px;background:var(--bg0);color:var(--ink);box-shadow:0 18px 50px rgba(31,42,48,.25)}
+dialog::backdrop{background:rgba(31,42,48,.52)}
+dialog h2{margin:0 42px 8px 0;font:400 30px/1.34 var(--display)}
+dialog p{color:var(--muted);line-height:1.6}
+.dialog-top{display:flex;justify-content:flex-end;margin-bottom:-30px}
+.dialog-close{width:44px;height:44px;padding:0;border:1px solid var(--ink);border-radius:8px;background:var(--bg1);color:var(--ink);font-size:22px}
+.dialog-rule{margin:16px 0;padding:14px;background:var(--bg1);border-left:5px solid var(--a3)}
+.dialog-rule b{display:block;margin-bottom:4px}
+.dialog-actions{display:flex;justify-content:flex-end;margin-top:18px}
+.toast{position:fixed;z-index:50;left:20px;bottom:20px;width:min(380px,calc(100vw - 40px));padding:14px 16px;background:var(--ink);color:var(--bg0);border-left:5px solid var(--a1);border-radius:8px;box-shadow:0 12px 28px rgba(31,42,48,.25);font-size:15px;line-height:1.5;pointer-events:none}
+@media(max-width:940px){.oval-shell{padding-top:92px;border-radius:50% / 118px}.counter-head{grid-template-columns:1fr auto;width:100%}.counter-head nav{grid-column:1/-1;grid-row:2;justify-content:flex-start}.bill-stage,.service-layout,.night-note{grid-template-columns:1fr}.stack-room{min-height:450px}.night-note{width:calc(100% - 16px);margin-top:-30px}.service-photo img{flex-basis:300px;min-height:260px}}
+@media(max-width:700px){.oval-shell{margin:10px;padding:82px 8px 96px;border:14px solid var(--ink);border-radius:50% / 84px;box-shadow:inset 0 0 0 4px var(--a1),inset 0 0 0 6px var(--bg0),0 0 0 3px var(--a2)}.oval-shell::before{inset:-13px;border-width:13px}.rider{width:40px;height:40px;border-width:2px}.rider::before{width:22px;height:14px}.rider.top{top:-21px}.rider.bottom{bottom:-21px}.rider.left{left:-5px}.rider.right{right:-5px}.inner{width:calc(100% - 28px)}.counter-head{width:calc(100% - 20px);gap:10px;margin-bottom:22px}.brand small{display:none}.brand span{font-size:14px}.counter-head .btn{min-height:44px;padding:0 12px}.hero{height:470px;border-radius:80px 80px 16px 16px}.hero-ticket{left:12px;bottom:12px;width:calc(100% - 24px);padding:18px;border-left-width:7px}.hero-ticket p{font-size:15px}.hero-actions .btn{flex:1 1 150px}.section{margin-top:48px}.section-head{text-align:left}.bill-stage{gap:14px}.stack-room{min-height:430px;padding:18px;border-radius:86px 86px 14px 14px}.stack-top{display:block}.stack-top h2{font-size:26px;margin-bottom:10px}.stack-count{display:inline-block;min-width:104px}.plate-pile{width:88%;bottom:96px}.pile-plate{width:calc(190px - var(--i) * 6px);height:46px;margin-left:calc(-95px + var(--i) * 3px)}.stack-stats{gap:5px;left:14px;right:14px}.stack-stats div{padding:8px 4px}.stack-stats b{font-size:16px}.receipt{padding:18px;box-shadow:5px 5px 0 var(--a2)}.receipt-total strong{font-size:31px}.receipt th,.receipt td{padding:8px 3px;font-size:13px}.dish{flex-basis:178px;min-width:164px}.service-layout{gap:14px}.station-board,.service-photo{border-radius:14px}.service-photo img{flex-basis:260px;min-height:240px}.tab-panel{min-height:300px}.temp-list{grid-template-columns:1fr}.temp-list div{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:10px 12px}.temp-list strong{font-size:24px}.temp-list span{margin:0}.empty-tray{grid-template-columns:1fr}.empty-tray-mark{max-width:170px}.night-photo img{height:280px}.night-note{padding:18px 14px;gap:16px}.table-counts{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.table-counts li{padding:8px 2px}.table-counts b{font-size:19px}.table-counts span,.table-counts small{font-size:13px}.pickup-slip{width:calc(100% - 14px);padding:20px 16px 24px;border-left-width:5px;border-right-width:5px}.slip-head{display:block}.slip-photo{width:100%;max-width:190px;height:88px;margin-bottom:10px}.slip-stamp{display:inline-block;margin-top:10px}.slip-fields{grid-template-columns:1fr;gap:16px}.check{grid-column:auto}.slip-actions .btn{flex:1 1 160px}.toast{left:12px;bottom:12px;width:calc(100vw - 24px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#bill">ข้ามไปที่บิลกลาง</a>
+<div class="oval-shell">
+  <span class="rider top" aria-hidden="true"></span>
+  <span class="rider left" aria-hidden="true"></span>
+  <span class="rider right" aria-hidden="true"></span>
+  <span class="rider bottom" aria-hidden="true"></span>
+  <span class="rider lowright" aria-hidden="true"></span>
+
+  <header class="counter-head">
+    <a class="brand" href="#top" aria-label="ซูชิสายพานฮารุ หน้าแรก">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span><b>ซูชิสายพานฮารุ</b><small>ครัวเล็กบนสายพานเดียว</small></span>
+    </a>
+    <nav aria-label="การนำทางหลัก">
+      <a href="#bill" aria-current="page">หยิบจาน</a>
+      <a href="#kitchen">สถานีครัว</a>
+      <a href="#takeaway">รับกลับ</a>
+    </nav>
+    <button class="btn small" type="button" id="rulesButton" data-open-rules>กติกาบิล</button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-img" src="assets/canvas-01-s1.webp" alt="เชฟยืนกลางวงสายพานซูชิกับจานห้าสีในครัวไม้">
+      <div class="hero-ticket">
+        <span class="eyebrow">HARU · รอบกลางวัน 11:00–22:30</span>
+        <h1 id="hero-title">ครัวเล็ก<br>บนสายพานเดียว</h1>
+        <p>หยิบจานจากสายพานแล้วดูบิลกลางเพิ่มทีละจาน เลือกได้ห้าราคาตามสีขอบจาน</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#bill">เริ่มหยิบจาน</a>
+          <button class="btn" type="button" data-open-rules>ดูวิธีคิดบิล</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bill" aria-labelledby="bill-title">
+      <div class="section-head">
+        <span class="eyebrow">จานที่เลือกไปกองกลางโต๊ะ</span>
+        <h2 id="bill-title">บิลกลางบนสายพาน</h2>
+        <p>แตะจานบนราง จานจะซ้อนบนกองกลางและเพิ่มยอดบิล พลังงาน และส่วนประหยัดทันที</p>
+      </div>
+
+      <div class="bill-stage">
+        <div class="stack-room">
+          <div class="stack-top">
+            <h2>กองจานของคุณ</h2>
+            <div class="stack-count"><span>จานในบิล</span><b id="stackCount">2</b></div>
+          </div>
+          <div class="plate-pile" id="platePile" aria-hidden="true"></div>
+          <div class="stack-stats" aria-live="polite">
+            <div><span>ยอดบิล</span><b><span id="billCredits">100</span> เครดิต</b></div>
+            <div><span>พลังงาน</span><b><span id="energyKcal">440</span> kcal</b></div>
+            <div><span>ส่วนประหยัด</span><b><span id="savingCredits">42</span> เครดิต</b></div>
+          </div>
+        </div>
+
+        <aside class="receipt" aria-label="ใบสรุปบิลกลาง">
+          <div class="receipt-head">
+            <div><span>HARU COUNTER</span><b>ใบสรุปบิลกลาง</b></div>
+            <div><span>โต๊ะ</span><b>03</b></div>
+          </div>
+          <div class="receipt-total"><span>ยอดรวม</span><strong><span id="billTotal">100</span> <small>เครดิต</small></strong></div>
+          <table>
+            <caption class="sr-only">จำนวนจาน พลังงาน และราคาแยกตามชนิด</caption>
+            <thead><tr><th class="dish-col" scope="col">จาน</th><th class="count-col num" scope="col">จำนวน</th><th class="energy-col num" scope="col">kcal</th><th class="price-col num" scope="col">เครดิต</th></tr></thead>
+            <tbody>
+              <tr><td>มากิ</td><td class="num" data-count="0">1</td><td class="num energy-col" data-energy="0">180</td><td class="num" data-price="0">40</td></tr>
+              <tr><td>ทามาโกะ</td><td class="num" data-count="1">1</td><td class="num energy-col" data-energy="1">260</td><td class="num" data-price="1">60</td></tr>
+              <tr><td>กุนกัน</td><td class="num" data-count="2">0</td><td class="num energy-col" data-energy="2">0</td><td class="num" data-price="2">0</td></tr>
+              <tr><td>นิกิริ</td><td class="num" data-count="3">0</td><td class="num energy-col" data-energy="3">0</td><td class="num" data-price="3">0</td></tr>
+              <tr><td>เอบิ</td><td class="num" data-count="4">0</td><td class="num energy-col" data-energy="4">0</td><td class="num" data-price="4">0</td></tr>
+            </tbody>
+          </table>
+          <div class="receipt-foot">
+            <div><span>พลังงานรวม</span><b><span id="receiptEnergy">440</span> kcal</b></div>
+            <div><span>ประหยัดจากชุดกลาง</span><b><span id="receiptSaving">42</span> เครดิต</b></div>
+          </div>
+          <p class="receipt-note">เริ่มต้นด้วยมากิ 1 จานและทามาโกะ 1 จาน ตัวเลขพลังงานและส่วนประหยัดเป็นค่าสมมติสำหรับหน้านี้</p>
+        </aside>
+      </div>
+
+      <div class="menu-belt">
+        <div class="belt-rule" aria-hidden="true"></div>
+        <div class="section-head">
+          <h2>เลือกจานจากราง</h2>
+          <p>ทุกจานหยิบซ้ำได้ กด Enter หรือ Space เพื่อเพิ่ม และใช้ปุ่มลูกศรเพื่อเลื่อนระหว่างจาน</p>
+        </div>
+        <div class="menu-rail" role="group" aria-label="จานซูชิห้าราคา">
+          <button class="dish" type="button" data-dish="0" aria-pressed="true">
+            <svg viewBox="0 0 160 92" aria-hidden="true"><ellipse cx="80" cy="73" rx="58" ry="11" fill="rgba(31,42,48,.17)"/><ellipse cx="80" cy="58" rx="63" ry="26" fill="#c9d6df" stroke="#1f2a30" stroke-width="3"/><ellipse cx="80" cy="54" rx="48" ry="18" fill="#f7f4ee" stroke="rgba(31,42,48,.45)"/><g stroke="#1f2a30" stroke-width="3"><circle cx="58" cy="49" r="13" fill="#1f2a30"/><circle cx="82" cy="44" r="13" fill="#1f2a30"/><circle cx="105" cy="50" r="12" fill="#1f2a30"/></g><circle cx="58" cy="49" r="5" fill="#e4572e"/><circle cx="82" cy="44" r="5" fill="#f0b429"/><circle cx="105" cy="50" r="5" fill="#5b9279"/></svg>
+            <span class="dish-name">มากิสามคำ</span><span class="price-pill">40 เครดิต</span>
+          </button>
+          <button class="dish" type="button" data-dish="1" aria-pressed="true">
+            <svg viewBox="0 0 160 92" aria-hidden="true"><ellipse cx="80" cy="73" rx="58" ry="11" fill="rgba(31,42,48,.17)"/><ellipse cx="80" cy="58" rx="63" ry="26" fill="#f0b429" stroke="#1f2a30" stroke-width="3"/><ellipse cx="80" cy="54" rx="48" ry="18" fill="#f7f4ee" stroke="rgba(31,42,48,.45)"/><rect x="53" y="40" width="28" height="18" rx="4" fill="#f0b429" stroke="#1f2a30" stroke-width="2.5"/><rect x="82" y="39" width="28" height="18" rx="4" fill="#f0b429" stroke="#1f2a30" stroke-width="2.5"/><path d="M60 41v16M90 40v16" stroke="#1f2a30" stroke-width="2.5"/></svg>
+            <span class="dish-name">ทามาโกะ</span><span class="price-pill">60 เครดิต</span>
+          </button>
+          <button class="dish" type="button" data-dish="2" aria-pressed="false">
+            <svg viewBox="0 0 160 92" aria-hidden="true"><ellipse cx="80" cy="73" rx="58" ry="11" fill="rgba(31,42,48,.17)"/><ellipse cx="80" cy="58" rx="63" ry="26" fill="#e4572e" stroke="#1f2a30" stroke-width="3"/><ellipse cx="80" cy="54" rx="48" ry="18" fill="#f7f4ee" stroke="rgba(31,42,48,.45)"/><path d="M52 47c0-12 10-18 18-18s18 6 18 18v8H52z" fill="#1f2a30"/><path d="M74 47c0-12 10-18 18-18s18 6 18 18v8H74z" fill="#1f2a30"/><g fill="#e4572e"><circle cx="60" cy="41" r="3"/><circle cx="70" cy="45" r="3"/></g><g fill="#f0b429"><circle cx="83" cy="40" r="3"/><circle cx="93" cy="45" r="3"/></g></svg>
+            <span class="dish-name">กุนกันคาโว่</span><span class="price-pill">80 เครดิต</span>
+          </button>
+          <button class="dish" type="button" data-dish="3" aria-pressed="false">
+            <svg viewBox="0 0 160 92" aria-hidden="true"><ellipse cx="80" cy="73" rx="58" ry="11" fill="rgba(31,42,48,.17)"/><ellipse cx="80" cy="58" rx="63" ry="26" fill="#5b9279" stroke="#1f2a30" stroke-width="3"/><ellipse cx="80" cy="54" rx="48" ry="18" fill="#f7f4ee" stroke="rgba(31,42,48,.45)"/><rect x="47" y="44" width="29" height="15" rx="8" fill="#f7f4ee" stroke="#1f2a30" stroke-width="2"/><rect x="82" y="43" width="29" height="15" rx="8" fill="#f7f4ee" stroke="#1f2a30" stroke-width="2"/><path d="M45 42c9-12 22-12 31-2-11 2-19 6-31 2zM79 41c9-12 22-12 31-2-11 2-19 6-31 2z" fill="#e4572e" stroke="#1f2a30" stroke-width="2"/></svg>
+            <span class="dish-name">นิกิริแซลมอน</span><span class="price-pill">100 เครดิต</span>
+          </button>
+          <button class="dish" type="button" data-dish="4" aria-pressed="false">
+            <svg viewBox="0 0 160 92" aria-hidden="true"><ellipse cx="80" cy="73" rx="58" ry="11" fill="rgba(31,42,48,.17)"/><ellipse cx="80" cy="58" rx="63" ry="26" fill="#1f2a30" stroke="#1f2a30" stroke-width="3"/><ellipse cx="80" cy="54" rx="48" ry="18" fill="#f7f4ee" stroke="rgba(31,42,48,.45)"/><path d="M49 55c5-14 19-18 32-16 13 2 22 8 29 16-13-5-23-7-34-6-12 1-19 3-27 6z" fill="#e4572e" stroke="#1f2a30" stroke-width="2"/><path d="M60 48l3 10M72 45l2 12M85 46l1 12M97 49l-1 10" stroke="#f7f4ee" stroke-width="3"/><rect x="52" y="56" width="18" height="8" rx="4" fill="#f7f4ee" stroke="#1f2a30" stroke-width="1.5"/><rect x="84" y="55" width="18" height="8" rx="4" fill="#f7f4ee" stroke="#1f2a30" stroke-width="1.5"/></svg>
+            <span class="dish-name">เอบินิกกิริ</span><span class="price-pill">120 เครดิต</span>
+          </button>
+        </div>
+        <p class="menu-legend"><b>ราคาตามสีขอบ</b><span>เทา 40 · เหลือง 60 · ส้ม 80 · เขียว 100 · ดำ 120</span></p>
+      </div>
+    </section>
+
+    <section id="kitchen" aria-labelledby="kitchen-title">
+      <div class="service-sign"><span>สถานีหลังสายพาน</span><h2 id="kitchen-title">สามอุณหภูมิ หนึ่งรอบครัว</h2></div>
+      <div class="service-layout">
+        <figure class="service-photo">
+          <img src="assets/canvas-05-s5.webp" alt="สามสถานีเตรียมซูชิตามแนวสายพานทั้งข้าว น้ำส้ม และมือปั้นเรียงหลังสายพานวงรี">
+          <figcaption>ข้าว น้ำส้ม และมือปั้นอยู่คนละสถานีตามแนวสายพาน</figcaption>
+        </figure>
+        <div class="station-board">
+          <div class="tabs" role="tablist" aria-label="สถานะสถานีครัว">
+            <button type="button" role="tab" id="tab-live" aria-selected="true" aria-controls="panel-live">กำลังทำงาน</button>
+            <button type="button" role="tab" id="tab-load" aria-selected="false" aria-controls="panel-load" tabindex="-1">รับรายการ</button>
+            <button type="button" role="tab" id="tab-empty" aria-selected="false" aria-controls="panel-empty" tabindex="-1">โต๊ะรอ</button>
+          </div>
+          <div class="tab-panel" id="panel-live" role="tabpanel" aria-labelledby="tab-live">
+            <div class="temp-list">
+              <div><strong>63°C</strong><span>ข้าวหุงสุก</span></div>
+              <div><strong>22°C</strong><span>น้ำส้มผสม</span></div>
+              <div><strong>31°C</strong><span>มือปั้น</span></div>
+            </div>
+            <p class="tab-copy">ตัวเลขใช้เล่าจังหวะการเตรียมในครัว ไม่ใช่เกณฑ์ความปลอดภัยของอาหาร</p>
+          </div>
+          <div class="tab-panel" id="panel-load" role="tabpanel" aria-labelledby="tab-load" hidden>
+            <div class="loading-box" aria-busy="true">
+              <p>กำลังยกจานรอบใหม่เข้าสายพาน ระวังอย่าให้บิลกลางหลุดจากโต๊ะ</p>
+              <div class="loading-belt" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="loading-note"><b>ถาดถัดไปออกจากครัวใน 18 วินาที</b><span>ยังไม่เพิ่มยอดบิล</span></div>
+            </div>
+          </div>
+          <div class="tab-panel" id="panel-empty" role="tabpanel" aria-labelledby="tab-empty" hidden>
+            <div class="empty-tray">
+              <div class="empty-tray-mark" aria-hidden="true"></div>
+              <div><h3>ยังไม่มีโต๊ะว่าง</h3><p>ทั้งห้าโต๊ะกำลังนั่งอยู่ กดแจ้งเตือนเพื่อให้พนักงานเก็บชื่อไว้ก่อน</p><button class="btn small" type="button" id="notifySeat">แจ้งเมื่อโต๊ะว่าง</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="night-floor" aria-labelledby="night-title">
+      <figure class="night-photo">
+        <img src="assets/canvas-06-s6.webp" alt="กองจานห้าฝั่งสูงไม่เท่ากันเรียงบนเคานต์เตอร์พร้อมป้ายเลขโต๊ะ">
+        <figcaption>กองจานห้ากองบนเคาน์เตอร์หลังครัว</figcaption>
+      </figure>
+      <div class="night-note">
+        <div><h2 id="night-title">ห้ากองจานของคืนนี้</h2><p>ยอดจานที่ลูกค้าส่งคืนแต่ละโต๊ะ ค่ากลางอยู่ที่ 24 จาน ส่วนโต๊ะ 3 สูงกว่าค่ากลาง 7 จาน</p></div>
+        <ol class="table-counts" aria-label="จำนวนจานคืนกลับของห้าโต๊ะ">
+          <li><span>โต๊ะ 1</span><b>18</b><small>จาน</small></li>
+          <li><span>โต๊ะ 2</span><b>24</b><small>จาน</small></li>
+          <li><span>โต๊ะ 3</span><b>31</b><small>จาน</small></li>
+          <li><span>โต๊ะ 4</span><b>22</b><small>จาน</small></li>
+          <li><span>โต๊ะ 5</span><b>27</b><small>จาน</small></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="takeaway" id="takeaway" aria-labelledby="takeaway-title">
+      <form class="pickup-slip" id="pickupForm" novalidate>
+        <div class="slip-head">
+          <div><span class="eyebrow">PICK-UP SLIP · HARU 03</span><h2 id="takeaway-title">ใบรับอาหารกลับบ้าน</h2><p>กรอกชื่อและเวลารับ ครัวจะพิมพ์ยอดจากบิลกลางลงใบนี้</p></div>
+          <img class="slip-photo" src="assets/canvas-08-s8.webp" alt="จานสุดท้ายเคลื่อนออกตามสายพานเฉียงข้างที่รองและถ้วยชา"><span class="slip-stamp">รอพิมพ์</span>
+        </div>
+        <div class="slip-fields">
+          <div class="field"><label for="guestName">ชื่อบนถาด</label><input id="guestName" type="text" value="คุณภาณุ" autocomplete="name"><small>พนักงานจะเรียกชื่อนี้ที่ช่องรับกลับ</small></div>
+          <div class="field"><label for="pickupTime">เวลารับอาหาร</label><select id="pickupTime"><option>12:00 น.</option><option>12:30 น.</option><option>13:00 น.</option><option>18:30 น.</option></select></div>
+          <div class="field"><label for="phone">เบอร์โทรสำหรับแจ้งเตือน</label><input id="phone" type="text" inputmode="tel" value="08" aria-invalid="true" aria-describedby="phoneHelp phoneError"><small id="phoneHelp">ใช้เฉพาะแจ้งเมื่อถาดพร้อม</small><p class="err" id="phoneError">ไม่ผ่าน · กรอกเบอร์โทร 9–10 หลัก</p></div>
+          <div class="field"><label for="allergyNote">หมายเหตุสำหรับครัว</label><input id="allergyNote" type="text" placeholder="เช่น ไม่ใส่ผักชี"></div>
+          <label class="check"><input id="keepCool" type="checkbox" checked><span>ใส่ถุงกระดาษเก็บความเย็น</span></label>
+        </div>
+        <div class="slip-summary">
+          <div><span>ยอดที่จะพิมพ์</span><b><span id="pickupBill">100</span> เครดิต</b></div>
+          <div><span>จานในถาด</span><b><span id="pickupStack">2</span> จาน</b></div>
+          <div><span>รอบครัว</span><b id="pickupRound">12:30 น.</b></div>
+        </div>
+        <div class="slip-actions">
+          <button class="btn primary" type="submit">พิมพ์ใบรับอาหาร</button>
+          <button class="btn" type="button" id="saveDraft">เก็บฉบับร่าง</button>
+          <button class="btn" type="button" disabled>ครัวรับแล้ว</button>
+        </div>
+        <p class="slip-status" role="status" aria-live="polite" id="slipStatus">ยังไม่พิมพ์ · ตรวจเบอร์โทรก่อนยืนยัน</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="inner">ซูชิสายพานฮารุเป็นร้านสมมติในแบบจำลอง · เครดิตและ kcal บนหน้านี้เป็นหน่วยคำนวณสมมติ ไม่ใช่เงินจริงหรือข้อมูลโภชนาการรับรอง</footer>
+</div>
+
+<dialog id="rulesDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-top"><button class="dialog-close" type="button" id="closeDialog" aria-label="ปิดกติกาบิล">×</button></div>
+  <span class="eyebrow">HARU · กติกาหยิบจาน</span>
+  <h2 id="dialogTitle">ทุกจานไปกองกลาง</h2>
+  <p>บิลเริ่มจากมากิหนึ่งจานกับทามาโกะหนึ่งจาน รวม 2 จาน 100 เครดิต และ 440 kcal เมื่อหยิบจานเพิ่ม กองกลาง ใบสรุป และยอดรับกลับจะเปลี่ยนพร้อมกัน</p>
+  <p class="dialog-rule"><b>สีขอบจานบอกราคา</b>เทา 40 · เหลือง 60 · ส้ม 80 · เขียว 100 · ดำ 120 เครดิต</p>
+  <div class="dialog-actions"><button class="btn primary" type="button" id="dialogOk">เข้าใจแล้ว</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>พร้อมรับจาน</div>
+
+<script>
+(()=>{
+  const dishes=[
+    {name:'มากิสามคำ',price:40,kcal:180,saving:18,rim:'#c9d6df'},
+    {name:'ทามาโกะ',price:60,kcal:260,saving:24,rim:'#f0b429'},
+    {name:'กุนกันคาโว่',price:80,kcal:340,saving:32,rim:'#e4572e'},
+    {name:'นิกิริแซลมอน',price:100,kcal:420,saving:40,rim:'#5b9279'},
+    {name:'เอบินิกกิริ',price:120,kcal:500,saving:48,rim:'#1f2a30'}
+  ];
+  const state={stack:2,bill:100,energy:440,saving:42,counts:[1,1,0,0,0],history:[0,1]};
+  const $=(s)=>document.querySelector(s);
+  const set=(s,v)=>document.querySelectorAll(s).forEach(e=>e.textContent=v);
+  function render(){
+    $('#stackCount').textContent=state.stack;
+    $('#billCredits').textContent=state.bill;
+    $('#energyKcal').textContent=state.energy;
+    $('#savingCredits').textContent=state.saving;
+    $('#billTotal').textContent=state.bill;
+    $('#receiptEnergy').textContent=state.energy;
+    $('#receiptSaving').textContent=state.saving;
+    $('#pickupBill').textContent=state.bill;
+    $('#pickupStack').textContent=state.stack;
+    dishes.forEach((d,i)=>{
+      document.querySelector('[data-count="'+i+'"]').textContent=state.counts[i];
+      document.querySelector('[data-energy="'+i+'"]').textContent=state.counts[i]*d.kcal;
+      document.querySelector('[data-price="'+i+'"]').textContent=state.counts[i]*d.price;
+    });
+    document.querySelectorAll('.dish').forEach((b,i)=>b.setAttribute('aria-pressed',state.counts[i]>0?'true':'false'));
+    const pile=$('#platePile');pile.replaceChildren();
+    const visible=state.history.slice(-10);
+    visible.forEach((dishIndex,pos)=>{
+      const span=document.createElement('span');span.className='pile-plate';span.style.setProperty('--i',pos);span.style.setProperty('--rim',dishes[dishIndex].rim);pile.appendChild(span);
+    });
+    const old=pile.querySelector('.pile-more');if(old)old.remove();
+    if(state.stack>visible.length){const badge=document.createElement('span');badge.className='pile-more';badge.textContent='+'+(state.stack-visible.length)+' จาน';pile.appendChild(badge);}
+  }
+  let toastTimer;
+  function toast(text){
+    const t=$('#toast');t.textContent=text;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,4200);
+  }
+  function addDish(i){
+    if(state.stack>=99){toast('บิลเต็ม 99 จานแล้ว');return;}
+    const d=dishes[i];state.stack+=1;state.bill+=d.price;state.energy+=d.kcal;state.saving+=d.saving;state.counts[i]+=1;state.history.push(i);render();
+    toast('เพิ่ม'+d.name+' '+d.price+' เครดิต · ยอดบิล '+state.bill+' เครดิต');
+  }
+  const dishButtons=[...document.querySelectorAll('.dish')];
+  dishButtons.forEach((b,i)=>{
+    b.addEventListener('click',()=>addDish(i));
+    b.addEventListener('keydown',e=>{
+      if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();
+      let j=i;
+      if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(i+1)%dishButtons.length;
+      if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(i-1+dishButtons.length)%dishButtons.length;
+      if(e.key==='Home')j=0;if(e.key==='End')j=dishButtons.length-1;
+      dishButtons[j].focus();
+    });
+  });
+
+  const tabs=[...document.querySelectorAll('[role=tab]')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+  function selectTab(i,focus=true){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[j].hidden=!on;});if(focus)tabs[i].focus();}
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>selectTab(i,false));
+    t.addEventListener('keydown',e=>{let j=i;if(e.key==='ArrowRight')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;else return;e.preventDefault();selectTab(j);});
+  });
+  $('#notifySeat').addEventListener('click',()=>toast('บันทึกชื่อแล้ว · จะแจ้งเมื่อโต๊ะว่าง'));
+
+  const dialog=$('#rulesDialog');let dialogOpener=null;
+  function openDialog(trigger){dialogOpener=trigger;dialog.showModal();}
+  document.querySelectorAll('[data-open-rules]').forEach(b=>b.addEventListener('click',()=>openDialog(b)));
+  dialog.addEventListener('close',()=>dialogOpener?.focus());
+  $('#closeDialog').addEventListener('click',()=>dialog.close());
+  $('#dialogOk').addEventListener('click',()=>dialog.close());
+
+  const form=$('#pickupForm'),phone=$('#phone'),phoneError=$('#phoneError'),guest=$('#guestName'),pickup=$('#pickupTime');
+  function validPhone(){return /^\d{9,10}$/.test(phone.value.replace(/\D/g,''))}
+  function paintPhone(){const ok=validPhone();phone.setAttribute('aria-invalid',ok?'false':'true');phoneError.hidden=ok;return ok;}
+  phone.addEventListener('input',paintPhone);
+  pickup.addEventListener('change',()=>{$('#pickupRound').textContent=pickup.value;});
+  $('#saveDraft').addEventListener('click',()=>{$('#slipStatus').textContent='บันทึกฉบับร่างแล้ว · ยังไม่พิมพ์';toast('เก็บฉบับร่างใบรับอาหารแล้ว');});
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!guest.value.trim()){guest.focus();$('#slipStatus').textContent='ไม่ผ่าน · กรอกชื่อบนถาดก่อนพิมพ์';toast('กรุณากรอกชื่อบนถาด');return;}
+    if(!paintPhone()){phone.focus();$('#slipStatus').textContent='ไม่ผ่าน · กรอกเบอร์โทร 9–10 หลักก่อนพิมพ์';toast('ตรวจเบอร์โทรก่อนพิมพ์ใบรับอาหาร');return;}
+    $('#slipStatus').textContent='พร้อมพิมพ์ · ยอด '+state.bill+' เครดิต · '+state.stack+' จาน';
+    $('#slipStatus').style.borderLeftColor='var(--a2)';
+    toast('พิมพ์ใบรับอาหารแล้ว · ครัวจะรับยอด '+state.bill+' เครดิต');
+  });
+  render();
+})();
+</script>
+</body>
+</html>

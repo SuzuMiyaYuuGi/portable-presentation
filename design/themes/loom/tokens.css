@@ -1,0 +1,19 @@
+/* Mudmee Loom: tokens for any UI. Generated from implement/assets/templates/loom.html */
+:root {
+  --a1: #f3e2c2;
+  --a2: #d9a441;
+  --a3: #1f6f6b;
+  --grad: linear-gradient(#f3e2c2,#f3e2c2);
+  --bg0: #2a1338;
+  --bg1: #6b1f4a;
+  --ink: #f3e2c2;
+  --muted: #e8d4bc;
+  --line: rgba(217,164,65,.38);
+  --glass: #6b1f4a;
+  --soft: #3a1638;
+  --slide-bg: #2a1338;
+  --hdr-ink: #f3e2c2;
+  --hdr-muted: #e8d4bc;
+  --sans: Maitree,"Leelawadee UI",sans-serif;
+  --display: Alice,Maitree,serif;
+}

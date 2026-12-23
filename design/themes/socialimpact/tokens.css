@@ -1,0 +1,19 @@
+/* Social Impact Report: tokens for any UI. Generated from implement/assets/templates/socialimpact.html */
+:root {
+  --a1: #0f766e;
+  --a2: #1d4ed8;
+  --a3: #f97316;
+  --grad: linear-gradient(#0f766e,#0f766e);
+  --bg0: #f0fdfa;
+  --bg1: #ffffff;
+  --ink: #153c3b;
+  --muted: #3f5a57;
+  --line: rgba(21,60,59,.2);
+  --glass: #ffffff;
+  --soft: #d9f2ec;
+  --slide-bg: #f0fdfa;
+  --hdr-ink: #153c3b;
+  --hdr-muted: #3f5a57;
+  --sans: "Anuphan","Leelawadee UI",sans-serif;
+  --display: "Anuphan","Public Sans",sans-serif;
+}

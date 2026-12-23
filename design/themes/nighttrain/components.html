@@ -1,0 +1,371 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รถไฟสายดาวใต้ · จองเตียงรถนอน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Federo&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#101733;--bg1:#27305e;--soft:#1d274e;--ink:#f7efe1;--muted:#b7c1cf;--a1:#f3c77a;--a2:#f7efe1;--a3:#5f7a8a;--rust:#c4553b;--line:rgba(243,199,122,.24);--paper:#f7efe1;--paper-muted:#4e5862;--paper-rust:#7f2e25;--display:"Federo","Prompt",sans-serif;--sans:"Prompt","Leelawadee UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--sans)}
+img{display:block;max-width:100%}
+a{color:var(--a1);text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--a2);outline-offset:4px}
+.wrap{width:min(1240px,calc(100% - 48px));margin-inline:auto}
+.trainbar{background:var(--bg0);padding:16px 0 0}
+.trainbar-in{min-height:64px;padding:0 18px;background:#2d1e1d;border:1px solid rgba(243,199,122,.55);border-radius:3px;box-shadow:0 5px 14px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none}
+.moon-mark{width:28px;height:28px;color:var(--a1);flex:none}
+.brand b{display:block;font-size:15px;font-weight:500;line-height:1.35}
+.brand small{display:block;font-size:14px;color:var(--muted);line-height:1.4}
+.sitenav{display:flex;align-items:center;gap:4px}
+.sitenav a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;color:var(--ink);text-decoration:none;border-bottom:3px solid transparent;font-size:15px}
+.sitenav a:hover{background:var(--soft)}
+.sitenav a[aria-current=page]{border-bottom-color:var(--a1);font-weight:500}
+.car-section{position:relative;border-bottom:2px solid var(--a1);background:var(--bg0)}
+.car-wrap{position:relative;width:100%;height:560px;overflow:hidden}
+.car-viewport{width:100%;height:560px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain}
+.car-viewport::-webkit-scrollbar{display:none}
+.car-inner{position:relative;width:1280px;height:560px}
+.car-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.car-heading{position:absolute;z-index:3;left:180px;top:22px;width:min(660px,calc(100% - 360px));padding:16px 22px 18px;background:#24171a;border-left:5px solid var(--a1);box-shadow:0 14px 28px rgba(0,0,0,.28)}
+.eyebrow{display:block;color:var(--a1);font-size:14px;font-weight:500;letter-spacing:.08em}
+.car-heading h1{font:500 58px/1.34 var(--display);letter-spacing:-.02em;margin:6px 0 6px;color:var(--ink)}
+.car-heading p{max-width:560px;margin:0 0 12px;color:var(--ink);font-size:16px;line-height:1.5}
+.car-heading .btn{margin-top:2px}
+.btn{min-height:44px;padding:0 18px;border:2px solid var(--a1);border-radius:4px;background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:400 16px/1.4 var(--sans)}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--a1);border-color:var(--a1);color:var(--bg0)}
+.btn.primary:hover{background:var(--a2);border-color:var(--a2);color:var(--bg0)}
+.btn:active{transform:translateY(2px)}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed}
+.btn.text{border-color:transparent;padding:0 8px;color:var(--a1);text-decoration:underline;text-decoration-color:var(--a1);text-underline-offset:5px}
+.btn.text:hover{background:transparent;color:var(--a2)}
+.berth-layer{position:absolute;inset:0;pointer-events:none}
+.berth{position:absolute;border:2px solid transparent;border-radius:8px;background:transparent;padding:0;pointer-events:auto;display:flex;align-items:flex-start;justify-content:flex-start}
+.berth:hover{border-color:rgba(243,199,122,.65)}
+.berth[aria-pressed=true]{border:3px solid var(--a1);background:rgba(243,199,122,.12);box-shadow:0 0 0 2px rgba(16,23,51,.88)}
+.berth:disabled{cursor:not-allowed}
+.berth-tag{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:3px 9px;border:1px solid var(--soft);border-radius:4px;background:var(--ink);color:var(--bg0);font-size:14px;line-height:1.4;white-space:nowrap;margin:6px}
+.berth-tag b{font-weight:500}
+.berth[aria-pressed=true] .berth-tag{background:var(--a1);border-color:var(--bg0);color:var(--bg0)}
+.berth:disabled .berth-tag{background:var(--soft);border-color:var(--soft);color:var(--muted)}
+.car-console{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:24px 0}
+.berth-readout{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.berth-readout b{font-size:22px;font-weight:500}
+.berth-readout span{color:var(--muted);font-size:15px}
+.status{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;border:1px solid var(--a1);border-radius:4px;background:var(--bg0);color:var(--ink);font-size:15px;white-space:nowrap}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a1);flex:none}
+.status.check::before{background:transparent;border:2px solid var(--a3)}
+.status.closed::before{border-radius:0;background:var(--muted)}
+.scroll-hint{position:absolute;z-index:4;right:16px;bottom:12px;padding:6px 10px;background:#24171a;color:var(--muted);border:1px solid rgba(243,199,122,.42);border-radius:4px;font-size:14px}
+.timetable{padding:64px 0 58px;border-bottom:1px solid var(--line)}
+.timetable-head{display:block;margin-bottom:24px}
+.timetable-head h2{font:500 48px/1.34 var(--display);margin:6px 0 8px;color:var(--ink)}
+.timetable-head p{margin:0;max-width:760px;color:var(--muted);font-size:16px;line-height:1.6}
+.speed-panel{display:grid;grid-template-columns:minmax(150px,.55fr) minmax(280px,1.3fr) minmax(260px,.9fr);gap:24px;align-items:center;padding:20px 22px;background:var(--bg1);border:1px solid var(--line);border-radius:6px}
+.speed-copy > span{display:block;color:var(--muted);font-size:14px}
+.speed-copy b{display:flex;align-items:baseline;gap:4px;font:500 46px/1.2 var(--display);color:var(--a1);font-variant-numeric:tabular-nums;white-space:nowrap}
+.speed-copy b > span{display:inline;color:inherit;font:inherit}
+.speed-copy small{font:400 16px/1.4 var(--sans);color:var(--ink);margin-left:0;white-space:nowrap;flex:none}
+.speed-control{min-height:64px;padding:0 24px;display:flex;align-items:center;touch-action:pan-y;cursor:grab}
+.speed-control[data-dragging=true]{cursor:grabbing}
+.speed-track{position:relative;width:100%;height:5px;border-radius:5px;background:linear-gradient(90deg,#39456b,#8e7650 55%,var(--rust));box-shadow:inset 0 3px 10px rgba(0,0,0,.45)}
+.speed-knob{position:absolute;left:var(--p,50%);top:50%;width:44px;height:48px;margin:-24px 0 0 -22px;border:3px solid var(--bg0);border-radius:9px 9px 15px 15px;background:linear-gradient(90deg,#b78a47,var(--a1) 48%,#ae7b39);box-shadow:0 0 0 3px var(--rust),0 8px 14px rgba(0,0,0,.32)}
+.speed-knob::after{content:"";position:absolute;left:17px;top:7px;width:5px;height:30px;border-radius:4px;background:rgba(255,255,255,.35)}
+.speed-results{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+.speed-results figure{margin:0}
+.speed-results img{width:150px;height:92px;object-fit:cover;border:2px solid var(--a1);border-radius:4px}
+.speed-results figcaption{font-size:14px;color:var(--muted);margin-top:4px}
+.speed-results dl{margin:0;display:grid;gap:10px}
+.speed-results dl div{border-left:3px solid var(--a1);padding-left:12px}
+.speed-results dt{font-size:14px;color:var(--muted)}
+.speed-results dd{margin:0;font:500 24px/1.3 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.window-scroll{margin-top:24px}
+.window-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.departure-window{min-height:300px;padding:0;border:2px solid #9f7a43;border-radius:8px;background:var(--bg0);color:var(--ink);text-align:left;overflow:hidden;display:flex;flex-direction:column}
+.departure-window:hover{border-color:var(--a1)}
+.departure-window[aria-selected=true]{border-color:var(--a1);box-shadow:0 0 0 3px rgba(243,199,122,.24),0 14px 26px rgba(0,0,0,.28)}
+.departure-window figure{margin:0;height:168px;overflow:hidden;background:var(--soft)}
+.departure-window img{width:100%;height:100%;object-fit:cover}
+.window-ticket{display:grid;gap:3px;padding:13px 15px 14px;background:var(--ink);color:var(--bg0);flex:1;align-content:start}
+.window-ticket b{font:500 18px/1.35 var(--sans);color:var(--bg0)}
+.window-ticket span{font-size:14px;line-height:1.5;color:var(--paper-muted)}
+.window-ticket .stamp{align-self:start;margin-top:3px}
+.stamp{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:0 9px;border:2px solid var(--bg0);border-radius:3px;color:var(--bg0);font-size:14px;line-height:1.3;white-space:nowrap;background:transparent}
+.stamp::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rust);flex:none}
+.stamp.check::before{background:transparent;border:2px solid var(--paper-muted)}
+.stamp.closed::before{border-radius:0;background:var(--paper-muted)}
+.departure-details{margin-top:16px;border-left:3px solid var(--a1);padding-left:16px;min-height:88px}
+.departure-panel{display:flex;align-items:center;gap:18px 28px;flex-wrap:wrap}
+.departure-panel b{font-size:19px;font-weight:500}
+.departure-panel span{font-size:16px;color:var(--muted);white-space:nowrap}
+.departure-panel span b{font:500 20px/1.3 var(--display);color:var(--ink)}
+.timetable-tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 0 0}
+.form-note{font-size:14px;line-height:1.5;color:var(--muted);margin:0}
+.ticket-section{background:var(--bg0);padding:62px 0 58px;border-bottom:1px solid var(--line)}
+.ticket-wrap{padding:0 12px;position:relative}
+.ticket-paper{position:relative;background:var(--ink);color:var(--bg0);border:1px solid #b69767;border-radius:8px;padding:28px 32px 30px;box-shadow:0 28px 46px rgba(0,0,0,.38)}
+.ticket-paper::before,.ticket-paper::after{content:"";position:absolute;top:94px;width:24px;height:24px;border-radius:50%;background:var(--bg0);box-shadow:inset 0 0 0 2px #9e7a48}
+.ticket-paper::before{left:-13px}.ticket-paper::after{right:-13px}
+.ticket-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:22px}
+.ticket-head .eyebrow{color:var(--paper-rust)}
+.ticket-head h2{font:500 44px/1.34 var(--display);color:var(--bg0);margin:4px 0 0}
+.ticket-head p{color:var(--paper-muted);font-size:16px;line-height:1.55;margin:6px 0 0}
+.ticket-serial{font:400 20px/1.2 var(--display);color:var(--paper-rust);letter-spacing:.06em;white-space:nowrap}
+.ticket-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px dashed #7b847f;border-bottom:2px dashed #7b847f;padding:16px 0;margin-bottom:20px}
+.ticket-cell{padding:0 16px;border-left:1px solid rgba(16,23,51,.25)}
+.ticket-cell:first-child{padding-left:0;border-left:0}
+.ticket-cell span{display:block;font-size:14px;color:var(--paper-muted)}
+.ticket-cell b{display:block;font-size:22px;line-height:1.35;font-weight:500;color:var(--bg0);white-space:nowrap}
+.ticket-table-wrap{overflow-x:auto}
+.ticket-paper table{width:100%;border-collapse:collapse;min-width:560px}
+.ticket-paper th,.ticket-paper td{padding:12px 10px;border-bottom:1px solid rgba(16,23,51,.25);text-align:left;font-size:16px}
+.ticket-paper th{font-size:14px;color:var(--paper-muted);letter-spacing:.06em;text-transform:uppercase}
+.ticket-paper th.num,.ticket-paper td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ticket-paper .stamp{border-color:var(--bg0);color:var(--bg0)}
+.ticket-perf{height:2px;margin:24px 0;background:repeating-linear-gradient(90deg,#7b847f 0 14px,transparent 14px 22px)}
+.ticket-form h3{font:500 28px/1.34 var(--display);color:var(--bg0);margin:0 0 12px}
+.field-line{display:grid;gap:5px;margin:0 0 14px}
+.field-line label{font-size:14px;color:var(--paper-muted)}
+.field-line input,.field-line select{min-height:44px;width:100%;padding:0 4px;border:0;border-bottom:2px solid var(--bg0);border-radius:0;background:transparent;color:var(--bg0);font-size:17px}
+.field-line input:focus-visible,.field-line select:focus-visible{outline:3px solid var(--paper-rust);outline-offset:2px}
+.field-line input[aria-invalid=true]{border-bottom:3px solid var(--paper-rust)}
+.help,.error{font-size:14px;line-height:1.5;margin:0}
+.help{color:var(--paper-muted)}
+.error{color:var(--paper-rust)}
+.check-line{display:flex;align-items:center;gap:10px;min-height:44px;padding-top:4px}
+.check-line input{width:20px;height:20px;accent-color:var(--paper-rust)}
+.ticket-paper .form-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:24px 0;margin:24px 0 0}
+.ticket-paper .btn{border-color:var(--bg0);color:var(--bg0)}
+.ticket-paper .btn:hover{background:#e7d8bd}
+.ticket-paper .btn.primary{background:var(--bg0);border-color:var(--bg0);color:var(--ink)}
+.ticket-paper .btn.primary:hover{background:var(--bg1);border-color:var(--bg1);color:var(--ink)}
+.ticket-paper .btn:disabled{background:var(--muted);border-color:var(--muted);color:var(--bg0)}
+.ticket-paper .btn.text{border-color:transparent;color:var(--paper-rust);text-decoration-color:var(--paper-rust)}
+.ticket-paper .btn.text:hover{background:transparent;color:var(--bg0)}
+.ticket-paper :focus-visible{outline-color:var(--paper-rust)}
+.ticket-paper .btn.primary:focus-visible{outline-color:var(--bg0)}
+.booking-note{font-size:14px;line-height:1.5;color:var(--paper-muted);margin:0}
+.status-band{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:30px 0 36px}
+.empty-ticket,.seat-loading{display:flex;align-items:center;gap:18px;padding:8px 22px 8px 0;min-width:0}
+.seat-loading{padding-left:22px;border-left:1px solid var(--line)}
+.empty-berth{width:155px;height:90px;border:3px solid var(--a1);border-radius:10px;position:relative;flex:none;background:var(--soft)}
+.empty-berth::before{content:"";position:absolute;left:10px;top:10px;width:32%;height:28%;border-radius:7px;background:var(--ink)}
+.empty-berth::after{content:"";position:absolute;left:10px;right:10px;bottom:14px;height:12px;background:repeating-linear-gradient(90deg,var(--rust) 0 8px,transparent 8px 16px)}
+.empty-ticket h3,.seat-loading b{display:block;font-size:22px;font-weight:500;line-height:1.35;margin:0 0 4px}
+.empty-ticket p,.seat-loading p{font-size:14px;line-height:1.5;color:var(--muted);margin:0 0 10px}
+.mini-windows{display:flex;gap:6px;flex:none}
+.mini-windows span{width:44px;height:58px;border:2px solid #9f7a43;border-radius:7px;background:linear-gradient(180deg,#182d56,#101733);position:relative;overflow:hidden}
+.mini-windows span::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(243,199,122,.45) 45%,transparent 68%);animation:windowGlow 1.8s ease-in-out infinite}
+.mini-windows span:nth-child(2)::after{animation-delay:.3s}.mini-windows span:nth-child(3)::after{animation-delay:.6s}
+@keyframes windowGlow{0%,100%{transform:translateX(-120%)}50%{transform:translateX(120%)}}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.toast{position:fixed;left:24px;bottom:24px;z-index:9;max-width:360px;background:var(--ink);color:var(--bg0);border:1px solid #b69767;border-left:6px solid var(--rust);border-radius:4px;padding:14px 16px;font-size:15px;line-height:1.5;box-shadow:0 14px 30px rgba(0,0,0,.38)}
+dialog{width:min(560px,calc(100% - 32px));border:2px solid var(--a1);border-left:5px solid var(--rust);border-radius:8px;background:var(--bg1);color:var(--ink);padding:30px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(6,10,24,.72)}
+dialog h2{font:500 32px/1.34 var(--display);margin:0 0 12px}
+dialog p{color:var(--muted);line-height:1.6;margin:0 0 14px}
+.dialog-actions{display:flex;justify-content:flex-end;padding-top:8px}
+@media(max-width:960px){.speed-panel{grid-template-columns:1fr}.speed-results{grid-template-columns:150px 1fr}.window-row{display:flex;overflow-x:auto;padding-bottom:8px}.departure-window{flex:0 0 262px}.ticket-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0}.ticket-cell:nth-child(3){padding-left:0;border-left:0}.status-band{grid-template-columns:1fr}.seat-loading{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:24px;margin-top:22px}}
+@media(max-width:720px){.wrap{width:min(100% - 40px,1240px)}body{padding-bottom:84px}.trainbar{padding-top:10px}.trainbar-in{min-height:58px;padding:0 14px}.brand small{display:none}.sitenav{position:fixed;left:0;right:0;bottom:0;z-index:8;height:64px;background:#2d1e1d;border-top:1px solid rgba(243,199,122,.55);gap:0;justify-content:space-around}.sitenav a{flex:1;justify-content:center;padding:0 6px;border-bottom:3px solid transparent;font-size:14px}.sitenav a[aria-current=page]{border-bottom-color:var(--a1)}.car-wrap,.car-viewport{height:540px}.car-viewport{height:540px}.car-inner{height:560px}.car-img{width:1280px;height:560px;position:absolute;left:0;top:0;object-fit:cover;object-position:center}.car-heading{left:16px;right:16px;top:14px;width:auto;padding:12px 16px 14px}.car-heading h1{font-size:40px;margin:4px 0 6px}.car-heading p{font-size:15px;line-height:1.5;margin-bottom:10px}.car-console{padding:18px 0}.berth-readout b{font-size:20px}.scroll-hint{font-size:13px;right:12px;bottom:8px}.timetable{padding:48px 0 44px}.timetable-head h2{font-size:34px}.speed-panel{padding:18px 16px}.speed-copy b{font-size:40px}.speed-results{grid-template-columns:120px 1fr}.speed-results img{width:120px;height:78px}.window-row{gap:10px}.departure-window{flex-basis:240px}.ticket-section{padding:48px 0 42px}.ticket-wrap{padding:0 8px}.ticket-paper{padding:22px 18px 24px}.ticket-head{display:block}.ticket-head h2{font-size:34px}.ticket-serial{display:block;margin-top:10px}.ticket-summary{grid-template-columns:1fr}.ticket-cell{padding:0;border-left:0}.ticket-cell b{font-size:20px}.ticket-paper table{min-width:520px}.ticket-paper::before,.ticket-paper::after{top:72px}.empty-ticket,.seat-loading{align-items:flex-start}.toast{left:16px;right:16px;bottom:80px;max-width:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="trainbar">
+  <div class="wrap trainbar-in">
+    <a class="brand" href="#car" aria-label="รถไฟสายดาวใต้ หน้าแรก">
+      <svg class="moon-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M22.5 24.8A13 13 0 0 1 7.2 9.5a12 12 0 1 0 15.3 15.3Z" fill="currentColor"/></svg>
+      <span><b>รถไฟสายดาวใต้</b><small>ตู้รถนอน 04 · ออก 20:00 น.</small></span>
+    </a>
+    <nav class="sitenav" aria-label="การนำทางหลัก">
+      <a href="#car" aria-current="page">ตู้รถนอน</a>
+      <a href="#timetable">ตารางวิ่ง</a>
+      <a href="#ticket">ตั๋ว</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="car" class="car-section" aria-labelledby="hero-title">
+    <div class="car-wrap">
+      <div class="car-viewport" id="carViewport" tabindex="0" aria-label="แผนผังตู้รถนอน 04 เลื่อนแนวนอนเพื่อดูเตียงทั้งหมด">
+        <div class="car-inner">
+          <img class="car-img" src="assets/canvas-04-s4.webp" alt="ผังตู้รถนอนแบบเปิดฝาหกเตียงบน สี่เตียงล่าง ทางเดินกลาง และประตูเปิดสู่ภูเขากลางคืน">
+          <div class="berth-layer" role="group" aria-label="เลือกเตียงในตู้รถนอน">
+            <button class="berth" type="button" data-berth="U1" data-class="upper" data-price="690" style="left:16.5625%;top:43.0357%;width:11.9531%;height:16.0714%" aria-pressed="false" aria-label="เตียงบน 1 ว่าง 690 บาท"><span class="berth-tag"><b>บน 1</b> ว่าง</span></button>
+            <button class="berth" type="button" data-berth="U2" data-class="upper" data-price="690" style="left:29.9219%;top:43.0357%;width:11.9531%;height:16.0714%" aria-pressed="false" aria-label="เตียงบน 2 ว่าง 690 บาท"><span class="berth-tag"><b>บน 2</b> ว่าง</span></button>
+            <button class="berth" type="button" data-berth="U3" data-class="upper" data-price="690" style="left:43.2812%;top:43.0357%;width:11.9531%;height:16.0714%" aria-pressed="false" aria-label="เตียงบน 3 ว่าง 690 บาท"><span class="berth-tag"><b>บน 3</b> ว่าง</span></button>
+            <button class="berth" type="button" data-berth="U4" data-class="upper" data-price="690" disabled style="left:56.6406%;top:43.0357%;width:11.9531%;height:16.0714%" aria-label="เตียงบน 4 เต็ม"><span class="berth-tag"><b>บน 4</b> เต็ม</span></button>
+            <button class="berth" type="button" data-berth="U5" data-class="upper" data-price="690" style="left:70%;top:43.0357%;width:11.9531%;height:16.0714%" aria-pressed="false" aria-label="เตียงบน 5 ว่าง 690 บาท"><span class="berth-tag"><b>บน 5</b> ว่าง</span></button>
+            <button class="berth" type="button" data-berth="U6" data-class="upper" data-price="690" disabled style="left:83.3594%;top:43.0357%;width:11.9531%;height:16.0714%" aria-label="เตียงบน 6 เต็ม"><span class="berth-tag"><b>บน 6</b> เต็ม</span></button>
+            <button class="berth" type="button" data-berth="L1" data-class="lower" data-price="840" style="left:16.5625%;top:73.3929%;width:19.0625%;height:16.4286%" aria-pressed="true" aria-label="เตียงล่าง 1 ว่าง 840 บาท"><span class="berth-tag"><b>ล่าง 1</b> ว่าง</span></button>
+            <button class="berth" type="button" data-berth="L2" data-class="lower" data-price="840" style="left:37.1875%;top:73.3929%;width:19.0625%;height:16.4286%" aria-pressed="false" aria-label="เตียงล่าง 2 ว่าง 840 บาท"><span class="berth-tag"><b>ล่าง 2</b> ว่าง</span></button>
+            <button class="berth" type="button" data-berth="L3" data-class="lower" data-price="840" disabled style="left:57.8125%;top:73.3929%;width:19.0625%;height:16.4286%" aria-label="เตียงล่าง 3 เต็ม"><span class="berth-tag"><b>ล่าง 3</b> เต็ม</span></button>
+            <button class="berth" type="button" data-berth="L4" data-class="lower" data-price="840" style="left:78.4375%;top:73.3929%;width:19.0625%;height:16.4286%" aria-pressed="false" aria-label="เตียงล่าง 4 ว่าง 840 บาท"><span class="berth-tag"><b>ล่าง 4</b> ว่าง</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="car-heading">
+        <span class="eyebrow">ตู้รถนอน 04 · รถไฟสายดาวใต้</span>
+        <h1 id="hero-title">คืนนี้ขึ้นรถ<br>สายดาวใต้</h1>
+        <p>เลือกเตียงจากผังตู้ด้านล่าง แล้วดูหน้าต่างเวลาและตั๋วของคืนนี้</p>
+        <a class="btn" href="#timetable">ดูตารางวิ่ง</a>
+      </div>
+      <span class="scroll-hint">ลากตู้ไปทางขวาเพื่อดูเตียงทั้งหมด</span>
+    </div>
+    <div class="wrap car-console">
+      <div class="berth-readout" aria-live="polite"><span class="eyebrow">เตียงที่เลือก</span><b id="selectedBerth">เตียงล่าง 1 · ชั้น 1</b><span id="selectedPrice">840 บาท</span></div>
+      <p class="status" role="status" aria-live="polite">ยังไม่ยืนยัน · ว่าง 7 เตียง</p>
+      <button class="btn primary" type="button" id="goTicket">ไปที่ตั๋ว</button>
+    </div>
+  </section>
+
+  <section id="timetable" class="timetable" aria-labelledby="timetable-title">
+    <div class="wrap timetable-head">
+      <span class="eyebrow">ตารางวิ่งคืนนี้</span>
+      <h2 id="timetable-title">เลือกหน้าต่างเวลาของขบวน</h2>
+      <p>แต่ละหน้าต่างคือรอบเดินทางที่เปิดขาย แตะหน้าต่างเพื่อเลือกรอบ แล้วเลื่อนคันความเร็วเพื่อดูเวลาถึงและพลังงานของขบวน</p>
+    </div>
+    <div class="wrap speed-panel">
+      <div class="speed-copy"><span>ความเร็วเฉลี่ย</span><b><span id="simSpeed">80</span><small>กม./ชม.</small></b></div>
+      <div class="speed-control" id="speedSlider" role="slider" tabindex="0" aria-label="ความเร็วเฉลี่ยของขบวน" aria-valuemin="0" aria-valuemax="160" aria-valuenow="80" aria-valuetext="80 กิโลเมตรต่อชั่วโมง"><div class="speed-track" id="speedTrack"><span class="speed-knob" id="speedKnob"></span></div></div>
+      <div class="speed-results">
+        <figure><img id="simImage" src="assets/canvas-08-s8.webp" alt="ชานชาลายามเช้าที่ปลายทาง"><figcaption id="simCaption">ปลายทางยามเช้า</figcaption></figure>
+        <dl><div><dt>ถึงปลายทาง</dt><dd id="simArrival">06:30 น.</dd></div><div><dt>พลังงานต่อเที่ยว</dt><dd id="simEnergy">708 kWh</dd></div></dl>
+      </div>
+    </div>
+    <div class="wrap window-scroll">
+      <div class="window-row" role="tablist" aria-label="รอบเดินทาง">
+        <button class="departure-window" type="button" role="tab" id="dep-tab-0" aria-selected="true" aria-controls="dep-panel-0"><figure><img src="assets/canvas-02-s2.webp" alt="หน้าต่างรถไฟวงกลมมองหมู่บ้านในคืนเดือนมืด"></figure><span class="window-ticket"><b>ศุกร์ 22 ม.ค. 2570</b><span>ออก 20:00 น. · ชาน 2</span><span class="stamp">ว่าง 7 เตียง</span></span></button>
+        <button class="departure-window" type="button" role="tab" id="dep-tab-1" aria-selected="false" aria-controls="dep-panel-1" tabindex="-1"><figure><img src="assets/canvas-03-s3.webp" alt="หน้าต่างรถไฟกว้างมองแม่น้ำกับแสงไฟหมู่บ้าน"></figure><span class="window-ticket"><b>เสาร์ 23 ม.ค. 2570</b><span>ออก 20:00 น. · ชาน 3</span><span class="stamp">ว่าง 5 เตียง</span></span></button>
+        <button class="departure-window" type="button" role="tab" id="dep-tab-2" aria-selected="false" aria-controls="dep-panel-2" tabindex="-1"><figure><img src="assets/canvas-07-s7.webp" alt="หน้าต่างรถไฟกลมมองดวงจันทร์และแนวโคจร"></figure><span class="window-ticket"><b>อาทิตย์ 24 ม.ค. 2570</b><span>ออก 20:00 น. · ชาน 2</span><span class="stamp">ว่าง 8 เตียง</span></span></button>
+        <button class="departure-window" type="button" role="tab" id="dep-tab-3" aria-selected="false" aria-controls="dep-panel-3" tabindex="-1"><figure><img src="assets/canvas-08-s8.webp" alt="ประตูรถไฟเปิดสู่ชานชาลายามเช้ากับนาฬิกาสถานี"></figure><span class="window-ticket"><b>จันทร์ 25 ม.ค. 2570</b><span>ออก 20:00 น. · ชาน 2</span><span class="stamp">ว่าง 4 เตียง</span></span></button>
+      </div>
+    </div>
+    <div class="wrap departure-details" aria-live="polite">
+      <div class="departure-panel" role="tabpanel" id="dep-panel-0" aria-labelledby="dep-tab-0"><b>ศุกร์ 22 ม.ค. 2570 · ชาน 2</b><span>ถึงปลายทาง <b class="dep-arrival">06:30 น.</b></span><span>ตู้รถนอน 04 · ว่าง 7 เตียง</span><span class="status">พร้อม</span></div>
+      <div class="departure-panel" role="tabpanel" id="dep-panel-1" aria-labelledby="dep-tab-1" hidden><b>เสาร์ 23 ม.ค. 2570 · ชาน 3</b><span>ถึงปลายทาง <b class="dep-arrival">06:30 น.</b></span><span>ตู้รถนอน 04 · ว่าง 5 เตียง</span><span class="status">พร้อม</span></div>
+      <div class="departure-panel" role="tabpanel" id="dep-panel-2" aria-labelledby="dep-tab-2" hidden><b>อาทิตย์ 24 ม.ค. 2570 · ชาน 2</b><span>ถึงปลายทาง <b class="dep-arrival">06:30 น.</b></span><span>ตู้รถนอน 04 · ว่าง 8 เตียง</span><span class="status check">รอตรวจ</span></div>
+      <div class="departure-panel" role="tabpanel" id="dep-panel-3" aria-labelledby="dep-tab-3" hidden><b>จันทร์ 25 ม.ค. 2570 · ชาน 2</b><span>ถึงปลายทาง <b class="dep-arrival">06:30 น.</b></span><span>ตู้รถนอน 04 · ว่าง 4 เตียง</span><span class="status closed">ปิดรอบ</span></div>
+    </div>
+    <div class="wrap timetable-tools">
+      <button class="btn" type="button" data-open-dialog>ดูข้อกำหนดตั๋ว</button>
+      <p class="form-note">ราคาเตียงรวมอาหารเช้าหรือไม่ ดูได้ในตั๋วด้านล่าง</p>
+    </div>
+  </section>
+
+  <section id="ticket" class="ticket-section" aria-labelledby="ticket-title">
+    <div class="wrap ticket-wrap">
+      <div class="ticket-paper">
+        <div class="ticket-head">
+          <div><span class="eyebrow">ตั๋วรถนอน · ตู้ 04</span><h2 id="ticket-title">ตั๋วของคืนนี้</h2><p>ตรวจเตียง รอบ และราคาก่อนเขียนรายละเอียดผู้เดินทาง</p></div>
+          <span class="ticket-serial">สายดาวใต้ · ตู้ 04</span>
+        </div>
+        <div class="ticket-summary">
+          <div class="ticket-cell"><span>เตียงที่เลือก</span><b id="ticketBerth">เตียงล่าง 1 · ชั้น 1</b></div>
+          <div class="ticket-cell"><span>รอบที่เลือก</span><b id="ticketDeparture">22 ม.ค. 2570</b></div>
+          <div class="ticket-cell"><span>ถึงปลายทาง</span><b id="ticketArrival">06:30 น.</b></div>
+          <div class="ticket-cell"><span>ราคารวม</span><b id="ticketTotal">840 บาท</b></div>
+        </div>
+        <div class="ticket-table-wrap">
+          <table>
+            <thead><tr><th>รายการ</th><th class="num">ราคา</th><th>สถานะ</th></tr></thead>
+            <tbody>
+              <tr><td>เตียงบน ชั้น 2</td><td class="num">690 บาท</td><td><span class="stamp">พร้อม</span></td></tr>
+              <tr><td>เตียงล่าง ชั้น 1</td><td class="num">840 บาท</td><td><span class="stamp">พร้อม</span></td></tr>
+              <tr><td>อาหารเช้า</td><td class="num">85 บาท</td><td><span class="stamp check">เลือกได้</span></td></tr>
+              <tr><td>รับส่งสถานี</td><td class="num">120 บาท</td><td><span class="stamp closed">รวม</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ticket-perf" aria-hidden="true"></div>
+        <form class="ticket-form" id="bookingForm" novalidate aria-label="กรอกข้อมูลตั๋วรถนอน">
+          <h3>เขียนรายละเอียดบนตั๋ว</h3>
+          <div class="field-line"><label for="passenger">ชื่อผู้เดินทาง</label><input id="passenger" type="text" value="คุณอรุณี" placeholder="ชื่อและนามสกุล"><p class="help">ใช้ชื่อเดียวกับบัตรประชาชนหรือหนังสือเดินทาง</p></div>
+          <div class="field-line"><label for="departureSelect">รอบเดินทาง</label><select id="departureSelect"><option>ศุกร์ 22 ม.ค. 2570</option><option>เสาร์ 23 ม.ค. 2570</option><option>อาทิตย์ 24 ม.ค. 2570</option><option>จันทร์ 25 ม.ค. 2570</option></select></div>
+          <div class="field-line"><label for="email">อีเมลรับตั๋ว</label><input id="email" type="text" value="ticket@" aria-invalid="true" aria-describedby="email-help email-error"><p class="help" id="email-help">ใช้รับตั๋วและรหัสรอบขึ้นรถ</p><p class="error" id="email-error">ไม่ผ่าน · ต้องมีชื่อโดเมนหลังเครื่องหมาย @</p></div>
+          <label class="check-line"><input type="checkbox" id="breakfast"> เพิ่มอาหารเช้า 85 บาท</label>
+          <div class="form-actions">
+            <button class="btn primary" type="button" id="confirmBooking">ยืนยันการจอง</button>
+            <button class="btn" type="button" id="saveDraft">บันทึกร่าง</button>
+            <button class="btn text" type="button" id="clearForm">ล้างรายการ</button>
+            <button class="btn" type="button" disabled>ชำระเงิน</button>
+          </div>
+          <p class="booking-note">ชำระเงินได้หลังเจ้าหน้าที่ตรวจเตียงและออกตั๋ว</p>
+        </form>
+      </div>
+    </div>
+    <div class="wrap status-band">
+      <div class="empty-ticket">
+        <span class="empty-berth" aria-hidden="true"></span>
+        <div><h3>ยังไม่มีตั๋วที่บันทึก</h3><p>เมื่อเลือกเตียงและบันทึกแล้ว ตั๋วจะประทับไว้ที่นี่</p><button class="btn" type="button" id="seeBerths">กลับไปเลือกเตียง</button></div>
+      </div>
+      <div class="seat-loading" id="seatLoading" aria-busy="true">
+        <span class="mini-windows" aria-hidden="true"><span></span><span></span><span></span></span>
+        <div><b>กำลังตรวจเตียงว่างในตู้ 04</b><p>รอบ 20:00 น. · ยังไม่ยืนยัน</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>รถไฟสายดาวใต้ · ชื่อและเส้นทางเป็นเรื่องสมมติ</span><span>ตู้รถนอน 04 · 2026</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="ticketDialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title">ข้อกำหนดตั๋วและเตียง</h2>
+  <p>เตียงบนกว้าง 70 ซม. เตียงล่างกว้าง 90 ซม. ทุกเตียงมีผ้าม่านและปลั๊กไฟส่วนตัว สัมภาระใบใหญ่เก็บได้ที่ช่องใต้เตียง</p>
+  <p>อาหารเช้าเสริมราคา 85 บาท รับได้ที่ตู้ 05 ตั้งแต่ 05:30 น. ยกเลิกได้ก่อนออกเดินทาง 24 ชั่วโมง</p>
+  <div class="dialog-actions"><button class="btn" type="button" data-close-dialog>ปิด</button></div>
+</dialog>
+<script>
+const berths={
+ U1:{label:'เตียงบน 1 · ชั้น 2',price:690},U2:{label:'เตียงบน 2 · ชั้น 2',price:690},U3:{label:'เตียงบน 3 · ชั้น 2',price:690},
+ U5:{label:'เตียงบน 5 · ชั้น 2',price:690},L1:{label:'เตียงล่าง 1 · ชั้น 1',price:840},L2:{label:'เตียงล่าง 2 · ชั้น 1',price:840},L4:{label:'เตียงล่าง 4 · ชั้น 1',price:840}
+};
+const departures=[
+ {date:'ศุกร์ 22 ม.ค. 2570',short:'22 ม.ค. 2570'},
+ {date:'เสาร์ 23 ม.ค. 2570',short:'23 ม.ค. 2570'},
+ {date:'อาทิตย์ 24 ม.ค. 2570',short:'24 ม.ค. 2570'},
+ {date:'จันทร์ 25 ม.ค. 2570',short:'25 ม.ค. 2570'}
+];
+let selectedBerth='L1',selectedDeparture=0,speed=80,breakfast=false,lastTrigger=null,toastTimer=0;
+const berthButtons=[...document.querySelectorAll('.berth')], tabs=[...document.querySelectorAll('[role=tab]')], panels=[...document.querySelectorAll('.departure-panel')];
+const speedEl=document.getElementById('speedSlider'),speedTrack=document.getElementById('speedTrack'),speedKnob=document.getElementById('speedKnob'),simImage=document.getElementById('simImage'),simCaption=document.getElementById('simCaption'),toast=document.getElementById('toast');
+function baht(v){return new Intl.NumberFormat('th-TH',{maximumFractionDigits:0}).format(v)+' บาท'}
+function timeText(v){if(v<1)return 'ไม่เคลื่อนที่';const m=Math.round(1200+840/v*60)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+' น.'}
+function energyText(v){return (v<1?420:Math.round(420+v*v*.045))+' kWh'}
+function resultView(v){const m=v<1?0:Math.round(1200+840/v*60)%1440;if(v<1)return{src:'assets/canvas-08-s8.webp',alt:'ขบวนจอดสนิทที่ชานชาลา',caption:'ขบวนจอดสนิท'};if(m<90)return{src:'assets/canvas-07-s7.webp',alt:'หน้าต่างกลมมองดวงจันทร์และแนวโคจร',caption:'ปลายทางก่อนรุ่งสาง'};if(m<300)return{src:'assets/canvas-01-s1.webp',alt:'หน้าต่างกว้างมองทุ่งนากลางคืน',caption:'ปลายทางกลางคืน'};if(m<720)return{src:'assets/canvas-08-s8.webp',alt:'ชานชาลายามเช้ากับนาฬิกาสถานี',caption:'ปลายทางยามเช้า'};return{src:'assets/canvas-02-s2.webp',alt:'หน้าต่างกลมมองหมู่บ้านกลางวัน',caption:'ปลายทางยามบ่าย'}}
+function paintTotal(){const total=berths[selectedBerth].price+(breakfast?85:0);document.getElementById('selectedBerth').textContent=berths[selectedBerth].label;document.getElementById('selectedPrice').textContent=baht(berths[selectedBerth].price);document.getElementById('ticketBerth').textContent=berths[selectedBerth].label;document.getElementById('ticketTotal').textContent=baht(total)}
+function selectBerth(id){selectedBerth=id;berthButtons.forEach(b=>{if(b.dataset.berth)b.setAttribute('aria-pressed',String(b.dataset.berth===id))});paintTotal()}
+berthButtons.forEach(b=>b.addEventListener('click',()=>selectBerth(b.dataset.berth)));
+function selectDeparture(i){selectedDeparture=i;tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1});panels.forEach((p,j)=>{p.hidden=i!==j});document.getElementById('departureSelect').selectedIndex=i;document.getElementById('ticketDeparture').textContent=departures[i].short}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>selectDeparture(i));t.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();let j=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[j].focus();selectDeparture(j)}})});
+document.getElementById('departureSelect').addEventListener('change',e=>selectDeparture(e.target.selectedIndex));
+function setSpeed(v){speed=Math.max(0,Math.min(160,Math.round(v/5)*5));speedEl.style.setProperty('--p',(speed/160*100)+'%');speedEl.setAttribute('aria-valuenow',speed);speedEl.setAttribute('aria-valuetext',speed+' กิโลเมตรต่อชั่วโมง');document.getElementById('simSpeed').textContent=speed;document.getElementById('simArrival').textContent=timeText(speed);document.getElementById('simEnergy').textContent=energyText(speed);document.getElementById('ticketArrival').textContent=timeText(speed);document.querySelectorAll('.dep-arrival').forEach(el=>el.textContent=timeText(speed));const view=resultView(speed);simImage.src=view.src;simImage.alt=view.alt;simCaption.textContent=view.caption}
+let dragging=false;
+speedEl.addEventListener('pointerdown',e=>{if(e.button)return;dragging=true;speedEl.dataset.dragging='true';speedEl.setPointerCapture(e.pointerId);const r=speedTrack.getBoundingClientRect();setSpeed((e.clientX-r.left)/r.width*160);speedEl.focus({preventScroll:true})});
+speedEl.addEventListener('pointermove',e=>{if(!dragging)return;const r=speedTrack.getBoundingClientRect();setSpeed((e.clientX-r.left)/r.width*160)});
+for(const n of ['pointerup','pointercancel'])speedEl.addEventListener(n,()=>{dragging=false;speedEl.dataset.dragging='false'});
+speedEl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();setSpeed(speed+5)}else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();setSpeed(speed-5)}else if(e.key==='PageUp'){e.preventDefault();setSpeed(speed+16)}else if(e.key==='PageDown'){e.preventDefault();setSpeed(speed-16)}else if(e.key==='Home'){e.preventDefault();setSpeed(0)}else if(e.key==='End'){e.preventDefault();setSpeed(160)}});
+document.getElementById('breakfast').addEventListener('change',e=>{breakfast=e.target.checked;paintTotal()});
+function showToast(text){clearTimeout(toastTimer);toast.textContent=text;toast.hidden=false;toastTimer=setTimeout(()=>toast.hidden=true,6000)}
+document.getElementById('goTicket').addEventListener('click',()=>{document.getElementById('ticket').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});document.getElementById('passenger').focus({preventScroll:true})});
+document.getElementById('seeBerths').addEventListener('click',()=>{document.getElementById('car').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});document.getElementById('carViewport').focus({preventScroll:true})});
+document.getElementById('saveDraft').addEventListener('click',()=>showToast('บันทึกร่างตั๋วแล้ว ยังไม่ตัดเตียงในตู้ 04'));
+document.getElementById('confirmBooking').addEventListener('click',()=>{const email=document.getElementById('email');if(email.getAttribute('aria-invalid')==='true'){email.focus();showToast('ยังยืนยันไม่ได้ · ต้องกรอกอีเมลให้สมบูรณ์ก่อน');return}showToast('ส่งคำขอจองแล้ว เจ้าหน้าที่จะตรวจเตียงและออกตั๋ว')});
+document.getElementById('clearForm').addEventListener('click',()=>{document.getElementById('passenger').value='';document.getElementById('email').value='';document.getElementById('breakfast').checked=false;breakfast=false;paintTotal();showToast('ล้างรายการบนตั๋วแล้ว')});
+const dialog=document.getElementById('ticketDialog');
+document.querySelectorAll('[data-open-dialog]').forEach(b=>b.addEventListener('click',()=>{lastTrigger=b;dialog.showModal();dialog.querySelector('[data-close-dialog]').focus()}));
+document.querySelectorAll('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>dialog.close()));
+dialog.addEventListener('close',()=>{if(lastTrigger)lastTrigger.focus()});
+setTimeout(()=>{const box=document.getElementById('seatLoading');box.removeAttribute('aria-busy');box.querySelector('div').innerHTML='<b>ตรวจแล้ว · เหลือ 7 เตียง</b><p>รอบ 20:00 น. · ยังไม่ยืนยัน</p>'},3200);
+selectBerth('L1');selectDeparture(0);setSpeed(80);
+</script>
+</body>
+</html>

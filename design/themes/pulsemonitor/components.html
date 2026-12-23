@@ -1,0 +1,329 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>กระดานส่งเวรคืนนี้ · คลินิกจังหวะดี</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500;600&family=Athiti:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--a1:#37f0a6;--a2:#ffd166;--a3:#ff6b7a;--bg0:#04110f;--bg1:#0a211d;--ink:#d8fff0;--muted:#a6c8bd;--line:rgba(55,240,166,.22);--soft:#102f29;--sans:"Athiti","Leelawadee UI",sans-serif;--mono:"Red Hat Mono","Athiti",monospace}
+*{box-sizing:border-box}
+html{background:var(--bg0);scroll-behavior:smooth}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:hidden}
+a{color:var(--a1);text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:min(1280px,calc(100% - 48px));margin:auto}
+.top{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:2px solid var(--a1)}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none}
+.brand svg{width:30px;height:30px;color:var(--a1);flex:none}
+.brand b{display:block;font-size:16px;line-height:1.3}.brand span{display:block;font-size:14px;line-height:1.35;color:var(--muted)}
+nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:2px solid transparent}
+nav a:hover{background:var(--bg1)}nav a[aria-current=page]{color:var(--a1);border-bottom-color:var(--a1)}
+.hero{position:relative;height:570px;overflow:hidden;background:var(--bg0)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%}
+.hero-strip{position:absolute;left:0;right:0;bottom:0;min-height:184px;background:var(--bg0);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:32px;align-items:center;padding:24px max(24px,calc((100vw - 1280px)/2))}
+.hero-strip::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--a1)}
+.kicker{display:block;font:600 14px/1.5 var(--mono);letter-spacing:.1em;color:var(--a1);text-transform:uppercase}
+h1{font:600 48px/1.34 var(--sans);letter-spacing:-.02em;margin:8px 0 0}
+.hero-side p{margin:0 0 16px;font-size:18px;line-height:1.55;color:var(--ink);max-width:520px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--a1);border-radius:16px;background:transparent;color:var(--ink);font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{background:var(--soft)}.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--a1);border-color:var(--a1);color:var(--bg0)}.btn.primary:hover{background:#72f6bd}
+.btn.text{border-color:transparent;padding:0 8px;color:var(--a1);text-decoration:underline;text-underline-offset:4px}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed;transform:none}
+.trace-page{position:relative;background:var(--bg0)}
+.trace-row{display:grid;grid-template-columns:92px minmax(0,1fr);width:min(1320px,calc(100% - 16px));margin:auto}
+.trace-main{padding:44px 42px 54px 40px;min-width:0;background:var(--bg0)}
+.trace-row:nth-child(even) .trace-main{background:var(--bg1)}
+.rail{position:relative;min-height:100%;background:var(--bg0);z-index:1}
+.rail svg{position:absolute;left:50%;top:0;transform:translateX(-50%);width:72px;height:100%;overflow:visible;pointer-events:none}
+.rail .ecg-line{fill:none;stroke:var(--a1);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.beats{position:absolute;left:0;right:0;top:126px;bottom:64px;display:grid;grid-template-rows:repeat(4,1fr);place-items:center}
+.beat{width:44px;height:44px;border:2px solid var(--a1);border-radius:50%;background:var(--bg0);color:var(--a1);font:600 18px/1 var(--sans);display:grid;place-items:center;position:relative;z-index:2}
+.beat::before{content:"";position:absolute;inset:-8px;border:1px solid rgba(55,240,166,.28);border-radius:50%;pointer-events:none}
+.beat:hover{background:var(--soft)}.beat[aria-pressed=true]{background:var(--a1);color:var(--bg0);box-shadow:0 0 0 6px rgba(55,240,166,.16)}
+.row-head{max-width:760px;margin-bottom:28px}.row-head h2{font:600 40px/1.34 var(--sans);margin:6px 0 10px}.row-head p{margin:0;color:var(--muted);font-size:18px;line-height:1.6}
+.board-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(330px,.8fr);gap:28px;align-items:start}
+.floor,.beat-panel,.monitor-window,.handoff-sheet{min-width:0}
+.floor{border:3px solid var(--a1);background:#061612;padding:16px}
+.floor-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;color:var(--muted);font-size:14px}
+.floor-top b{font:600 16px var(--mono);color:var(--a1);letter-spacing:.06em}
+.bed-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bed{min-height:96px;padding:12px 10px;border:1px solid var(--line);background:var(--bg0);color:var(--ink);text-align:left;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+button.bed{cursor:pointer}button.bed:hover{background:var(--soft)}button.bed[aria-pressed=true]{border:2px solid var(--a1);background:#123930}
+.bed .num{font:500 14px var(--mono);color:var(--muted)}.bed b{font:600 17px/1.3 var(--sans);overflow-wrap:anywhere}.bed small{font-size:14px;line-height:1.35;color:var(--muted)}
+.bed.empty{border-style:dashed;background:transparent}.bed.amber{border-color:rgba(255,209,102,.7)}.bed.amber .num{color:var(--a2)}
+.bed.rose{border-color:rgba(255,107,122,.72)}.bed.rose .num{color:var(--a3)}
+.aisle{grid-column:1/-1;min-height:38px;display:flex;align-items:center;justify-content:center;gap:12px;border-top:1px dashed rgba(55,240,166,.34);border-bottom:1px dashed rgba(55,240,166,.34);color:var(--muted);font:500 14px/1.4 var(--mono);letter-spacing:.04em}
+.aisle::before,.aisle::after{content:"";height:1px;width:70px;background:rgba(55,240,166,.26)}
+.bed.loading-bed .mini-load{width:18px;height:18px;border:2px solid var(--soft);border-top-color:var(--a1);border-radius:50%;animation:spin 1.2s linear infinite;display:inline-block;vertical-align:-3px;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.beat-panel{background:var(--bg1);border-left:3px solid var(--a1);padding:0 0 20px}
+.beat-panel figure{margin:0;position:relative;border-bottom:1px solid var(--line)}
+.beat-panel img{width:100%;height:214px;object-fit:cover;object-position:60% 48%}
+.beat-panel figcaption{padding:10px 18px;background:var(--bg1);color:var(--muted);font-size:14px}
+.beat-copy{padding:18px 20px 0}.beat-copy h3{font:600 26px/1.34 var(--sans);margin:0 0 8px}.beat-copy p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.readout-row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0 18px}
+.readout{padding:12px 0}.readout+.readout{padding-left:14px;border-left:1px solid var(--line)}
+.readout span{display:block;font-size:14px;color:var(--muted)}.readout b{display:block;font:500 22px/1.3 var(--mono);white-space:nowrap}
+.interval-label{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted);margin-bottom:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3))}
+input[type=range]::-moz-range-track{height:3px;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-19px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3fff9,var(--a1) 34%,#1b9f71 72%,#0a4e3c);box-shadow:0 0 0 7px rgba(55,240,166,.16)}
+input[type=range]::-moz-range-thumb{width:40px;height:40px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3fff9,var(--a1) 34%,#1b9f71 72%,#0a4e3c);box-shadow:0 0 0 7px rgba(55,240,166,.16)}
+.range-note{margin:2px 0 16px;color:var(--muted);font-size:14px}
+.board-note{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:24px;padding:16px 0 12px;background:transparent}
+.board-note p{margin:0;color:var(--muted);font-size:15px;max-width:700px}
+.monitor-window{border:3px solid var(--ink);background:var(--bg0)}
+.tabs{display:flex;overflow-x:auto;background:var(--bg0);border-bottom:2px solid var(--line)}
+.tabs button{min-height:48px;padding:0 18px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;white-space:nowrap}
+.tabs button:hover{background:var(--soft)}.tabs button[aria-selected=true]{color:var(--bg0);background:var(--a1)}
+.tab-panel{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:0;min-height:340px}
+.tab-panel[hidden]{display:none}
+.tab-panel figure{margin:0;background:var(--bg1);min-height:330px;overflow:hidden}
+.tab-panel img{width:100%;height:100%;min-height:330px;object-fit:cover;object-position:56% 48%}
+.tab-copy{padding:28px 30px;border-left:1px solid var(--line);background:var(--bg1)}
+.tab-copy h3{font:600 28px/1.34 var(--sans);margin:0 0 10px}.tab-copy p{color:var(--muted);margin:0 0 18px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-top:1px solid var(--line)}
+.facts div{padding:14px 12px 0 0}.facts dt{font-size:14px;color:var(--muted)}.facts dd{margin:3px 0 0;font:500 24px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+.empty-queue{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:20px;align-items:center;margin-top:26px;padding:20px 0;background:var(--bg0)}
+.flatline{height:56px;position:relative;overflow:hidden}.flatline::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:var(--a1)}
+.flatline::after{content:"";position:absolute;left:58%;top:12px;width:34px;height:32px;border-left:2px solid var(--a1);border-right:2px solid var(--a1);transform:skewX(-18deg)}
+.empty-queue h3{font:600 22px/1.34 var(--sans);margin:0 0 4px}.empty-queue p{margin:0;color:var(--muted);font-size:15px}
+.handoff-sheet{background:var(--bg1);border-top:3px solid var(--a1);padding:22px 28px 28px}
+.form-line{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start;padding:15px 0;border-bottom:1px solid var(--line)}
+.form-line:last-of-type{border-bottom:0}
+.form-line label,.form-line .line-label{font-weight:600;font-size:15px;padding-top:9px}
+.form-line input[type=text],.form-line select{min-height:44px;width:100%;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg0);color:var(--ink)}
+.form-line input::placeholder{color:var(--muted);opacity:1}
+.form-line input[aria-invalid=true]{border-color:var(--a3);box-shadow:inset 3px 0 0 var(--a3);padding-left:17px}
+.input-stack{display:grid;gap:6px}.help{font-size:14px;color:var(--muted);margin:0}.error{font-size:14px;color:var(--a3);margin:0}
+.check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--a1)}
+.form-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:24px 0 24px 252px;background:transparent}
+.form-status{padding:0 0 6px 252px;color:var(--muted);font-size:15px}
+.form-status .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--a1);display:inline-block;margin-right:8px}.form-status .status.wait::before{background:transparent;border:2px solid var(--a2)}
+.inline-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;width:min(1280px,calc(100% - 48px));margin:0 auto;padding:26px 0 40px;color:var(--muted);font-size:14px}
+dialog{width:min(540px,calc(100% - 32px));border:1px solid var(--a1);border-radius:16px;background:var(--bg0);color:var(--ink);padding:28px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(4,17,15,.84)}dialog h2{font:600 30px/1.34 var(--sans);margin:0 0 12px}dialog p{line-height:1.65}.dialog-actions{display:flex;justify-content:flex-end;margin-top:22px}
+.toast{position:fixed;right:20px;bottom:20px;z-index:20;max-width:360px;padding:14px 18px;background:var(--bg1);border-top:2px solid var(--a1);color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.42);font-size:15px}.toast[hidden]{display:none}
+@media(max-width:960px){.hero-strip{grid-template-columns:minmax(0,1fr);gap:14px}.board-grid{grid-template-columns:minmax(0,1fr)}.tab-panel{grid-template-columns:1fr}.tab-panel img{min-height:250px;height:250px}.tab-copy{border-left:0;border-top:1px solid var(--line)}.form-line{grid-template-columns:1fr;gap:8px}.form-actions,.form-status{padding-left:0}.empty-queue{grid-template-columns:90px minmax(0,1fr)}.empty-queue .btn{grid-column:2}}
+@media(max-width:720px){.readout-row{grid-template-columns:minmax(0,1fr)}.readout+.readout{border-left:0;border-top:1px solid var(--line);padding-left:0}.wrap,footer{width:min(100% - 32px,1280px)}.top{align-items:flex-start;padding:12px 0}.brand span{display:none}nav{justify-content:flex-end}.hero{height:auto;padding-bottom:0}.hero-img{position:relative;height:250px;object-position:58% 46%}.hero-strip{position:relative;min-height:0;padding:26px 18px 24px;grid-template-columns:1fr}h1{font-size:42px}.hero-side p{font-size:17px}.trace-row{grid-template-columns:50px minmax(0,1fr);width:100%}.trace-main{padding:34px 14px 42px 10px}.rail svg{width:46px}.beat{width:44px;height:44px}.row-head h2{font-size:34px}.row-head p{font-size:17px}.floor{padding:10px}.bed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.aisle{grid-column:1/-1}.beat-panel{border-left:0;border-top:3px solid var(--a1)}.tab-panel img{height:220px;min-height:220px}.tab-copy{padding:22px 18px}.facts{grid-template-columns:1fr}.facts div{padding:12px 0;border-bottom:1px solid var(--line)}.handoff-sheet{padding:16px}.empty-queue{grid-template-columns:70px minmax(0,1fr)}.empty-queue .btn{grid-column:1/-1;justify-self:start}.toast{left:16px;right:16px;bottom:16px;max-width:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <a class="brand" href="#top" aria-label="คลินิกจังหวะดี หน้าแรก">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 28.5 4.7 18.2C-.7 13.3 3.1 5.6 9.5 7.5c2.6.8 4.5 2.6 6.5 5.2 2-2.6 3.9-4.4 6.5-5.2 6.4-1.9 10.2 5.8 4.8 10.7L16 28.5Z"/></svg>
+      <span><b>คลินิกจังหวะดี</b><span>ศูนย์ติดตามต่อเนื่อง</span></span>
+    </a>
+    <nav aria-label="การนำทางหลัก">
+      <a href="#board" aria-current="page">กระดานส่งเวร</a>
+      <a href="#trend">อ่านแนวโน้ม</a>
+      <a href="#signoff">ลงชื่อส่งเวร</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-img" src="assets/canvas-01-s1.webp" alt="จอติดตามคลื่นไฟฟ้าหัวใจพร้อมเส้น ECG ต่อเนื่องในห้องเฝ้าระวัง">
+    <div class="hero-strip">
+      <div>
+        <span class="kicker">NIGHT SHIFT · 22:00–06:00</span>
+        <h1 id="hero-title">อ่านจังหวะก่อน<br>ส่งเวรคืนนี้</h1>
+      </div>
+      <div class="hero-side">
+        <p>ทุกเตียงอยู่ในแผนเดียวกัน ผู้ป่วยที่ติดตามจะปรากฏเป็นจุดเต้นบนเส้น ECG และส่งต่อพร้อมเวลาตรวจถัดไปโดยไม่ต้องเปิดตารางแยก</p>
+        <div class="actions"><a class="btn primary" href="#board">เปิดแผนผังเตียง</a><button class="btn" type="button" data-open-dialog>วิธีส่งต่อเตียง</button></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trace-page">
+    <div class="trace-row" id="board">
+      <div class="rail" aria-hidden="true">
+        <svg viewBox="0 0 64 800" preserveAspectRatio="none"><path class="ecg-line" d="M32 0V108L16 124L48 140L8 156L56 172L32 188V300L16 316L48 332L8 348L56 364L32 380V492L16 508L48 524L8 540L56 556L32 572V684L16 700L48 716L8 732L56 748L32 764V800"/></svg>
+        <div class="beats" aria-label="ผู้ป่วยบนเส้นติดตาม">
+          <button class="beat" type="button" data-bed="01" aria-label="เลือกคุณกานต์ เตียง 01" aria-pressed="true">ก</button>
+          <button class="beat" type="button" data-bed="02" aria-label="เลือกคุณศาลา เตียง 02" aria-pressed="false">ส</button>
+          <button class="beat" type="button" data-bed="04" aria-label="เลือกคุณมานี เตียง 04" aria-pressed="false">ม</button>
+          <button class="beat" type="button" data-bed="06" aria-label="เลือกคุณวิทย์ เตียง 06" aria-pressed="false">ว</button>
+        </div>
+      </div>
+      <div class="trace-main">
+        <section aria-labelledby="board-title">
+          <div class="row-head">
+            <span class="kicker">HANDOVER BOARD · 01</span>
+            <h2 id="board-title">แปดเตียงอยู่ในผังเดียว</h2>
+            <p>สี่เตียงมีผู้ป่วยอยู่บนเส้น ECG อีกสามว่าง และเตียง 07 กำลังซิงก์สัญญาณ แตะจุดเต้นหรือเตียงเพื่อดูข้อมูลผู้ป่วยและตั้งรอบตรวจถัดไป</p>
+          </div>
+          <div class="board-grid">
+            <div class="floor" role="group" aria-label="แผนผังเตียงคืนนี้">
+              <div class="floor-top"><b>FLOOR B · 8 BEDS</b><span>อัปเดต 22:15</span></div>
+              <div class="bed-grid">
+                <button class="bed" type="button" data-bed="01" aria-pressed="true"><span class="num">01</span><b>กานต์</b><small>ติดตามปกติ</small></button>
+                <button class="bed amber" type="button" data-bed="02" aria-pressed="false"><span class="num">02</span><b>ศาลา</b><small>รอตรวจซ้ำ</small></button>
+                <div class="bed empty"><span class="num">03</span><b>ว่าง</b><small>พร้อมรับ</small></div>
+                <button class="bed rose" type="button" data-bed="04" aria-pressed="false"><span class="num">04</span><b>มานี</b><small>กำลังสังเกต</small></button>
+                <div class="aisle">NURSE STATION · ทางเดินกลาง</div>
+                <div class="bed empty"><span class="num">05</span><b>ว่าง</b><small>ทำความสะอาด</small></div>
+                <button class="bed" type="button" data-bed="06" aria-pressed="false"><span class="num">06</span><b>วิทย์</b><small>ติดตามต่อเนื่อง</small></button>
+                <div class="bed loading-bed"><span class="num">07</span><b><span class="mini-load" aria-hidden="true"></span>กำลังซิงก์</b><small>เซนเซอร์ส่งข้อมูล</small></div>
+                <div class="bed empty"><span class="num">08</span><b>ว่าง</b><small>พร้อมรับ</small></div>
+              </div>
+              <table class="sr-only">
+                <caption>ข้อมูลเตียงแบบเข้าถึงได้สำหรับแผนผังเตียง</caption>
+                <thead><tr><th>เตียง</th><th>ผู้ป่วย</th><th>สถานะ</th><th class="num">ตรวจถัดไป</th></tr></thead>
+                <tbody>
+                  <tr><td>01</td><td>กานต์</td><td>ติดตามปกติ</td><td class="num">23:15</td></tr>
+                  <tr><td>02</td><td>ศาลา</td><td>รอตรวจซ้ำ</td><td class="num">22:30</td></tr>
+                  <tr><td>03</td><td>ว่าง</td><td>พร้อมรับ</td><td class="num">-</td></tr>
+                  <tr><td>04</td><td>มานี</td><td>กำลังสังเกต</td><td class="num">23:30</td></tr>
+                  <tr><td>05</td><td>ว่าง</td><td>ทำความสะอาด</td><td class="num">-</td></tr>
+                  <tr><td>06</td><td>วิทย์</td><td>ติดตามต่อเนื่อง</td><td class="num">23:45</td></tr>
+                  <tr><td>07</td><td>-</td><td>กำลังซิงก์</td><td class="num">-</td></tr>
+                  <tr><td>08</td><td>ว่าง</td><td>พร้อมรับ</td><td class="num">-</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <aside class="beat-panel" aria-labelledby="selected-title">
+              <figure><img id="beatPicture" src="assets/canvas-03-s3.webp" alt="หน้าจอระดับกิจกรรมพร้อมวงห้าส่วนและหัวใจ"><figcaption id="beatCaption">เตียง 01 · ภาพย้อนหลังของผู้ป่วยที่เลือก</figcaption></figure>
+              <div class="beat-copy">
+                <span class="kicker" id="beatKicker">SELECTED BEAT · BED 01</span>
+                <h3 id="selected-title">คุณกานต์ · ติดตามปกติ</h3>
+                <p id="selectedNote">ไม่มีรายการรอตรวจเพิ่มเติมจากรอบ 22:15</p>
+                <div class="readout-row" aria-live="polite">
+                  <div class="readout"><span>รอบตรวจถัดไป</span><b id="intervalText">อีก 60 นาที · 23:15</b></div>
+                  <div class="readout"><span>จำนวนต่อเวร</span><b id="checkCount">8 ครั้ง/เวร</b></div>
+                </div>
+                <div class="interval-label"><label for="checkRange">ตั้งรอบตรวจถัดไป</label><span id="intervalValue">60 นาที</span></div>
+                <input id="checkRange" type="range" min="0" max="7" step="1" value="3" aria-label="ตั้งรอบตรวจถัดไป" aria-valuetext="รอบตรวจถัดไปใน 60 นาที เวลา 23:15 จำนวน 8 ครั้งต่อเวร">
+                <p class="range-note">15–120 นาที · จำนวนครั้งต่อเวรคำนวณจากช่วง 8 ชั่วโมง</p>
+              </div>
+            </aside>
+          </div>
+          <div class="board-note">
+            <p>ข้อมูลผู้ป่วยทั้งหมดเป็นตัวอย่างสำหรับสาธิต แผนผังเตียงเป็นทางเลือกที่อ่านเร็วกว่าตารางเมื่อต้องส่งเวรกลางคืน</p>
+            <div class="inline-tools"><button class="btn text" type="button" data-open-dialog>ดูวิธีส่งต่อเตียง</button></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="trace-row" id="trend">
+      <div class="rail" aria-hidden="true">
+        <svg viewBox="0 0 64 800" preserveAspectRatio="none"><path class="ecg-line" d="M32 0V108L16 124L48 140L8 156L56 172L32 188V300L16 316L48 332L8 348L56 364L32 380V492L16 508L48 524L8 540L56 556L32 572V684L16 700L48 716L8 732L56 748L32 764V800"/></svg>
+      </div>
+      <div class="trace-main">
+        <section aria-labelledby="trend-title">
+          <div class="row-head">
+            <span class="kicker">READOUTS · 02</span>
+            <h2 id="trend-title">ภาพเดียวกันสามมุมมอง</h2>
+            <p>เปิดสัญญาณล่าสุด แนวโน้มคืนนี้ หรือเส้นทางเลือดโดยไม่ทิ้งตำแหน่งเส้น ECG ที่กำลังดูอยู่</p>
+          </div>
+          <div class="monitor-window">
+            <div class="tabs" role="tablist" aria-label="มุมมองข้อมูลผู้ป่วย">
+              <button type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">สัญญาณล่าสุด</button>
+              <button type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">แนวโน้มคืนนี้</button>
+              <button type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">เส้นทางเลือด</button>
+            </div>
+            <div class="tab-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+              <figure><img src="assets/canvas-02-s2.webp" alt="สี่ช่องสัญญาณชีพเรียงเต็มความกว้างบนจอติดตาม"></figure>
+              <div class="tab-copy"><h3>สี่ช่องพร้อมกัน</h3><p>แยกชีพจร ออกซิเจน หายใจ และความดันไว้คนละแถวเพื่อให้เห็นว่าค่าใดเปลี่ยนก่อนกัน</p><dl class="facts"><div><dt>ชีพจร</dt><dd>84</dd></div><div><dt>SpO₂</dt><dd>98%</dd></div><div><dt>หายใจ</dt><dd>16</dd></div></dl></div>
+            </div>
+            <div class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+              <figure><img src="assets/canvas-07-s7.webp" alt="กราฟแนวโน้มสิบสองสัปดาห์พร้อมจุดตรวจสามตำแหน่ง"></figure>
+              <div class="tab-copy"><h3>แนวโน้มไม่ใช่เส้นตรง</h3><p>เส้นฟื้นตัวขยับขึ้นและลงตามช่วงเวลา จุดตรวจสามจุดช่วยให้การส่งเวรดูสั้นลง</p><dl class="facts"><div><dt>จุดตรวจ</dt><dd>3 จุด</dd></div><div><dt>ช่วงเวลา</dt><dd>12 สัปดาห์</dd></div><div><dt>แนวโน้ม</dt><dd>ขึ้น</dd></div></dl></div>
+            </div>
+            <div class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+              <figure><img src="assets/canvas-04-s4.webp" alt="ภาพตัดขวางหัวใจสี่ห้องพร้อมเส้นทางการไหลของเลือด"></figure>
+              <div class="tab-copy"><h3>การไหลเวียนสี่ห้อง</h3><p>ภาพตัดขวางช่วยอธิบายลำดับห้องและเส้นทางเลือดก่อนสรุปเป็นคำพูดในบันทึกส่งเวร</p><dl class="facts"><div><dt>ห้อง</dt><dd>4 ห้อง</dd></div><div><dt>ทิศทาง</dt><dd>2 วง</dd></div><div><dt>จุดสังเกต</dt><dd>4 จุด</dd></div></dl></div>
+            </div>
+          </div>
+          <div class="empty-queue">
+            <div class="flatline" aria-hidden="true"></div>
+            <div><h3>ยังไม่มีรายการรอตรวจซ้ำ</h3><p>เมื่อเตียงใดต้องกลับมาในรอบเดิม รายการจะต่อกับเส้น ECG ตำแหน่งนี้</p></div>
+            <button class="btn text" type="button" id="refreshQueue">ตรวจคิวอีกครั้ง</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="trace-row" id="signoff">
+      <div class="rail" aria-hidden="true">
+        <svg viewBox="0 0 64 800" preserveAspectRatio="none"><path class="ecg-line" d="M32 0V108L16 124L48 140L8 156L56 172L32 188V300L16 316L48 332L8 348L56 364L32 380V492L16 508L48 524L8 540L56 556L32 572V684L16 700L48 716L8 732L56 748L32 764V800"/></svg>
+      </div>
+      <div class="trace-main">
+        <section aria-labelledby="signoff-title">
+          <div class="row-head">
+            <span class="kicker">SIGN-OFF · 03</span>
+            <h2 id="signoff-title">ส่งเวรพร้อมเวลาถัดไป</h2>
+            <p>เขียนบันทึกต่อจากเส้นติดตามเพื่อให้เวรถัดไปเริ่มจากข้อมูลเดียวกัน ยังไม่มีการส่งข้อมูลจริงจนกว่าจะกดปุ่มยืนยัน</p>
+          </div>
+          <form class="handoff-sheet" id="handoffForm" novalidate>
+            <div class="form-line"><label for="nurseName">พยาบาลผู้ส่งเวร</label><div class="input-stack"><input id="nurseName" type="text" value="คุณอรุณี" placeholder="ชื่อและนามสกุล"><p class="help">แสดงบนหัวบันทึกส่งเวรเท่านั้น</p></div></div>
+            <div class="form-line"><label for="handoverBed">เตียงที่รับผิดชอบ</label><select id="handoverBed"><option value="01">01 · คุณกานต์</option><option value="02">02 · คุณศาลา</option><option value="04">04 · คุณมานี</option><option value="06">06 · คุณวิทย์</option></select></div>
+            <div class="form-line"><label for="handoverEmail">อีเมลรับสำเนาบันทึก</label><div class="input-stack"><input id="handoverEmail" type="text" value="nurse@" aria-invalid="true" aria-describedby="emailError"><p class="error" id="emailError">ไม่ผ่าน · ต้องมีชื่อโดเมนหลังเครื่องหมาย @</p></div></div>
+            <div class="form-line"><span class="line-label">ยืนยันก่อนส่ง</span><label class="check"><input id="checkedBeds" type="checkbox" checked> ตรวจครบทั้ง 8 เตียงและอ่านรายการรอตรวจซ้ำแล้ว</label></div>
+            <div class="form-actions"><button class="btn primary" type="submit" id="submitHandover" disabled>ส่งบันทึกเวร</button><button class="btn" type="button" id="saveHandover">บันทึกฉบับร่าง</button><button class="btn text" type="button" data-open-dialog>ดูวิธีส่งต่อเตียง</button></div>
+            <p class="form-status"><span class="status wait" id="formState">แบบร่าง · ต้องแก้ไขอีเมลก่อนส่ง</span></p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><span>คลินิกจังหวะดี · ข้อมูลสมมติสำหรับสาธิต · ไม่ใช่คำแนะนำทางการแพทย์</span><span>SHIFT B · 2026-12-23</span></footer>
+
+<dialog id="handoverDialog" aria-labelledby="dialogTitle">
+  <h2 id="dialogTitle">วิธีส่งต่อเตียงในรอบคืน</h2>
+  <p>เปิดแผนผังเตียง แตะจุดเต้นของผู้ป่วยเพื่อดูรอบตรวจถัดไป แล้วตรวจว่าอีเมลและรายการรอตรวจซ้ำถูกต้องก่อนกดส่งบันทึก</p>
+  <p>หากเตียงแสดงสถานะกำลังซิงก์ ให้คงข้อมูลเดิมไว้และส่งต่อพร้อมหมายเหตุ ห้ามพิมพ์ทับค่าที่ค้างอยู่</p>
+  <div class="dialog-actions"><button class="btn primary" type="button" data-close-dialog>เข้าใจแล้ว</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+const patients={
+  '01':{name:'คุณกานต์',label:'ติดตามปกติ',note:'ไม่มีรายการรอตรวจเพิ่มเติมจากรอบ 22:15',interval:3,short:'ก'},
+  '02':{name:'คุณศาลา',label:'รอตรวจซ้ำ',note:'มีค่าออกซิเจนต่ำกว่าช่วงเป้าหมายของแบบจำลอง',interval:1,short:'ส'},
+  '04':{name:'คุณมานี',label:'กำลังสังเกต',note:'รออ่านค่าความดันหลังกิจกรรมช่วงเย็น',interval:4,short:'ม'},
+  '06':{name:'คุณวิทย์',label:'ติดตามต่อเนื่อง',note:'ยังไม่มีรายการรอตรวจเพิ่มเติมในเวรนี้',interval:5,short:'ว'}
+};
+let selected='01';
+const range=document.getElementById('checkRange'),intervalText=document.getElementById('intervalText'),intervalValue=document.getElementById('intervalValue'),checkCount=document.getElementById('checkCount'),beatPicture=document.getElementById('beatPicture'),selectedTitle=document.getElementById('selected-title'),selectedNote=document.getElementById('selectedNote'),beatKicker=document.getElementById('beatKicker'),beatCaption=document.getElementById('beatCaption');
+function timeLabel(minutes){const base=22*60+15,t=(base+minutes)%1440;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+function paintInterval(quiet=false){const step=+range.value,min=15+step*15,count=Math.round(480/min),time=timeLabel(min);intervalText.textContent='อีก '+min+' นาที · '+time;intervalValue.textContent=min+' นาที';checkCount.textContent=count+' ครั้ง/เวร';range.setAttribute('aria-valuetext','รอบตรวจถัดไปใน '+min+' นาที เวลา '+time+' จำนวน '+count+' ครั้งต่อเวร');if(min<=30){beatPicture.src='assets/canvas-02-s2.webp';beatPicture.alt='สี่ช่องสัญญาณชีพสำหรับรอบตรวจถี่'}else if(min<=75){beatPicture.src='assets/canvas-03-s3.webp';beatPicture.alt='รูปแสดงระดับกิจกรรมและหัวใจสำหรับรอบตรวจปานกลาง'}else{beatPicture.src='assets/canvas-08-s8.webp';beatPicture.alt='คลื่นสงบสำหรับรอบตรวจห่างขึ้น'}if(!quiet)liveSay('เตียง '+selected+' ตรวจถัดไปใน '+min+' นาที เวลา '+time)}
+function selectBed(id){if(!patients[id])return;selected=id;const p=patients[id];document.querySelectorAll('[data-bed]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bed===id)));selectedTitle.textContent=p.name+' · '+p.label;selectedNote.textContent=p.note;beatKicker.textContent='SELECTED BEAT · BED '+id;beatCaption.textContent='เตียง '+id+' · ภาพย้อนหลังของผู้ป่วยที่เลือก';range.value=String(p.interval);document.getElementById('handoverBed').value=id;document.getElementById('handoverBed').dispatchEvent(new Event('change'));paintInterval(true);liveSay('เลือกเตียง '+id+' '+p.name+' '+p.label)}
+function liveSay(text){document.getElementById('toast').textContent=text}
+document.querySelectorAll('[data-bed]').forEach(b=>b.addEventListener('click',()=>selectBed(b.dataset.bed)));
+range.addEventListener('input',()=>{patients[selected].interval=+range.value;paintInterval()});
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function selectTab(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on})}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>selectTab(i));t.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();const j=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[j].focus();selectTab(j)}})});
+document.getElementById('refreshQueue').addEventListener('click',()=>showToast('ตรวจคิวรอตรวจซ้ำแล้ว · ยังไม่มีรายการใหม่'));
+const email=document.getElementById('handoverEmail'),emailError=document.getElementById('emailError'),checked=document.getElementById('checkedBeds'),submit=document.getElementById('submitHandover'),formState=document.getElementById('formState');
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+function validate(){const ok=validEmail(email.value.trim());email.setAttribute('aria-invalid',String(!ok));emailError.hidden=ok;if(!ok)emailError.textContent='ไม่ผ่าน · ต้องมีชื่อโดเมนหลังเครื่องหมาย @';submit.disabled=!(ok&&checked.checked);formState.textContent=ok&&checked.checked?'พร้อมส่งบันทึก · รอผู้รับผิดชอบยืนยัน':'แบบร่าง · ต้องแก้ไขอีเมลก่อนส่ง';formState.className='status'+(ok&&checked.checked?'':' wait')}
+email.addEventListener('input',validate);checked.addEventListener('change',validate);
+document.getElementById('handoffForm').addEventListener('submit',e=>{e.preventDefault();validate();if(!submit.disabled){showToast('ส่งบันทึกเวรแล้ว · เตียง '+document.getElementById('handoverBed').value)}});
+document.getElementById('saveHandover').addEventListener('click',()=>showToast('บันทึกฉบับร่างแล้ว · ยังไม่ส่งต่อเวร'));
+const dialog=document.getElementById('handoverDialog');document.querySelectorAll('[data-open-dialog]').forEach(b=>b.addEventListener('click',()=>dialog.showModal()));document.querySelectorAll('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>dialog.close()));
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.hidden=false;clearTimeout(showToast.t);showToast.t=setTimeout(()=>t.hidden=true,5000)}
+selectBed('01');validate();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+/* Backpack Scrapbook: tokens for any UI. Generated from implement/assets/templates/backpack.html */
+:root {
+  --a1: #46694f;
+  --a2: #cf684d;
+  --a3: #e2b448;
+  --a4: #3e7b86;
+  --grad: linear-gradient(90deg,#cf684d,#cf684d);
+  --bg0: #ead7b4;
+  --bg1: #f6ead1;
+  --ink: #302b24;
+  --muted: #54493a;
+  --line: #c8ad83;
+  --glass: #f6ead1;
+  --soft: #dfcaa6;
+  --on-a1: #ffffff;
+  --slide-bg: #efe0c3;
+  --media-r: 0;
+  --th-ink: #ffffff;
+  --bp-green: #35533c;
+  --bp-clay: #a8472f;
+  --bp-zebra: #e5d2ae;
+  --sans: "Nunito","Itim","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Itim","Nunito","Leelawadee UI",sans-serif;
+  --hand: "Caveat","Itim",cursive;
+  --thai: "Itim","Leelawadee UI",sans-serif;
+}

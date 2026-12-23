@@ -1,0 +1,19 @@
+/* Startup Pitch Dark: tokens for any UI. Generated from implement/assets/templates/startuppitchdark.html */
+:root {
+  --a1: #a78bfa;
+  --a2: #22d3ee;
+  --a3: #fb923c;
+  --grad: linear-gradient(#a78bfa,#a78bfa);
+  --bg0: #100d1b;
+  --bg1: #1b1630;
+  --ink: #f8f7ff;
+  --muted: #c4bbdc;
+  --line: rgba(167,139,250,.3);
+  --glass: #1b1630;
+  --soft: #2d2450;
+  --slide-bg: #100d1b;
+  --hdr-ink: #f8f7ff;
+  --hdr-muted: #c4bbdc;
+  --sans: "Noto Sans Thai","Leelawadee UI",sans-serif;
+  --display: "Manrope","Noto Sans Thai",sans-serif;
+}

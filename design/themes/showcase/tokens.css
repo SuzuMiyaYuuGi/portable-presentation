@@ -1,0 +1,23 @@
+/* Product Stage: tokens for any UI. Generated from implement/assets/templates/showcase.html */
+:root {
+  --a1: #0a7560;
+  --a2: #79f2d0;
+  --a3: #8d9dff;
+  --grad: linear-gradient(90deg,#79f2d0,#79f2d0);
+  --bg0: #0b0f11;
+  --bg1: #12171b;
+  --ink: #0b1114;
+  --muted: #45525a;
+  --line: #c6cfd2;
+  --glass: #eef1f0;
+  --soft: #e2e7e6;
+  --on-a1: #ffffff;
+  --slide-bg: #eef1f0;
+  --th-ink: #ffffff;
+  --media-r: 0px;
+  --sh-mint: #0a7560;
+  --sh-dot: #0a7560;
+  --sh-zebra: #e2e7e6;
+  --sans: "Sora","Prompt","Leelawadee UI",Tahoma,sans-serif;
+  --display: var(--sans);
+}

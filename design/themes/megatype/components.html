@@ -1,0 +1,201 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>โจทย์ของเรา · ใจไฟ สตูดิโอ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Kanit:wght@400;600;800&display=swap">
+<style>
+:root{--a1:#ff8fa3;--a2:#f6e7d8;--a3:#ffc145;--grad:linear-gradient(90deg,#ff8fa3,#ff8fa3);--bg0:#5c0a14;--bg1:#6f1220;--ink:#fbefe6;--muted:#ecd0c9;--line:rgba(251,239,230,.24);--glass:#6f1220;--soft:#7d1c2a;--sans:"Kanit","Leelawadee UI",Tahoma,sans-serif;--display:"Anton","Kanit","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 0 auto;width:46%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 82px,transparent 82px 97px);-webkit-mask:linear-gradient(to left,#000 20%,transparent);mask:linear-gradient(to left,#000 20%,transparent);pointer-events:none}
+body>*{position:relative}
+a{color:inherit}
+:is(a,button,input,select,summary,[role=tab]):focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.ask :is(a,button):focus-visible{outline-color:#2a0409}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 52px;border-bottom:1px solid rgba(251,239,230,.3)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700}
+.mark{width:44px;height:44px;background:var(--a1);color:#5c0a14;display:grid;place-items:center;font:400 24px/1 var(--display)}
+nav{display:flex;gap:32px;height:100%}
+nav a{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav a:hover{color:var(--a1)}
+nav a[aria-current=page]{color:var(--a1);border-bottom-color:var(--a1)}
+.menu{display:none}
+main{padding:96px 52px 96px;max-width:1280px}
+.eyebrow{font:600 13px/1.5 var(--sans);letter-spacing:.08em;margin:0 0 12px}
+.say{margin:0 0 28px;font:800 clamp(46px,7.5vw,96px)/1.34 var(--sans)}
+.say em{color:var(--a1);font-style:normal}
+.lead{font-size:20px;color:var(--muted);max-width:640px;margin:0 0 40px}
+section{margin-top:96px}
+h2{font:800 clamp(34px,5vw,56px)/1.34 var(--sans);margin:0 0 24px}
+h3{font:600 18px/1.5 var(--sans);margin:0 0 6px}
+.btn{min-height:52px;padding:0 28px;border:2px solid var(--a1);border-radius:0;background:var(--a1);color:#2a0409;font:600 17px/1.5 var(--sans);cursor:pointer}
+.btn:hover{border-color:var(--ink);background:var(--ink)}
+.btn:active{padding-top:4px}
+.btn.alt{border-color:var(--ink);background:none;color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:#2a0409}
+.btn.txt{border:0;background:none;color:var(--ink);padding:0 4px;text-decoration:underline;text-decoration-color:var(--a1);text-decoration-thickness:2px;text-underline-offset:6px}
+.btn.txt:hover{color:var(--a1)}
+.btn:disabled{border-color:var(--soft);background:var(--soft);color:var(--muted);cursor:not-allowed;text-decoration:none}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+label,.lbl{display:block;font:600 14px/1.5 var(--sans);color:var(--muted)}
+.help{font-size:14px;color:var(--muted);margin:4px 0 0}
+.input,select{width:100%;min-height:56px;padding:0;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:400 20px/1.5 var(--sans)}
+select option{background:var(--bg1)}
+.input::placeholder{color:var(--muted)}
+.input:focus,select:focus{border-color:var(--a1)}
+.check{display:flex;align-items:center;gap:12px;min-height:44px;font:400 16px/1.5 var(--sans);color:var(--ink)}
+.check input{width:24px;height:24px;accent-color:var(--a1)}
+.err{display:flex;gap:10px;align-items:flex-start;margin-top:6px}
+.err i{flex:none;width:24px;height:24px;background:var(--a1);color:#2a0409;font:700 16px/24px var(--sans);text-align:center;font-style:normal}
+.hangs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.hang{padding:16px 4px 0;border-top:2px solid var(--ink);color:var(--muted);text-decoration:none;display:block}
+.hang b{display:block;color:var(--a1);font:400 64px/1.16 var(--display);font-synthesis:none}
+.hang h3{color:var(--ink)}
+a.hang:hover,a.hang:hover h3{border-top-color:var(--a1);color:var(--a1)}
+.hang.pick{border-top-color:var(--a1)}
+.ask{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:24px 28px;background:var(--a1);color:#2a0409;margin-top:64px}
+.ask b{font:400 52px/1.3 var(--display);font-synthesis:none}
+.ask p{margin:0}
+.ask .btn{border-color:#2a0409;background:#2a0409;color:var(--ink)}
+.ask .btn:hover{background:var(--ink);color:#2a0409}
+.scroll{overflow-x:auto;border:1px solid rgba(251,239,230,.34)}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{background:var(--soft);font:600 13px/1.5 var(--sans);text-align:left;padding:10px 14px}
+td{height:44px;padding:6px 14px;border-bottom:1px solid var(--line);color:var(--muted)}
+td:first-child{font-weight:700;color:var(--ink)}
+tbody tr:hover{background:var(--soft)}
+.tag{display:inline-block;padding:4px 14px;border:1px solid rgba(251,239,230,.6);font:700 13px/1.5 var(--sans);letter-spacing:.08em}
+.tag.do{background:var(--ink);color:#2a0409;border-color:var(--ink)}
+.tag.ans{background:var(--a1);color:#2a0409;border-color:var(--a1)}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:8px 28px;border-bottom:1px solid var(--line)}
+[role=tab]{min-height:56px;padding:0;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--muted);font:400 28px/1.5 var(--sans);cursor:pointer}
+[role=tab]:hover{color:var(--a1)}
+[role=tab][aria-selected=true]{color:var(--ink);font-weight:800;border-bottom:2px solid var(--a1)}
+[role=tabpanel]{padding:24px 0;max-width:640px;color:var(--muted);font-size:17px}
+dialog{width:min(560px,calc(100% - 32px));padding:32px;border:0;border-top:2px solid var(--ink);background:var(--bg1);color:var(--ink)}
+dialog::backdrop{background:rgba(42,4,9,.8)}
+dialog h2{font-size:32px;margin-bottom:12px}
+.toast{position:fixed;left:52px;bottom:24px;min-height:56px;display:none;align-items:center;padding:0 24px;background:var(--ink);color:#2a0409;font-weight:600;z-index:5}
+.toast.on{display:flex}
+.empty{padding:48px 0}
+.empty .say{font-size:clamp(34px,6vw,56px);margin-bottom:24px}
+.load{display:flex;align-items:baseline;gap:20px}
+.load b{font:400 96px/1.16 var(--display);color:var(--a1);font-synthesis:none}
+.bar{height:3px;background:var(--soft);margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;width:40%;background:var(--a1);animation:run 1.6s linear infinite}
+@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.say{animation:rise .7s cubic-bezier(.16,1,.3,1) both}
+@media(max-width:720px){
+header{padding:0 22px}
+nav{position:fixed;left:0;right:0;bottom:0;height:64px;z-index:4;background:var(--bg1);border-top:1px solid var(--line);justify-content:space-around;gap:0}
+nav a{padding:0 8px;font-size:15px;margin:0}
+main{padding:64px 22px 112px}
+.say{font-size:46px}
+.hang b{font-size:52px}
+.ask{grid-template-columns:1fr}
+.toast{left:22px;bottom:84px}
+.load b{font-size:72px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true">J</span><span>ใจไฟ สตูดิโอ</span></div>
+  <nav aria-label="เมนูหลัก">
+    <a href="#top" aria-current="page">โจทย์ของเรา</a>
+    <a href="#work">ผลงาน</a>
+    <a href="#steps">ขั้นตอน</a>
+    <a href="#talk">คุยกับเรา</a>
+  </nav>
+</header>
+<main id="top">
+  <p class="eyebrow">ข้อเสนอแคมเปญ · ตัวอย่างสมมติ</p>
+  <h1 class="say">ส่งโจทย์ให้เรา<br><em>แล้วรอฟังคำตอบ</em></h1>
+  <p class="lead">กรอกโจทย์สั้น ๆ แล้วเรานัดคุยรอบแรก 30 นาที ไม่มีค่าใช้จ่าย เงื่อนไข: ต้องมีผู้ตัดสินใจนั่งฟังด้วย</p>
+  <div class="row">
+    <button class="btn" id="open">ส่งโจทย์แรก</button>
+    <button class="btn alt">ดูผลงาน</button>
+    <button class="btn txt">อ่านวิธีทำงาน →</button>
+    <button class="btn" disabled>ปิดรับโจทย์</button>
+  </div>
+
+  <section id="talk">
+    <h2>บอกโจทย์ <em style="color:var(--a1);font-style:normal">ในสามบรรทัด</em></h2>
+    <form class="form" novalidate onsubmit="return false">
+      <div><label for="n">ชื่อแบรนด์</label><input class="input" id="n" placeholder="เช่น ชาเย็นริมคลอง" aria-describedby="nh"><p class="help" id="nh">ใส่ชื่อที่ลูกค้าเรียกจริง</p></div>
+      <div><label for="t">เบอร์โทรที่ติดต่อได้</label><input class="input" id="t" value="08-1234" aria-invalid="true" aria-describedby="te"><div class="err" id="te"><i aria-hidden="true">!</i><span>ใส่เบอร์โทรที่ติดต่อได้ ครบ 10 หลัก</span></div></div>
+      <div><label for="k">ประเภทงาน</label><select id="k"><option>แคมเปญเปิดตัว</option><option>ปรับภาพลักษณ์</option><option>งานอีเวนต์</option></select></div>
+      <div class="check"><input type="checkbox" id="c" checked><label for="c" style="color:var(--ink);font-weight:400;font-size:16px">ยินดีให้โทรกลับในเวลาทำการ</label></div>
+    </form>
+  </section>
+
+  <section id="work">
+    <h2>งานที่ <em style="color:var(--a1);font-style:normal">คนจำได้</em></h2>
+    <div class="hangs">
+      <a class="hang pick" href="#work"><b>12</b><h3>ป้ายรถเมล์ชาเย็น</h3><span>ร้านชาในย่านเก่า เปลี่ยนคำโฆษณาเป็นคำถามเดียว ปี 2569</span></a>
+      <a class="hang" href="#work"><b>30'</b><h3>บทสนทนาที่ร้านซ่อมจักรยาน</h3><span>เปลี่ยนใบปลิวเป็นนัดคุยหน้าร้าน ปี 2569</span></a>
+      <a class="hang" href="#work"><b>3</b><h3>เทศกาลหนังกลางแปลง</h3><span>สามประโยคบนผนังตลาด ใช้ได้ทั้งคืน ปี 2568</span></a>
+    </div>
+    <div class="ask"><b>Q</b><p><strong>คุณพร้อมให้ลูกค้าจำเรา ด้วยประโยคเดียวหรือยัง</strong><br>นัดคุยรอบแรก 30 นาที ตอบกลับภายใน 2 วันทำการ</p><button class="btn" id="open2">นัดคุย</button></div>
+  </section>
+
+  <section id="steps">
+    <h2>สถานะ <em style="color:var(--a1);font-style:normal">โครงการ</em></h2>
+    <div class="scroll"><table>
+      <thead><tr><th>โครงการ</th><th>ผู้ดูแล</th><th>กำหนดส่ง</th><th>สถานะ</th></tr></thead>
+      <tbody>
+        <tr><td>ชาเย็นริมคลอง</td><td>คุณนภา</td><td>12 ม.ค. 2570</td><td><span class="tag ans">ต้องตอบ</span></td></tr>
+        <tr><td>ร้านซ่อมจักรยานลุงเอก</td><td>คุณธีระ</td><td>20 ม.ค. 2570</td><td><span class="tag do">กำลังทำ</span></td></tr>
+        <tr><td>หนังกลางแปลงบางเขน</td><td>คุณมาลี</td><td>3 ก.พ. 2570</td><td><span class="tag">ร่าง</span></td></tr>
+        <tr><td>ตลาดนัดต้นไม้</td><td>คุณสมชาย</td><td>เสร็จแล้ว</td><td><span class="tag">✓ จบแล้ว</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>วิธี<em style="color:var(--a1);font-style:normal">ทำงาน</em></h2>
+    <div role="tablist" aria-label="ช่วงงาน">
+      <button role="tab" id="t1" aria-selected="true" aria-controls="p1">โจทย์</button>
+      <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">ไอเดีย</button>
+      <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">เปิดตัว</button>
+    </div>
+    <div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">นั่งคุยกับทีมของคุณ 30 นาทีเพื่อหาคำถามหนึ่งข้อที่ลูกค้าอยากตอบ</div>
+    <div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>ทดสอบสามประโยคกับคนจริง ตัดเหลือประโยคที่พูดออกเสียงได้ในหนึ่งลมหายใจ</div>
+    <div role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>ขึ้นป้าย ขึ้นหน้าเว็บ และเก็บคำตอบจากลูกค้าสัปดาห์แรก</div>
+  </section>
+
+  <section>
+    <div class="empty"><h2 class="say" style="animation:none">ยังไม่มีผลงาน<br><em>เริ่มจากโจทย์แรก</em></h2><button class="btn" id="open3">ส่งโจทย์แรก</button></div>
+    <div class="load" role="status"><b id="pct">0</b><span>กำลังโหลด</span></div>
+    <div class="bar" aria-hidden="true"><i></i></div>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt">ส่งโจทย์ถึงเรา</h2>
+  <p style="color:var(--muted)">เราจะโทรกลับภายใน 2 วันทำการ เพื่อนัดคุยรอบแรก 30 นาที</p>
+  <div class="row"><button class="btn" id="send">ส่งเลย</button><button class="btn txt" id="close">ปิด</button></div>
+</dialog>
+<div class="toast" id="toast" role="status">ส่งโจทย์แล้ว เราจะโทรกลับ</div>
+<script>
+const dlg=document.getElementById('dlg'),toast=document.getElementById('toast');
+let last;
+['open','open2','open3'].forEach(i=>document.getElementById(i).onclick=e=>{last=e.currentTarget;dlg.showModal()});
+dlg.addEventListener('close',()=>last&&last.focus());
+document.getElementById('close').onclick=()=>dlg.close();
+document.getElementById('send').onclick=()=>{dlg.close();toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),6000)};
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();pick((i+k+tabs.length)%tabs.length)}else if(e.key==='Home')pick(0);else if(e.key==='End')pick(tabs.length-1)}});
+let p=0;const el=document.getElementById('pct');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const iv=setInterval(()=>{p=Math.min(p+5,100);el.textContent=p;if(p>=100)clearInterval(iv)},120)}else el.textContent='…';
+</script>
+</body>
+</html>

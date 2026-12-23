@@ -1,0 +1,16 @@
+/* Acid Pop: tokens for any UI. Generated from implement/assets/templates/acid.html */
+:root {
+  --a1: #6c2bd9;
+  --a2: #111111;
+  --a3: #ff5fa2;
+  --grad: linear-gradient(90deg,#6c2bd9,#6c2bd9);
+  --bg0: #d6f84c;
+  --bg1: #f4ffd1;
+  --ink: #111111;
+  --muted: #2b3110;
+  --line: #111111;
+  --glass: #fff;
+  --soft: #c3e436;
+  --sans: "Mitr","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Unbounded","Mitr","Arial Black",sans-serif;
+}

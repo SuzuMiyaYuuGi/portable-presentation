@@ -1,0 +1,19 @@
+/* Muay Thai Ring: tokens for any UI. Generated from implement/assets/templates/muaythai.html */
+:root {
+  --a1: #f2c230;
+  --a2: #0f1a33;
+  --a3: #f7efe0;
+  --grad: linear-gradient(#f2c230,#f2c230);
+  --bg0: #7d1420;
+  --bg1: #4e101c;
+  --ink: #f7efe0;
+  --muted: #e5c8b9;
+  --line: rgba(242,194,48,.5);
+  --glass: #4e101c;
+  --soft: #62111d;
+  --slide-bg: #7d1420;
+  --hdr-ink: #f7efe0;
+  --hdr-muted: #e5c8b9;
+  --sans: "K2D","Leelawadee UI",sans-serif;
+  --display: "Pattaya","Alfa Slab One","K2D",sans-serif;
+}

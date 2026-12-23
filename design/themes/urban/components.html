@@ -1,0 +1,169 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คืนถนนให้คนเดิน · กระดานโครงการย่านใจกลางเมือง</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Prompt:wght@400;700&display=swap">
+<style>
+:root{--a1:#ff5a1f;--a2:#1b1d1f;--a3:#d8ff3e;--grad:linear-gradient(90deg,#ff5a1f,#ff5a1f);--bg0:#bfc2c2;--bg1:#e2e3df;--ink:#161719;--muted:#45494b;--line:#161719;--glass:#e2e3df;--soft:#a9adad;--sans:"Oswald","Prompt","Leelawadee UI",sans-serif;--display:"Oswald","Prompt","Leelawadee UI",sans-serif;--raster-hero:.43;--raster-rest:.07;--raster-saturation:.9;--th:"Prompt","Oswald","Leelawadee UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(90deg,rgba(22,23,25,.12) 1px,transparent 1px) 0 0/64px 100% var(--bg0);color:var(--ink);font:400 16px/1.55 var(--th);overflow-x:hidden}
+body::before{content:"";display:block;height:16px;background:repeating-linear-gradient(90deg,var(--ink) 0 70px,var(--a3) 70px 100px)}
+:is(a,button,input,select,textarea,[role=tab]):focus-visible{outline:3px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 3px #fff}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--a1);text-decoration-thickness:3px;text-underline-offset:4px}
+a:hover{background:var(--ink);color:#fff}
+.head{display:flex;align-items:center;gap:20px;min-height:72px;padding:8px 44px;border-bottom:3px solid var(--ink);flex-wrap:wrap}
+.cube{display:grid;place-items:center;width:56px;height:56px;background:var(--ink);box-shadow:7px 7px 0 var(--a1);margin-right:8px}
+.cube svg{width:32px;height:32px}
+.pname{font:700 20px/1.3 var(--th);margin-right:auto}.pname small{display:block;font:400 13px var(--th);color:var(--muted)}
+.shell{display:grid;grid-template-columns:256px minmax(0,1fr);gap:0;max-width:1400px}
+.rail{padding:28px 0 28px 44px}
+.rail ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rail a{display:flex;align-items:center;min-height:48px;padding:0 14px;font-weight:700;text-decoration:none;border:2px solid transparent}
+.rail a:hover{background:var(--ink);color:#fff}
+.rail a[aria-current=page]{background:var(--a3);border-color:var(--ink);color:var(--ink)}
+main{padding:28px 44px 64px}
+h1{font:700 51px/1.34 var(--th);margin:0 0 8px}h1 em{font-style:normal;color:#993613}
+h2{font:700 24px/1.34 var(--th);margin:0 0 16px}
+h3{font:700 21px/1.4 var(--th);margin:0 0 4px}
+p{margin:0 0 10px}.lead{font-size:22px;line-height:1.5;max-width:720px}.note{font-size:15px;color:var(--muted)}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.tag{display:inline-block;padding:4px 14px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:700 13px/1.5 var(--th)}
+.tag.lime{color:var(--a3)}.tag.ok{background:var(--bg1);color:var(--ink)}.tag.stop{background:var(--a1);color:var(--ink)}
+section{margin-top:56px}
+.lots{display:grid;grid-template-columns:1.6fr .7fr 1fr .7fr;gap:14px;padding:0 8px 8px 0}
+.plate{padding:22px 24px;border:3px solid var(--ink);background:var(--bg1);box-shadow:8px 8px 0 var(--ink)}
+.plate.key{background:var(--a3)}
+.fig{display:block;font:700 52px/1.3 "Oswald","Prompt",sans-serif;color:#993613}
+.key .fig{color:var(--ink)}
+.plate p{margin:0;font-size:15px;color:var(--muted)}.key p{color:var(--ink)}
+a.plate{display:block;text-decoration:none;color:var(--ink)}a.plate:hover{background:var(--a3);color:var(--ink)}a.plate:active{transform:translate(8px,8px);box-shadow:none}
+.btns{display:flex;flex-wrap:wrap;gap:18px;margin:16px 0}
+.btn{min-height:48px;padding:0 22px;border:3px solid var(--ink);border-radius:0;background:var(--ink);color:#fff;font:700 16px/1.5 var(--th);box-shadow:5px 5px 0 var(--a1);cursor:pointer}
+.btn.alt{background:var(--bg1);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.btn:hover{background:var(--a3);color:var(--ink)}
+.btn:active{transform:translate(5px,5px);box-shadow:none}
+.btn.txt{background:none;border:0;box-shadow:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--a1);text-decoration-thickness:3px;text-underline-offset:4px;padding:0 12px}
+.btn.txt:hover{background:var(--ink);color:#fff}.btn.txt:active{background:var(--a3);color:var(--ink);transform:none}
+.btn:disabled{border-style:dashed;background:var(--soft);color:var(--ink);box-shadow:none;transform:none;cursor:not-allowed}
+.btn.txt:disabled{background:none;border:0;color:var(--muted);text-decoration:none}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px 28px;max-width:900px}
+.field label{display:block;font:700 15px/1.5 var(--th)}.help{display:block;font-size:15px;color:var(--muted);margin-bottom:4px}
+.in{width:100%;min-height:48px;padding:0 14px;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:400 16px/1.5 var(--th)}
+.in:focus{box-shadow:inset 8px 0 0 var(--a3)}
+.err .in{border-bottom-width:3px}.err .bar{height:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 14px,var(--a3) 14px 20px)}
+.msg{font-weight:700;margin:6px 0 0}.msg::before{content:"! ";color:#993613}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:400!important;font-size:16px!important}.chk input{width:26px;height:26px;accent-color:var(--ink);border-radius:0}
+.tw{overflow-x:auto;border:3px solid var(--ink);background:var(--bg1);box-shadow:8px 8px 0 var(--ink);margin:0 8px 8px 0}
+table{border-collapse:collapse;width:100%;min-width:640px}
+caption{text-align:left;padding:10px 16px;font-size:15px;color:var(--muted)}
+th{background:var(--soft);font:700 13px/1.5 var(--th);text-align:left;padding:10px 16px}
+td{padding:8px 16px;height:48px;border-top:1px solid var(--ink)}td:first-child{font-weight:700}
+.n{text-align:right;font-family:"Oswald","Prompt",sans-serif;font-weight:600;font-size:18px}
+tr.late td:first-child{box-shadow:inset 6px 0 var(--a1)}
+tbody tr:hover{background:#fff}
+[role=tablist]{display:flex;flex-wrap:wrap}
+[role=tab]{min-height:48px;padding:0 24px;border:3px solid var(--ink);margin-right:-3px;background:var(--bg1);font:700 16px var(--th);color:var(--ink);cursor:pointer;border-radius:0;position:relative}
+[role=tab]:hover{background:#fff}
+[role=tab][aria-selected=true]{background:var(--a3);border-bottom-color:var(--a3);z-index:1}
+[role=tabpanel]{border:3px solid var(--ink);margin-top:-3px;background:var(--a3);padding:20px 24px;box-shadow:8px 8px 0 var(--ink);margin-right:8px}
+.meter{height:14px;background:var(--soft);border:2px solid var(--ink)}.meter i{display:block;width:var(--v);height:100%;background:var(--a1)}
+.notice{display:flex;gap:24px;align-items:center;padding:24px 28px;border:4px solid var(--ink);background:#ff6e3a;color:var(--ink);box-shadow:10px 10px 0 var(--ink);margin:0 10px 10px 0}
+.notice .fig{color:var(--ink);font-size:52px}.notice p{font-size:15.5px;color:var(--ink)}.notice h3{margin:0}
+.lot{padding:24px;border:3px dashed var(--ink)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ld .meter i{animation:step 2s steps(10) infinite}@keyframes step{from{width:0}to{width:100%}}
+dialog{width:min(600px,calc(100% - 32px));padding:0;border:4px solid var(--ink);border-radius:0;background:var(--bg1);color:var(--ink);box-shadow:10px 10px 0 var(--ink);overflow:visible}
+dialog::backdrop{background:rgba(22,23,25,.6)}
+.dh{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;padding-left:20px}.dh h2{font:700 18px/1.5 var(--th);margin:0}
+.dh button{width:48px;height:48px;border:0;background:var(--ink);color:var(--a3);font:700 28px var(--th);cursor:pointer}.dh button:hover{background:var(--a3);color:var(--ink)}
+.db{padding:24px}
+#toast{position:fixed;left:16px;bottom:16px;z-index:30;display:none;align-items:center;gap:14px;max-width:calc(100% - 32px);padding:12px 18px 12px 12px;background:var(--ink);color:#fff;box-shadow:5px 5px 0 var(--a1)}
+#toast.on{display:flex}#toast i{display:grid;place-items:center;width:32px;height:32px;background:var(--a3);color:var(--ink);font:700 18px var(--th);font-style:normal;flex:none}
+footer{padding:16px 44px 32px;font-size:13px;color:var(--ink)}
+@media(max-width:900px){.shell{display:block}.rail{padding:16px 22px 0}.rail ul{flex-direction:row;flex-wrap:wrap}main{padding:24px 22px 48px}.head{padding:8px 22px}.lots,.cols{grid-template-columns:1fr}h1{font-size:38px}.plate{box-shadow:5px 5px 0 var(--ink)}.notice{align-items:flex-start;padding:20px;flex-wrap:wrap}.btns{gap:14px}footer{padding:16px 22px 32px}}
+@media(max-width:480px){h1{font-size:34px}.tw{box-shadow:5px 5px 0 var(--ink)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="head">
+ <div class="cube" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#d8ff3e" d="M16 3a8 8 0 00-8 8c0 7 8 17 8 17s8-10 8-17a8 8 0 00-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg></div>
+ <div class="pname">โครงการคืนถนนให้คนเดิน<small>ย่านใจกลางเมือง · ย่าน 07</small></div>
+ <button class="btn alt" type="button" id="save">ติดตามโครงการ</button>
+</header>
+<div class="shell">
+ <nav class="rail" aria-label="เมนูโครงการ"><ul>
+  <li><a href="#" aria-current="page">ภาพรวม</a></li><li><a href="#">แผนที่และเส้นทาง</a></li><li><a href="#">ช่วงก่อสร้าง</a></li><li><a href="#">ความคิดเห็น</a></li>
+ </ul></nav>
+<main>
+ <h1>คืนถนนให้คนเดิน <em>ย่านใจกลางเมือง</em></h1>
+ <p class="lead">ขยายทางเท้าและปิดถนนสายรองบางช่วง ใช้พื้นที่ 1.8 ตารางกิโลเมตร งบประมาณ 240 ล้านบาท ระยะเวลา 18 เดือน</p>
+ <div class="tags"><span class="tag lime">กำลังก่อสร้าง</span><span class="tag">วางแผน</span><span class="tag ok">✓ เปิดใช้แล้ว</span><span class="tag stop">ปิดถนน</span></div>
+ <p class="note">ข้อมูลตัวอย่าง ยังไม่ใช่โครงการที่ได้รับอนุมัติจริง</p>
+
+ <section><h2>ข้อเท็จจริงของโครงการ</h2>
+ <div class="lots">
+  <a class="plate key" href="#"><span class="fig">240</span><h3>ล้านบาท</h3><p>งบประมาณรวม เปิดเผยรายการทั้งหมดแล้ว</p></a>
+  <div class="plate"><span class="fig">18</span><p>เดือน</p></div>
+  <div class="plate key"><span class="fig">1.8</span><p>ตารางกิโลเมตรของพื้นที่โครงการ</p></div>
+  <div class="plate"><span class="fig">4</span><p>ช่วงงาน</p></div>
+ </div></section>
+
+ <section><h2>การกระทำ</h2>
+ <div class="btns"><button class="btn" id="open" type="button">ส่งความคิดเห็น</button><button class="btn alt" type="button">ดาวน์โหลดแผนที่</button><button class="btn txt" type="button">อ่านประกาศฉบับเต็ม</button><button class="btn" type="button" disabled>ลงชื่อเข้าร่วมประชาพิจารณ์</button></div></section>
+
+ <section><h2>แสดงความคิดเห็น</h2>
+ <form class="form" onsubmit="return false" novalidate>
+  <div class="field"><label for="nm">ชื่อผู้แสดงความคิดเห็น</label><span class="help" id="nh">ใช้ชื่อเล่นได้</span><input class="in" id="nm" type="text" aria-describedby="nh"></div>
+  <div class="field"><label for="ph">ช่วงที่เกี่ยวข้อง</label><span class="help">เลือกช่วงงานที่ท่านอาศัยอยู่ใกล้</span><select class="in" id="ph"><option>ช่วง 1</option><option>ช่วง 2</option><option>ช่วง 3</option><option>ช่วง 4</option></select></div>
+  <div class="field err"><label for="ad">ที่อยู่ใกล้โครงการ</label><span class="help">ชื่อซอยหรือเลขย่าน</span><input class="in" id="ad" type="text" aria-invalid="true" aria-describedby="ae"><div class="bar" aria-hidden="true"></div><p class="msg" id="ae">กรอกชื่อซอยหรือเลขย่านก่อนส่ง</p></div>
+  <div class="field"><label class="chk"><input type="checkbox" checked>ต้องการรับแจ้งก่อนเริ่มงานแต่ละช่วง</label></div>
+ </form></section>
+
+ <section><h2>ความคืบหน้าแต่ละช่วง</h2>
+ <div class="tw" tabindex="0" role="region" aria-label="ตารางช่วงงาน"><table>
+  <caption>ข้อมูลตัวอย่าง · ณ 18 ธ.ค. 2570</caption>
+  <thead><tr><th>ช่วง</th><th>พื้นที่</th><th class="n">งบ (ล้านบาท)</th><th>สถานะ</th></tr></thead>
+  <tbody>
+   <tr><td>ช่วง 1 ถนนสายหลัก</td><td>ซอย 1 ถึงซอย 4</td><td class="n">72</td><td><span class="tag ok">✓ เปิดใช้แล้ว</span></td></tr>
+   <tr><td>ช่วง 2 ทางเท้าตลาด</td><td>หน้าตลาดกลาง</td><td class="n">58</td><td><span class="tag lime">กำลังก่อสร้าง</span></td></tr>
+   <tr class="late"><td>ช่วง 3 ทางลอดรถไฟ</td><td>ใต้ทางรถไฟ</td><td class="n">66</td><td><span class="tag stop">ปิดถนน</span> ล่าช้า</td></tr>
+   <tr><td>ช่วง 4 ลานเมือง</td><td>ข้างสถานี</td><td class="n">44</td><td><span class="tag">วางแผน</span></td></tr>
+  </tbody></table></div></section>
+
+ <section><h2>ดูรายละเอียดตามช่วง</h2>
+ <div role="tablist" aria-label="ช่วงงาน">
+  <button role="tab" id="t1" aria-selected="true" aria-controls="p1">ช่วง 1</button>
+  <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">ช่วง 2</button>
+  <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">ช่วง 3</button>
+ </div>
+ <div role="tabpanel" id="p1" aria-labelledby="t1"><h3>ถนนสายหลัก เสร็จร้อยละ 100</h3><div class="meter" aria-hidden="true"><i style="--v:100%"></i></div><p style="margin-top:8px">100% · เปิดให้เดินได้ตั้งแต่ 3 ต.ค. 2570</p></div>
+ <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><h3>ทางเท้าตลาด เสร็จร้อยละ 60</h3><div class="meter" aria-hidden="true"><i style="--v:60%"></i></div><p style="margin-top:8px">60% · คาดว่าเสร็จ มี.ค. 2571</p></div>
+ <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><h3>ทางลอดรถไฟ เสร็จร้อยละ 25</h3><div class="meter" aria-hidden="true"><i style="--v:25%"></i></div><p style="margin-top:8px">25% · ล่าช้า 2 เดือน แจ้งประชาชนล่วงหน้า 30 วัน</p></div>
+ </section>
+
+ <section class="cols">
+  <div><h2>ย่านว่าง</h2><div class="lot"><h3>ยังไม่มีโครงการในย่านนี้</h3><p>หากพบทางเท้าชำรุด แจ้งได้ทันที</p><button class="btn alt" type="button">แจ้งปัญหาทางเท้า</button></div></div>
+  <div class="ld"><h2>กำลังโหลด</h2><div role="status"><p>กำลังโหลดแผนที่</p><div class="meter" aria-hidden="true"><i></i></div></div></div>
+ </section>
+
+ <section><div class="notice"><span class="fig">30</span><div><h3>แจ้งประชาชนล่วงหน้า 30 วัน</h3><p>ก่อนเริ่มงานแต่ละช่วง ส่งความเห็นภายใน 15 วันหลังประชาพิจารณ์ ที่ศูนย์บริการย่าน 07</p></div></div></section>
+</main>
+</div>
+<footer>กระดานโครงการและตัวเลขทั้งหมดเป็นข้อมูลสมมติ</footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">ส่งความคิดเห็น</h2><button id="x" type="button" aria-label="ปิด">×</button></div><div class="db"><p>ความคิดเห็นของท่านจะถูกส่งถึงสำนักงานโครงการ ภายใน 15 วันหลังประชาพิจารณ์</p><div class="btns" style="margin-bottom:0"><button class="btn" id="ok" type="button">ส่งเลย</button><button class="btn alt" id="no" type="button">ยกเลิก</button></div></div></dialog>
+<div id="toast" role="status"><i aria-hidden="true">✓</i><span>รับความคิดเห็นแล้ว เลขที่ 07-0214</span></div>
+<script>
+const $=s=>document.querySelector(s),d=$('#dlg'),t=$('#toast');let k;
+const say=()=>{t.classList.add('on');clearTimeout(k);k=setTimeout(()=>t.classList.remove('on'),8000)};
+$('#open').onclick=()=>d.showModal();$('#x').onclick=()=>d.close();$('#no').onclick=()=>d.close();$('#ok').onclick=()=>{d.close();say()};$('#save').onclick=say;
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(i){tabs.forEach((x,j)=>{const on=i===j;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});tabs[i].focus()}
+tabs.forEach((x,i)=>{x.onclick=()=>pick(i);x.onkeydown=e=>{const v={ArrowRight:1,ArrowLeft:-1}[e.key];if(v){e.preventDefault();pick((i+v+tabs.length)%tabs.length)}}});
+</script>
+</body>
+</html>

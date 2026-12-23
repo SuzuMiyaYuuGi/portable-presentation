@@ -1,0 +1,239 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison Arun · Lookbook SS/27</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@400;500;600&family=Noto+Serif+Thai:wght@400;500;600&display=swap">
+<style>
+:root{--a1:#784842;--a2:#191714;--a3:#cab8a4;--bg0:#f5f0e7;--bg1:#faf7f0;--ink:#1a1714;--muted:#514b43;--line:#d6cbbb;--soft:#ece4d7;--lb-rose:#784842;--sans:"Inter Tight","Noto Serif Thai","Leelawadee UI",sans-serif;--display:"Playfair Display","Noto Serif Thai","Leelawadee UI",serif;--slide-bg:#f5f0e7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 17px/1.55 var(--sans)}
+h1,h2,h3,p,blockquote{margin:0}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:1px solid var(--ink);outline-offset:6px;box-shadow:0 0 0 3px var(--slide-bg),0 0 0 4px var(--ink)}
+.night :is(a,button):focus-visible{box-shadow:0 0 0 3px #1a1714,0 0 0 4px #f5f0e7;outline-color:#f5f0e7}
+.night{--ink:#f5f0e7;--muted:#d2c6b8;--line:#4d4640;--lb-rose:#e3b2a8;--slide-bg:#1a1714;background:#1a1714;color:var(--ink)}
+header{position:relative;border-top:0;height:72px}
+header::before{content:"";position:absolute;left:66px;right:66px;top:14px;height:1px;background:rgba(26,23,20,.5)}
+header .in{position:absolute;inset:0;display:flex;align-items:center;gap:32px;padding:14px 66px 0}
+.house{display:flex;align-items:center;gap:12px;font:600 14px/1.5 var(--sans);letter-spacing:.16em}
+.sq{width:30px;height:30px;border:1px solid var(--ink)}
+header ul{display:flex;gap:32px;list-style:none;margin:0 0 0 auto;padding:0}
+header a{display:flex;align-items:center;gap:12px;min-height:44px;color:var(--ink);text-decoration:none;font:500 15px/1.5 var(--sans)}
+header a:hover{color:var(--lb-rose)}
+header a[aria-current=page]::before{content:"";width:36px;height:2px;background:var(--lb-rose)}
+.no{font:italic 400 var(--n,30px)/1.1 var(--display);color:var(--lb-rose)}
+.dash{display:flex;align-items:center;gap:14px;font:600 13px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.dash::before{content:"";width:36px;height:2px;background:var(--lb-rose)}
+.spread{display:grid;grid-template-columns:1fr 36%;column-gap:52px;min-height:560px}
+.spread .txt{padding:64px 0 64px 66px}
+.spread .pic{background:#2a2521;color:#d2c6b8;display:grid;place-content:center;text-align:center;position:relative;min-height:560px;overflow:hidden;margin:0}
+.spread .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.spread .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,23,20,.8),rgba(26,23,20,.18) 70%)}
+.spread .pic>*:not(img){position:relative;z-index:1}
+.pic .no{--n:150px;color:#e3b2a8}
+.pic small{font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.credit{position:absolute;right:0;bottom:0;max-width:calc(100% - 24px);padding:7px 12px;background:rgba(26,23,20,.86);font:400 13px/1.5 var(--sans);color:#fff;text-align:right}
+.credit a{color:inherit}
+h1{font:500 56px/1.34 var(--display);margin:18px 0 14px}
+h2{font:500 30px/1.34 var(--display);margin:0 0 18px}
+.sub{font-size:20px;line-height:1.5;color:var(--muted);max-width:30em}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border:1px solid #1a1714;border-radius:0;background:#1a1714;color:#f5f0e7;font:600 15px/1.5 var(--sans);cursor:pointer;transition:background .12s}
+.btn:hover{background:#784842;border-color:#784842;color:#fffaf4}
+.btn:active{background:#5e3732;border-color:#5e3732}
+.btn.alt{background:none;color:#1a1714}.btn.alt:hover{background:var(--soft);color:#1a1714;border-color:#1a1714}.btn.alt:active{background:#1a1714;color:#f5f0e7}
+.btn.txt{border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:6px;padding:0 6px}
+.btn.txt:hover{background:none;color:var(--lb-rose)}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed}
+.btn.txt:disabled{background:none;text-decoration:none}
+.night .btn:not(:disabled):not(.alt){background:#f5f0e7;color:#1a1714;border-color:#f5f0e7}
+.night .btn:not(:disabled):not(.alt):hover{background:#cab8a4;border-color:#cab8a4}
+section.band{padding:80px 66px}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:28px}
+.rail>*{position:relative;padding:0;border-left:0}
+.rail>*:not(:first-child)::before{content:"";position:absolute;left:-14px;top:0;bottom:0;width:1px;background:var(--line)}
+.rail .im{position:relative;aspect-ratio:4/5;background:#2a2521;margin-bottom:8px;overflow:hidden}
+.rail .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rail .im::after{content:"";position:absolute;inset:auto 0 0;height:92px;background:linear-gradient(transparent,rgba(26,23,20,.86))}
+.rail .im .no{--n:30px;position:absolute;left:14px;bottom:12px;z-index:1;color:#f0c9c0}
+.rail .look-link{color:var(--ink);text-decoration:none;display:block}
+.rail .look-link:hover .nm{color:#e3b2a8;text-decoration:underline;text-underline-offset:6px}
+.rail .credit{position:static;max-width:none;padding:0 0 8px;background:none;color:var(--muted);font:400 13px/1.4 var(--sans);text-align:left}
+.rail .credit a{color:inherit}
+.rail .nm{display:block;font-size:17px}
+.rail .st{font-size:15px;color:var(--muted)}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:20px}
+.sw>div{padding:0 24px 6px 28px;border-left:1px solid var(--line)}
+.sw>div:first-child{border:0;padding-left:0}
+.sw i{display:block;height:10px;margin-bottom:20px;background:var(--sw)}
+.sw .no{--n:44px}
+.sw h3{font:500 23px/1.4 var(--display)}
+.sw p{font-size:18px;color:var(--muted)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px;max-width:820px;margin-top:20px}
+label{display:block;font:600 15px/1.5 var(--sans);margin-bottom:6px}
+.in{width:100%;min-height:48px;padding:0 14px;border:1px solid #7a6f62;border-radius:0;background:var(--bg1);color:#1a1714;font:400 17px/1.5 var(--sans)}
+.in:focus{border-color:#1a1714}
+.help{font-size:15px;color:var(--muted);margin-top:6px}
+.bad label{color:var(--lb-rose)}
+.bad .help{color:var(--lb-rose);font-weight:500}
+.sizes{display:flex;gap:8px}
+.size{width:48px;height:48px;border:1px solid #7a6f62;background:none;color:inherit;font:500 15px var(--sans);cursor:pointer}
+.size:hover{background:var(--soft)}
+.size[aria-pressed=true]{background:#1a1714;color:#f5f0e7}
+.size:disabled{color:var(--muted);background:linear-gradient(to top right,transparent calc(50% - .5px),#7a6f62,transparent calc(50% + .5px));cursor:not-allowed}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;grid-column:1/-1;font-weight:400}
+.chk input{width:22px;height:22px;accent-color:#1a1714;margin:0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th{background:#1a1714;color:#f5f0e7;font:600 15px/1.5 var(--sans);letter-spacing:.12em;text-align:left;padding:11px 16px}
+td{padding:10px 16px;border-bottom:1px solid var(--line)}
+tbody tr:nth-child(odd) td{background:var(--soft)}
+.night tbody tr:nth-child(odd) td{background:#2a2521}.night th{background:#f5f0e7;color:#1a1714}
+td.no{font-size:24px;line-height:1.2}
+td.p{font-weight:600;white-space:nowrap}
+.act{display:inline-flex;gap:10px;align-items:center}
+.act::before{content:"";width:18px;height:2px;background:var(--lb-rose)}
+[role=tablist]{display:flex;gap:36px;border-bottom:1px solid var(--line);overflow-x:auto}
+[role=tab]{position:relative;min-height:48px;padding:0;border:0;background:none;color:var(--muted);font:600 15px/1.5 var(--sans);cursor:pointer;white-space:nowrap}
+[role=tab]:hover{color:var(--ink)}
+[role=tab][aria-selected=true]{color:var(--ink)}
+[role=tab][aria-selected=true]::before{content:"";position:absolute;left:0;top:2px;width:36px;height:2px;background:var(--lb-rose)}
+[role=tabpanel]{padding:20px 0;max-width:34em;animation:rise .2s}
+@keyframes rise{from{opacity:0}}
+dialog{position:fixed;inset:0 0 0 auto;margin:0;height:100vh;max-height:none;width:44%;max-width:none;padding:40px;border:0;border-left:1px solid #1a1714;background:var(--bg1);color:#1a1714;animation:slide .3s cubic-bezier(.16,1,.3,1)}
+@keyframes slide{from{transform:translateX(30px);opacity:0}}
+dialog::backdrop{background:rgba(26,23,20,.6)}
+dialog h2{margin-bottom:12px}
+.toast{position:fixed;right:24px;bottom:24px;width:min(340px,calc(100% - 32px));display:none;background:#1a1714;color:#f5f0e7;padding:14px 20px;font-size:16px}
+.toast.on{display:block}
+.states{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:20px}
+.empty .no{--n:44px}
+.empty h3{font:500 23px/1.4 var(--display);margin:6px 0 10px}
+.load .ph{aspect-ratio:4/5;max-width:200px;background:#2a2521;margin-bottom:10px;animation:rise .8s infinite alternate}
+footer{padding:20px 66px 40px;font:600 13px/1.5 var(--sans);letter-spacing:.06em;color:var(--muted);border-top:1px solid var(--line);margin:0 66px}
+@media(max-width:720px){
+header::before{left:22px;right:22px}
+header .in{padding:14px 22px 0;gap:12px}
+header ul{gap:10px}header a{font-size:14px}header a[aria-current=page]::before{display:none}
+.house span.t{display:none}
+.spread{grid-template-columns:1fr}
+.spread .pic{order:-1;aspect-ratio:4/5;min-height:0;position:relative}
+.spread .txt{padding:32px 22px}
+h1{font-size:38px}h2{font-size:25px}
+.pic .no{--n:96px}
+section.band{padding:56px 22px}
+.rail,.sw{grid-template-columns:1fr}
+.rail>*,.sw>div{padding:14px 0;border-left:0;border-top:1px solid var(--line)}
+.rail>*:not(:first-child)::before{display:none}
+form,.states{grid-template-columns:1fr}
+dialog{width:100%}
+footer{margin:0 22px;padding:20px 0 40px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in"><div class="house"><span class="sq" aria-hidden="true"></span><span class="t">MAISON ARUN</span></div>
+<nav aria-label="เมนูหลัก"><ul>
+<li><a href="#">ลุคทั้งหมด</a></li>
+<li><a href="#" aria-current="page">ใบสั่งชุด</a></li>
+<li><a href="#">นัดชม</a></li>
+</ul></nav></div></header>
+
+<main>
+<section class="spread">
+<div class="txt">
+<div class="dash">Collection 05 · Spring–Summer 2027</div>
+<h1>เงา รูปทรง<br>และความเงียบ</h1>
+<p class="sub">18 looks จากผ้าขนสัตว์และลินินล้างน้ำ ทุกเส้นที่เหลือต้องมีหน้าที่</p>
+<div class="row"><button class="btn" id="open">เปิดถุงของฉัน</button><button class="btn alt" id="tbtn">เก็บลุคไว้ดู</button><button class="btn txt">ดูลุคแรก →</button><button class="btn" disabled>คืนคลังมีนาคม</button></div>
+</div>
+<figure class="pic night"><img src="assets/photo-01-s1.webp" alt="ชุดราตรีผ้าแทฟเฟต้าสีดำบนหุ่นจัดแสดงในสตูดิโอ"><div class="no" aria-hidden="true">No. 05</div><small>Collection</small><figcaption class="credit">ภาพ: <a href="https://commons.wikimedia.org/wiki/File:BK-1986-58_-_Cocktail_gown_(1951)_probably_designed_by_Crist%C3%B3bal_Balenciaga.jpg">Rijksmuseum / Wikimedia Commons (Public domain)</a></figcaption></figure>
+</section>
+
+<section class="band night">
+<div class="dash">Index</div>
+<h2 style="margin-top:16px">สี่ลุคแรกของฤดูกาล</h2>
+<div class="rail">
+<article><div class="im"><img src="assets/photo-03-s3.webp" alt="ชุดเดรสผ้าเรียบโครงตรงบนหุ่นจัดแสดง"><span class="no" aria-hidden="true">No. 01</span></div><span class="credit">ภาพ: <a href="https://commons.wikimedia.org/wiki/File:Halston_dress_at_the_Met_(52698).jpg">Rhododendrites (CC BY-SA 4.0)</a></span><a class="look-link" href="#"><span class="nm">Column dress · โครงตรง</span></a><div class="st">รับสั่งตัด</div></article>
+<article><div class="im"><img src="assets/photo-04-s3.webp" alt="ชุดเดรสทรงประติมากรรมจากผ้าฝ้ายปักลาย"><span class="no" aria-hidden="true">No. 02</span></div><span class="credit">ภาพ: <a href="https://commons.wikimedia.org/wiki/File:Alexander_McQueen_clamshell_dress_(51590).jpg">Rhododendrites (CC BY-SA 4.0)</a></span><a class="look-link" href="#"><span class="nm">Wool jacket · ไหล่ลาด</span></a><div class="st">ชิ้นสุดท้าย</div></article>
+<article><div class="im"><img src="assets/photo-05-s3.webp" alt="รายละเอียดช่วงลำตัวของชุดราตรีผ้าซาตินสีชมพู"><span class="no" aria-hidden="true">No. 03</span></div><span class="credit">ภาพ: <a href="https://commons.wikimedia.org/wiki/File:Pink_Ice_Gown_by_Sybil_Connolly_-_Torso_Detail.jpg">Hunt Museum (CC0)</a></span><a class="look-link" href="#"><span class="nm">Linen shirt · แขนยาว</span></a><div class="st">พร้อมนัดชม</div></article>
+<article><div class="im"><img src="assets/photo-06-s3.webp" alt="รายละเอียดผ้าลินินจับจีบซ้อนกันเป็นชั้น"><span class="no" aria-hidden="true">No. 04</span></div><span class="credit">ภาพ: <a href="https://commons.wikimedia.org/wiki/File:Heiress_dress_1957_by_Sybil_Connolly_-_Ruffle_detail.jpg">Hunt Museum (CC0)</a></span><a class="look-link" href="#"><span class="nm">Straight skirt · เอวสูง</span></a><div class="st">คืนคลังมีนาคม</div></article>
+</div>
+</section>
+
+<section class="band">
+<div class="dash">Cloth</div>
+<h2 style="margin-top:16px">สี่โทนของผ้า</h2>
+<div class="sw">
+<div style="--sw:#e8dfd0"><i></i><div class="no">Bone</div><h3>Wool crepe</h3><p>ใช้กับแจ็คเก็ตและกระโปรง</p></div>
+<div style="--sw:#b7a58f"><i></i><div class="no">Oat</div><h3>Washed linen</h3><p>ใช้กับเชิ้ตและกางเกง</p></div>
+<div style="--sw:#a1746d"><i></i><div class="no">Dust rose</div><h3>Cotton twill</h3><p>ใช้กับเดรสทรงตรง</p></div>
+<div style="--sw:#25211f"><i></i><div class="no">Ink</div><h3>Silk satin</h3><p>ใช้กับชุดค่ำ</p></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="dash">Order</div>
+<h2 style="margin-top:16px">ใบสั่งชุดสำหรับนัดลองชุด</h2>
+<form novalidate>
+<div><label for="n">ชื่อผู้สั่ง</label><input class="in" id="n" value="คุณอรุณี" aria-describedby="nh"><p class="help" id="nh">ใช้ชื่อเดียวกับนัดลองชุด</p></div>
+<div><label for="l">ลุคที่สนใจ</label><select class="in" id="l"><option>No. 01 Column dress</option><option>No. 02 Wool jacket</option><option>No. 03 Linen shirt</option></select></div>
+<div><label>ขนาด</label><div class="sizes" role="group" aria-label="ขนาด"><button type="button" class="size" aria-pressed="false">XS</button><button type="button" class="size" aria-pressed="true">S</button><button type="button" class="size" aria-pressed="false">M</button><button type="button" class="size" disabled aria-label="L หมด">L</button></div></div>
+<div class="bad"><label for="d">วันนัดลองชุด</label><input class="in" id="d" aria-invalid="true" aria-describedby="dh"><p class="help" id="dh">ตรวจสอบวันที่ ต้องอยู่ภายใน 31 มีนาคม</p></div>
+<label class="chk"><input type="checkbox" checked>ส่งรายละเอียดนัดทางอีเมล</label>
+</form>
+</section>
+
+<section class="band night">
+<div class="dash">Line sheet</div>
+<h2 style="margin-top:16px">รายการราคาสำหรับผู้ซื้อ</h2>
+<p style="color:#d2c6b8;margin-bottom:16px">ราคาทั้งหมดรวมภาษีมูลค่าเพิ่มแล้ว</p>
+<div class="tw" tabindex="0" role="region" aria-label="ตารางราคา"><table>
+<thead><tr><th>LOOK</th><th>ชิ้น</th><th>สถานะ</th><th>ราคา</th></tr></thead>
+<tbody>
+<tr><td class="no">01</td><td>Column dress</td><td>รับสั่งตัด</td><td class="p">฿12,900</td></tr>
+<tr><td class="no">02</td><td>Wool jacket</td><td><span class="act">ชิ้นสุดท้าย</span></td><td class="p">฿18,500</td></tr>
+<tr><td class="no">03</td><td>Linen shirt</td><td>พร้อมนัดชม</td><td class="p">฿6,900</td></tr>
+<tr><td class="no">04</td><td>Straight skirt</td><td>คืนคลังมีนาคม</td><td class="p">฿8,400</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="band">
+<div class="dash">Notes</div>
+<div role="tablist" aria-label="ฤดูกาล" style="margin-top:16px">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0">เช้า</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">กลางวัน</button>
+<button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">ค่ำ</button>
+</div>
+<div role="tabpanel" id="p1" aria-labelledby="t1"><p>แจ็คเก็ตผ้าขนสัตว์และกระโปรงตรง ใส่ไปทำงานได้โดยไม่ต้องเปลี่ยนชุด</p></div>
+<div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>เชิ้ตลินินล้างน้ำและกางเกงเอวสูง น้ำหนักเบาพอสำหรับอากาศร้อน</p></div>
+<div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>ชุดผ้าซาตินสีหมึก ตัดให้ไหล่เปิดโดยไม่ต้องใช้เครื่องประดับ</p></div>
+<div class="states" style="margin-top:56px">
+<div class="empty"><div class="no">No. 00</div><h3>ถุงยังว่าง</h3><button class="btn txt" style="padding-left:0">ดูสี่ลุคแรก →</button></div>
+<div class="load" role="status"><div class="ph" aria-hidden="true"></div><div class="no" style="--n:30px">No. 03</div><span class="sr" style="font-size:15px;color:var(--muted)">กำลังโหลดภาพลุค 03</span></div>
+</div>
+</section>
+</main>
+<footer>MAISON ARUN · COLLECTION 05 · ข้อมูล ราคา และชื่อทั้งหมดเป็นตัวอย่างสมมติ</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+<div class="dash">Bag</div>
+<h2 id="dt" style="margin-top:16px">ถุงของฉัน 2</h2>
+<p>No. 01 Column dress · S · ฿12,900<br>No. 03 Linen shirt · S · ฿6,900</p>
+<div class="row"><button class="btn" id="ok">นัดลองชุด</button><button class="btn alt" id="no">ปิด</button></div>
+</dialog>
+<div class="toast" id="toast" role="status">No. 03 อยู่ในถุงแล้ว</div>
+<script>
+const $=s=>document.querySelector(s),d=$('#dlg'),t=$('#toast');
+$('#open').onclick=()=>d.showModal();$('#ok').onclick=$('#no').onclick=()=>d.close();
+$('#tbtn').onclick=()=>{t.classList.add('on');setTimeout(()=>t.classList.remove('on'),6000)};
+document.querySelectorAll('.size:not(:disabled)').forEach(b=>b.onclick=()=>{document.querySelectorAll('.size').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(x){tabs.forEach(y=>{const on=y===x;y.setAttribute('aria-selected',on);y.tabIndex=on?0:-1;document.getElementById(y.getAttribute('aria-controls')).hidden=!on});x.focus()}
+tabs.forEach((x,i)=>{x.onclick=()=>sel(x);x.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel(tabs[(i+k+tabs.length)%tabs.length])}}});
+</script>
+</body>
+</html>

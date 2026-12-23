@@ -1,0 +1,19 @@
+/* Automotive Performance: tokens for any UI. Generated from implement/assets/templates/automotiveperformance.html */
+:root {
+  --a1: #ef233c;
+  --a2: #0b132b;
+  --a3: #fca311;
+  --grad: linear-gradient(#ef233c,#ef233c);
+  --bg0: #080b12;
+  --bg1: #141a24;
+  --ink: #f0f4f8;
+  --muted: #a8b3c2;
+  --line: rgba(252,163,17,.28);
+  --glass: #141a24;
+  --soft: #202938;
+  --slide-bg: #080b12;
+  --hdr-ink: #f0f4f8;
+  --hdr-muted: #a8b3c2;
+  --sans: "Kanit",sans-serif;
+  --display: "Kanit",sans-serif;
+}

@@ -1,0 +1,19 @@
+/* Art Nouveau Botanical: tokens for any UI. Generated from implement/assets/templates/artnouveau.html */
+:root {
+  --a1: #9b2226;
+  --a2: #386641;
+  --a3: #e09f3e;
+  --grad: linear-gradient(#9b2226,#9b2226);
+  --bg0: #f6efe3;
+  --bg1: #fffaf0;
+  --ink: #26352b;
+  --muted: #5e6558;
+  --line: rgba(38,53,43,.2);
+  --glass: #fffaf0;
+  --soft: #e4ead6;
+  --slide-bg: #f6efe3;
+  --hdr-ink: #26352b;
+  --hdr-muted: #5e6558;
+  --sans: "Trirong","Leelawadee UI",serif;
+  --display: "Cormorant","Sriracha",serif;
+}

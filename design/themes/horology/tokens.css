@@ -1,0 +1,19 @@
+/* Haute Horology: tokens for any UI. Generated from implement/assets/templates/horology.html */
+:root {
+  --a1: #a77b3b;
+  --a2: #27466b;
+  --a3: #cbbd9f;
+  --grad: linear-gradient(#a77b3b,#a77b3b);
+  --bg0: #f6f4ef;
+  --bg1: #e6e1d6;
+  --ink: #1b1d22;
+  --muted: #575550;
+  --line: rgba(27,29,34,.18);
+  --glass: #e6e1d6;
+  --soft: #e6e1d6;
+  --slide-bg: #f6f4ef;
+  --hdr-ink: #1b1d22;
+  --hdr-muted: #575550;
+  --sans: "Thasadith","Leelawadee UI",sans-serif;
+  --display: "Bodoni Moda SC","Thasadith",serif;
+}

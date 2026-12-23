@@ -1,0 +1,7 @@
+{
+  "name": "portable-presentation",
+  "private": true,
+  "type": "module",
+  "description": "Local dependencies for scripts/export-deck.mjs",
+  "dependencies": { "pptxgenjs": "4.0.1" }
+}

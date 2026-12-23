@@ -1,0 +1,166 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คลื่นสุดท้าย · สารคดีวิทยุชุมชน</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Sarabun:wght@300;400;600;700&display=swap">
+<style>
+:root{--a1:#e07a5f;--a2:#1f2937;--a3:#f2cc8f;--grad:linear-gradient(#e07a5f,#e07a5f);--bg0:#0b0a09;--bg1:#201b18;--ink:#fff7ed;--muted:#d6c4b5;--line:rgba(255,247,237,.24);--glass:#201b18;--soft:#3b302a;--slide-bg:#0b0a09;--hdr-ink:#fff7ed;--hdr-muted:#d6c4b5;--sans:"Sarabun",sans-serif;--display:"Sarabun",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;--pencil:#ff6b4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 17px/1.6 var(--sans);padding-bottom:96px}
+:is(a,button,input,select,summary):focus-visible,[role=tab]:focus-visible{outline:3px solid var(--a3);outline-offset:3px}
+.light :focus-visible{outline-color:var(--bg0)}
+.bar{height:92px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;max-width:1600px;margin:auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand svg{width:24px;height:24px;fill:var(--a3)}
+.brand b{font:400 14px/1.3 "Archivo Black",sans-serif;letter-spacing:.08em;display:block}.brand small{font-size:13px;color:var(--muted);display:block}
+.tc{color:var(--a3);font:600 17px/1 var(--mono);letter-spacing:.06em}
+.shot{position:relative;aspect-ratio:2.39;overflow:hidden;background:var(--bg0)}
+.shot>img{display:block;width:100%;height:100%;object-fit:cover}
+.sub{position:absolute;left:50%;bottom:5%;width:min(800px,90%);transform:translateX(-50%);margin:0;padding:4px 14px;background:rgba(11,10,9,.78);color:var(--ink);font:600 24px/1.5 var(--sans);text-align:center;animation:fade 1.1s both .3s}
+@keyframes fade{from{opacity:0}}
+.title{position:absolute;left:7.5%;top:14%;margin:0;font:600 clamp(36px,5.2vw,67px)/1.34 var(--sans);text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.label{font:400 15px/1.4 "Archivo Black",sans-serif;letter-spacing:.2em;color:var(--a3)}
+.lower{position:absolute;left:7.5%;bottom:22%;padding:10px 18px;border-left:5px solid var(--a1);background:rgba(11,10,9,.82)}
+.lower b{display:block;font-weight:700;font-size:19px}.lower span{display:block;color:var(--muted);font-size:16px}
+.read{max-width:640px;margin:16px auto 96px;padding:0 22px}
+.read h2{font:600 30px/1.4 var(--sans);margin:0 0 12px}.read p{margin:0 0 16px}
+.wide{max-width:1180px;margin:96px auto;padding:0 22px}
+.wide h2{font:600 30px/1.4 var(--sans);margin:0 0 20px}
+.btns{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:24px}
+.btn{min-height:48px;padding:0 22px;border:1px solid var(--a3);border-radius:0;background:var(--a3);color:#2a1f17;font:600 17px/1.5 var(--sans);cursor:pointer;display:inline-flex;align-items:center;transition:background .12s}
+.btn:hover{background:var(--ink)}.btn:active{background:var(--muted)}
+.btn.alt{border-color:var(--muted);background:rgba(11,10,9,.78);color:var(--ink)}.btn.alt:hover{border-color:var(--a3);color:var(--a3)}.btn.alt:active{background:var(--soft)}
+.btn.txt{background:none;border-color:transparent;color:var(--a3);padding:0 12px}.btn.txt:hover{color:var(--ink);box-shadow:inset 0 -2px var(--a3)}.btn.txt:active{color:var(--a1)}
+.btn:disabled{border-color:var(--soft);background:var(--soft);color:var(--muted);cursor:not-allowed}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{display:block;color:var(--ink);text-decoration:none}
+.card .shot{aspect-ratio:2.39}.card:hover .shot img{filter:brightness(1.1)}.card:hover h3{text-decoration:underline}
+.card h3{font:700 19px/1.4 var(--sans);margin:10px 0 0}.card p{margin:0;font-size:16px;color:var(--muted)}
+.dur{position:absolute;right:0;bottom:0;background:var(--bg0);padding:2px 10px;font:600 14px/1.5 var(--mono);color:var(--a3)}
+.ring{position:absolute;inset:-6% -2%;border:5px solid var(--pencil);border-radius:50%;border-right-color:transparent;transform:rotate(-8deg);pointer-events:none}
+.pick{position:absolute;left:10px;top:8px;background:var(--bg0);padding:0 8px;font-weight:600;font-size:14px;color:var(--a3)}
+.card .shot{overflow:visible}.card .shot>img{overflow:hidden}
+form{max-width:640px;display:grid;gap:22px}
+.f{display:flex;flex-direction:column;gap:6px}.f label{font-size:16px;color:var(--muted)}.f small{font-size:14px;color:var(--muted)}
+.input{min-height:48px;padding:0 14px;border:1px solid var(--muted);border-radius:0;background:var(--bg1);color:var(--ink);font:400 17px/1.5 var(--sans);width:100%}
+.input:focus{border-color:var(--a3)}
+.f.err{border-left:5px solid var(--a1);padding-left:14px}.f.err small{color:var(--ink);font-size:16px}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--a3)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{font:600 14px/1.5 var(--mono);color:var(--muted);text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
+td{height:48px;padding:0 12px;border-bottom:1px solid var(--line)}td:first-child{font:600 16px/1.5 var(--mono);color:var(--a3)}td.r,th.r{text-align:right}
+tbody tr:hover,tr.act td{background:var(--soft)}
+.st{display:inline-flex;align-items:center;gap:10px}.st svg{width:22px;height:22px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:20px}
+[role=tab]{min-height:46px;padding:0 12px;border:0;border-top:3px solid var(--soft);background:#2a2420;color:var(--muted);font:600 16px/1.5 var(--sans);cursor:pointer;text-align:left}
+[role=tab]:hover{color:var(--ink)}[role=tab][aria-selected=true]{border-top-color:var(--a3);color:var(--ink)}
+[role=tab] small{font-weight:400;color:var(--muted);margin-left:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.two>*{min-width:0}
+.light{background:#ece3d6;color:#2a1f17;aspect-ratio:2.39;display:flex;flex-direction:column;justify-content:center;padding:24px;gap:6px}
+.strip{height:36px;background:#151110;position:relative;margin-bottom:8px}.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,#ece3d6 0 12px,transparent 12px 30px)}.strip::before{top:4px}.strip::after{bottom:4px}
+.light h3{font:700 19px/1.4 var(--sans);margin:4px 0 0}.light p{margin:0}
+.ld{aspect-ratio:2.39;background:var(--bg0);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.ld .tc{font-size:32px}
+nav.ch{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg0);border-top:1px solid var(--line)}
+nav.ch ul{list-style:none;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:1180px}
+nav.ch a{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 12px;background:#2a2420;border-top:3px solid var(--soft);color:var(--muted);text-decoration:none;font:600 16px/1.5 var(--sans);position:relative}
+nav.ch a small{font:400 14px var(--mono)}
+nav.ch a:hover{color:var(--ink)}nav.ch a[aria-current=true]{border-top-color:var(--a3);color:var(--ink)}nav.ch a[aria-current=true]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--pencil)}
+#chBtn{display:none}
+dialog{width:min(600px,calc(100% - 24px));padding:32px;border:0;border-top:2px solid var(--a3);border-radius:0;background:var(--bg1);color:var(--ink)}
+dialog::backdrop{background:rgba(11,10,9,.85)}dialog h2{font:600 28px/1.4 var(--sans);margin:0 40px 10px 0}
+dialog menu{display:flex;gap:14px;margin:22px 0 0;padding:0;flex-wrap:wrap}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;color:var(--ink);font:400 28px/1 var(--sans);cursor:pointer}
+#toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));padding:8px 18px;background:rgba(11,10,9,.92);color:var(--ink);font:400 17px/1.5 var(--sans);text-align:center;z-index:60;opacity:0;visibility:hidden;transition:opacity .3s}
+#toast.on{opacity:1;visibility:visible}
+footer{max-width:1180px;margin:0 auto;padding:0 22px 24px;font-size:13px;color:var(--muted)}
+@media(max-width:900px){.shots,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){
+ .bar{height:56px;padding:0 22px}.brand small{display:none}.brand b{font-size:13px}
+ .sub{position:static;transform:none;width:auto;padding:10px 22px;background:none;font-size:19px;text-align:left}
+ #top>.shot{aspect-ratio:auto;overflow:visible}#top>.shot>img{aspect-ratio:2.39;height:auto}
+ .title{top:8%}.lower{bottom:8%;padding:4px 10px}.lower span{display:none}.lower b{font-size:14px}
+ .wide,.read{margin:56px auto}
+ #chBtn{display:block;position:fixed;right:16px;bottom:16px;z-index:50;min-height:48px;padding:0 20px;background:var(--a3);color:#2a1f17;border:0;font:600 17px/1.5 var(--sans)}
+ nav.ch{display:none;bottom:0;padding-bottom:80px}nav.ch.open{display:block}nav.ch ul{grid-template-columns:1fr}
+ #toast{bottom:90px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><a class="brand" href="#top"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16zM64 56l24 40H48zm120 0h24v40h-48z"/></svg><span><b>NORTH LIGHT FILMS</b><small>ตอนที่ 1 · เสียงสุดท้ายของสถานี</small></span></a><span class="tc" id="tc">TC 00:12:40:08</span></div>
+
+<main id="top">
+<div class="shot"><img src="assets/art-01-s1.svg" alt="เนินเขายามพลบค่ำ มีเสาอากาศวิทยุเล็ก ๆ ท่ามกลางหลังคาบ้าน">
+ <h1 class="title"><span class="label" style="display:block;font-size:15px;margin-bottom:6px">A FILM BY</span>คลื่นสุดท้าย</h1>
+ <p class="sub">วิทยุชุมชนเครื่องสุดท้ายในหุบเขา ปิดสัญญาณตอนเที่ยงคืน</p></div>
+
+<section class="read"><h2>สารคดี 52 นาที ว่าด้วยสถานีวิทยุของหมู่บ้าน</h2>
+ <p>ทีมงานบันทึกเสียงตลอด 212 ชั่วโมง ก่อนสถานีจะหยุดออกอากาศ เหลือเรื่องที่เล่าได้ 52 นาที ทุกชิ้นหลักฐานมาจากลิ้นชักของสถานี</p>
+ <div class="btns"><button class="btn" type="button" id="open">จองที่นั่งรอบฉายพิเศษ</button><button class="btn alt" type="button">ดูตัวอย่าง</button><button class="btn txt" type="button">อ่านบทสัมภาษณ์</button><button class="btn" type="button" disabled>รอบที่ 1 ปิดจองแล้ว</button></div></section>
+
+<section class="wide"><h2>ฉากที่ทีมตัดต่อเลือก</h2>
+ <div class="shots">
+  <a class="card" href="#top"><div class="shot"><img src="assets/art-02-s2.svg" alt="เงาของผู้สัมภาษณ์นั่งหน้าเครื่องส่งวิทยุ"><span class="dur">04:12</span></div><h3>เสียงจากห้องส่ง</h3><p>บทสัมภาษณ์ผู้ประกาศคนสุดท้าย</p></a>
+  <a class="card" href="#top"><div class="shot"><img src="assets/art-03-s3.svg" alt="แผ่นคอนแทคชีตมีเฟรมที่ถูกวงไว้"><span class="ring" aria-hidden="true"></span><span class="pick">เลือกแล้ว</span><span class="dur">02:40</span></div><h3>ภาพนิ่งที่เลือกเข้าเรื่อง</h3><p>เฟรม 14B ถึง 14D</p></a>
+  <a class="card" href="#top"><div class="shot"><img src="assets/art-04-s4.svg" alt="ไทม์ไลน์ตัดต่อห้าแทร็ก มีเส้นตัวเล่นสีแดง"><span class="dur">52:00</span></div><h3>โครงเรื่องสามองก์</h3><p>จากคืนแรกถึงคืนปิดสัญญาณ</p></a>
+ </div></section>
+
+<section class="wide"><h2>ลงทะเบียนรับข่าวรอบฉาย</h2>
+ <form onsubmit="return false" novalidate>
+  <div class="f"><label for="n">ชื่อผู้ลงทะเบียน</label><input class="input" id="n" type="text" value="วิชัย ตัวอย่างดี" aria-describedby="nh"><small id="nh">ใช้ชื่อที่ต้องการให้ปรากฏในรายการเชิญ</small></div>
+  <div class="f"><label for="r">รอบฉาย</label><select class="input" id="r"><option>14 ธ.ค. 2569 · 18:00 น.</option><option>20 ธ.ค. 2569 · 14:00 น.</option></select></div>
+  <div class="f err"><label for="e">อีเมล</label><input class="input" id="e" type="text" value="wichai@" aria-invalid="true" aria-describedby="eh"><small id="eh">ใส่อีเมลให้ครบเพื่อรับบัตร</small></div>
+  <label class="chk"><input type="checkbox" checked> ขอคำบรรยายเสียงในรอบฉาย</label>
+  <div class="btns" style="margin:0"><button class="btn" type="button" id="send">ส่งใบลงทะเบียน</button></div>
+ </form></section>
+
+<section class="wide"><h2>รายการฟุตเทจ</h2>
+ <div class="scroll"><table><thead><tr><th>TC</th><th>ฉาก</th><th class="r">นาที</th><th>สถานะ</th></tr></thead><tbody>
+  <tr><td>00:03:12:00</td><td>ห้องส่งตอนเช้า</td><td class="r">4.2</td><td><span class="st"><svg viewBox="0 0 22 22" aria-hidden="true"><ellipse cx="11" cy="11" rx="9" ry="7" fill="none" stroke="#ff6b4a" stroke-width="2.5"/></svg>เลือกแล้ว</span></td></tr>
+  <tr class="act"><td>00:11:40:12</td><td>ซ่อมเสาอากาศ</td><td class="r">2.7</td><td><span class="st"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 3l16 16M19 3L3 19" stroke="#f2cc8f" stroke-width="2.5"/></svg>ตัดออก</span></td></tr>
+  <tr><td>00:24:05:20</td><td>ผู้ฟังโทรเข้ารายการ</td><td class="r">6.1</td><td><span class="st"><svg viewBox="0 0 22 22" aria-hidden="true"><ellipse cx="11" cy="11" rx="9" ry="7" fill="none" stroke="#f2cc8f" stroke-width="2" stroke-dasharray="4 3"/></svg>รอตรวจ</span></td></tr>
+  <tr><td>00:47:30:02</td><td>ปิดสัญญาณเที่ยงคืน</td><td class="r">3.5</td><td><span class="st"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#f2cc8f" d="M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16z"/></svg>ถ่ายแล้ว</span></td></tr></tbody></table></div></section>
+
+<section class="wide"><h2>สามองก์ของเรื่อง</h2>
+ <div class="tabs" role="tablist" aria-label="เลือกองก์">
+  <button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0" type="button">องก์ 1<small>14 นาที</small></button>
+  <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1" type="button">องก์ 2<small>26 นาที</small></button>
+  <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1" type="button">องก์ 3<small>12 นาที</small></button></div>
+ <div id="p1" role="tabpanel" aria-labelledby="t1"><p style="max-width:640px;margin:0">ห้องส่งเล็ก ๆ บนชั้นสองของร้านขายของชำ ผู้ประกาศเปิดเครื่องตอนหกโมงเช้าเหมือนทุกวัน</p></div>
+ <div id="p2" role="tabpanel" aria-labelledby="t2" hidden><p style="max-width:640px;margin:0">เสาอากาศล้ม ผู้ฟังรวมเงินซ่อมได้ 18,400 บาท แต่ใบอนุญาตหมดอายุ</p></div>
+ <div id="p3" role="tabpanel" aria-labelledby="t3" hidden><p style="max-width:640px;margin:0">คืนสุดท้ายของสัญญาณ ประตูเหล็กเลื่อนลงเป็นครั้งสุดท้าย</p></div></section>
+
+<section class="wide"><div class="two">
+ <div class="light"><div class="strip" aria-hidden="true"></div><h3>ยังไม่มีฟุตเทจ</h3><p>แผ่นคอนแทคชีตยังว่างอยู่</p><div class="btns" style="margin-top:8px"><button class="btn" type="button" id="add" style="background:#2a1f17;border-color:#2a1f17;color:#fff7ed">เพิ่มฉากแรก</button></div></div>
+ <div class="ld" role="group" aria-label="สถานะการโหลด"><span class="tc" id="ldtc">TC 00:00:00:00</span><span>กำลังเตรียมภาพ</span></div>
+</div></section>
+</main>
+<footer>ข้อมูลสมมติ · ภาพยนตร์ บุคคล และสถานที่เป็นตัวอย่าง</footer>
+
+<button id="chBtn" type="button" aria-expanded="false" aria-controls="ch">ตอน</button>
+<nav class="ch" id="ch" aria-label="ตอนของเรื่อง"><ul>
+ <li><a href="#top" aria-current="true">ภาพเปิด <small>00:00</small></a></li><li><a href="#top">ห้องส่ง <small>04:12</small></a></li><li><a href="#top">เสาอากาศ <small>18:30</small></a></li><li><a href="#top">ปิดสัญญาณ <small>47:30</small></a></li></ul></nav>
+
+<dialog id="dlg" aria-labelledby="dt"><button class="x" type="button" id="cl" aria-label="ปิดหน้าต่าง">×</button>
+ <h2 id="dt">จองที่นั่งรอบฉายพิเศษ</h2><p>อาทิตย์ 14 ธันวาคม 2569 เวลา 18:00 น. ที่นั่งไม่เกิน 4 ที่ต่อการจอง พร้อมช่วงพูดคุยกับผู้กำกับ 30 นาที</p>
+ <menu><button class="btn" type="button" id="ok">ยืนยันที่นั่ง</button><button class="btn alt" type="button" id="no">ยกเลิก</button></menu></dialog>
+<div id="toast" role="status" aria-live="polite">บันทึกแล้ว</div>
+<script>
+const $=s=>document.querySelector(s),tabs=[...document.querySelectorAll('[role=tab]')],dlg=$('#dlg');let tm;
+function sel(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{const n=tabs.length,k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:n-1}[e.key];if(k!==undefined){e.preventDefault();sel((k+n)%n)}}});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+$('#chBtn').onclick=e=>e.currentTarget.setAttribute('aria-expanded',$('#ch').classList.toggle('open'));
+$('#open').onclick=()=>dlg.showModal();$('#cl').onclick=$('#no').onclick=()=>dlg.close();
+$('#ok').onclick=()=>{dlg.close();toast('จองที่นั่งแล้ว ส่งบัตรทางอีเมลภายใน 5 นาที')};
+$('#send').onclick=()=>toast('ใส่อีเมลให้ครบเพื่อรับบัตร');$('#add').onclick=()=>toast('เพิ่มฉากแรกแล้ว');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let f=0;setInterval(()=>{f++;$('#ldtc').textContent='TC 00:00:'+String(Math.floor(f/24)%60).padStart(2,'0')+':'+String(f%24).padStart(2,'0')},42)}
+</script>
+</body>
+</html>

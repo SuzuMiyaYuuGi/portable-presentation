@@ -1,0 +1,62 @@
+/* The map uses numbered tabs on a narrow page. A selected name remains at reading size. */
+@media(max-width:720px){
+ html[data-style=frontier] .slide:is(.fr-mission,.fr-profile,.fr-sector,.fr-field) .content{padding:24px 0;display:flex;justify-content:center}
+ .fr-command,.fr-geography,.fr-files,.fr-journal{height:auto}
+ html[data-style=frontier] .slide :is(.fr-command,.fr-files,.fr-journal,.fr-tactics,.fr-geography) h2{position:relative;inset:auto;font-size:clamp(26px,7.7cqw,44px);margin:0 0 18px}
+ html[data-style=frontier] .fr-panel p{min-height:0;font-size:17px;line-height:1.65;margin:10px 0 15px}
+ .fr-panel h3{font-size:clamp(26px,7.3cqw,38px)}
+ .fr-panel dl>div{font-size:16px;gap:6px;flex-wrap:wrap;padding:7px 0}
+ html[data-style=frontier] .fr-jobs-tabs [role=tablist],html[data-style=frontier] .fr-unit-tabs [role=tablist],html[data-style=frontier] .fr-film-tabs [role=tablist]{position:relative;inset:auto;width:100%;flex-direction:row;margin-bottom:16px;gap:4px}
+ html[data-style=frontier] .fr-jobs-tabs button[role=tab]{min-height:62px;flex:1;justify-content:center;text-align:center;gap:2px;clip-path:none;padding:5px 2px 7px;border:0;background:#364654}
+ .fr-jobs-tabs button b,.fr-jobs-tabs button:after{display:none}
+ .fr-jobs-tabs button strong{font-size:16px;display:block;line-height:1.4}
+ .fr-jobs-tabs button small{font-size:14px}
+ .fr-jobs-tabs .fr-img,.fr-geography>.fr-img{position:relative;inset:auto;aspect-ratio:1.7}
+ .fr-jobs-tabs .fr-img:after,.fr-geography>.fr-img:after,.fr-scale{display:none}
+ .fr-jobcopy,.fr-where,.fr-bio,.fr-captionbox{position:relative;inset:auto;width:auto;padding:18px 0 0;clip-path:none;border:0;background:none}
+ .fr-logid,.fr-number,.fr-unitid{margin-bottom:10px;font-size:16px}
+ .fr-geography{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+ .fr-regionhead{position:static;grid-column:1;grid-row:1}
+ .fr-geography>.fr-img{grid-column:1;grid-row:2;aspect-ratio:1.25}
+ .fr-places-tabs{display:contents}
+ .fr-places-tabs .fr-panel{grid-column:1;grid-row:3}
+ html[data-style=frontier] .fr-places-tabs [role=tablist]{position:relative;inset:auto;grid-column:1;grid-row:2}
+ html[data-style=frontier] .fr-places-tabs button[role=tab]{padding:0;gap:0;min-height:44px;margin:-22px}
+ .fr-places-tabs button span{width:44px;height:44px;font-size:16px}
+ .fr-places-tabs button strong{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:14px;line-height:1.6;color:#fff;background:#10151b;padding:0 7px;white-space:nowrap}
+ .fr-places-tabs button:nth-child(1){--x:20%;--y:67%}.fr-places-tabs button:nth-child(2){--x:50%;--y:46%}.fr-places-tabs button:nth-child(3){--x:79%;--y:23%}
+ .fr-places-tabs button[aria-selected=true] span::before{width:52px;height:52px;left:-5px;top:-5px}
+ .fr-metrics small{font-size:14px}.fr-metrics strong{font-size:21px}
+ html[data-style=frontier] .fr-unit-tabs [role=tab]{flex:1;justify-content:flex-start;gap:6px;padding:0 8px 0 0}
+ .fr-unit-tabs button i{width:50px;height:48px}
+ .fr-portrait{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1.12;max-height:535px}
+ .fr-portrait .fr-edges{inset:8px}
+ .fr-bio h3{font-size:clamp(48px,14cqw,80px);margin:0 0 6px}
+ .fr-bio>strong{font-size:25px}
+ .fr-ability{display:flex;flex-direction:column;gap:22px}
+ .fr-passport{min-height:0;aspect-ratio:1.55;width:100%;max-height:360px}
+ .fr-passport .fr-img{background-size:100% auto;background-position:55% 13%}
+ .fr-passport>div:last-child{grid-template-columns:48px 1fr;padding:38px 14px 12px}
+ .fr-passport b,.fr-passport strong{font-size:20px}
+ .fr-passport span{font-size:16px}
+ .fr-tactics{width:100%}
+ html[data-style=frontier] .fr-skills-tabs [role=tablist]{gap:3px;margin:0 0 15px}
+ .fr-skills-tabs b{display:none}
+ .fr-crop{height:auto;aspect-ratio:1.94}
+ .fr-crop span{bottom:10px;left:10px;font-size:15px}
+ .fr-vista{position:relative;inset:auto;aspect-ratio:1.45}
+ .fr-captionbox time{font-size:clamp(48px,13cqw,82px)}
+ .fr-captionbox h3{margin-top:9px}
+ .fr-film-tabs button i{height:clamp(38px,12cqw,90px)}
+ .fr-film-tabs button span{font-size:14px}
+ .fr-tuner{width:min(86%,480px);align-self:center}
+ .fr-frequency{margin:16px 0;gap:17px}
+ .fr-frequency b{font-size:84px}
+ .fr-frequency span{font-size:16px}
+ .fr-repeat{margin-top:18px;font-size:16px}
+}
+@media print{
+
+ .fr-cut{display:none!important}
+}
+

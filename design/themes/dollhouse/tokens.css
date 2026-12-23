@@ -1,0 +1,19 @@
+/* Doll House: tokens for any UI. Generated from implement/assets/templates/dollhouse.html */
+:root {
+  --a1: #e56b6f;
+  --a2: #eaac8b;
+  --a3: #355070;
+  --grad: linear-gradient(#e56b6f,#e56b6f);
+  --bg0: #f6d9d0;
+  --bg1: #fff7ef;
+  --ink: #355070;
+  --muted: #5b526b;
+  --line: rgba(53,80,112,.22);
+  --glass: #fff7ef;
+  --soft: #f7e5dd;
+  --slide-bg: #f6d9d0;
+  --hdr-ink: #355070;
+  --hdr-muted: #5b526b;
+  --sans: "Mali","Leelawadee UI",sans-serif;
+  --display: "Mali","Leelawadee UI",sans-serif;
+}

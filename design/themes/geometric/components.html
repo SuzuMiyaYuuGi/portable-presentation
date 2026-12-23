@@ -1,0 +1,204 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ฐานราก วิศวกรรม ติดตามงานก่อสร้าง</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700;900&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
+<style>
+:root{--a1:#d62839;--a2:#0b1f3a;--a3:#f4a3ab;--grad:linear-gradient(90deg,#d62839,#d62839);--bg0:#ffffff;--bg1:#f3f4f7;--ink:#0b1f3a;--muted:#4a5568;--line:rgba(11,31,58,.16);--glass:#fff;--soft:#e8ebf1;--sans:"Red Hat Display","IBM Plex Sans Thai","Leelawadee UI",Tahoma,sans-serif;--display:"Red Hat Display","IBM Plex Sans Thai","Leelawadee UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.55 var(--sans)}
+a{color:inherit}
+:is(a,button,input,select,[role=tab],summary):focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+.navy :is(a,button):focus-visible{outline-color:#fff}
+.wrap{max-width:1280px;margin:0 auto;padding:0 64px}
+.bar{background:#fff;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:32px;min-height:72px;flex-wrap:wrap}
+.mk{display:grid;place-items:center;width:40px;height:40px;border-radius:6px;background:var(--a1);transform:rotate(45deg);flex:none;margin:0 6px}
+.mk::after{content:"F";transform:rotate(-45deg);color:#fff;font:900 18px/1 var(--sans)}
+.nm{font:700 18px/1.4 var(--display)}
+.bar nav{margin-left:auto}.bar ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.bar nav a{display:inline-flex;align-items:center;min-height:48px;gap:10px;font:700 16px/1.5 var(--sans);text-decoration:none}
+.bar nav a::before{content:"";width:6px;height:22px;background:transparent}
+.bar nav a:hover::before{background:var(--a2)}.bar nav a[aria-current=page]::before{background:var(--a1)}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:640px;padding:96px 0 56px}
+.hero::before{content:"";position:absolute;z-index:-1;right:-260px;top:110px;width:504px;aspect-ratio:1;border-radius:43px;background:var(--a1);transform:rotate(45deg)}
+.hero::after{content:"";position:absolute;left:44%;top:0;width:130px;height:65px;border-radius:0 0 65px 65px;background:var(--a2)}
+.hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:start}
+h1,h2{font:700 48px/1.34 var(--display);margin:0}
+h1 em,h2 em{font-style:normal;color:var(--a1)}
+h1::after,h2::after{content:"";display:block;width:72px;height:7px;margin-top:18px;background:var(--a1)}
+h2{font-size:36px}
+h3{font:700 18px/1.4 var(--display);margin:0}
+.lead{font-size:22px;line-height:1.5;margin:28px 0 0;max-width:30em;color:var(--muted)}
+.plate{padding:22px 24px;border:1px solid var(--line);border-left:6px solid var(--a2);background:#fff;text-decoration:none;display:block;color:inherit}
+.plate.now,a.plate:hover{border-left-color:var(--a1)}a.plate:hover{background:var(--bg1)}
+.plate b{display:block;font:900 52px/1.15 var(--display);color:var(--a1);font-variant-numeric:tabular-nums}
+.plate p{margin:2px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.stack{display:grid;gap:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:2px solid var(--a1);border-radius:0;background:var(--a1);color:#fff;font:700 16px/1.5 var(--sans);cursor:pointer}
+.btn:hover{border-color:#b31e2e;background:#b31e2e}.btn:active{border-color:var(--a2);background:var(--a2)}
+.btn.alt{border-color:var(--a2);background:#fff;color:var(--ink)}.btn.alt:hover{background:var(--a2);color:#fff}.btn.alt:active{background:#1b355c;color:#fff}
+.btn.txt{border:0;background:none;color:var(--ink);padding:0 4px}.btn.txt::before{content:"";width:6px;height:6px;background:var(--a1);margin-right:10px}
+.btn.txt:hover{color:var(--a1);background:none}.btn.txt:active{text-decoration:underline;color:var(--ink);background:none}
+.btn:disabled{border-color:var(--soft);background:var(--soft);color:var(--muted);pointer-events:none}
+.btn.alt:disabled{background:#fff}.btn.txt:disabled{background:none;border:0}.btn.txt:disabled::before{background:var(--muted)}
+.act{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:32px}
+.sec{padding:96px 0 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:40px}
+.row h3{margin-top:10px}
+.tag{display:inline-block;padding:4px 10px;background:var(--a2);color:#fff;font:700 13px/1.5 var(--sans)}
+.tag.r{background:var(--a1)}.tag.w{background:#fff;color:var(--ink);border:2px solid var(--a2)}.tag.s{background:var(--soft);color:var(--ink)}
+.sc{overflow-x:auto;margin-top:36px}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{background:var(--soft);font:700 13px/1.5 var(--sans);height:44px;padding:0 16px;text-align:left;color:var(--ink)}
+td{height:48px;padding:0 16px;border-bottom:1px solid var(--line)}
+td:first-child{font-weight:700}tr.cur td:first-child{box-shadow:inset 6px 0 var(--a1)}
+tfoot td{background:var(--a2);color:#fff;font-weight:700}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin-top:36px;align-items:start}
+.f label{display:block;font:700 14px/1.5 var(--sans);margin-bottom:6px}
+.f .h{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.in{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--muted);border-left:6px solid var(--a2);border-radius:0;background:var(--bg1);color:var(--ink);font:400 16px/1.5 var(--sans)}
+.in:focus{border-left-color:var(--a1)}
+.er{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-size:14px;line-height:1.5}
+.er i{flex:none;width:24px;height:24px;background:var(--a2);color:#fff;display:grid;place-items:center;font:700 14px/1 var(--sans);font-style:normal}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px}
+.chk input{appearance:none;width:22px;height:22px;margin:0;border:2px solid var(--a2);background:#fff;border-radius:0;display:grid;place-items:center}
+.chk input:checked{background:var(--a2)}.chk input:checked::after{content:"";width:10px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+[role=tablist]{display:flex;margin-top:36px}
+[role=tab]{position:relative;flex:1;max-width:220px;min-height:48px;border:1px solid var(--line);margin-left:-1px;background:#fff;color:var(--ink);font:700 16px/1.5 var(--sans);cursor:pointer;border-radius:0}
+[role=tab]:first-child{margin-left:0}[role=tab]:hover{background:var(--bg1)}
+[role=tab][aria-selected=true]{background:var(--a2);color:#fff;border-color:var(--a2)}
+[role=tab][aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;background:var(--a2);transform:translateX(-50%) rotate(45deg);z-index:1}
+[role=tabpanel]{border:1px solid var(--line);border-left:6px solid var(--a2);padding:28px 24px 22px;margin-top:-1px}
+[role=tabpanel] p{margin:0;max-width:44em}
+.navy{background:var(--a2);color:#fff;position:relative;overflow:hidden}
+.blk{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:24px 28px}
+.blk .n{font:900 52px/1.15 var(--display)}
+.blk h3{font-size:21px}.blk p{margin:0;font-size:15.5px}
+.navy .btn{background:var(--a1)}.navy .btn:hover{background:#b31e2e}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;margin-top:36px;align-items:start}
+.emp{position:relative;overflow:hidden;border:1px solid var(--line);border-left:6px solid var(--a2);padding:28px 24px;min-height:200px}
+.emp::before{content:"";position:absolute;right:-60px;top:40px;width:120px;height:120px;border-radius:12px;background:var(--a1);transform:rotate(45deg)}
+.emp>*{position:relative;max-width:70%}.emp p{margin:6px 0 16px}
+.ld{display:flex;gap:10px;align-items:center;margin-top:12px}.ld i{width:16px;height:16px;background:var(--soft);animation:sq 1.2s infinite}.ld i:nth-child(2){animation-delay:.3s}.ld i:nth-child(3){animation-delay:.6s}
+@keyframes sq{0%,60%,100%{background:var(--soft);transform:none}20%{background:var(--a1);transform:rotate(45deg)}}
+dialog{width:min(560px,calc(100vw - 32px));padding:32px;border:0;border-left:6px solid var(--a1);border-radius:0;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(11,31,58,.7)}
+dialog h2{font-size:24px}dialog .act{margin-top:24px}
+#toast{position:fixed;left:16px;bottom:16px;display:flex;gap:14px;align-items:center;width:min(360px,calc(100vw - 32px));padding:16px 20px;background:var(--a2);color:#fff;z-index:20}
+#toast[hidden]{display:none}#toast i{flex:none;width:24px;height:24px;background:var(--a1);display:grid;place-items:center;font:700 14px/1 var(--sans);font-style:normal}
+footer{padding:28px 0;font-size:13px;line-height:1.5;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{background:var(--a1);color:#fff;padding:3px 10px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero::before{right:-110px;top:-60px;width:160px;border-radius:14px}.hero::after{display:none}.hero{min-height:0;padding:72px 0 40px}}
+@media(max-width:720px){.wrap{padding:0 22px}h1{font-size:32px}h2{font-size:28px}.blk{grid-template-columns:1fr}.sec{padding-top:64px}.bar nav{margin-left:0}.bar ul{gap:16px}.plate b{font-size:40px}.blk .n{font-size:40px}}
+@media(prefers-reduced-motion:no-preference){.row>*,.stack>*{animation:in .7s cubic-bezier(.2,.7,.2,1) both}.row>*:nth-child(2),.stack>*:nth-child(2){animation-delay:.1s}.row>*:nth-child(3),.stack>*:nth-child(3){animation-delay:.2s}@keyframes in{from{opacity:0;transform:translateX(-26px)}}}
+@media(prefers-reduced-motion:reduce){.ld i{animation:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <span class="mk" aria-hidden="true"></span><span class="nm">ฐานราก วิศวกรรม</span>
+  <nav aria-label="เมนูหลัก"><ul><li><a href="#" aria-current="page">โครงการ</a></li><li><a href="#">ขอบเขตงาน</a></li><li><a href="#">ทีมงาน</a></li><li><a href="#">ติดต่อ</a></li></ul></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>สร้างงานให้พร้อม <em>ส่งมอบตามกำหนด</em></h1>
+    <p class="lead">ติดตามความคืบหน้างานก่อสร้างของลูกค้า ตั้งแต่รับโจทย์ ควบคุมงาน ถึงส่งมอบ ข้อมูลทั้งหมดเป็นข้อมูลสมมติ</p>
+    <div class="act">
+      <button class="btn" type="button" id="od">ขอใบเสนอราคา</button>
+      <button class="btn alt" type="button">ดูตัวอย่างงาน</button>
+      <button class="btn txt" type="button">ดาวน์โหลดโปรไฟล์</button>
+      <button class="btn" type="button" disabled>ปิดรับงานปี 2570</button>
+    </div>
+  </div>
+  <div class="stack">
+    <div class="plate now"><b>17</b><h3>โครงการที่กำลังทำ</h3><p>โครงการ ณ เดือนมีนาคม ปี 2570</p></div>
+    <div class="plate"><b>92%</b><h3>ส่งมอบตามกำหนด</h3><p>ร้อยละ โครงการที่ส่งมอบตามกำหนด</p></div>
+    <a class="plate" href="#"><b>48</b><h3>คนหน้างาน</h3><p>วิศวกรและช่างควบคุมงาน</p></a>
+  </div>
+</div></section>
+
+<div class="wrap">
+<section class="sec" style="padding-top:40px">
+  <h2>รับโจทย์ <em>วางแผนจนส่งมอบ</em></h2>
+  <div class="row">
+    <div class="plate now"><span class="tag r">ต้องตัดสินใจ</span><h3>1 รับโจทย์</h3><p>ส่งข้อเสนอขอบเขตงานและงบประมาณภายใน 14 วัน</p></div>
+    <div class="plate"><span class="tag">ดำเนินการ</span><h3>2 วางแผน</h3><p>กำหนดตารางงานรายสัปดาห์และผู้รับผิดชอบ</p></div>
+    <div class="plate"><span class="tag w">รอเริ่มงาน</span><h3>3 ควบคุมงาน</h3><p>ตรวจหน้างานทุกสัปดาห์ รายงานภาพถ่ายทุกวันศุกร์</p></div>
+    <div class="plate"><span class="tag s">ปิดโครงการ</span><h3>4 ส่งมอบ</h3><p>ตรวจรับงานร่วมกับลูกค้าและส่งมอบเอกสาร</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>รายการโครงการ <em>ที่กำลังทำ</em></h2>
+  <div class="sc" tabindex="0" role="region" aria-label="ตารางโครงการ"><table>
+    <thead><tr><th>โครงการ</th><th>สถานที่</th><th>กำหนดส่ง</th><th>สถานะ</th></tr></thead>
+    <tbody>
+      <tr class="cur"><td>คลังสินค้า A</td><td>ชลบุรี</td><td>30 มิ.ย. 2570</td><td><span class="tag r">ต้องตัดสินใจ</span></td></tr>
+      <tr><td>อาคารสำนักงาน B</td><td>ขอนแก่น</td><td>15 ส.ค. 2570</td><td><span class="tag">ดำเนินการ</span></td></tr>
+      <tr><td>ลานจอดรถ C</td><td>เชียงใหม่</td><td>1 ก.ย. 2570</td><td><span class="tag w">รอเริ่มงาน</span></td></tr>
+      <tr><td>โรงงาน D</td><td>ระยอง</td><td>20 ธ.ค. 2569</td><td><span class="tag s">ปิดโครงการ</span></td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3">รวมโครงการที่กำลังทำ</td><td>17</td></tr></tfoot>
+  </table></div>
+</section>
+
+<section class="sec">
+  <h2>ขอใบเสนอราคา <em>ภายใน 14 วัน</em></h2>
+  <form class="form" onsubmit="return false" novalidate>
+    <div class="f"><label for="co">ชื่อบริษัท</label><input class="in" id="co" type="text" aria-describedby="coh"><p class="h" id="coh">ชื่อตามหนังสือรับรองนิติบุคคล</p></div>
+    <div class="f"><label for="ty">ประเภทงาน</label><select class="in" id="ty"><option>คลังสินค้า</option><option>อาคารสำนักงาน</option><option>งานปรับปรุง</option></select></div>
+    <div class="f"><label for="rg">เลขทะเบียนนิติบุคคล</label><input class="in" id="rg" type="text" value="0105" aria-invalid="true" aria-describedby="rge"><div class="er" id="rge"><i aria-hidden="true">!</i><span>กรอกเลขทะเบียนนิติบุคคล 13 หลัก</span></div></div>
+    <div class="f"><label class="chk" for="nd"><input id="nd" type="checkbox"> ต้องการให้เข้าดูหน้างานก่อน</label></div>
+  </form>
+
+  <div role="tablist" aria-label="รายละเอียด">
+    <button role="tab" id="t1" aria-selected="true" aria-controls="p1" type="button">ขอบเขต</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1" type="button">ระยะเวลา</button>
+    <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1" type="button">งบประมาณ</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1"><p>งานโครงสร้าง ระบบไฟฟ้า และงานตกแต่งภายนอก ไม่รวมงานจัดซื้อเครื่องจักร</p></div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>คลังสินค้าขนาด 5,000 ตารางเมตร ใช้เวลาก่อสร้างประมาณ 8 เดือน</p></div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>เสนองบเป็นงวดตามความคืบหน้า 5 งวด ภาษีมูลค่าเพิ่มแสดงแยก</p></div>
+</section>
+
+<section class="sec">
+  <h2>สถานะ <em>หน้าจอ</em></h2>
+  <div class="pair">
+    <div class="emp"><h3 style="font-size:24px">ยังไม่มีโครงการ</h3><p>ยังไม่มีโครงการในรายการนี้</p><button class="btn" type="button" id="ot">เพิ่มโครงการแรก</button></div>
+    <div aria-busy="true"><div class="ld" aria-hidden="true"><i></i><i></i><i></i><span style="font-size:16px;margin-left:8px;color:var(--ink)"></span></div><p style="margin:10px 0 0;font-weight:700">กำลังโหลดโครงการ</p></div>
+  </div>
+</section>
+</div>
+
+<div class="navy" style="margin-top:96px"><div class="wrap"><div class="blk">
+  <span class="n" aria-hidden="true">14</span>
+  <div><h3>นัดคุยขอบเขตงานได้ภายใน 14 วัน</h3><p>เราส่งข้อเสนอและงบประมาณให้พร้อมกัน</p></div>
+  <button class="btn" type="button" id="od2">นัดคุย</button>
+</div></div></div>
+</main>
+<div class="wrap"><footer><span>ฐานราก วิศวกรรม เป็นบริษัทสมมติ ข้อมูลทั้งหมดเป็นข้อมูลตัวอย่าง</span><b>01</b></footer></div>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt">ขอใบเสนอราคา</h2>
+  <p style="margin:18px 0 0">ทีมงานจะติดต่อกลับภายใน 2 วันทำการ และส่งข้อเสนอภายใน 14 วัน</p>
+  <div class="act"><button class="btn" type="button" id="ok">ส่งคำขอ</button><button class="btn alt" type="button" id="cc">ยกเลิก</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+const $=s=>document.querySelector(s),d=$('#dlg');let tm,op;
+const toast=m=>{const t=$('#toast');t.innerHTML='<i aria-hidden="true">✓</i><span></span>';t.lastChild.textContent=m;t.hidden=false;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,6000)};
+[$('#od'),$('#od2')].forEach(b=>b.onclick=e=>{op=e.currentTarget;d.showModal()});d.addEventListener('close',()=>op&&op.focus());
+$('#cc').onclick=()=>d.close();$('#ok').onclick=()=>{d.close();toast('ส่งคำขอใบเสนอราคาแล้ว')};
+$('#ot').onclick=()=>toast('เพิ่มโครงการแรกแล้ว');
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k)sel(tabs[(i+k+tabs.length)%tabs.length])}});
+</script>
+</body>
+</html>

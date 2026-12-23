@@ -1,0 +1,220 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CELLSPRING LAB · ชุดงาน CSL-2570-014</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Anuphan:wght@400;600;700&display=swap">
+<style>
+:root {
+  --a1: #0f766e; --a2: #14532d; --a3: #84cc16;
+  --grad: linear-gradient(#0f766e,#0f766e);
+  --bg0: #ecfdf5; --bg1: #ffffff; --ink: #12372e; --muted: #4e6f65;
+  --line: #b9dccf; --glass: #ffffff; --soft: #d9f3e9;
+  --slide-bg: #ecfdf5; --hdr-ink: #12372e; --hdr-muted: #4e6f65;
+  --sans: "Anuphan","Inter",sans-serif; --display: "Anuphan","Inter",sans-serif;
+  --num: "Inter","Anuphan",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:hidden}
+h1,h2,h3,p,ol{margin:0}
+.bench{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:100vh}
+.rail{background:#0b3b34;color:#e8fff6;padding:18px 16px 16px;border-radius:0 0 22px 0;position:sticky;top:0;height:100vh;overflow:auto;align-self:start;display:flex;flex-direction:column}
+.mark{width:34px;height:34px;border-radius:50%;background:var(--a3);color:var(--a2);display:grid;place-items:center;font:700 16px var(--num)}
+.lab{display:flex;align-items:center;gap:10px;margin-bottom:20px;font:700 14px/1.4 var(--num);letter-spacing:.04em}
+.rail nav{display:grid;gap:4px;margin-bottom:16px}
+.rail a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 12px;border-radius:10px;color:inherit;text-decoration:none;transition:background .12s}
+.rail a:is(:hover,[aria-current=page]){background:#0f4a41}
+.lamp{width:12px;height:12px;border-radius:50%;background:#1d5a50;flex:none}
+.lamp.on{background:var(--a3)}
+.readout{padding:10px 12px;margin-bottom:10px;border-radius:10px;background:#0f4a41}
+.readout span{display:block;font:600 13px/1.4 var(--num);letter-spacing:.08em;color:#a8d8c8}
+.readout b{font:700 16px/1.4 var(--num)}
+.lamps{display:flex;gap:6px;margin-top:auto;padding-top:10px}
+:is(a,button,input,select,[role=tab],.well):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.rail :focus-visible{outline-color:var(--a3)}
+main{padding:40px 40px 100px;max-width:1120px}
+.tg{font:700 14px/1.5 var(--num);letter-spacing:.1em;color:var(--a1)}
+h1{font:700 36px/1.34 var(--display);margin:4px 0 8px;max-width:760px}
+.lead{max-width:640px;color:var(--muted);font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.btn{min-height:44px;padding:0 20px;border:2px solid transparent;border-radius:10px;background:var(--a1);color:#fff;font:600 16px/1.5 var(--sans);cursor:pointer;transition:background .12s}
+.btn:hover{background:var(--a2)}.btn:active{background:#0b3b34}
+.btn.alt{background:#fff;border-color:var(--a1);color:var(--a1)}
+.btn.alt:hover{background:var(--soft)}.btn.alt:active{background:var(--soft);border-color:var(--a2)}
+.btn.txt{background:none;color:var(--a1);text-decoration:underline;text-underline-offset:4px;padding:0 10px}
+.btn.txt:hover{background:none;color:var(--a2)}
+.btn:disabled{background:var(--soft);color:var(--muted);cursor:not-allowed}
+.btn.alt:disabled{background:#fff;border-color:var(--line)}
+h2{font:700 26px/1.36 var(--display);margin:40px 0 12px}
+.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:32px;align-items:start}
+.plate img{width:100%;height:auto;display:block}
+.scale{height:16px;background:linear-gradient(90deg,#eef7f4,#0f766e);border:1px solid var(--line);max-width:320px}
+.sc{display:flex;justify-content:space-between;max-width:320px;font:400 14px/1.5 var(--num);color:var(--muted)}
+.find{display:grid;grid-template-columns:52px 1fr 54px;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+.find b{font:700 18px/1.3 var(--num);color:#a8235a}
+.find span.v{font:700 16px var(--num);text-align:right}
+.call{padding-left:14px;border-left:4px solid #d9467a;margin-top:16px}
+.call b{display:block;font:700 26px/1.36 var(--num)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;max-width:760px}
+.f{display:flex;flex-direction:column;gap:4px}
+.f label,.f .l{font-weight:600}
+.help{font-size:14px;color:var(--muted)}
+.unit{position:relative}
+.unit em{position:absolute;right:12px;top:0;line-height:44px;font:400 14px var(--num);font-style:normal;color:var(--muted);pointer-events:none}
+.input{width:100%;min-height:44px;padding:0 12px;border:2px solid var(--muted);border-radius:10px;background:#fff;color:var(--ink);font:400 16px/1.5 var(--sans)}
+.input.m{font:600 16px var(--num)}
+.input:hover{border-color:var(--ink)}.input:focus{border-color:var(--a1)}
+.input[aria-invalid=true]{border-color:#a8235a}
+.err{color:#a8235a;font-size:14px;font-weight:600}
+.chk{display:flex;gap:12px;align-items:center;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--a1);margin:0}
+.sw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}
+th{font:600 14px/1.5 var(--num);color:var(--muted);text-align:left;padding:8px;border-bottom:2px solid var(--ink)}
+td{padding:6px 8px;height:44px;border-bottom:1px solid var(--line)}
+td.n{font:700 18px var(--num)}td.r,th.r{text-align:right}
+tr.hit td.n{color:#a8235a}
+tr.hit td.n::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;border:3px solid #d9467a;margin-right:8px;vertical-align:middle}
+tr.sel td{background:var(--soft)}tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--a1)}
+.lm{display:inline-flex;align-items:center;gap:8px}
+.lm i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff;box-sizing:border-box}
+.lm.go i{background:var(--a3)}.lm.ok i{background:var(--a1);border-color:var(--a1)}.lm.look i{border-color:#d9467a;border-width:3px}
+.tabs{display:flex;border-bottom:1px solid var(--ink);overflow-x:auto}
+[role=tab]{min-height:44px;padding:0 20px;border:0;border-bottom:4px solid transparent;margin-bottom:-1px;background:none;color:var(--muted);font:400 16px/1.5 var(--sans);cursor:pointer;white-space:nowrap}
+[role=tab]:hover{background:var(--soft)}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--a1);font-weight:600}
+.panel{padding:16px 0}
+.states{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{border:2px solid var(--line);border-radius:14px;padding:24px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:200px;justify-content:center}
+.wells{display:grid;grid-template-columns:repeat(6,22px);gap:6px}
+.wells i{width:22px;height:22px;border-radius:50%;background:rgb(15 118 110/.06);border:2px solid #9cc9bd}
+.ring{width:80px;height:80px}
+.ring circle{fill:none;stroke-width:6}
+.ring .tr{stroke:#1d5a50}.ring .ar{stroke:var(--a3);stroke-dasharray:213;stroke-dashoffset:160;transition:stroke-dashoffset .6s}
+.box.dk{background:#0b3b34;color:#e8fff6;border-color:#0b3b34}
+.dk .lamps{margin:0;padding:0}
+.lamps.run .lamp:nth-child(n){animation:l 1.2s steps(1) infinite}
+.lamps.run .lamp:nth-child(2){animation-delay:.15s}.lamps.run .lamp:nth-child(3){animation-delay:.3s}.lamps.run .lamp:nth-child(4){animation-delay:.45s}
+@keyframes l{0%{background:var(--a3)}40%{background:#1d5a50}}
+dialog{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:26px 30px;max-width:560px;width:calc(100% - 32px);color:var(--ink)}
+dialog::backdrop{background:rgba(11,59,52,.6)}
+dialog h2{margin:0 0 12px;font-size:26px}
+.rows{display:grid;grid-template-columns:150px 1fr;gap:6px 14px}
+.rows dt{font:600 14px/1.6 var(--num);color:var(--muted)}.rows dd{margin:0}
+.bars{height:48px;margin:16px 0;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 6px,var(--ink) 6px 7px,transparent 7px 12px,var(--ink) 12px 16px,transparent 16px 19px)}
+dialog .acts{display:flex;justify-content:flex-end;gap:12px;margin-top:16px}
+#toast{position:fixed;right:24px;bottom:24px;width:320px;max-width:calc(100% - 24px);background:#0b3b34;color:#e8fff6;border-radius:10px;padding:12px 16px;display:flex;gap:12px;align-items:center;opacity:0;pointer-events:none;transition:opacity .12s;z-index:20}
+#toast.on{opacity:1}
+.top{display:none}
+@media(max-width:720px){
+  .bench{display:block}
+  .rail{position:fixed;top:0;left:0;right:0;height:56px;z-index:10;border-radius:0;padding:0 16px;flex-direction:row;align-items:center;gap:12px;overflow:hidden}
+  .rail .lab{margin:0}.rail .readout{display:none}.rail .lamps{margin:0 0 0 auto;padding:0}
+  .rail nav{position:fixed;left:0;right:0;bottom:0;background:#0b3b34;grid-template-columns:repeat(4,1fr);gap:0;margin:0;padding:4px 4px;z-index:10;border-radius:14px 14px 0 0}
+  .rail nav a{justify-content:center;padding:0 4px;font-size:14px;min-height:48px}.rail nav a .lamp{display:none}
+  main{padding:80px 22px 100px}
+  h1{font-size:28px}h2{font-size:22px}
+  .split,.form,.states{grid-template-columns:1fr}
+  #toast{bottom:76px;right:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bench">
+<aside class="rail" aria-label="สถานะเครื่องมือ">
+  <div class="lab"><span class="mark" aria-hidden="true">C</span>CELLSPRING</div>
+  <nav aria-label="เมนูหลัก">
+    <a href="#" aria-current="page">เพลต<span class="lamp on"></span></a>
+    <a href="#">เจล<span class="lamp"></span></a>
+    <a href="#">การเติบโต<span class="lamp"></span></a>
+    <a href="#">ฉลาก<span class="lamp"></span></a>
+  </nav>
+  <div class="readout"><span>SAMPLE</span><b>B7</b></div>
+  <div class="readout"><span>TEMP</span><b>30.0 °C</b></div>
+  <div class="readout"><span>STEP</span><b>2 / 8</b></div>
+  <div class="lamps" aria-hidden="true"><i class="lamp on"></i><i class="lamp on"></i><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i></div>
+</aside>
+
+<main>
+  <div class="tg">BATCH CSL-2570-014 · 6 มกราคม 2570</div>
+  <h1>96 หลุม เข้มห้าหลุม</h1>
+  <p class="lead">บ่ม 48 ชั่วโมงที่ 30 °C วัดค่าแสงที่ 585 นาโนเมตร เฉลี่ยจาก 3 ขวด ข้อมูลทั้งหมดเป็นข้อมูลสมมติ</p>
+  <div class="btns">
+    <button class="btn" id="open">ดูฉลากตัวอย่าง</button>
+    <button class="btn alt" id="tst">บันทึกการอ่านค่า</button>
+    <button class="btn txt">อ่านวิธีวัด</button>
+    <button class="btn" disabled>ส่งออกผล</button>
+  </div>
+
+  <div class="split">
+    <figure class="plate" style="margin:0"><img src="assets/art-04-s2.svg" alt="เพลต 96 หลุม ความเข้มสีคือกิจกรรมย่อยไคติน หลุมเด่นห้าหลุมคือ B7 C2 D11 E7 G9">
+      <div class="scale" aria-hidden="true"></div><div class="sc"><span>0</span><span>กิจกรรมสัมพัทธ์</span><span>1.0</span></div></figure>
+    <div>
+      <ol style="list-style:none;padding:0">
+        <li class="find"><b>B7</b><span>รากโกงกาง</span><span class="v">0.97</span></li>
+        <li class="find"><b>E7</b><span>โคลนริมคลอง</span><span class="v">0.88</span></li>
+        <li class="find"><b>G9</b><span>ดินปากแม่น้ำ</span><span class="v">0.84</span></li>
+      </ol>
+      <div class="call"><b>2.4 ไมโครเมตร</b><span>ความยาวเฉลี่ย วัด 50 เซลล์</span></div>
+    </div>
+  </div>
+
+  <h2>บันทึกตัวอย่าง</h2>
+  <form class="form" onsubmit="return false" novalidate>
+    <div class="f"><label for="sid">รหัสตัวอย่าง</label><input class="input m" id="sid" type="text" value="B7"><span class="help">ใช้ตัวอักษรและเลข เช่น B7</span></div>
+    <div class="f"><label for="src">แหล่งที่เก็บ</label><select class="input" id="src"><option>รากโกงกาง</option><option>โคลนริมคลอง</option><option>ดินปากแม่น้ำ</option></select></div>
+    <div class="f"><label for="tp">อุณหภูมิบ่ม</label><div class="unit"><input class="input m" id="tp" type="text" value="90" aria-invalid="true" aria-describedby="tp-e"><em>°C</em></div><span class="err" id="tp-e">ผิดพลาด: ช่วงที่วัดได้ 4–60 °C</span></div>
+    <div class="f"><span class="l">การยืนยัน</span><div class="chk"><input id="rp" type="checkbox"><label for="rp">วัดซ้ำครบ 3 ขวดแล้ว</label></div></div>
+  </form>
+
+  <h2>รายการตัวอย่าง</h2>
+  <div class="sw"><table>
+    <thead><tr><th>ตัวอย่าง</th><th>แหล่ง</th><th class="r">OD600</th><th>สถานะ</th></tr></thead>
+    <tbody>
+      <tr class="hit sel"><td class="n">B7</td><td>รากโกงกาง</td><td class="r">2.45</td><td><span class="lm go"><i></i>กำลังบ่ม</span></td></tr>
+      <tr class="hit"><td class="n">E7</td><td>โคลนริมคลอง</td><td class="r">1.95</td><td><span class="lm ok"><i></i>ผ่าน</span></td></tr>
+      <tr class="hit"><td class="n">D11</td><td>ดินปากแม่น้ำ</td><td class="r">1.35</td><td><span class="lm look"><i></i>ต้องดู</span></td></tr>
+      <tr><td class="n">A3</td><td>ใบโกงกาง</td><td class="r">0.40</td><td><span class="lm"><i></i>รอคิว</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>มุมมองของตัวอย่าง B7</h2>
+  <div class="tabs" role="tablist" aria-label="มุมมอง">
+    <button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0">เพลต</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">เจล</button>
+    <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">การเติบโต</button>
+  </div>
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1"><p>หลุม B7 ให้ค่ากิจกรรม 0.97 สูงสุดในเพลต</p></div>
+  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>แถบยีนไคติเนสประมาณ 1,720 คู่เบส พบในไอโซเลต B7 D11 E7 และ G9</p></div>
+  <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>OD600 ของ B7 สูงสุด 2.45 ที่ 20 ชั่วโมง</p></div>
+
+  <h2>สถานะหน้าจอ</h2>
+  <div class="states">
+    <div class="box"><div class="wells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>ยังไม่มีตัวอย่างในชุดนี้</h3><button class="btn">เพิ่มตัวอย่าง</button></div>
+    <div class="box dk"><div class="lamps run" aria-hidden="true"><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i></div><h3>กำลังอ่านเพลต</h3><svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><circle class="tr" cx="40" cy="40" r="34"/><circle class="ar" cx="40" cy="40" r="34" transform="rotate(-90 40 40)"/></svg><span>25%</span></div>
+  </div>
+</main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt">ฉลากตัวอย่าง B7</h2>
+  <dl class="rows" style="margin:0"><dt>BATCH</dt><dd>CSL-2570-014</dd><dt>TEMP</dt><dd>−80.0 °C</dd><dt>แหล่งที่เก็บ</dt><dd>รากโกงกาง</dd></dl>
+  <div class="bars" aria-hidden="true"></div>
+  <div class="acts"><button class="btn alt" id="no">ยกเลิก</button><button class="btn" id="ok">พิมพ์ฉลาก</button></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),t=$('#toast');let tm;
+function toast(m){t.innerHTML='<i class="lamp on"></i><span></span>';t.lastChild.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+$('#open').onclick=()=>dlg.showModal();$('#no').onclick=()=>dlg.close();
+$('#ok').onclick=()=>{dlg.close();toast('ส่งฉลากไปเครื่องพิมพ์แล้ว')};
+$('#tst').onclick=()=>toast('บันทึกการอ่านค่า B7 แล้ว');
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(i){tabs.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=i!==j});tabs[i].focus()}
+tabs.forEach((b,i)=>{b.onclick=()=>sel(i);b.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel((i+k+tabs.length)%tabs.length)}}});
+</script>
+</body>
+</html>

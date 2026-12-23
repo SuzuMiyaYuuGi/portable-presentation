@@ -1,0 +1,16 @@
+/* Classic Archive: tokens for any UI. Generated from implement/assets/templates/classic.html */
+:root {
+  --a1: #9b2335;
+  --a2: #13233f;
+  --a3: #b48a3a;
+  --grad: linear-gradient(90deg,#9b2335,#b48a3a);
+  --bg0: #eee7d8;
+  --bg1: #f8f3e8;
+  --ink: #172139;
+  --muted: #625d55;
+  --line: rgba(23,33,57,.24);
+  --glass: #f8f3e8;
+  --soft: #e6dcc8;
+  --sans: "Cormorant Garamond","Pridi","Noto Serif Thai",Georgia,serif;
+  --display: "Cormorant Garamond","Pridi","Noto Serif Thai",Georgia,serif;
+}

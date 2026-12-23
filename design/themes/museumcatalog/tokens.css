@@ -1,0 +1,19 @@
+/* Museum Catalogue: tokens for any UI. Generated from implement/assets/templates/museumcatalog.html */
+:root {
+  --a1: #7f1d1d;
+  --a2: #2c2a27;
+  --a3: #a07a34;
+  --grad: linear-gradient(#7f1d1d,#7f1d1d);
+  --bg0: #ece7dd;
+  --bg1: #f8f5ef;
+  --ink: #2c2a27;
+  --muted: #5e574e;
+  --line: rgba(44,42,39,.2);
+  --glass: #f8f5ef;
+  --soft: #e7dfd0;
+  --slide-bg: #ece7dd;
+  --hdr-ink: #2c2a27;
+  --hdr-muted: #5e574e;
+  --sans: "Pridi",serif;
+  --display: "Pridi","EB Garamond",serif;
+}

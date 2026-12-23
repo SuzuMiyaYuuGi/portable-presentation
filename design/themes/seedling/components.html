@@ -1,0 +1,515 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สวนเก้าสิบวัน — สมัครชุดเมล็ดฤดูเดียว</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600&family=Mali:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--a1:#7fae4a;--a2:#e0a526;--a3:#2f4a2b;--bg0:#f3efe2;--bg1:#dfe6c4;--ink:#263923;--muted:#54634a;--line:rgba(47,74,43,.28);--soft:#edf0df;--bark:#7a4a2a;--soil:#38271d;--sans:"Mali","Leelawadee UI",sans-serif;--display:"Bitter","Mali",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:var(--a3);text-underline-offset:4px}
+button,input,select{font:inherit}
+button,a,input,select{touch-action:manipulation}
+:focus-visible{outline:4px solid var(--a2);outline-offset:4px;box-shadow:0 0 0 7px var(--bg0)}
+.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.soil-line{position:fixed;left:0;right:0;top:15vh;z-index:1;height:8px;border-top:2px solid var(--a2);background:var(--soil);box-shadow:0 7px 0 rgba(127,174,74,.18);opacity:0;pointer-events:none;transition:top .22s linear,opacity .2s ease}
+.masthead{position:relative;z-index:4;background:var(--bg0);border-bottom:1px solid var(--line)}
+.head-row{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;flex:none}
+.brand svg{width:27px;height:27px;color:var(--bark);flex:none}
+.brand strong{display:block;font:600 16px/1.35 var(--sans);color:var(--a3)}
+.brand small{display:block;font-size:13px;line-height:1.4;color:var(--muted)}
+nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+nav a{min-height:44px;padding:0 11px;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;border-bottom:3px solid transparent}
+nav a:hover{background:var(--bg1)}
+nav a[aria-current=page]{background:var(--bg1);border-bottom-color:var(--a2)}
+.hero{position:relative;z-index:3;height:580px;overflow:hidden;background:var(--a3)}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.hero-copy{position:relative;z-index:2;width:min(420px,calc(100% - 40px));margin:66px 0 0 max(20px,calc((100vw - 1180px)/2));padding:28px 28px 30px;background:var(--bg0);border-top:6px solid var(--a2);box-shadow:0 14px 30px rgba(28,25,18,.22)}
+.kicker{margin:0;color:var(--bark);font-size:14px;font-weight:600;line-height:1.5}
+h1{font:600 58px/1.34 var(--display);margin:10px 0 14px;color:var(--a3)}
+.lead{margin:0 0 20px;font-size:18px;line-height:1.62}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:24px 0}
+.btn{min-height:46px;padding:0 18px;border:2px solid var(--bark);border-radius:10px 4px 10px 4px;background:transparent;color:var(--ink);font:600 15px/1.35 var(--sans);display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--bg1)}
+.btn.primary{background:var(--a2);border-color:var(--bark);color:var(--soil)}
+.btn.primary:hover{background:#d7971f}
+.btn.light{background:var(--bg0);border-color:var(--a2);color:var(--soil)}
+.btn.light:hover{background:var(--bg1)}
+.btn.text{border-color:transparent;background:transparent;color:var(--a3);text-decoration:underline;text-decoration-color:var(--a2);text-decoration-thickness:2px;text-underline-offset:4px}
+.btn.text:hover{background:var(--bg1)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{background:var(--bg1);border-color:var(--line);color:var(--muted);cursor:not-allowed}
+.page{position:relative;z-index:2}
+.section{position:relative;padding:56px 0}
+.section-copy{max-width:760px;background:var(--bg0);padding:0 8px 0 0}
+.section-copy h2{font:600 42px/1.34 var(--display);margin:6px 0 10px;color:var(--a3)}
+.section-copy p{margin:0;font-size:17px;line-height:1.62;color:var(--muted)}
+.planner{display:grid;grid-template-columns:176px minmax(0,1fr);gap:20px;align-items:stretch;margin-top:22px}
+.root-zone{background:var(--bg0);border:1px solid var(--line);border-top:4px solid var(--a2);padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 8px 18px rgba(28,25,18,.12)}
+.root-shell{display:flex;gap:4px;align-items:stretch;height:420px}
+.root-rail{position:relative;width:76px;height:420px;flex:none;cursor:ns-resize;touch-action:none;border-radius:20px 20px 8px 8px;background:rgba(223,230,196,.36)}
+.root-rail[data-dragging=true]{cursor:grabbing}
+.root-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.root-knob{position:absolute;left:50%;bottom:var(--knob-bottom,188px);width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--a2);border:4px solid var(--bg0);box-shadow:0 0 0 3px rgba(47,74,43,.65),0 6px 12px rgba(28,25,18,.24);transition:bottom .12s linear,transform .12s ease;z-index:2;pointer-events:none}
+.root-rail[data-dragging=true] .root-knob{transform:scale(.96)}
+.root-scale{display:flex;flex-direction:column;justify-content:space-between;padding:2px 0 28px;min-width:34px;text-align:right;color:var(--muted);font-size:14px;font-weight:500;line-height:1.4}
+.root-hint{margin:0;font-size:14px;line-height:1.45;color:var(--muted);text-align:center}
+.growth-frame{position:relative;margin:0;height:420px;overflow:hidden;background:var(--bg1);border:1px solid rgba(47,74,43,.35);box-shadow:0 10px 22px rgba(38,57,35,.14)}
+.growth-frame img{width:100%;height:100%;object-fit:cover;object-position:58% 52%;transform:scale(var(--grow,1));transform-origin:52% 76%;transition:transform .16s ease,opacity .2s ease}
+.growth-frame img[data-stage=seed]{object-position:56% 48%}
+.growth-frame img[data-stage=harvest]{object-position:64% 52%}
+.stage-tag{position:absolute;left:16px;bottom:16px;z-index:2;max-width:calc(100% - 32px);padding:10px 13px;background:var(--bg0);border-left:5px solid var(--a2);box-shadow:0 7px 16px rgba(56,39,29,.16);font-size:15px;line-height:1.5;color:var(--ink)}
+.day-summary{display:grid;grid-template-columns:1.2fr repeat(3,minmax(0,1fr));margin-top:14px;background:var(--bg0);border-top:2px solid var(--a3);border-bottom:1px solid var(--line);box-shadow:0 8px 18px rgba(38,57,35,.10)}
+.day-big,.day-fact{padding:14px 16px;min-width:0}
+.day-fact{border-left:1px solid var(--line)}
+.day-big span,.day-fact span{display:block;font-size:14px;line-height:1.4;color:var(--muted)}
+.day-big strong{display:block;font:600 54px/1.14 var(--display);color:var(--a3)}
+.day-big strong small{font:500 16px/1.4 var(--sans);color:var(--bark);margin-left:5px}
+.day-fact b{display:block;font:600 27px/1.3 var(--display);color:var(--ink);white-space:nowrap}
+.task-plate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;margin-top:18px;padding:20px 24px;background:var(--soil);color:var(--bg0);border-radius:8px 14px 6px 11px;box-shadow:0 12px 24px rgba(28,20,13,.22)}
+.task-kicker{margin:0;color:var(--a2);font-size:14px;font-weight:600;line-height:1.5}
+.task-plate h3{font:600 27px/1.38 var(--sans);margin:2px 0 4px;color:var(--bg0)}
+.task-plate p{margin:0;color:#eee7d5;font-size:16px;line-height:1.55}
+.task-plate .btn{flex:none}
+.delivery-copy{max-width:740px;background:var(--bg0);padding-right:8px;margin-bottom:18px}
+.delivery-copy h2{font:600 42px/1.34 var(--display);margin:6px 0 10px;color:var(--a3)}
+.delivery-copy p{margin:0;font-size:17px;line-height:1.62;color:var(--muted)}
+.shelf-viewport{overflow-x:auto;padding:6px 0 18px;scrollbar-color:var(--bark) var(--bg1)}
+.shelf{position:relative;min-width:720px;padding:0 18px}
+.jar-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:end}
+.jar{position:relative;min-width:0;padding-top:18px}
+.jar-lid{position:relative;z-index:3;width:70%;height:23px;margin:0 auto -7px;border:2px solid #573421;border-radius:10px 10px 3px 3px;background:linear-gradient(#a46a3f,#6f4329)}
+.jar-glass{position:relative;height:238px;overflow:hidden;border:2px solid rgba(47,74,43,.55);border-radius:40px 40px 24px 24px;background:var(--bg1);box-shadow:inset 0 0 0 4px rgba(243,239,226,.35),0 10px 18px rgba(38,57,35,.16)}
+.jar-glass::after{content:"";position:absolute;left:16%;top:0;width:10%;height:100%;border-radius:999px;background:rgba(243,239,226,.35);pointer-events:none}
+.jar-glass img{width:100%;height:100%;object-fit:cover;transform:scale(1.58);transition:transform .2s ease}
+.jar.one img{object-position:24% 58%}
+.jar.two img{object-position:52% 54%}
+.jar.three img{object-position:58% 60%}
+.jar:hover .jar-glass img{transform:scale(1.67)}
+.jar-label{position:relative;z-index:3;margin:-60px 10px 0;padding:10px 12px 11px;background:var(--bg0);border-top:4px solid var(--a2);border-bottom:1px solid rgba(122,74,42,.35);box-shadow:0 7px 16px rgba(56,39,29,.15)}
+.jar-label h3{font:600 21px/1.35 var(--sans);margin:0 0 3px;color:var(--a3)}
+.jar-label p{margin:0 0 8px;font-size:14px;line-height:1.45;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 9px;border:1px solid var(--a3);border-radius:999px;background:var(--bg1);color:var(--ink);font-size:13px;font-weight:600;line-height:1.35;white-space:nowrap}
+.chip.ready{background:var(--a2);border-color:var(--bark);color:var(--soil)}
+.chip.used{background:var(--bg1);border-color:var(--line);color:var(--muted)}
+.shelf-board{height:20px;margin-top:-7px;border-top:4px solid var(--a2);background:linear-gradient(#9b653f,#5f3a26);box-shadow:0 12px 24px rgba(38,25,16,.22)}
+.ledger-sheet{background:var(--bg0);border:1px solid var(--line);padding:20px 22px;margin-top:18px;box-shadow:0 8px 20px rgba(47,74,43,.10)}
+.ledger-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:14px}
+.ledger-head h3{font:600 26px/1.36 var(--display);margin:0 0 3px;color:var(--a3)}
+.ledger-head p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);background:var(--bg0)}
+.ledger{width:100%;min-width:670px;border-collapse:collapse;font-size:15px;line-height:1.5}
+.ledger th{background:var(--soil);color:var(--bg0);text-align:left;padding:12px 13px;font-weight:600}
+.ledger th.num,.ledger td.num{text-align:right;white-space:nowrap}
+.ledger td{padding:12px 13px;border-bottom:1px solid rgba(122,74,42,.28);vertical-align:middle}
+.ledger tbody tr:last-child td{border-bottom:0}
+.ledger tbody tr.current{background:var(--soft);box-shadow:inset 4px 0 var(--a2)}
+.guide-sheet{background:var(--bg0);border:1px solid var(--line);padding:24px 26px 26px;box-shadow:0 10px 24px rgba(47,74,43,.10)}
+.guide-head{max-width:760px;margin-bottom:16px}
+.guide-head h2{font:600 42px/1.34 var(--display);margin:6px 0 8px;color:var(--a3)}
+.guide-head p{margin:0;color:var(--muted);font-size:17px;line-height:1.62}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--line);margin-bottom:18px}
+.tab{min-height:46px;min-width:max-content;padding:0 16px;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:transparent;color:var(--muted);font:600 15px/1.35 var(--sans);cursor:pointer;white-space:nowrap}
+.tab:hover{background:var(--bg1)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--a2);background:var(--bg1)}
+.tab-panel{background:var(--bg0)}
+.panel-image{width:100%;height:330px;object-fit:cover;border:1px solid var(--line);background:var(--bg1)}
+.panel-image.companion{object-position:60% 52%}
+.panel-image.water{object-position:54% 52%}
+.panel-image.soil{object-position:50% 55%}
+.panel-copy{margin-top:16px}
+.panel-copy h3{font:600 26px/1.36 var(--display);margin:0 0 6px;color:var(--a3)}
+.panel-copy p{margin:0;font-size:16px;line-height:1.62}
+.plant-picks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.plant-pick{min-height:46px;padding:0 16px;border:2px solid var(--bg0);border-radius:24px;background:var(--a3);color:var(--bg0);font:500 15px/1.35 var(--sans);display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 6px 12px rgba(30,42,24,.18)}
+.plant-pick::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--a2);flex:none}
+.plant-pick:hover{background:#274026}
+.plant-pick[aria-pressed=true]{background:var(--a2);color:var(--soil);border-color:var(--a3);transform:scale(1.03)}
+.plant-pick[aria-pressed=true]::before{background:var(--a3)}
+.companion-note{background:var(--bg1);border-left:5px solid var(--a3);padding:14px 16px;margin-top:12px}
+.companion-note h4{font:600 24px/1.36 var(--display);margin:0 0 5px;color:var(--a3)}
+.companion-note p{margin:3px 0;font-size:16px;line-height:1.55}
+.companion-note b{color:var(--bark);margin-right:6px}
+.leaf-tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.leaf-tag{background:var(--bg0);border:1px solid rgba(47,74,43,.35);border-radius:10px 4px 10px 4px;padding:12px 14px;box-shadow:0 7px 16px rgba(38,57,35,.10)}
+.leaf-tag strong{display:block;font-size:17px;line-height:1.45;color:var(--a3)}
+.leaf-tag span{display:block;font-size:15px;line-height:1.5;color:var(--ink)}
+.depth-list{display:grid;gap:10px;margin-top:16px}
+.depth-row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:baseline;background:var(--bg0);border:1px solid rgba(122,74,42,.35);border-left:5px solid var(--bark);border-radius:3px 10px 10px 3px;padding:11px 14px;box-shadow:0 7px 16px rgba(28,25,18,.10)}
+.depth-row strong{font-size:18px;line-height:1.45;color:var(--a3)}
+.depth-row span{font-size:16px;line-height:1.55}
+.order{padding-top:24px;padding-bottom:66px}
+.order-sheet{max-width:760px;margin:0 auto;background:var(--bg0);border:2px solid var(--bark);border-radius:8px 14px 6px 11px;padding:28px 30px 18px;box-shadow:0 14px 30px rgba(38,25,16,.16)}
+.slip-head h2{font:600 38px/1.34 var(--display);margin:4px 0 8px;color:var(--a3)}
+.slip-head p{margin:0 0 18px;font-size:16px;line-height:1.6;color:var(--muted)}
+.field{display:grid;gap:6px;margin-bottom:15px}
+.field label{font-size:15px;font-weight:600;line-height:1.45}
+.field input,.field select{min-height:46px;width:100%;padding:0 13px;border:2px solid var(--line);border-radius:10px 4px 10px 4px;background:var(--bg0);color:var(--ink);font-size:16px;line-height:1.45}
+.field input[aria-invalid=true]{border-left:5px solid var(--bark);border-color:var(--bark)}
+.field small{font-size:14px;line-height:1.45;color:var(--muted)}
+.error{margin:0;font-size:14px;line-height:1.5;color:var(--bark);font-weight:600}
+.check{min-height:46px;display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.5}
+.check input{width:20px;height:20px;accent-color:var(--a2);flex:none}
+.order-summary{margin:18px 0 14px;padding:12px 14px;background:var(--bg1);border-top:2px solid var(--a3);border-bottom:1px solid var(--line);display:grid;gap:7px}
+.sum-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;line-height:1.5}
+.sum-row strong{font-size:18px;line-height:1.4;white-space:nowrap}
+.sum-row.total{padding-top:7px;border-top:1px solid var(--line);font-weight:600}
+.sum-row.total strong{font-size:22px;color:var(--a3)}
+.loading{display:flex;align-items:center;gap:10px;padding:10px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.loading[hidden]{display:none}
+.drops{display:inline-flex;gap:4px;align-items:flex-end}
+.drops i{width:8px;height:12px;border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;background:var(--a2);display:block;animation:dropPulse 1s ease-in-out infinite}
+.drops i:nth-child(2){animation-delay:.1s}.drops i:nth-child(3){animation-delay:.2s}.drops i:nth-child(4){animation-delay:.3s}.drops i:nth-child(5){animation-delay:.4s}
+@keyframes dropPulse{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-5px);opacity:1}}
+.slip-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:24px 0 0}
+.empty-pocket{max-width:760px;margin:20px auto 0;display:flex;align-items:center;gap:14px;padding:18px 20px;background:var(--bg0);border:2px dashed rgba(122,74,42,.5);border-radius:8px 14px 6px 11px;box-shadow:0 8px 18px rgba(38,57,35,.08)}
+.pocket-mark{width:62px;height:62px;flex:none;display:grid;place-items:center;background:var(--bg1);border:1px solid var(--line);border-radius:10px 4px}
+.pocket-mark svg{width:31px;height:31px;color:var(--bark)}
+.empty-pocket h3{font:600 22px/1.36 var(--sans);margin:0 0 3px;color:var(--a3)}
+.empty-pocket p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+.pocket-filled{background:var(--bg1);border-style:solid}
+.pocket-filled h3{margin-bottom:3px}
+.site-foot{position:relative;z-index:2;margin-top:10px;padding:26px 0;background:var(--soil);color:var(--bg0);border-top:4px solid var(--a2)}
+.foot-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot-brand{display:flex;align-items:center;gap:10px;color:var(--bg0);font-weight:600}
+.foot-brand svg{width:24px;height:24px;color:var(--a2)}
+.site-foot p{margin:0;color:var(--bg1);font-size:14px;line-height:1.5}
+.toast{position:fixed;left:24px;bottom:24px;z-index:30;max-width:380px;padding:14px 16px;background:var(--soil);color:var(--bg0);border-left:5px solid var(--a2);box-shadow:8px 8px 0 rgba(0,0,0,.22);font-size:15px;line-height:1.55}
+.toast[hidden]{display:none}
+dialog{width:min(540px,calc(100% - 28px));padding:26px;border:2px solid var(--bark);border-radius:10px 4px 10px 4px;background:var(--bg0);color:var(--ink);box-shadow:10px 10px 0 rgba(38,25,16,.24)}
+dialog::backdrop{background:rgba(24,34,21,.55)}
+dialog h2{font:600 32px/1.34 var(--display);margin:6px 46px 8px 0;color:var(--a3)}
+dialog p{margin:0 0 12px;font-size:16px;line-height:1.6}
+.dialog-close{position:absolute;right:16px;top:16px;width:46px;height:46px;border:2px solid var(--a3);background:var(--bg0);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.dialog-list{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}
+.dialog-list li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 12px;background:var(--bg1);border-left:4px solid var(--a3);font-size:15px;line-height:1.5}
+.dialog-list strong{color:var(--a3);white-space:nowrap}
+.dialog-actions{display:flex;flex-wrap:wrap;gap:10px;padding:16px 0 0}
+@media(max-width:900px){.planner{grid-template-columns:160px minmax(0,1fr)}.day-summary{grid-template-columns:1fr 1fr}.day-fact:nth-child(3){border-left:0;border-top:1px solid var(--line)}.day-fact:nth-child(4){border-top:1px solid var(--line)}.leaf-tags{grid-template-columns:1fr}.task-plate{grid-template-columns:1fr}}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}.head-row{display:block;padding:12px 0}.brand{width:max-content}nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin-top:8px;padding-bottom:3px}nav a{flex:none}.hero{height:auto;min-height:0;background:var(--bg0)}.hero-art{position:static;width:100%;height:270px;object-position:58% 50%}.hero-copy{width:auto;margin:0;padding:22px 18px 26px;border-top:4px solid var(--a2);box-shadow:none}h1{font-size:42px}.lead{font-size:16px}.planner{grid-template-columns:1fr}.root-zone{display:grid;grid-template-columns:100px 1fr;justify-items:center;align-items:center}.root-shell{height:380px}.root-rail{width:72px;height:380px}.root-hint{text-align:left}.growth-frame{height:280px}.day-summary{grid-template-columns:1fr 1fr}.journal,.order-sheet{padding:20px 18px}.shelf{min-width:650px}.jar-glass{height:210px}.guide-sheet{padding:18px}.guide-head h2,.section-copy h2,.delivery-copy h2{font-size:34px}.panel-image{height:230px}.ledger-sheet{padding:16px 14px}.ledger-head{display:block}.ledger-head .btn{margin-top:10px}.depth-row{grid-template-columns:1fr;gap:2px}.empty-pocket{align-items:flex-start}.toast{left:14px;right:14px;bottom:14px;max-width:none}}
+@media(max-width:420px){.tab{flex:0 0 auto}.slip-actions{display:grid}.slip-actions .btn{width:100%}.order-sheet{padding:18px 14px}.day-summary{grid-template-columns:1fr}.day-fact,.day-fact:nth-child(4){border-left:0;border-top:1px solid var(--line)}.day-big{padding-bottom:4px}.order-summary{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.soil-line{opacity:1!important;top:46vh!important}}
+</style>
+</head>
+<body>
+<div class="soil-line" id="soilLine" aria-hidden="true"></div>
+<header class="masthead">
+  <div class="wrap head-row">
+    <a class="brand" href="#top" aria-label="สวนเก้าสิบวัน หน้าแรก">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27V12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M16 15C10 14 7 10 7 5c6 0 9 3 9 10Z" fill="currentColor"/><path d="M16 19c5 0 9-3 10-9-6 0-9 3-10 9Z" fill="currentColor" opacity=".78"/><path d="M8 27h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span><strong>สวนเก้าสิบวัน</strong><small>คลังเมล็ดชุมชน</small></span>
+    </a>
+    <nav aria-label="เมนูหลัก">
+      <a href="#plan">ปฏิทินปลูก</a>
+      <a href="#deliveries">ขวดเมล็ด</a>
+      <a href="#guide">คู่มือในกล่อง</a>
+      <a href="#order" aria-current="page">สมัครรอบฤดู</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="hero-title">
+  <img class="hero-art" src="assets/canvas-01-s1.webp" alt="โพรงเมล็ดในดินพร้อมรากและต้นอ่อนในแสงอุ่นจากมุมขวาบน">
+  <div class="hero-copy">
+    <p class="kicker">รอบฤดู 90 วัน · สมัครได้ถึงวันที่ 20</p>
+    <h1 id="hero-title">สวนเริ่มจาก<br>เมล็ดหนึ่ง</h1>
+    <p class="lead">กล่องเมล็ดสามขวดส่งตามจังหวะการเติบโต พร้อมปฏิทินน้ำและบันทึกแปลงสำหรับคนที่อยากลงมือปลูกจริง</p>
+    <div class="actions">
+      <a class="btn primary" href="#order">เริ่มชุดฤดูเดียว</a>
+      <a class="btn" href="#deliveries">ดูขวดเมล็ด</a>
+    </div>
+  </div>
+</section>
+
+<main class="page" id="top">
+  <section class="section plan" id="plan" aria-labelledby="plan-title">
+    <div class="wrap">
+      <div class="section-copy">
+        <p class="kicker">ปฏิทินเติบโต</p>
+        <h2 id="plan-title">เก้าสิบวัน<br>โตทีละคืบ</h2>
+        <p>ลากรากขึ้นหรือลงเพื่อเลือกช่วงที่คุณจะเริ่มดูแล ภาพ งานประจำวัน จำนวนน้ำและขวดเมล็ดที่เหลือจะเปลี่ยนตามวันเดียวกัน</p>
+      </div>
+      <div class="planner">
+        <div class="root-zone">
+          <div class="root-shell">
+            <div class="root-rail" id="dayRoot" role="slider" tabindex="0" aria-label="อายุต้นหลังเพาะ" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="90" aria-valuenow="45" aria-valuetext="วันที่ 45 จาก 90 วัน">
+              <svg class="root-svg" viewBox="0 0 76 420" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M39 396 C25 351 50 310 37 262 S22 168 43 118 S48 59 39 24" fill="none" stroke="#7a4a2a" stroke-width="12" stroke-linecap="round"/>
+                <path d="M39 396 C33 351 45 310 38 262 S29 168 43 118 S45 59 39 24" fill="none" stroke="#7fae4a" stroke-width="3" stroke-linecap="round"/>
+                <path d="M35 332 Q17 319 13 299 M42 280 Q60 265 66 243 M33 197 Q18 183 12 162 M44 108 Q58 97 65 76" fill="none" stroke="#7a4a2a" stroke-width="4" stroke-linecap="round"/>
+                <path d="M17 310q-9-2-12-9M62 255q8 0 11-7M18 174q-8-1-11-8M61 86q8-3 10-10" fill="none" stroke="#7fae4a" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <span class="root-knob" id="dayKnob" aria-hidden="true"></span>
+            </div>
+            <div class="root-scale" aria-hidden="true"><span>90</span><span>60</span><span>30</span><span>0</span></div>
+          </div>
+          <p class="root-hint">ลากขึ้น–ลง<br>หรือใช้ปุ่มลูกศร</p>
+        </div>
+        <figure class="growth-frame">
+          <img id="growthImg" src="assets/canvas-03-s3.webp" data-stage="plant" alt="ต้นถั่วพูในแปลงดินหลังจากผ่านไปสี่สิบห้าวัน">
+          <figcaption class="stage-tag" id="stageLabel">ช่วงวันที่ 26–55 · ค้ำยอดและเด็ดใบล่าง</figcaption>
+        </figure>
+      </div>
+      <div class="day-summary">
+        <div class="day-big"><span>วันหลังเพาะ</span><strong style="white-space:nowrap"><span id="dayValue" style="display:inline;font:inherit;color:inherit">45</span> <small style="display:inline;font-size:.6em">วัน</small></strong></div>
+        <div class="day-fact"><span>ความสูงคาดการณ์</span><b id="plantHeight">48 ซม.</b></div>
+        <div class="day-fact"><span>น้ำสะสม</span><b id="plantWater">53 มม.</b></div>
+        <div class="day-fact"><span>เหลืออีก</span><b id="daysLeft">45 วัน</b></div>
+      </div>
+      <div class="task-plate">
+        <div>
+          <p class="task-kicker">งานของวัน · <span id="taskDate">วันที่ 45</span></p>
+          <h3 id="dayTask">ค้ำยอดและเด็ดใบล่าง</h3>
+          <p id="dayWhy">ให้ลมผ่านโคนต้น แล้วน้ำจะไม่ขังอยู่ใกล้ราก</p>
+        </div>
+        <a class="btn light" href="#order">ใช้ช่วงนี้</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section deliveries" id="deliveries" aria-labelledby="deliveries-title">
+    <div class="wrap">
+      <div class="delivery-copy">
+        <p class="kicker">ขวดเมล็ดสามใบ</p>
+        <h2 id="deliveries-title">ขวดที่ส่งถึงมือ<br>ตามช่วงของฤดู</h2>
+        <p>แต่ละขวดมีเมล็ดคนละแบบและจดหมายเล็ก ๆ บอกว่าควรเริ่มเมื่อไร ตั้งขวดไว้บนชั้นนี้แล้วเลือกวันที่คุณจะเข้าแปลง</p>
+      </div>
+      <div class="shelf-viewport" aria-label="ขวดเมล็ดสามขวดบนชั้น">
+        <div class="shelf">
+          <div class="jar-row">
+            <article class="jar one">
+              <div class="jar-lid" aria-hidden="true"></div>
+              <div class="jar-glass"><img src="assets/canvas-06-s6.webp" alt="ขวดเมล็ดถั่วพูบ้านบนชั้นไม้"></div>
+              <div class="jar-label"><h3>ถั่วพูบ้าน</h3><p>ขวดที่ 1 · 45 บาท/ซอง<br>ผลผลิต 2.1 กก./10 ตร.ม.</p><span class="chip ready" data-jar-chip="0">พร้อมส่ง</span></div>
+            </article>
+            <article class="jar two">
+              <div class="jar-lid" aria-hidden="true"></div>
+              <div class="jar-glass"><img src="assets/canvas-04-s4.webp" alt="ใบไม้และหยดน้ำสำหรับขวดแตงกวายาว"></div>
+              <div class="jar-label"><h3>แตงกวายาว</h3><p>ขวดที่ 2 · 35 บาท/ซอง<br>เก็บได้ 24 เดือน</p><span class="chip ready" data-jar-chip="1">พร้อมส่ง</span></div>
+            </article>
+            <article class="jar three">
+              <div class="jar-lid" aria-hidden="true"></div>
+              <div class="jar-glass"><img src="assets/canvas-07-s7.webp" alt="ตะกร้าเก็บผลสำหรับขวดผักบุ้งไทย"></div>
+              <div class="jar-label"><h3>ผักบุ้งไทย</h3><p>ขวดที่ 3 · 28 บาท/ซอง<br>เก็บได้ 14 เดือน</p><span class="chip ready" data-jar-chip="2">พร้อมส่ง</span></div>
+            </article>
+          </div>
+          <div class="shelf-board" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="ledger-sheet" id="schedule">
+        <div class="ledger-head">
+          <div><h3>บัญชีรอบส่งในฤดู</h3><p>ช่วงวันหลังเพาะบอกว่าขวดไหนยังเดินทางมาถึงคุณ</p></div>
+          <button class="btn" type="button" id="openSchedule">ดูรอบส่งสามครั้ง</button>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger">
+            <thead><tr><th>ช่วงหลังเพาะ</th><th>ขวดที่จะส่ง</th><th class="num">ราคา</th><th>สถานะ</th></tr></thead>
+            <tbody>
+              <tr data-range="0"><td>วันที่ 0–29</td><td>ถั่วพูบ้าน · แตงกวายาว · ผักบุ้งไทย</td><td class="num">฿108</td><td><span class="chip ready">พร้อมส่ง</span></td></tr>
+              <tr data-range="30"><td>วันที่ 30–59</td><td>แตงกวายาว · ผักบุ้งไทย</td><td class="num">฿63</td><td><span class="chip">รอบถัดไป</span></td></tr>
+              <tr data-range="60"><td>วันที่ 60–89</td><td>ผักบุ้งไทย</td><td class="num">฿28</td><td><span class="chip">รอบสุดท้าย</span></td></tr>
+              <tr data-range="90"><td>วันที่ 90</td><td>จดหมายเก็บเมล็ด</td><td class="num">฿0</td><td><span class="chip used">ปิดรอบ</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section guide" id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="guide-sheet">
+        <div class="guide-head">
+          <p class="kicker">คู่มือในกล่อง</p>
+          <h2 id="guide-title">บันทึกเล็ก ๆ ที่ไปกับขวด</h2>
+          <p>สามหน้าจากจดหมายประจำฤดู เลือกอ่านเพื่อเตรียมแปลงก่อนขวดแรกมาถึง</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="คู่มือในกล่อง">
+          <button class="tab" type="button" role="tab" id="guide-tab-1" aria-selected="true" aria-controls="guide-panel-1">เพื่อนข้างแปลง</button>
+          <button class="tab" type="button" role="tab" id="guide-tab-2" aria-selected="false" aria-controls="guide-panel-2" tabindex="-1">ปฏิทินน้ำ</button>
+          <button class="tab" type="button" role="tab" id="guide-tab-3" aria-selected="false" aria-controls="guide-panel-3" tabindex="-1">ดินสี่ชั้น</button>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="guide-panel-1" aria-labelledby="guide-tab-1">
+          <img class="panel-image companion" src="assets/canvas-05-s5.webp" alt="แปลงปลูกพืชร่วมจากมุมบนพร้อมเส้นความสัมพันธ์ระหว่างต้นไม้">
+          <div class="panel-copy">
+            <h3>ใครอยู่ข้างใคร</h3>
+            <p>เลือกต้นไม้หลักหนึ่งต้น แล้วดูว่าควรปลูกอะไรไว้ใกล้ ๆ หรือเว้นระยะจากอะไร</p>
+            <div class="plant-picks" id="plantPicks">
+              <button class="plant-pick" type="button" data-plant="0" aria-pressed="true">มะเขือเทศ</button>
+              <button class="plant-pick" type="button" data-plant="1" aria-pressed="false">โหระพา</button>
+              <button class="plant-pick" type="button" data-plant="2" aria-pressed="false">ดาวเรือง</button>
+              <button class="plant-pick" type="button" data-plant="3" aria-pressed="false">ข้าวโพด</button>
+              <button class="plant-pick" type="button" data-plant="4" aria-pressed="false">ถั่วพู</button>
+              <button class="plant-pick" type="button" data-plant="5" aria-pressed="false">ฟักทอง</button>
+            </div>
+            <div class="companion-note">
+              <h4 id="companionName">มะเขือเทศ</h4>
+              <p><b>ข้างดี</b><span id="companionGood">โหระพาและดาวเรือง</span></p>
+              <p><b>เว้นระยะ</b><span id="companionBad">ข้าวโพดซึ่งแย่งธาตุอาหาร</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="guide-panel-2" aria-labelledby="guide-tab-2" hidden>
+          <img class="panel-image water" src="assets/canvas-04-s4.webp" alt="ใบไม้ขนาดใหญ่ที่มีหยดน้ำเรียงตามเส้นใบ">
+          <div class="panel-copy">
+            <h3>ฝนไม่ตรงเวลา จึงกระจายน้ำลงบนวัน</h3>
+            <p>ในหนึ่งฤดูเราดูแลต้นถั่วพูด้วยน้ำ 14 ครั้ง รวม 117 มม. โดยเพิ่มเมื่อต้นเริ่มติดผล</p>
+            <div class="leaf-tags">
+              <div class="leaf-tag"><strong>วันที่ 1–20 · 3 ครั้ง</strong><span>ครั้งละ 6 มม. รวม 18 มม.</span></div>
+              <div class="leaf-tag"><strong>วันที่ 21–55 · 5 ครั้ง</strong><span>ครั้งละ 9 มม. รวม 45 มม.</span></div>
+              <div class="leaf-tag"><strong>วันที่ 56–90 · 6 ครั้ง</strong><span>ครั้งละ 9 มม. รวม 54 มม.</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="guide-panel-3" aria-labelledby="guide-tab-3" hidden>
+          <img class="panel-image soil" src="assets/canvas-02-s2.webp" alt="ชั้นดินสี่ชั้นที่มีรากและกรวดกระจายอยู่">
+          <div class="panel-copy">
+            <h3>อ่านดินก่อนหยอดเมล็ด</h3>
+            <p>หลุมเล็ก ๆ บอกได้ว่าดินเก็บน้ำหรือระบายน้ำดีแค่ไหน</p>
+            <div class="depth-list">
+              <div class="depth-row"><strong>0–15 ซม.</strong><span>อินทรียวัตถุกับรากฝอยดูดน้ำฝนไว้</span></div>
+              <div class="depth-row"><strong>15–30 ซม.</strong><span>ดินแน่นเพราะรถตัดหญ้าผ่านบ่อย รากต้องมีทางอากาศ</span></div>
+              <div class="depth-row"><strong>30–50 ซม.</strong><span>ดินเหนียวสีส้มค่อย ๆ เก็บน้ำหลังฝนหยุด</span></div>
+              <div class="depth-row"><strong>50 ซม.+</strong><span>กรวดและหินเก็บความเย็นไว้ให้รากลึก</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section order" id="order" aria-labelledby="order-title">
+    <div class="wrap">
+      <div class="order-sheet">
+        <div class="slip-head">
+          <p class="kicker">ใบสมัครรอบฤดู</p>
+          <h2 id="order-title">เก็บที่ว่างไว้บนชั้น</h2>
+          <p>กรอกข้อมูลเพื่อตรวจขวดที่เหลือและค่าจัดส่ง เราจะไม่ตัดเงินจนกว่าคุณจะยืนยัน</p>
+        </div>
+        <form id="orderForm" novalidate>
+          <div class="field">
+            <label for="subscriber">ชื่อผู้สมัคร</label>
+            <input id="subscriber" type="text" value="คุณธนา" autocomplete="name">
+            <small>ชื่อนี้จะพิมพ์บนป้ายขวดและจดหมายในกล่อง</small>
+          </div>
+          <div class="field">
+            <label for="contact">เบอร์โทรหรืออีเมล</label>
+            <input id="contact" type="text" value="08" aria-invalid="true" aria-describedby="contact-help contact-error" autocomplete="tel">
+            <small id="contact-help">ใช้ติดต่อเมื่อรอบส่งเลื่อนหรือขวดมาถึงไม่ครบ</small>
+            <p class="error" id="contact-error">ยังไม่ครบ · ใส่เบอร์โทร 10 หลัก หรืออีเมลที่มี @</p>
+          </div>
+          <div class="field">
+            <label for="delivery-mode">วิธีรับขวด</label>
+            <select id="delivery-mode">
+              <option value="0" data-ship="0">รับที่สวนชุมชน · ฿0</option>
+              <option value="40" data-ship="40">ส่งไปรษณีย์ · ฿40</option>
+              <option value="0" data-ship="0">ฝากไว้กับเพื่อนบ้าน · ฿0</option>
+            </select>
+          </div>
+          <label class="check"><input id="notes" type="checkbox" checked> ส่งจดหมายดูแลรายสัปดาห์ไปพร้อมขวด</label>
+          <div class="order-summary" aria-label="สรุปรอบสมัคร">
+            <div class="sum-row"><span>ขวดที่เหลือตามวันที่เลือก</span><strong id="summaryJars">2 ขวด</strong></div>
+            <div class="sum-row"><span>ค่าขวดเมล็ด</span><strong id="summarySeeds">฿63</strong></div>
+            <div class="sum-row"><span>ค่าจัดส่ง</span><strong id="summaryShip">฿0</strong></div>
+            <div class="sum-row total"><span>รวมรอบนี้</span><strong id="summaryTotal">฿63</strong></div>
+          </div>
+          <div class="loading" id="availabilityLoading" hidden aria-live="polite" aria-busy="true"><span class="drops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>กำลังตรวจขวดที่เหลือในรอบนี้…</span></div>
+          <div class="slip-actions">
+            <button class="btn primary" type="button" id="reviewBtn">ตรวจใบสมัคร</button>
+            <button class="btn" type="button" id="draftBtn">บันทึกร่าง</button>
+            <button class="btn text" type="button" id="rulesBtn">เงื่อนไขการส่ง</button>
+            <button class="btn" type="button" disabled>ชำระเงินแล้ว</button>
+          </div>
+        </form>
+      </div>
+      <div class="empty-pocket" id="emptyPocket">
+        <div class="pocket-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27V12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M16 15C10 14 7 10 7 5c6 0 9 3 9 10Z" fill="currentColor"/><path d="M16 19c5 0 9-3 10-9-6 0-9 3-10 9Z" fill="currentColor" opacity=".78"/></svg></div>
+        <div><h3>ยังไม่มีใบสมัครที่ยืนยัน</h3><p>เมื่อกดยืนยันแล้ว ใบสมัครและกำหนดรอบส่งจะถูกเก็บไว้ในซองนี้</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <div class="foot-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27V12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M16 15C10 14 7 10 7 5c6 0 9 3 9 10Z" fill="currentColor"/><path d="M16 19c5 0 9-3 10-9-6 0-9 3-10 9Z" fill="currentColor" opacity=".78"/></svg><span>สวนเก้าสิบวัน</span></div>
+    <p>ข้อมูลสาธิต · สวนชุมชนสมมติ</p>
+  </div>
+</footer>
+
+<dialog id="scheduleDialog" aria-labelledby="scheduleDialog-title">
+  <button class="dialog-close" type="button" id="closeSchedule" aria-label="ปิดรอบส่งสามครั้ง">×</button>
+  <p class="kicker">รอบส่งสามครั้ง</p>
+  <h2 id="scheduleDialog-title">ขวดเมล็ดเดินทางตามวัน</h2>
+  <p>แต่ละขวดมีเมล็ดและจดหมายประจำช่วง สามรอบจะพาคุณจากเมล็ดแรกจนถึงการเก็บฝัก</p>
+  <ul class="dialog-list">
+    <li><span>ขวดที่ 1 · วันที่ 0–29</span><strong>ถั่วพูบ้าน · ฿45</strong></li>
+    <li><span>ขวดที่ 2 · วันที่ 30–59</span><strong>แตงกวายาว · ฿35</strong></li>
+    <li><span>ขวดที่ 3 · วันที่ 60–89</span><strong>ผักบุ้งไทย · ฿28</strong></li>
+  </ul>
+  <p>เมื่อถึงวันที่ 90 คุณจะได้จดหมายเก็บเมล็ดโดยไม่มีขวดเพิ่ม</p>
+  <div class="dialog-actions"><button class="btn primary" type="button" id="goOrder">ไปที่ใบสมัคร</button><button class="btn" type="button" id="closeSchedule2">ปิด</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const dayRoot=$('#dayRoot'),dayKnob=$('#dayKnob'),growthImg=$('#growthImg');
+const plantData=[
+  {name:'มะเขือเทศ',good:'โหระพาและดาวเรือง',bad:'ข้าวโพดซึ่งแย่งธาตุอาหาร'},
+  {name:'โหระพา',good:'มะเขือเทศและดาวเรือง',bad:'ฟักทองที่แผ่ใบคลุมแดด'},
+  {name:'ดาวเรือง',good:'มะเขือเทศและโหระพา',bad:'ถั่วพูที่รากพันกัน'},
+  {name:'ข้าวโพด',good:'ถั่วพูและฟักทอง',bad:'มะเขือเทศซึ่งใช้ธาตุอาหารมาก'},
+  {name:'ถั่วพู',good:'ข้าวโพดและฟักทอง',bad:'ดาวเรืองซึ่งรากแย่งพื้นที่'},
+  {name:'ฟักทอง',good:'ข้าวโพดและถั่วพู',bad:'โหระพาที่ถูกใบบังแดด'}
+];
+let day=45;
+function jarState(){return day<30?{count:3,price:108}:day<60?{count:2,price:63}:day<90?{count:1,price:28}:{count:0,price:0}}
+function stageLabel(d){return d<8?'ช่วงวันที่ 0–7 · เปิดถุงตรวจความชื้น':d<26?'ช่วงวันที่ 8–25 · รดน้ำเช้าที่โคนต้น':d<56?'ช่วงวันที่ 26–55 · ค้ำยอดและเด็ดใบล่าง':d<76?'ช่วงวันที่ 56–75 · ผูกเชือกกันฝักลู่ดิน':'ช่วงวันที่ 76–90 · เก็บฝักแรกและคัดเมล็ด'}
+function taskFor(d){if(d<8)return['เปิดถุงตรวจความชื้น','เมล็ดยังหลับอยู่ แค่ให้ผิวชื้นพอจะงอก'];if(d<26)return['รดน้ำเช้าที่โคนต้น','รากฝอยกำลังแยกกิ่ง จึงให้น้ำน้อยแต่สม่ำเสมอ'];if(d<56)return['ค้ำยอดและเด็ดใบล่าง','ให้ลมผ่านโคนต้น แล้วน้ำจะไม่ขังอยู่ใกล้ราก'];if(d<76)return['ผูกเชือกกันฝักลู่ดิน','ฝักเริ่มหนักขึ้น ต้นยังต้องมีแดดทั้งวัน'];return['เก็บฝักแรกและคัดเมล็ด','เลือกฝักที่เต็ม เมล็ดแก่จะเก็บต่อได้นาน']}
+function positionKnob(){const pad=18,span=Math.max(1,dayRoot.clientHeight-dayKnob.offsetHeight-pad*2);dayKnob.style.setProperty('--knob-bottom',(pad+day/90*span)+'px')}
+function setDay(value,announce=false){day=Math.max(0,Math.min(90,Math.round(value)));dayRoot.setAttribute('aria-valuenow',String(day));dayRoot.setAttribute('aria-valuetext','วันที่ '+day+' จาก 90 วัน');$('#dayValue').textContent=String(day);$('#taskDate').textContent='วันที่ '+day;$('#stageLabel').textContent=stageLabel(day);const h=Math.round(76*Math.pow(day/90,.72)),w=Math.round(12+.9*day);$('#plantHeight').textContent=h+' ซม.';$('#plantWater').textContent=w+' มม.';$('#daysLeft').textContent=(90-day)+' วัน';const [task,why]=taskFor(day);$('#dayTask').textContent=task;$('#dayWhy').textContent=why;const st=day<8?'seed':day<76?'plant':'harvest';if(st==='seed'){growthImg.src='assets/canvas-01-s1.webp';growthImg.alt='เมล็ดในโพรงดินพร้อมรากแรก';}else if(st==='harvest'){growthImg.src='assets/canvas-07-s7.webp';growthImg.alt='ตะกร้าผลสุกและเครื่องชั่งในแปลง';}else{growthImg.src='assets/canvas-03-s3.webp';growthImg.alt='ต้นถั่วพูในแปลงหลังเพาะวันที่ '+day;}growthImg.dataset.stage=st;growthImg.style.setProperty('--grow',String((.87+day/90*.14).toFixed(3)));const js=jarState();$('#summaryJars').textContent=js.count+' ขวด';$('#summarySeeds').textContent='฿'+js.price;updateTotal();document.querySelectorAll('[data-jar-chip]').forEach((chip,i)=>{let state='รอบถัดไป',cls='chip';if(i===0&&day<30){state='พร้อมส่ง';cls='chip ready'}else if(i===1&&day>=30&&day<60){state='พร้อมส่ง';cls='chip ready'}else if(i===2&&day>=60&&day<90){state='พร้อมส่ง';cls='chip ready'}else if((i===0&&day>=30)||(i===1&&day>=60)||(i===2&&day>=90)){state='ผ่านรอบแล้ว';cls='chip used'}chip.textContent=state;chip.className=cls});document.querySelectorAll('tr[data-range]').forEach(row=>{const start=+row.dataset.range;const current=start===0?day<30:start===30?day>=30&&day<60:start===60?day>=60&&day<90:day>=90;row.classList.toggle('current',current)});positionKnob();if(announce)dayRoot.setAttribute('aria-valuetext','วันที่ '+day+' จาก 90 วัน ต้นสูง '+h+' เซนติเมตร น้ำสะสม '+w+' มิลลิเมตร')}
+function currentShip(){return +($('#delivery-mode').selectedOptions[0]?.dataset.ship||0)}
+function updateTotal(){const total=jarState().price+currentShip();$('#summaryShip').textContent='฿'+currentShip();$('#summaryTotal').textContent='฿'+total}
+function setDayFromPointer(ev){const r=dayRoot.getBoundingClientRect();const ratio=1-(ev.clientY-r.top)/r.height;setDay(ratio*90,true)}
+dayRoot.addEventListener('pointerdown',ev=>{if(ev.button!==0)return;ev.preventDefault();dayRoot.setPointerCapture(ev.pointerId);dayRoot.dataset.dragging='true';dayRoot.focus({preventScroll:true});setDayFromPointer(ev)});
+dayRoot.addEventListener('pointermove',ev=>{if(dayRoot.dataset.dragging==='true'){ev.preventDefault();setDayFromPointer(ev)}});
+['pointerup','pointercancel'].forEach(k=>dayRoot.addEventListener(k,()=>{dayRoot.dataset.dragging='false'}));
+dayRoot.addEventListener('keydown',ev=>{let next=null;if(ev.key==='ArrowUp'||ev.key==='ArrowRight')next=day+1;else if(ev.key==='ArrowDown'||ev.key==='ArrowLeft')next=day-1;else if(ev.key==='PageUp')next=day+9;else if(ev.key==='PageDown')next=day-9;else if(ev.key==='Home')next=0;else if(ev.key==='End')next=90;if(next!==null){ev.preventDefault();setDay(next,true)}});
+addEventListener('resize',positionKnob);
+
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function chooseTab(i,focus=false){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});if(focus)tabs[i].focus()}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>chooseTab(i));t.addEventListener('keydown',ev=>{let d=0;if(ev.key==='ArrowRight')d=1;else if(ev.key==='ArrowLeft')d=-1;else if(ev.key==='Home'){ev.preventDefault();chooseTab(0,true);return}else if(ev.key==='End'){ev.preventDefault();chooseTab(tabs.length-1,true);return}if(d){ev.preventDefault();chooseTab((i+d+tabs.length)%tabs.length,true)}})});
+
+const picks=[...document.querySelectorAll('[data-plant]')];
+function choosePlant(i,focus=false){picks.forEach((p,j)=>p.setAttribute('aria-pressed',String(i===j)));const x=plantData[i];$('#companionName').textContent=x.name;$('#companionGood').textContent=x.good;$('#companionBad').textContent=x.bad;if(focus)picks[i].focus()}
+picks.forEach((p,i)=>{p.addEventListener('click',()=>choosePlant(i));p.addEventListener('keydown',ev=>{let d=0;if(ev.key==='ArrowRight'||ev.key==='ArrowDown')d=1;else if(ev.key==='ArrowLeft'||ev.key==='ArrowUp')d=-1;if(d){ev.preventDefault();choosePlant((i+d+picks.length)%picks.length,true)}})});
+
+const dialog=$('#scheduleDialog');function openDialog(){dialog.showModal()}$('#openSchedule').addEventListener('click',openDialog);$('#closeSchedule').addEventListener('click',()=>dialog.close());$('#closeSchedule2').addEventListener('click',()=>dialog.close());$('#goOrder').addEventListener('click',()=>{dialog.close();document.getElementById('order').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});dialog.addEventListener('click',ev=>{if(ev.target===dialog)dialog.close()});
+
+const toast=$('#toast');function say(message){toast.textContent=message;toast.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>toast.hidden=true,5000)}
+const contact=$('#contact'),contactError=$('#contact-error');function validContact(v){return /^0\d{9}$/.test(v)||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)}
+function updateContact(){const ok=validContact(contact.value.trim());contact.setAttribute('aria-invalid',String(!ok));contactError.hidden=ok}
+contact.addEventListener('input',updateContact);
+const loading=$('#availabilityLoading');let loadTimer;
+function checkAvailability(){loading.hidden=false;$('#delivery-mode').disabled=true;clearTimeout(loadTimer);loadTimer=setTimeout(()=>{loading.hidden=true;$('#delivery-mode').disabled=false;updateTotal();say('ตรวจรอบส่งแล้ว · ขวดที่เหลือ '+jarState().count+' ขวด')},750)}
+$('#delivery-mode').addEventListener('change',checkAvailability);
+$('#reviewBtn').addEventListener('click',()=>{if(day>=90){say('รอบนี้สิ้นสุดแล้ว กรุณาเลือกรอบระหว่างวันที่ 0–89');return}if(!validContact(contact.value.trim())){contact.focus();say('ยังกรอกข้อมูลติดต่อไม่ครบ');return}const js=jarState(),total=js.price+currentShip(),name=($('#subscriber').value.trim()||'ผู้สมัคร');$('#emptyPocket').classList.add('pocket-filled');$('#emptyPocket').innerHTML='<div class="pocket-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27V12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M16 15C10 14 7 10 7 5c6 0 9 3 9 10Z" fill="currentColor"/><path d="M16 19c5 0 9-3 10-9-6 0-9 3-10 9Z" fill="currentColor" opacity=".78"/></svg></div><div><h3>ใบสมัคร '+name+' เข้าชั้นแล้ว</h3><p>วันที่ '+day+' · '+js.count+' ขวด · ยอดรวม ฿'+total+' · เราจะส่งจดหมายยืนยันให้ก่อนรอบแรก</p></div>';say('บันทึกใบสมัครแล้ว · รอจดหมายยืนยัน')});
+$('#draftBtn').addEventListener('click',()=>say('บันทึกร่างไว้แล้ว · ยังไม่ตัดเงิน'));
+$('#rulesBtn').addEventListener('click',()=>say('ยกเลิกได้ก่อนวันที่ 10 ของรอบนั้น · ค่าจัดส่งคิดตามวิธีรับขวด'));
+
+function init(){updateContact();setDay(day);if(matchMedia('(prefers-reduced-motion:reduce)').matches){$('#soilLine').style.opacity='1';$('#soilLine').style.top='46vh';return}const hero=document.querySelector('.hero');function moveSoil(){const past=scrollY>hero.offsetTop+hero.offsetHeight-120;const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);const p=Math.max(0,Math.min(1,scrollY/max));const line=$('#soilLine');line.style.opacity=past?'1':'0';line.style.top=(15+p*68)+'vh'}addEventListener('scroll',()=>requestAnimationFrame(moveSoil),{passive:true});moveSoil()}
+init();
+</script>
+</body>
+</html>

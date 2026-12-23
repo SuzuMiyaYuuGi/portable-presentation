@@ -1,0 +1,16 @@
+/* Bento Grid: tokens for any UI. Generated from implement/assets/templates/bento.html */
+:root {
+  --a1: #2f5bea;
+  --a2: #18181b;
+  --a3: #f97316;
+  --grad: linear-gradient(90deg,#2f5bea,#2f5bea);
+  --bg0: #ecebe7;
+  --bg1: #ffffff;
+  --ink: #18181b;
+  --muted: #52525b;
+  --line: rgba(24,24,27,.1);
+  --glass: #fff;
+  --soft: #f1f0ec;
+  --sans: "Geist","Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Geist","Noto Sans Thai","Leelawadee UI",sans-serif;
+}

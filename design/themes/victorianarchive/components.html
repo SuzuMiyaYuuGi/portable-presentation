@@ -1,0 +1,208 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ห้องอ่านเอกสาร · จดหมายเหตุตัวอย่าง</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pridi:wght@300;400;600;700&display=swap">
+<style>
+:root{--a1:#6b1f2a;--a2:#2f3b35;--a3:#b08d57;--grad:linear-gradient(#6b1f2a,#6b1f2a);--bg0:#2f3b35;--bg1:#f7f0df;--ink:#2f2a24;--muted:#5c5347;--line:rgba(47,42,36,.25);--glass:#f7f0df;--soft:#dacbb2;--slide-bg:#2f3b35;--hdr-ink:#2f2a24;--hdr-muted:#5c5347;--sans:"Pridi",serif;--display:"Pridi","IM Fell English",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#2f3b35;color:#e8dfc9;font:400 17px/1.6 var(--sans)}
+.desk{padding:14px 24px 40px;max-width:1280px;margin:0 auto}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:3px solid #2f3b35;outline-offset:3px}
+.desk>header :is(a,button):focus-visible,.tabs a:focus-visible{outline-color:#e8dfc9}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px 36px 10px;flex-wrap:wrap}
+.arch{display:flex;align-items:center;gap:10px;font:600 20px/1.5 var(--sans)}
+.arch svg{width:24px;height:24px;stroke:#e8dfc9;fill:none;stroke-width:1.6}
+.arch em{font:italic 16px/1.4 "IM Fell English",serif;color:#e8dfc9}
+.tabs{display:flex;gap:6px;align-items:flex-end;padding:0 36px;overflow-x:auto}
+.tabs a{display:flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px 12px 0 0;background:#b39760;color:var(--ink);text-decoration:none;margin-bottom:0;transform:translateY(4px);flex:none;transition:margin .15s}
+.tabs a:hover{margin-top:-2px}
+.tabs a[aria-current]{background:#d6bd8a;font-weight:600;transform:none;min-height:50px}
+.folder{position:relative;padding:30px 46px 46px;border-radius:4px 4px 0 0;background:#d6bd8a;color:var(--ink);box-shadow:0 6px 0 #b39760}
+h1{font:600 clamp(28px,3.4vw,44px)/1.4 var(--sans);margin:0 0 6px}
+h2{font:600 28px/1.34 var(--sans);margin:44px 0 14px}
+h3{font:600 20px/1.4 var(--sans);margin:0}
+.mark{font:italic 16px/1.4 "IM Fell English",serif;color:var(--a1)}
+.lead{margin:0;max-width:640px}
+.grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:32px;margin-top:28px;align-items:start}
+.sheet{position:relative;padding:30px 34px;background:var(--bg1);color:var(--ink);box-shadow:2px 3px 0 rgba(47,42,36,.18),0 8px 18px rgba(47,42,36,.18)}
+.sheet.pin::before{content:"";position:absolute;left:50%;top:-6px;width:16px;height:16px;border:3px solid #7a5f34;border-radius:50%;background:var(--a3);box-shadow:1px 2px 2px rgba(0,0,0,.35)}
+.slip{background:#efe6cf;padding:20px 24px;box-shadow:2px 3px 0 rgba(47,42,36,.18)}
+.slip h3{font-size:19px}.slip p{margin:6px 0 0;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:0;background:var(--a1);color:var(--bg1);font:600 17px/1.5 var(--sans);cursor:pointer}
+.btn:hover{background:#2f3b35}.btn:active{background:var(--ink)}
+.btn.alt{border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-5px;background:var(--bg1);color:var(--ink)}
+.btn.alt:hover{background:#d6bd8a}.btn.alt:active{background:#dacbb2}
+.btn.alt:focus-visible{outline:3px solid #2f3b35;outline-offset:3px}
+.btn.txt{background:none;color:var(--a1);text-decoration:underline;padding:0 8px}.btn.txt:hover{background:none;text-decoration-thickness:2px;color:var(--a1)}
+.btn:disabled{background:var(--soft);color:#4a4034;cursor:not-allowed;text-decoration:none}
+.btn.alt:disabled{border:1px dotted var(--muted);outline:0;background:var(--bg1)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.reg{display:grid;gap:14px}
+.f{display:grid;grid-template-columns:140px 1fr;gap:4px 14px;align-items:end}
+.f label{font-size:15px;color:var(--muted);padding-bottom:10px}
+.field{width:100%;min-height:48px;padding:0 6px;border:0;border-bottom:1px solid var(--muted);border-radius:0;background:var(--bg1);color:var(--ink);font:400 17px/1.5 var(--sans)}
+.field:focus{border-bottom-width:2px}
+.field.bad{border-bottom:2px solid var(--a1)}
+.f .slip{grid-column:2;padding:8px 14px;font-size:15px}
+.f .hint{grid-column:2;font-size:14px;color:var(--muted);margin:0}
+.check{display:flex;align-items:center;gap:12px;min-height:48px;grid-column:2}.check input{width:22px;height:22px;accent-color:var(--a1)}.check label{padding:0;color:var(--ink);font-size:17px}
+.index{padding:22px 30px;border-top:3px solid var(--a1);border-radius:8px;background:#fbf7ea;color:var(--ink);box-shadow:0 6px 14px rgba(47,42,36,.25)}
+a.index{display:block;text-decoration:none;transition:box-shadow .15s}a.index:hover{box-shadow:0 6px 14px rgba(47,42,36,.35)}a.index:hover h3{text-decoration:underline;text-underline-offset:4px}
+.index h3{font-size:24px;margin:2px 0 8px}
+.index dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;margin:0}
+.index dt{color:var(--muted);font-size:15px}.index dd{margin:0;border-bottom:1px dotted #a58c62}
+.cards{display:grid;gap:16px}
+.scroll{overflow-x:auto}
+.ledger{width:100%;border-collapse:collapse;background:repeating-linear-gradient(var(--bg1) 0 37px,#c9d3dd 37px 38px);min-width:520px}
+.ledger :is(th,td){height:38px;padding:0 6px;text-align:left;line-height:1.4;font-size:16px}
+.ledger td{font-weight:300;font-style:italic;color:#3c3226}
+.ledger th{font-weight:600;border-bottom:2px solid var(--a1)}
+.ledger :is(th,td):first-child{width:90px;border-right:1px solid var(--a1)}
+.ledger :is(th,td):nth-child(3){width:76px;border-left:1px solid var(--a1);text-align:right}
+.ledger :is(th,td):last-child{width:140px;border-left:1px solid var(--a1);font-style:normal}
+.ledger tfoot td{font-weight:600;font-style:normal;border-top:2px solid var(--a1);border-bottom:5px double var(--a1);color:var(--a1)}
+.stamp{display:inline-block;padding:0 10px;border:2px solid currentColor;font:600 15px/1.5 var(--sans);font-style:normal}
+.s-open{color:#2f3b35}.s-res{color:var(--a1)}.s-fix{color:var(--muted)}.s-lost{color:var(--ink);text-decoration:line-through}
+.mtabs{display:flex;gap:24px;border-bottom:1px solid var(--a1)}
+[role=tab]{min-height:48px;padding:0;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:var(--ink);font:400 17px/1.5 var(--sans);cursor:pointer}
+[role=tab]:hover{color:var(--a1)}
+[role=tab][aria-selected=true]{font-weight:600;border-bottom-color:var(--a1)}
+[role=tabpanel]{padding:16px 0}
+.letter{font:italic 300 19px/34px var(--sans);color:#3a2f22;background:repeating-linear-gradient(var(--bg1) 0 33px,#e3d7bf 33px 34px);margin:0}
+.plate{display:block;width:100%;height:auto;max-height:300px;background:#fbf7ea}
+.empty{display:grid;grid-template-columns:1fr;gap:6px}
+.drawer{height:70px;border-radius:4px;background:#4a3a28;position:relative;max-width:260px;display:grid;place-items:center}
+.drawer i{width:90px;height:28px;border:2px solid var(--a3);background:#fbf7ea;border-radius:2px}
+.load{display:flex;gap:10px;align-items:flex-end;height:60px}
+.load i{width:44px;height:50px;background:#fbf7ea;border-top:3px solid var(--a1);animation:fwd 1.5s ease-in-out infinite}
+.load i:nth-child(2){animation-delay:.3s}.load i:nth-child(3){animation-delay:.6s}
+@keyframes fwd{50%{transform:translateY(-6px)}}
+@keyframes lay{from{opacity:0;transform:translateY(-12px)}}
+.sheet,.index{animation:lay .7s both}
+dialog{width:min(560px,calc(100% - 32px));padding:30px 34px;border:0;border-radius:0;background:var(--bg1);color:var(--ink);box-shadow:2px 3px 0 rgba(47,42,36,.18),0 8px 18px rgba(47,42,36,.4);overflow:visible}
+dialog::backdrop{background:rgba(47,59,53,.75)}
+dialog h2{margin:0 0 10px}
+dialog::before{content:"";position:absolute;left:50%;top:-6px;width:16px;height:16px;border:3px solid #7a5f34;border-radius:50%;background:var(--a3)}
+.toast{position:fixed;right:24px;bottom:24px;width:min(360px,calc(100% - 48px));display:none;padding:16px 20px;background:#efe6cf;color:var(--ink);box-shadow:2px 3px 0 rgba(47,42,36,.18),0 8px 18px rgba(47,42,36,.3);z-index:9}
+.toast.on{display:block}
+footer{padding:16px 36px;font-size:15px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media(max-width:720px){
+body{background:#d6bd8a;color:var(--ink)}
+.desk{padding:0}
+.top{background:#d6bd8a;padding:12px 16px}.arch,.arch em{color:var(--ink)}.arch svg{stroke:var(--ink)}
+.tabs{display:none}
+.mbtn{display:inline-flex}
+.folder{padding:22px 12px;box-shadow:none}
+.sheet{padding:24px 20px}.sheet.pin::before,dialog::before{display:none}
+.f{grid-template-columns:1fr}.f .slip,.f .hint,.check{grid-column:1}
+.index dl{grid-template-columns:1fr}
+.toast{right:12px;bottom:12px}
+footer{color:var(--ink);padding:16px}
+body.m .tabs{display:flex;flex-direction:column;padding:0 12px;background:#d6bd8a}
+body.m .tabs a{border-radius:0;background:#fbf7ea;margin:0 0 8px;transform:none;border-top:3px solid var(--a1)}
+}
+.mbtn{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="desk">
+<header class="top">
+  <div class="arch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v4H3zM5 10v9h14v-9M10 14h4"/></svg>จดหมายเหตุตัวอย่าง <em>Reading Room</em></div>
+  <button class="btn alt mbtn" id="mb" aria-expanded="false" aria-controls="tb">แฟ้มทั้งหมด</button>
+</header>
+<nav class="tabs" id="tb" aria-label="แฟ้ม">
+  <a href="#top" aria-current="page">แฟ้ม ๑ · ค้นเอกสาร</a><a href="#led">แฟ้ม ๒ · บัญชี</a><a href="#doc">แฟ้ม ๓ · จดหมาย</a><a href="#req">แฟ้ม ๔ · ขอชม</a>
+</nav>
+<main class="folder" id="top">
+  <p class="mark">Accession No. 1891/047 · Doi Suthep</p>
+  <h1>ผู้อ่านขอกล่องหนึ่งใบ</h1>
+  <p class="lead">ค้นเอกสารจากชื่อ เลขทะเบียน หรือปี ข้อมูลในหน้านี้เป็นตัวอย่างสมมติ ทุกชิ้นระบุผู้บรรยายและวันที่</p>
+
+  <div class="grid">
+    <div>
+      <div class="sheet pin">
+        <form class="reg" novalidate onsubmit="return false">
+          <div class="f"><label for="q">ค้นเอกสาร</label><input class="field" id="q" aria-describedby="qh"><p class="hint" id="qh">ค้นชื่อ เลขทะเบียน หรือปี</p></div>
+          <div class="f"><label for="yr">ปีที่ต้องการ</label><input class="field bad" id="yr" value="๒๔๓" aria-invalid="true" aria-describedby="ye"><div class="slip" id="ye">หมายเหตุ: ใส่ปีสี่หลัก เช่น ๒๔๓๔ หรือ 1891</div></div>
+          <div class="f"><label for="ty">ประเภท</label><select class="field" id="ty"><option>จดหมาย</option><option>บัญชี</option><option>ตัวอย่างพืช</option></select></div>
+          <div class="f"><span></span><div class="check"><input type="checkbox" id="sc" checked><label for="sc">เฉพาะที่มีภาพสแกน</label></div></div>
+        </form>
+        <div class="row"><button class="btn" id="open">ขอชมเอกสาร</button><button class="btn alt" id="tb2">บันทึกรายการ</button><button class="btn txt">ดูทั้งหมด</button><button class="btn" disabled>ดาวน์โหลด</button></div>
+      </div>
+    </div>
+    <aside class="slip" aria-label="หมายเหตุของผู้จัดเก็บ"><h3>หมายเหตุของผู้จัดเก็บ</h3><p>ผลค้นหาเรียงตามเลขทะเบียน ชิ้นที่ยังไม่ผ่านการตรวจจะมีคำว่า <em>คำถอดความ</em> กำกับ</p></aside>
+  </div>
+
+  <h2>บัตรรายการ</h2>
+  <div class="cards">
+    <a class="index" href="#top"><span class="mark">No. 1891/047</span><h3>ตัวอย่างพืชจากดอยสุเทพ</h3><dl><dt>วันที่</dt><dd>พ.ศ. 2434 (ค.ศ. 1891)</dd><dt>ผู้บรรยาย</dt><dd>คุณวรา ปัญญา (สมมติ)</dd><dt>สถานที่</dt><dd>ราว 1,200 เมตร</dd></dl></a>
+    <a class="index" href="#top"><span class="mark">No. 1891/052</span><h3>จดหมายถึงพี่สาว</h3><dl><dt>วันที่</dt><dd>12 มีนาคม พ.ศ. 2434</dd><dt>ผู้บรรยาย</dt><dd>คุณวรา ปัญญา (สมมติ)</dd><dt>สถานะ</dt><dd>คำถอดความ</dd></dl></a>
+    <a class="index" href="#top"><span class="mark">No. 1892/003</span><h3>สมุดบัญชีเดินทาง</h3><dl><dt>วันที่</dt><dd>พ.ศ. 2434 ถึง 2435</dd><dt>ผู้บรรยาย</dt><dd>คุณศรี ทองดี (สมมติ)</dd><dt>หน้า</dt><dd>34 หน้า</dd></dl></a>
+  </div>
+
+  <h2 id="led">สมุดบัญชีเดินทาง</h2>
+  <div class="sheet pin"><div class="scroll"><table class="ledger">
+    <thead><tr><th>วันที่</th><th>รายการ</th><th>บาท</th><th>สถานะ</th></tr></thead>
+    <tbody>
+      <tr><td>3 ก.พ.</td><td>จ้างคนนำทาง ๒ คน</td><td>24</td><td><span class="stamp s-open">เปิดให้ชม</span></td></tr>
+      <tr><td>5 ก.พ.</td><td>ข้าวสารและเกลือ</td><td>9</td><td><span class="stamp s-res">สงวนสิทธิ์</span></td></tr>
+      <tr><td>8 ก.พ.</td><td>ซ่อมหีบใส่ตัวอย่าง</td><td>6</td><td><span class="stamp s-fix">กำลังซ่อม</span></td></tr>
+      <tr><td>11 ก.พ.</td><td>ค่าส่งกล่องทางเรือ</td><td>41</td><td><span class="stamp s-lost">สูญหาย</span></td></tr>
+    </tbody>
+    <tfoot><tr><td></td><td>รวมทั้งสิ้น</td><td>80</td><td></td></tr></tfoot>
+  </table></div></div>
+
+  <h2 id="doc">ตัวเอกสาร</h2>
+  <div class="grid">
+    <div class="sheet pin">
+      <div class="mtabs" role="tablist" aria-label="มุมมองเอกสาร">
+        <button role="tab" id="t1" aria-selected="true" aria-controls="p1">ต้นฉบับ</button>
+        <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">คำถอดความ</button>
+        <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">ประวัติ</button>
+      </div>
+      <div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0"><img class="plate" src="assets/art-04-s2.svg" alt="ใบเฟิร์นและดอกกล้วยไม้แบบอัดแห้งบนป้ายหมายเลข"><p class="mark" style="margin:8px 0 0">No. 1891/047 · ขนาดเทียบหน้า A4</p></div>
+      <div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden><p class="letter">พี่สาวที่รัก ฉันขึ้นดอยได้เก้าวันแล้ว ฝนหยุดเมื่อเช้า ต้นไม้ที่เก็บได้อยู่ในหีบสองใบ ซองถึงพี่หลังจากนั้น 47 วัน</p></div>
+      <div role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>ได้รับบริจาคใน พ.ศ. 2477 ลงทะเบียนโดยคุณศรี ทองดี (สมมติ) ไม่พบหลักฐานก่อนหน้านั้น</div>
+    </div>
+    <aside class="slip" aria-label="หมายเหตุ"><h3>ผู้จัดเก็บบันทึกว่า</h3><p>คำถอดความแยกจากต้นฉบับเสมอ และข้อความในกรอบนี้เป็นความเห็นของผู้จัดเก็บ ไม่ใช่ถ้อยคำของเอกสาร</p></aside>
+  </div>
+
+  <h2 id="req">สถานะการค้น</h2>
+  <div class="grid">
+    <div class="sheet"><div class="empty"><div class="drawer" aria-hidden="true"><i></i></div><h3>ไม่พบบัตรที่ตรงกับคำค้น</h3><p style="margin:0">ลองตรวจการสะกด หรือค้นเป็นช่วงปี <button class="btn txt" style="min-height:44px;padding:0">ดูแฟ้มทั้งหมด</button></p></div></div>
+    <div class="sheet" role="status"><div class="load" aria-hidden="true"><i></i><i></i><i></i></div><p style="margin:8px 0 0">กำลังหยิบแฟ้ม · 12 จาก 34 หน้า</p></div>
+  </div>
+</main>
+<footer>จดหมายเหตุตัวอย่าง · ครอบครัว เอกสาร และผู้บรรยายในหน้านี้เป็นข้อมูลสมมติ</footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt">ขอชมเอกสาร No. 1891/047</h2>
+  <p>ห้องอ่านเปิดวันอังคารถึงเสาร์ ๐๙.๐๐–๑๖.๐๐ น. ปิดวันอาทิตย์ จันทร์ และวันหยุดราชการ ใช้บัตรประชาชนยืนยันตัวตน</p>
+  <div class="row"><button class="btn" id="yes">ยืนยันการขอชม</button><button class="btn alt" id="no">ยกเลิก</button></div>
+</dialog>
+<div class="toast" id="toast" role="status">ขอชมเอกสารแล้ว 3 จาก 5 รายการ</div>
+<script>
+const dlg=document.getElementById('dlg'),toast=document.getElementById('toast');let last,tm;
+const show=()=>{toast.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove('on'),8000)};
+document.getElementById('open').onclick=e=>{last=e.currentTarget;dlg.showModal()};
+dlg.addEventListener('close',()=>last&&last.focus());
+document.getElementById('no').onclick=()=>dlg.close();
+document.getElementById('yes').onclick=()=>{dlg.close();show()};
+document.getElementById('tb2').onclick=show;
+const mb=document.getElementById('mb');
+mb.onclick=()=>{const o=document.body.classList.toggle('m');mb.setAttribute('aria-expanded',o)};
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();pick((i+k+tabs.length)%tabs.length)}}});
+const nl=[...document.querySelectorAll('.tabs a')];
+nl.forEach(a=>a.onclick=()=>nl.forEach(b=>b===a?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')));
+</script>
+</body>
+</html>

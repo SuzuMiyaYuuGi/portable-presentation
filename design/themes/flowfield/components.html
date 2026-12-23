@@ -1,0 +1,275 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ข้อมูลลมรายพื้นที่ · TIDEWELL AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--a1:#3b5bff;--a2:#ff5c39;--a3:#19b88a;--bg0:#faf7f2;--bg1:#f0ebe2;--ink:#101014;--muted:#555b63;--line:rgba(16,16,20,.22);--soft:#e9e3d8;--blue-text:#2e4fe9;--orange-text:#c9361d;--sans:"Instrument Sans","Anuphan","Leelawadee UI",sans-serif;--display:"Instrument Serif","Anuphan",serif}
+*{box-sizing:border-box}
+html{background:var(--bg0);scroll-behavior:smooth}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:var(--blue-text);text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--a1);outline-offset:4px}
+.wrap{width:min(1280px,calc(100% - 48px));margin:auto}
+.top{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none}
+.brand svg{width:31px;height:31px;color:var(--a1);flex:none}
+.brand b{display:block;font:600 14px/1.35 var(--sans);letter-spacing:.06em}.brand span{display:block;font-size:13px;line-height:1.35;color:var(--muted)}
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 13px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:2px solid transparent}
+nav a:hover{background:var(--bg1)}nav a[aria-current=page]{color:var(--blue-text);border-bottom-color:var(--a1)}
+.hero{position:relative;height:570px;overflow:hidden;background:var(--bg0)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 44%}
+.hero-clear{position:absolute;left:max(24px,calc((100vw - 1280px)/2));top:72px;width:min(650px,54vw);padding:34px 38px 36px;background:var(--bg0);clip-path:polygon(0 0,100% 2%,97% 98%,2% 95%);z-index:1}
+.kicker{display:block;font:600 14px/1.45 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--blue-text)}
+.hero-serif{display:block;font:400 96px/.92 var(--display);letter-spacing:-.045em;margin:10px 0 10px}
+h1,h2,h3{font-family:"Anuphan","Instrument Sans",sans-serif;font-weight:500;letter-spacing:-.025em;margin:0}
+h1{font-size:54px;line-height:1.34}.hero h1{font-size:48px;line-height:1.34;margin-bottom:12px}
+.lead{font-size:19px;line-height:1.58;margin:0 0 22px;max-width:540px;color:#343a42}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:46px;padding:0 20px;border:1px solid rgba(16,16,20,.46);border-radius:999px;background:var(--bg0);color:var(--ink);font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{background:var(--bg1)}.btn:active{transform:translateY(-2px)}
+.btn.primary{border-color:var(--a1);background:var(--a1);color:var(--bg0)}.btn.primary:hover{border-color:var(--ink);background:var(--ink);color:var(--bg0)}
+.btn.text{border-color:transparent;padding:0 8px;color:var(--blue-text);text-decoration:underline}.btn.text:hover{background:transparent;color:var(--ink)}
+.btn:disabled{border-color:var(--soft);background:var(--soft);color:var(--muted);cursor:not-allowed;transform:none}
+.flow-map{position:relative;overflow:hidden;background:var(--bg0);padding:86px 0 90px;isolation:isolate}
+#flowCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.flow-grid{position:relative;z-index:1;width:min(1280px,calc(100% - 48px));margin:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 30px;align-items:start}
+.obstacle{background:var(--bg0);box-shadow:0 0 46px 24px var(--bg0);position:relative;z-index:1}
+.intro-col{grid-column:1/span 4;padding:4px 0}
+.intro-col h2{font-size:52px;line-height:1.34;margin:8px 0 14px}.intro-col p{margin:0;color:#3c4148}
+.plan-rail{grid-column:5/span 4;display:flex;flex-direction:column;gap:18px;padding:22px 0 14px;z-index:2}
+.plan-node{position:relative;align-self:flex-start;max-width:100%;padding:10px 14px;border:0;border-radius:0;background:var(--bg0);box-shadow:0 0 18px 14px var(--bg0);color:var(--ink);text-align:left;display:grid;gap:2px;transition:transform .2s}
+.plan-node:nth-child(2){margin-left:38px}.plan-node:nth-child(3){margin-left:14px}
+.plan-node:hover{transform:translateX(5px)}
+.plan-node .name{font:400 47px/1 var(--display);letter-spacing:-.035em;display:flex;align-items:center;gap:10px}
+.plan-node .name::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--plan,var(--a1));flex:none}
+.plan-node .meta{font-size:15px;color:var(--muted);line-height:1.4}
+.plan-node[aria-pressed=true] .name{color:var(--ink);text-decoration:underline;text-decoration-color:var(--a1);text-decoration-thickness:2px;text-underline-offset:6px}
+.plan-node[aria-pressed=true] .meta{color:var(--ink)}
+.plan-node[data-hours="24"]{--plan:var(--a1)}.plan-node[data-hours="48"]{--plan:var(--a3)}.plan-node[data-hours="72"]{--plan:var(--a2)}
+.control-col{grid-column:9/span 4;padding:2px 0}
+.control-col h2{font-size:34px;line-height:1.34;margin:6px 0 8px}.control-col p{margin:0 0 14px;color:var(--muted)}
+.horizon-label{display:flex;justify-content:space-between;gap:16px;font-size:15px;font-weight:600;margin-bottom:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:3px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-18px;border:4px solid var(--bg0);border-radius:50%;background:var(--a1);box-shadow:0 0 0 2px var(--ink)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border:4px solid var(--bg0);border-radius:50%;background:var(--a1);box-shadow:0 0 0 2px var(--ink)}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:-4px}
+.price{display:flex;align-items:baseline;gap:10px;margin:16px 0 18px;border-top:1px solid var(--line);padding-top:12px}
+.price b{font:500 38px/1.2 var(--sans);letter-spacing:-.04em;white-space:nowrap}.price span{font-size:15px;color:var(--muted);white-space:nowrap}
+.forecast-figure{margin:0}
+.forecast-figure img{width:100%;height:190px;object-fit:cover;object-position:58% 50%}
+.forecast-figure figcaption{margin-top:8px;color:var(--muted);font-size:14px}
+.sample-col{grid-column:1/span 7;padding:2px 0}
+.sample-col h2{font-size:38px;line-height:1.34;margin:6px 0 12px}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto;margin-bottom:16px}
+.tabs button{min-height:48px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--ink);white-space:nowrap;font-weight:500}
+.tabs button:hover{background:var(--bg1)}.tabs button[aria-selected=true]{border-bottom-color:var(--a1);font-weight:600}
+.tab-panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(200px,.8fr);gap:24px;align-items:start}
+.tab-panel[hidden]{display:none}
+.tab-panel figure{margin:0}.tab-panel img{width:100%;height:228px;object-fit:cover;object-position:58% 50%}
+.tab-copy h3{font-size:25px;line-height:1.35;margin-bottom:8px}.tab-copy p{margin:0 0 12px;color:var(--muted)}
+.small-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.small-metrics span{display:block;color:var(--muted);font-size:13px}.small-metrics b{display:block;font:500 24px/1.25 var(--sans);white-space:nowrap}
+.data-col{grid-column:8/span 5;padding:2px 0}
+.data-col h2{font-size:34px;line-height:1.34;margin:6px 0 12px}
+table{width:100%;border-collapse:collapse;min-width:430px}
+th,td{padding:10px 6px;border-top:1px solid var(--line);text-align:left;font-size:15px}
+th{font-weight:600;color:var(--muted)}td.num,th.num{text-align:right;font-family:var(--sans);font-variant-numeric:tabular-nums}
+.table-scroll{overflow-x:auto}
+.st{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a3)}.st.wait::before{background:var(--a2)}.st.off::before{background:transparent;border:1px solid var(--muted)}
+.loading-stream{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 0;color:var(--muted);font-size:14px}
+.stream-dots{width:110px;height:18px;position:relative;flex:none;overflow:hidden}.stream-dots::before{content:"";position:absolute;left:-60px;top:7px;width:170px;height:3px;background:repeating-linear-gradient(90deg,var(--a1) 0 16px,transparent 16px 32px);animation:drift 2.8s linear infinite}
+@keyframes drift{to{transform:translateX(64px)}}
+.empty-col{grid-column:1/span 4;padding:6px 0}
+.empty-col h2{font-size:34px;line-height:1.34;margin:6px 0 8px}.empty-col p{color:var(--muted);margin:0 0 14px}
+.empty-stream{margin-bottom:14px;color:var(--a1)}.empty-stream svg{display:block;width:170px;height:44px}
+.subscribe-col{grid-column:5/span 8;padding:0}
+.subscribe-col h2{font-size:38px;line-height:1.34;margin:5px 0 8px}.subscribe-col>p{color:var(--muted);margin:0 0 18px;max-width:640px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:15px;font-weight:600}
+.field input,.field select{min-height:44px;width:100%;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg0);color:var(--ink)}
+.field input::placeholder{color:var(--muted);opacity:1}.field input[aria-invalid=true]{box-shadow:inset 3px 0 0 var(--a2);padding-left:17px}
+.help{font-size:14px;color:var(--muted);margin:0}.error{font-size:14px;color:var(--orange-text);margin:0}
+.check{display:flex;align-items:center;gap:9px;min-height:44px;grid-column:1/-1;font-size:15px}.check input{width:22px;height:22px;accent-color:var(--a1)}
+.form-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;grid-column:1/-1;padding:24px 0 24px}
+.form-status{grid-column:1/-1;margin:0;font-size:15px;color:var(--muted)}
+.form-status::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--a3);margin-right:8px;vertical-align:2px}
+.form-status.wait::before{background:var(--a2)}
+footer{width:min(1280px,calc(100% - 48px));margin:auto;padding:24px 0 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+dialog{width:min(540px,calc(100% - 32px));border:1px solid var(--line);border-radius:20px;background:var(--bg0);color:var(--ink);padding:28px;box-shadow:0 18px 44px rgba(16,16,20,.16)}
+dialog::backdrop{background:rgba(16,16,20,.48)}dialog h2{font-size:30px;line-height:1.34;margin:0 0 10px}dialog p{line-height:1.6}dialog .actions{justify-content:flex-end;margin-top:20px}
+.toast{position:fixed;z-index:10;left:20px;bottom:20px;max-width:360px;padding:14px 18px;border:1px solid var(--line);border-left:3px solid var(--a1);border-radius:10px;background:var(--bg0);color:var(--ink);box-shadow:0 10px 24px rgba(16,16,20,.12);font-size:15px}.toast[hidden]{display:none}
+@media(max-width:1000px){.flow-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 24px}.intro-col,.plan-rail,.control-col{grid-column:1/-1}.plan-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.plan-node:nth-child(n){margin-left:0}.sample-col,.data-col{grid-column:1/-1}.tab-panel{grid-template-columns:minmax(0,1fr)}.tab-panel img{height:250px}.empty-col,.subscribe-col{grid-column:1/-1}.hero-clear{width:min(650px,68vw)}}
+@media(max-width:720px){.wrap,footer,.flow-grid{width:min(100% - 30px,1280px)}.top{align-items:flex-start;padding:10px 0}.brand span{display:none}nav{justify-content:flex-end}.hero{height:auto;background:#fff}.hero-img{position:relative;height:260px;object-position:62% 48%}.hero-clear{position:relative;left:auto;top:auto;width:100%;padding:28px 20px 34px;clip-path:none}.hero-serif{font-size:62px}.hero h1{font-size:36px}.lead{font-size:17px}.flow-map{padding:50px 0 60px}.flow-grid{gap:38px}.intro-col h2{font-size:36px}.plan-rail{grid-template-columns:1fr;gap:6px}.plan-node{padding:8px 0;box-shadow:0 0 16px 10px var(--bg0)}.plan-node:nth-child(n){margin-left:0}.plan-node .name{font-size:40px}.control-col h2,.data-col h2,.empty-col h2{font-size:30px}.forecast-figure img{height:170px}.sample-col h2,.subscribe-col h2{font-size:32px}.tab-panel img{height:200px}.small-metrics{grid-template-columns:1fr 1fr}.table-scroll{margin:0 -8px;width:calc(100% + 16px)}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.form-actions{padding:18px 0 18px}.toast{left:15px;right:15px;bottom:15px;max-width:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <a class="brand" href="#top" aria-label="TIDEWELL AI หน้าแรก">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M3 19c7-11 13 7 26-6M3 13c7-11 13 7 26-6M4 25c7-9 13 4 24-6"/><circle cx="24" cy="19" r="2.4" fill="currentColor"/></svg>
+      <span><b>TIDEWELL AI</b><span>ข้อมูลลมรายพื้นที่</span></span>
+    </a>
+    <nav aria-label="การนำทางหลัก"><a href="#plans" aria-current="page">แผนสมัคร</a><a href="#sample">ตัวอย่างข้อมูล</a><a href="#subscribe">สมัครรับข้อมูล</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-img" src="assets/canvas-01-s1.webp" alt="สนามเส้นหมึกที่โค้งหลบพื้นที่กระดาษและกระจายไปทั่วหน้าภาพ">
+    <div class="hero-clear">
+      <span class="kicker">TIDEWELL AI · WIND DATA</span>
+      <span class="hero-serif" aria-hidden="true">Wind Data</span>
+      <h1 id="hero-title">ข้อมูลลมรายพื้นที่<br>สำหรับทีมทำงานกลางแจ้ง</h1>
+      <p class="lead">เลือกความยาวพยากรณ์และพื้นที่ที่ต้องการ รับข้อมูลกระแสรายชั่วโมงพร้อมคำอธิบายทิศทางที่อ่านง่ายในหน้าเดียว</p>
+      <div class="actions"><a class="btn primary" href="#plans">เริ่มเลือกแผน</a><button class="btn" type="button" data-open-dialog>วิธีอ่านข้อมูล</button></div>
+    </div>
+  </section>
+
+  <section class="flow-map" id="plans" aria-labelledby="plans-title">
+    <canvas id="flowCanvas" aria-hidden="true"></canvas>
+    <div class="flow-grid">
+      <div class="obstacle intro-col">
+        <span class="kicker">THREE HORIZONS</span>
+        <h2 id="plans-title">เส้นทางข้อมูล<br>ไหลตามแผน</h2>
+        <p>แต่ละแผนคือระยะพยากรณ์ที่ยาวขึ้น ข้อมูลไหลผ่านโมเดล ตัดเสียงรบกวน แล้วส่งเป็นเส้นทางรายชั่วโมงให้ทีมใช้ตัดสินใจ</p>
+      </div>
+
+      <div class="plan-rail" role="group" aria-label="แผนสมัครข้อมูลลม">
+        <button class="plan-node" type="button" data-hours="24" aria-pressed="false"><span class="name">LINE</span><span class="meta">24 ชั่วโมงล่วงหน้า · 3,400 บาท/เดือน</span></button>
+        <button class="plan-node" type="button" data-hours="48" aria-pressed="true"><span class="name">TIDE</span><span class="meta">48 ชั่วโมงล่วงหน้า · 6,200 บาท/เดือน</span></button>
+        <button class="plan-node" type="button" data-hours="72" aria-pressed="false"><span class="name">SWELL</span><span class="meta">72 ชั่วโมงล่วงหน้า · 9,800 บาท/เดือน</span></button>
+      </div>
+
+      <div class="obstacle control-col" aria-labelledby="control-title">
+        <h2 id="control-title">เลือกระยะพยากรณ์</h2>
+        <p>ยิ่งมองล่วงหน้ายิ่งต้องใช้ข้อมูลหลายรอบ ราคาและภาพตัวอย่างจะปรับตามค่าที่เลือก</p>
+        <div class="horizon-label"><label for="horizon">ระยะพยากรณ์ล่วงหน้า</label><span id="horizonRead">48 ชั่วโมง</span></div>
+        <input id="horizon" type="range" min="24" max="72" step="24" value="48" aria-label="ระยะพยากรณ์ล่วงหน้า" aria-valuetext="พยากรณ์ล่วงหน้า 48 ชั่วโมง ราคา 6,200 บาทต่อเดือน">
+        <div class="scale"><span>24 ชม.</span><span>48 ชม.</span><span>72 ชม.</span></div>
+        <div class="price" aria-live="polite"><b id="priceRead">6,200</b><span>บาท / เดือน · ข้อมูลรายชั่วโมง</span></div>
+        <figure class="forecast-figure"><img id="forecastArt" src="assets/canvas-05-s5.webp" alt="ห้าชั้นของเส้นลมในแผน TIDE"><figcaption id="forecastCaption">แผน TIDE · มองล่วงหน้า 48 ชั่วโมง เห็นชั้นข้อมูลครบทั้งห้าชั้น</figcaption></figure>
+      </div>
+
+      <div class="obstacle sample-col" id="sample" aria-labelledby="sample-title">
+        <h2 id="sample-title">ดูตัวอย่างก่อนสมัคร</h2>
+        <div class="tabs" role="tablist" aria-label="ตัวอย่างข้อมูลลม">
+          <button type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">ลมพื้นผิว</button>
+          <button type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">ทิศทางเป้าหมาย</button>
+          <button type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">การตัดเสียงรบกวน</button>
+        </div>
+        <div class="tab-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+          <figure><img src="assets/canvas-02-s2.webp" alt="กระแสข้อมูลแยกเป็นสามเส้นทางสีน้ำเงิน ส้ม และเขียว"></figure>
+          <div class="tab-copy"><h3>หนึ่งกระแส แยกเป็นสามทาง</h3><p>ดูเส้นทางหลักก่อน แล้วจึงเปิดรายละเอียดของแต่ละจุดส่งข้อมูล</p><div class="small-metrics"><div><span>ความละเอียดกริด</span><b>5 กม.</b></div><div><span>รอบส่งข้อมูล</span><b>ทุก 1 ชม.</b></div></div></div>
+        </div>
+        <div class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+          <figure><img src="assets/canvas-03-s3.webp" alt="เป้าหมายสามวงและเส้นที่ถูกบิดเข้าหาเป้า"></figure>
+          <div class="tab-copy"><h3>เลือกเป้าหมายของเส้นทาง</h3><p>ระบบบิดเส้นทางตามเป้าหมายและปรับตัวเลขความแม่นยำ ต้นทุน และเวลาไปพร้อมกัน</p><div class="small-metrics"><div><span>เป้าหมาย</span><b>3 แบบ</b></div><div><span>ค่าประมาณ</span><b>98.2%</b></div></div></div>
+        </div>
+        <div class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+          <figure><img src="assets/canvas-04-s4.webp" alt="สัญญาณรบกวนซ้ายและเส้นทางที่เรียงตัวขวาของเกณฑ์สีส้ม"></figure>
+          <div class="tab-copy"><h3>ตัดเสียงรบกวนก่อนส่งต่อ</h3><p>เส้นสีส้มคือเกณฑ์ตัดสิน ข้อมูลที่ยังแกว่งจะอยู่ทางซ้ายและผ่านไปเฉพาะเส้นที่นิ่งพอ</p><div class="small-metrics"><div><span>เกณฑ์ตัดสิน</span><b>0.72</b></div><div><span>ความครบถ้วน</span><b>94.6%</b></div></div></div>
+        </div>
+      </div>
+
+      <div class="obstacle data-col" aria-labelledby="stations-title">
+        <h2 id="stations-title">ตารางสถานีในพื้นที่ตัวอย่าง</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>พื้นที่</th><th class="num">ความละเอียด</th><th>ส่งข้อมูล</th><th>สถานะ</th></tr></thead>
+            <tbody>
+              <tr><td>อ่าวไทยตอนบน</td><td class="num">5 กม.</td><td>ทุก 1 ชม.</td><td><span class="st">พร้อมส่ง</span></td></tr>
+              <tr><td>ระยองและชายฝั่ง</td><td class="num">10 กม.</td><td>ทุก 1 ชม.</td><td><span class="st">พร้อมส่ง</span></td></tr>
+              <tr><td>เกาะช้าง</td><td class="num">5 กม.</td><td>ทุก 3 ชม.</td><td><span class="st wait">ตรวจซ้ำ</span></td></tr>
+              <tr><td>อ่าวพังงา</td><td class="num">15 กม.</td><td>ทุก 6 ชม.</td><td><span class="st off">รอเปิด</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="loading-stream" aria-busy="true"><span class="stream-dots" aria-hidden="true"></span><span>กำลังตรวจสถานีในพื้นที่ที่เลือก…</span></div>
+      </div>
+
+      <div class="obstacle empty-col">
+        <h2>ยังไม่มีสถานีที่บันทึกไว้</h2>
+        <p>เลือกพื้นที่ตัวอย่างแล้วเราจะเก็บสถานีไว้ในบัญชีนี้เพื่อเริ่มสมัครในขั้นต่อไป</p>
+        <div class="empty-stream" aria-hidden="true"><svg viewBox="0 0 170 44"><path d="M2 26c30-26 48 18 82-4s46 19 84-8M2 34c24-14 42 9 68-2s54 13 96-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="84" cy="22" r="3" fill="currentColor"/></svg></div>
+        <button class="btn" type="button" id="useStation">ใช้พื้นที่ตัวอย่าง</button>
+      </div>
+
+      <div class="obstacle subscribe-col" id="subscribe" aria-labelledby="subscribe-title">
+        <h2 id="subscribe-title">สมัครรับข้อมูลลม</h2>
+        <p>กรอกชื่อและอีเมลเพื่อเก็บแบบร่าง จากนั้นเลือกพื้นที่ตัวอย่างและตรวจข้อความยืนยันก่อนใช้งานจริง</p>
+        <form id="subscribeForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="readerName">ชื่อผู้รับข้อมูล</label><input id="readerName" type="text" value="คุณอรุณี" placeholder="ชื่อและนามสกุล"><p class="help">ใช้บนเอกสารยืนยันการสมัคร</p></div>
+            <div class="field"><label for="areaSelect">พื้นที่ตัวอย่าง</label><select id="areaSelect"><option value="gulf">อ่าวไทยตอนบน</option><option value="rayong">ระยองและชายฝั่ง</option><option value="chang">เกาะช้าง</option><option value="phangnga">อ่าวพังงา</option></select><p class="help">เปลี่ยนได้ก่อนส่งแบบ</p></div>
+            <div class="field full"><label for="subEmail">อีเมลสำหรับรับแผนที่</label><input id="subEmail" type="text" value="ops@" aria-invalid="true" aria-describedby="subEmailError"><p class="error" id="subEmailError">ไม่ผ่าน · ต้องมีชื่อโดเมนหลังเครื่องหมาย @</p></div>
+            <label class="check"><input id="consent" type="checkbox" checked> ยินยอมให้ส่งแผนที่ตัวอย่างและข้อความยืนยันการสมัคร</label>
+            <div class="form-actions"><button class="btn primary" type="submit" id="submitForm" disabled>สมัครรับข้อมูล</button><button class="btn" type="button" id="saveDraft">บันทึกแบบร่าง</button><button class="btn text" type="button" id="emailLink">ขอลิงก์ทางอีเมล</button></div>
+            <p class="form-status wait" id="formState">แบบร่าง · ต้องแก้ไขอีเมลก่อนสมัคร</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><span>TIDEWELL AI · ข้อมูลลมรายพื้นที่ · เรื่องเล่าตัวอย่าง ข้อมูลสมมติทั้งหมด</span><span>2026 · WIND DATA / 01</span></footer>
+
+<dialog id="infoDialog" aria-labelledby="dialogTitle">
+  <h2 id="dialogTitle">วิธีอ่านข้อมูลลม</h2>
+  <p>เส้นแต่ละเส้นคือทิศทางของกระแสลมในแต่ละช่วง ความหนาและสีบอกความเข้มกับความสำคัญ ไม่ได้เป็นคำแนะนำการเดินทางหรือการบิน</p>
+  <p>ตัวเลขราคาในหน้านี้เป็นข้อมูลสมมติสำหรับทดสอบการเลือกแผน และไม่มีการเก็บอีเมลจริง</p>
+  <div class="actions"><button class="btn primary" type="button" data-close-dialog>เข้าใจแล้ว</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+const horizon=document.getElementById('horizon'),horizonRead=document.getElementById('horizonRead'),priceRead=document.getElementById('priceRead'),forecastArt=document.getElementById('forecastArt'),forecastCaption=document.getElementById('forecastCaption');
+const plans={24:{name:'LINE',price:3400,img:'assets/canvas-03-s3.webp',alt:'เป้าหมายสามวงและเส้นทางที่บิดเข้าหาเป้า',cap:'แผน LINE · มองล่วงหน้า 24 ชั่วโมง เห็นเป้าหมายหลักชัดเจน'},48:{name:'TIDE',price:6200,img:'assets/canvas-05-s5.webp',alt:'ห้าชั้นเครือข่ายของเส้นลม',cap:'แผน TIDE · มองล่วงหน้า 48 ชั่วโมง เห็นชั้นข้อมูลครบทั้งห้าชั้น'},72:{name:'SWELL',price:9800,img:'assets/canvas-08-s8.webp',alt:'ทุกเส้นทางไหลมารวมกันที่จุดเดียว',cap:'แผน SWELL · มองล่วงหน้า 72 ชั่วโมง เห็นการไหลยาวขึ้นจนถึงปลายทาง'}};
+function fmt(n){return new Intl.NumberFormat('th-TH').format(n)}
+function paintPlan(hours,quiet){const p=plans[String(hours)]||plans['48'];horizon.value=String(hours);horizonRead.textContent=hours+' ชั่วโมง';priceRead.textContent=fmt(p.price);forecastArt.src=p.img;forecastArt.alt=p.alt;forecastCaption.textContent=p.cap;horizon.setAttribute('aria-valuetext','พยากรณ์ล่วงหน้า '+hours+' ชั่วโมง ราคา '+fmt(p.price)+' บาทต่อเดือน');document.querySelectorAll('.plan-node').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hours===String(hours))));if(!quiet)showToast('เลือกแผน '+p.name+' · '+hours+' ชั่วโมงล่วงหน้า')}
+horizon.addEventListener('input',()=>paintPlan(horizon.value));
+document.querySelectorAll('.plan-node').forEach(b=>b.addEventListener('click',()=>paintPlan(b.dataset.hours)));
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function selectTab(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on})}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>selectTab(i));t.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();const j=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[j].focus();selectTab(j)}})});
+const email=document.getElementById('subEmail'),emailError=document.getElementById('subEmailError'),consent=document.getElementById('consent'),submit=document.getElementById('submitForm'),formState=document.getElementById('formState');
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+function validate(){const ok=validEmail(email.value.trim());email.setAttribute('aria-invalid',String(!ok));emailError.hidden=ok;if(!ok)emailError.textContent='ไม่ผ่าน · ต้องมีชื่อโดเมนหลังเครื่องหมาย @';submit.disabled=!(ok&&consent.checked);formState.textContent=ok&&consent.checked?'พร้อมสมัคร · ยังไม่มีการส่งอีเมลจริง':'แบบร่าง · ต้องแก้ไขอีเมลก่อนสมัคร';formState.className='form-status'+(ok&&consent.checked?'':' wait')}
+email.addEventListener('input',validate);consent.addEventListener('change',validate);
+document.getElementById('subscribeForm').addEventListener('submit',e=>{e.preventDefault();validate();if(!submit.disabled){showToast('บันทึกคำขอสมัครแล้ว · ข้อมูลตัวอย่างเท่านั้น');document.querySelector('.loading-stream').setAttribute('aria-busy','false');document.querySelector('.loading-stream span:last-child').textContent='สถานีพร้อมตรวจสอบ 4 แห่ง'}});
+document.getElementById('saveDraft').addEventListener('click',()=>showToast('บันทึกแบบร่างแล้ว · ยังไม่สมัคร'));
+document.getElementById('emailLink').addEventListener('click',()=>showToast('ส่งลิงก์ไปยังอีเมลแล้ว · กรุณาตรวจกล่องจดหมาย'));
+document.getElementById('useStation').addEventListener('click',()=>{document.getElementById('areaSelect').value='gulf';showToast('เพิ่มสถานีอ่าวไทยตอนบนในแบบร่างแล้ว')});
+const dialog=document.getElementById('infoDialog');document.querySelectorAll('[data-open-dialog]').forEach(b=>b.addEventListener('click',()=>dialog.showModal()));document.querySelectorAll('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>dialog.close()));
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.hidden=false;clearTimeout(showToast.t);showToast.t=setTimeout(()=>t.hidden=true,5000)}
+paintPlan(48,true);validate();
+
+// The field is the page's main object: it is rebuilt around every opaque text column.
+const canvas=document.getElementById('flowCanvas'),ctx=canvas.getContext('2d'),still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.dataset.motion==='light'||document.documentElement.hasAttribute('data-static');
+let boxes=[],raf=0,last=0,visible=true;
+function measure(){const cr=canvas.getBoundingClientRect(),dpr=Math.min(1.5,devicePixelRatio||1),w=Math.max(1,Math.round(cr.width)),h=Math.max(1,Math.round(cr.height));canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';boxes=[...document.querySelectorAll('.flow-map .obstacle')].map(el=>{const r=el.getBoundingClientRect();return {cx:r.left-cr.left+r.width/2,cy:r.top-cr.top+r.height/2,rx:r.width/2+24,ry:r.height/2+24}})}
+function draw(now=0){const cr=canvas.getBoundingClientRect(),w=cr.width,h=cr.height,dpr=canvas.width/w||1;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const t=still()?4:now/1000,N=180;ctx.lineCap='round';ctx.lineJoin='round';
+ for(let i=0;i<N;i++){const u=(i+.5)/N,y0=u*h;let pts=[];for(let j=0;j<=32;j++){const q=j/32,x=-30+q*(w+60);let y=y0+Math.sin(x*.009+u*15+t*(.18+(i%7)*.025)+i)*7+Math.sin(x*.021-u*9+t*.12)*2.5;for(const o of boxes){const dx=(x-o.cx)/o.rx;if(Math.abs(dx)>=1.08)continue;const near=1-Math.min(1,Math.abs(y0-o.cy)/(o.ry+70));if(near<=0)continue;const side=y0<o.cy?-1:1,target=o.cy+side*(o.ry+15),b=Math.pow(1-dx*dx,2);y+=(target-y)*b*near*.88}pts.push([x,y])}
+  ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let j=1;j<pts.length-1;j++){const nx=(pts[j][0]+pts[j+1][0])/2,ny=(pts[j][1]+pts[j+1][1])/2;ctx.quadraticCurveTo(pts[j][0],pts[j][1],nx,ny)}ctx.lineTo(pts.at(-1)[0],pts.at(-1)[1]);const acc=i%19===0?'rgba(59,91,255,.34)':i%27===0?'rgba(255,92,57,.28)':i%31===0?'rgba(25,184,138,.28)':'rgba(16,16,20,'+(0.12+(i%5)*0.035)+')';ctx.strokeStyle=acc;ctx.lineWidth=i%17===0?1.3:.72;ctx.stroke()}
+ ctx.fillStyle='rgba(59,91,255,.38)';for(let i=0;i<22;i++){const x=((i*173+t*14)%w),y=((i*97)%h);ctx.beginPath();ctx.arc(x,y,1.5,0,7);ctx.fill()}}
+function loop(now){if(!visible||still())return;if(now-last>50){last=now;draw(now)}raf=requestAnimationFrame(loop)}
+new ResizeObserver(()=>{measure();draw(performance.now());if(!still())start()}).observe(document.querySelector('.flow-map'));
+new IntersectionObserver(es=>{visible=es.some(e=>e.isIntersecting);if(visible&&!still())start();else cancelAnimationFrame(raf)}).observe(document.querySelector('.flow-map'));
+function start(){cancelAnimationFrame(raf);last=0;raf=requestAnimationFrame(loop)}
+measure();draw(0);if(!still())start();
+</script>
+</body>
+</html>

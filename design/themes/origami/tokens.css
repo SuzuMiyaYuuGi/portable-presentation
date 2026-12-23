@@ -1,0 +1,19 @@
+/* Origami Fold: tokens for any UI. Generated from implement/assets/templates/origami.html */
+:root {
+  --a1: #e5532d;
+  --a2: #1f4e79;
+  --a3: #f2b632;
+  --grad: linear-gradient(#e5532d,#e5532d);
+  --bg0: #f7f3ec;
+  --bg1: #eee4d6;
+  --ink: #22252b;
+  --muted: #55575c;
+  --line: rgba(34,37,43,.22);
+  --glass: #eee4d6;
+  --soft: #e8ddce;
+  --slide-bg: #f7f3ec;
+  --hdr-ink: #22252b;
+  --hdr-muted: #55575c;
+  --sans: "Bai Jamjuree","Leelawadee UI",sans-serif;
+  --display: "Marcellus SC","Bai Jamjuree",serif;
+}

@@ -1,0 +1,259 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เชิญเปิดงาน เห็นต่างกันไม่ใช่เรื่องผิด · ห้องทดลองสายตา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--a1:#0a0a0a;--a2:#ff2e4d;--a3:#555555;--bg0:#ffffff;--bg1:#f4f4f4;--ink:#0a0a0a;--muted:#333333;--line:rgba(10,10,10,.28);--soft:#e8e8e8;--display:"Syncopate","Mitr",sans-serif;--sans:"Mitr","Leelawadee UI",sans-serif}
+*{box-sizing:border-box}
+html{background:#fff;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.round{background:var(--bg0);color:var(--ink);border:4px solid var(--ink);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.round.dark{background:var(--ink);color:var(--bg0);border-color:var(--ink)}
+.hero{position:relative;height:590px;overflow:hidden;background:var(--bg0)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 46%}
+.top-orbit{position:absolute;z-index:5;left:50%;top:18px;transform:translateX(-50%);width:min(1240px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand-disc{width:92px;height:92px;padding:9px;text-decoration:none;font-size:13px;line-height:1.35;font-weight:600}
+.brand-disc small{display:block;font:700 13px/1.35 var(--display);letter-spacing:.08em}
+.nav-orbit{display:flex;gap:8px;align-items:center}
+.nav-disc{width:74px;height:74px;display:grid;place-items:center;border:4px solid var(--ink);border-radius:50%;background:var(--bg0);color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35;font-weight:600;text-align:center;padding:8px}
+.nav-disc:hover{background:var(--bg1)}
+.nav-disc[aria-current=page]{background:var(--ink);color:var(--bg0)}
+.hero-orbit{position:absolute;z-index:4;left:4%;top:112px;width:min(820px,62vw);display:flex;align-items:center;gap:18px}
+.title-disc{flex:0 0 460px;width:460px;height:460px;min-height:0;padding:44px 58px;justify-content:center}
+.kicker{display:block;font:700 14px/1.5 var(--display);letter-spacing:.14em;text-transform:uppercase}
+h1{font:700 58px/1.34 var(--sans);letter-spacing:-.025em;margin:10px 0 14px}
+.lead{font-size:18px;line-height:1.6;margin:0;max-width:350px}
+.date-disc{flex:none;width:190px;height:190px;margin-top:0;padding:24px;font:700 15px/1.4 var(--sans);overflow-wrap:anywhere}
+.date-disc b{display:block;font:700 48px/1.1 var(--display);letter-spacing:-.03em;margin-bottom:5px}
+.field-band{position:relative;overflow:hidden;isolation:isolate;background:#fff;padding:64px 0 92px}
+.field-band::before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:170vmax;height:170vmax;transform:translate(-50%,-50%) rotate(0deg);background:repeating-conic-gradient(var(--ink) 0deg 6deg,#fff 6deg 12deg);animation:turn 210s linear infinite}
+.field-band::after{content:"";position:absolute;z-index:-1;inset:0;background:repeating-radial-gradient(circle at 70% 20%,rgba(10,10,10,.14) 0 2px,transparent 2px 18px)}
+@keyframes turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.constellation{position:relative;z-index:1;width:min(1240px,calc(100% - 32px));margin:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:26px;align-items:start}
+.round h2,.round h3{margin:0 0 10px;font-weight:700;line-height:1.34}.round h2{font-size:34px}.round h3{font-size:24px}.round p{margin:0 0 14px;font-size:16px;line-height:1.55}
+.intro{grid-column:1/span 5;width:min(100%,470px);aspect-ratio:1;padding:64px;justify-self:center}
+.intro h2{font-size:38px}.intro .eyebrow{font:700 14px/1.5 var(--display);letter-spacing:.08em}
+.programme{grid-column:7/span 6;width:min(100%,520px);aspect-ratio:1;padding:58px 48px;justify-self:center}
+.programme h2{font-size:30px;margin-bottom:14px}
+.table-scroll{width:100%;overflow-x:auto}
+table{width:100%;min-width:390px;border-collapse:collapse}
+th,td{padding:8px 5px;border-bottom:1px solid rgba(255,255,255,.34);text-align:left;font-size:14px;line-height:1.4}
+th{font-weight:600;color:var(--bg0)}
+td.num,th.num{text-align:right;font-family:var(--display);font-variant-numeric:tabular-nums}
+.status-pill{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.status-pill::before{content:"";width:7px;height:7px;background:var(--bg0);display:inline-block}.status-pill.wait::before{background:transparent;border:2px solid var(--bg0)}
+.rooms{grid-column:1/span 6;display:flex;align-items:center;justify-content:center;gap:0;padding:26px 0 0}
+.room-disc{width:min(31%,210px);aspect-ratio:1;padding:30px 28px;flex:none}
+.room-disc+.room-disc{margin-left:-22px}.room-disc:nth-child(2){margin-top:54px}.room-disc:nth-child(3){margin-top:6px}
+.room-disc h3{font-size:23px;margin-bottom:6px}.room-disc p{font-size:14px;line-height:1.45;margin:0}.room-disc .num{display:block;font:700 18px/1.2 var(--display);margin-bottom:7px}
+.viewer{grid-column:7/span 6;width:min(100%,500px);aspect-ratio:1;padding:46px 58px;justify-self:center}
+.viewer-tabs{display:flex;gap:8px;margin-bottom:14px}
+.viewer-tabs [role=tab]{width:58px;height:58px;border:3px solid var(--ink);border-radius:50%;background:var(--bg0);color:var(--ink);font:700 16px/1 var(--display)}
+.viewer-tabs [role=tab]:hover{background:var(--bg1)}
+.viewer-tabs [role=tab][aria-selected=true]{background:var(--ink);color:var(--bg0)}
+.viewer-image{width:210px;height:210px;border-radius:50%;border:4px solid var(--ink);overflow:hidden;background:var(--bg1)}
+.viewer-image img{width:100%;height:100%;object-fit:cover}.viewer-copy{max-width:340px;margin-top:14px}.viewer-copy h3{font-size:22px;margin-bottom:4px}.viewer-copy p{font-size:14px;margin:0}
+.moire{grid-column:1/span 7;width:min(100%,660px);aspect-ratio:1;min-height:0;padding:32px 68px;justify-self:center;overflow:hidden}
+.moire h2{font-size:30px;margin-bottom:4px}.moire>p{font-size:15px;max-width:390px;margin-bottom:8px}
+.moire-stage{position:relative;width:190px;height:190px;overflow:visible;border:4px solid var(--ink);border-radius:50%;background:#fff;overflow:hidden;flex:none;margin-bottom:12px}
+.moire-lens{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:#fff;border-radius:50%}
+.rings{position:absolute;inset:-14%;background:repeating-radial-gradient(circle at 50% 50%,var(--ink) 0 3px,#fff 3px 6px);opacity:.92}
+.rings.two{transform:translate(calc(var(--shift,18)*0.42px),calc(var(--shift,18)*0.1px)) rotate(calc(var(--shift,18)*1.1deg))}
+.moire-lens::after{content:"";position:absolute;left:47%;top:46%;width:42px;height:42px;border:3px solid var(--ink);border-radius:50%;background:#fff}
+.moire-read{display:flex;align-items:center;justify-content:center;gap:24px;margin:2px 0 4px}
+.moire-read div{min-width:112px}.moire-read span{display:block;font-size:14px;line-height:1.4}.moire-read b{display:block;font:700 25px/1.2 var(--display);font-variant-numeric:tabular-nums}
+.moire-control{width:min(100%,360px)}.moire-control label{display:block;font-weight:600;font-size:15px;margin-bottom:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:4px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-18px;border:3px solid #fff;border-radius:50%;background:var(--a2);box-shadow:0 0 0 3px var(--ink)}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border:3px solid #fff;border-radius:50%;background:var(--a2);box-shadow:0 0 0 3px var(--ink)}
+.moire-scale{display:flex;justify-content:space-between;font-size:14px;margin-top:-4px}
+.plan-strip{display:flex;justify-content:center;gap:18px;margin-top:6px;font-size:15px;font-weight:600}.plan-strip b{font-family:var(--display);font-variant-numeric:tabular-nums}
+.moire-preview{position:absolute;right:-10px;bottom:-8px;z-index:2;width:64px;height:64px;border:3px solid var(--ink);border-radius:50%;overflow:hidden;background:#fff}.moire-preview img{width:100%;height:100%;object-fit:cover}
+.side-stack{grid-column:8/span 5;display:grid;justify-items:center;gap:18px;min-width:0}
+.waitlist{width:min(100%,340px);aspect-ratio:1;padding:62px;background:#fff}
+.waitlist::before,.waitlist::after{content:"";position:absolute;border:2px solid var(--ink);border-radius:50%;pointer-events:none}.waitlist::before{inset:22px;border-style:dashed}.waitlist::after{inset:46px;border-style:dotted}
+.waitlist h3{font-size:24px;position:relative;z-index:1}.waitlist p{font-size:15px;position:relative;z-index:1;margin-bottom:16px}
+.seat-loading{width:min(86%,250px);aspect-ratio:1;padding:46px;overflow:hidden}
+.seat-loading::before,.seat-loading::after{content:"";position:absolute;width:130%;height:130%;border:2px dashed rgba(255,255,255,.6);border-radius:50%;animation:turn-small 18s linear infinite}.seat-loading::before{transform:rotate(12deg)}.seat-loading::after{width:105%;height:105%;animation-direction:reverse;animation-duration:14s}
+@keyframes turn-small{to{transform:rotate(372deg)}}
+.seat-loading p,.seat-loading b{position:relative;z-index:1}.seat-loading b{font-size:21px;line-height:1.35;margin-bottom:4px}.seat-loading p{font-size:14px;margin:0}
+.info{width:min(100%,320px);aspect-ratio:1;padding:52px;background:var(--bg0)}.info h3{font-size:25px}.info p{font-size:15px}.info .btn{position:relative;z-index:1}
+.rsvp{grid-column:3/span 8;width:min(100%,800px);aspect-ratio:1;min-height:0;padding:58px 108px;justify-self:center;margin-top:24px;overflow:hidden}
+.rsvp h2{font-size:38px;margin-bottom:8px}.rsvp>p{max-width:440px;font-size:16px;margin-bottom:20px}
+.rsvp form{width:min(100%,560px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;text-align:left}
+.field{display:grid;gap:5px}.field label{font-size:15px;font-weight:600}.field input,.field select{min-height:44px;width:100%;padding:0 12px;border:2px solid var(--ink);border-radius:0;background:var(--bg0);color:var(--ink);font-size:16px}
+.field input::placeholder{color:var(--muted);opacity:1}.field input[aria-invalid=true]{box-shadow:inset 4px 0 0 var(--a2);padding-left:16px}
+.help{margin:0;color:var(--muted);font-size:14px}.error{margin:0;color:var(--ink);font-size:14px}.error::before{content:"× ";font-weight:700}
+.check{display:flex;align-items:center;gap:9px;min-height:44px;font-size:15px}.check input{width:22px;height:22px;accent-color:var(--ink)}
+.form-actions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:22px 0 8px}
+.btn{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:0;background:var(--bg0);color:var(--ink);font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{background:var(--bg1)}.btn:active{transform:translateY(2px)}
+.btn.primary{background:var(--a2);color:var(--ink)}.btn.primary:hover{background:var(--ink);color:var(--bg0)}
+.btn.text{border-color:transparent;padding:0 9px;text-decoration:underline}.btn.text:hover{background:var(--soft)}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed;transform:none}
+.form-state{margin:4px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+.rsvp form>.check,.rsvp form>.form-actions,.rsvp form>.form-state{grid-column:1/-1}
+.rsvp-art{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:96px;height:96px;border:4px solid var(--ink);border-radius:50%;overflow:hidden;background:#fff}
+.rsvp-art img{width:100%;height:100%;object-fit:cover}
+.rsvp-foot{max-width:390px;font-size:14px !important;line-height:1.45 !important;margin:12px 0 0 !important;color:var(--muted)}
+dialog{width:min(540px,calc(100% - 24px));max-height:88vh;overflow:auto;border:4px solid var(--ink);border-radius:50%;background:var(--bg0);color:var(--ink);padding:72px 78px;box-shadow:none}
+dialog::backdrop{background:rgba(10,10,10,.72)}
+dialog h2{font:700 31px/1.34 var(--sans);margin:0 0 10px;text-align:center}dialog p{font-size:16px;line-height:1.6;margin:0 0 12px;text-align:center}.dialog-actions{display:flex;justify-content:center;margin-top:18px}
+.toast{position:fixed;z-index:10;left:20px;bottom:20px;width:280px;height:280px;border:4px solid var(--ink);border-radius:50%;background:var(--ink);color:var(--bg0);display:grid;place-items:center;text-align:center;padding:54px;font-size:15px;line-height:1.5}.toast[hidden]{display:none}
+@media(max-width:1050px){.intro{grid-column:1/span 6}.programme{grid-column:7/span 6}.rooms{grid-column:1/span 6}.viewer{grid-column:7/span 6}.moire{grid-column:1/span 7}.side-stack{grid-column:8/span 5}}
+@media(max-width:900px){.constellation{grid-template-columns:minmax(0,1fr);gap:26px}.constellation>*{grid-column:1 !important}.intro,.programme,.viewer,.moire,.waitlist,.info,.rsvp{width:min(100%,560px);aspect-ratio:1;min-height:0;padding:44px 42px;border-radius:50%;margin:0 auto}.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.room-disc{width:100%;aspect-ratio:1;min-height:0;border-radius:50%;padding:34px 26px;margin:0!important}.side-stack{gap:22px}.seat-loading{width:min(100%,250px);height:auto;aspect-ratio:1}.rsvp{padding:54px 100px}.rsvp form{grid-template-columns:repeat(2,minmax(0,1fr))}.rsvp-art{left:8px;top:50%;right:auto;bottom:auto;width:72px;height:72px;transform:translateY(-50%)}.hero{height:540px}.hero-orbit{left:4%;width:55vw}.title-disc{padding:44px}.date-disc{width:170px;height:170px;margin-top:260px}.date-disc b{font-size:38px}}
+@media(max-width:720px){.hero{height:auto;overflow:visible;background:#fff}.top-orbit{position:relative;left:auto;top:auto;transform:none;width:100%;padding:12px 16px;background:#fff}.brand-disc{width:92px;height:92px}.nav-disc{width:72px;height:72px}.hero-img{position:relative;height:250px;object-position:60% 48%}.hero-orbit{position:relative;left:auto;top:auto;width:calc(100% - 32px);margin:-42px auto 20px;flex-direction:column;align-items:center;gap:14px}.title-disc{flex:0 0 auto;width:min(100%,358px);height:358px;aspect-ratio:1;min-height:0;padding:66px 54px;overflow-y:auto;justify-content:flex-start}h1{font-size:36px}.lead{font-size:16px}.date-disc{width:170px;height:170px;margin:0}.field-band{padding:36px 0 56px}.constellation{gap:22px}.intro,.programme,.viewer,.moire,.waitlist,.info,.rsvp{width:min(100%,358px);aspect-ratio:1;min-height:0;padding:66px 54px;border-radius:50%;overflow-y:auto;justify-content:flex-start;scrollbar-width:thin}.intro h2,.rsvp h2{font-size:27px}.programme{padding:64px 46px}.programme h2{font-size:24px}.table-scroll{margin:0;width:100%}table{min-width:0}th,td{padding:5px 2px;font-size:13px}.rooms{grid-template-columns:1fr}.room-disc{width:min(100%,260px);min-height:0;margin:0 auto!important;aspect-ratio:1;padding:52px 40px;overflow-y:auto;justify-content:flex-start}.viewer{padding:62px 46px}.viewer-image{width:130px;height:130px}.viewer-tabs [role=tab]{width:48px;height:48px}.moire{padding:64px 42px}.moire-stage{width:112px;height:112px}.moire-read{gap:12px}.moire-read b{font-size:21px}.moire-preview{right:-6px;bottom:-6px;width:46px;height:46px}.side-stack{gap:18px}.waitlist{padding:64px 46px}.seat-loading{width:min(100%,250px)}.rsvp{padding:64px 42px}.rsvp form{width:100%;grid-template-columns:1fr}.rsvp-art{position:relative;left:auto;top:auto;right:auto;bottom:auto;transform:none;margin:14px auto 0;width:70px;height:70px}.rsvp-foot{text-align:center}.form-actions{padding-top:16px}.btn{font-size:14px;padding:0 12px}dialog{padding:54px 46px;border-radius:50%}.toast{width:240px;height:240px;padding:46px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="hero" id="top" aria-labelledby="page-title">
+  <img class="hero-img" src="assets/canvas-01-s1.webp" alt="ทรงกลมลายตารางลอยเหนือลานลายกระจายและวงแหวนหมุน">
+  <header class="top-orbit" aria-label="ห้องทดลองสายตา">
+    <a class="round brand-disc" href="#top" aria-label="ห้องทดลองสายตา หน้าแรก"><small>LAB</small>ห้องทดลอง<br>สายตา</a>
+    <nav class="nav-orbit" aria-label="การนำทางหลัก">
+      <a class="nav-disc" href="#top" aria-current="page">คำเชิญ</a>
+      <a class="nav-disc" href="#rooms">สามห้อง</a>
+      <a class="nav-disc" href="#rsvp">ตอบรับ</a>
+    </nav>
+  </header>
+  <div class="hero-orbit">
+    <div class="round title-disc">
+      <span class="kicker">OPENING NIGHT · 23.12.2026</span>
+      <h1 id="page-title">เห็นต่างกัน<br>ไม่ใช่เรื่องผิด</h1>
+      <p class="lead">คืนเปิดนิทรรศการที่ชวนคุณลองมองเส้นชุดเดียวกัน แล้วเลือกเส้นทางชมที่อยากลอง</p>
+    </div>
+    <div class="round dark date-disc"><b>23<br>12</b><span>19:00–22:00<br>ห้องทดลองสายตา</span></div>
+  </div>
+</section>
+
+<main>
+  <section class="field-band" aria-label="รายละเอียดงานและแบบตอบรับ">
+    <div class="constellation">
+      <div class="round intro" id="invitation">
+        <span class="eyebrow">YOU ARE INVITED</span>
+        <h2>คืนเดียว<br>หกภาพลวงตา</h2>
+        <p>เดินชมสามห้องที่เปลี่ยนเส้นตรงให้โค้งและทำให้พื้นที่เรียบดูมีมิติ ทุกห้องมีคนนำชมสั้น ๆ และมีจุดให้คุณลองขยับภาพด้วยมือ</p>
+        <button class="btn" type="button" data-open-dialog>อ่านวิธีเดินทาง</button>
+      </div>
+
+      <div class="round dark programme" id="programme">
+        <h2>รอบคืนเปิดงาน</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>เวลา</th><th>ห้อง</th><th class="num">ที่นั่ง</th><th>สถานะ</th></tr></thead>
+            <tbody>
+              <tr><td>19:00</td><td>รับเชิญ</td><td class="num">40</td><td><span class="status-pill">เปิดรับ</span></td></tr>
+              <tr><td>19:30</td><td>วงซ้อน</td><td class="num">18</td><td><span class="status-pill">เปิดรับ</span></td></tr>
+              <tr><td>20:15</td><td>มัวเร่</td><td class="num">6</td><td><span class="status-pill wait">ใกล้เต็ม</span></td></tr>
+              <tr><td>21:00</td><td>คุยกับศิลปิน</td><td class="num">24</td><td><span class="status-pill">เปิดรับ</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rooms" id="rooms" role="group" aria-label="สามห้องชม">
+        <div class="round room-disc"><span class="num">01</span><h3>วงซ้อน</h3><p>ขยับตารางสองชุดแล้วดูแถบใหม่เกิดขึ้น</p></div>
+        <div class="round dark room-disc"><span class="num">02</span><h3>เส้นเท่ากัน</h3><p>สองงบเท่ากันทำไมดูต่างกัน</p></div>
+        <div class="round room-disc"><span class="num">03</span><h3>เลขในเส้น</h3><p>ซ่อนตัวเลขไว้ในช่องแถบแล้วค่อยเผย</p></div>
+      </div>
+
+      <div class="round viewer" aria-labelledby="viewer-title">
+        <h2 id="viewer-title" style="font-size:26px;margin-bottom:10px">เลือกภาพก่อนมา</h2>
+        <div class="viewer-tabs" role="tablist" aria-label="ตัวอย่างภาพในนิทรรศการ">
+          <button type="button" role="tab" id="tab-1" aria-label="ดูภาพที่ 1" aria-selected="true" aria-controls="panel-1">01</button>
+          <button type="button" role="tab" id="tab-2" aria-label="ดูภาพที่ 2" aria-selected="false" aria-controls="panel-2" tabindex="-1">02</button>
+          <button type="button" role="tab" id="tab-3" aria-label="ดูภาพที่ 3" aria-selected="false" aria-controls="panel-3" tabindex="-1">03</button>
+        </div>
+        <div class="viewer-image"><img id="viewerImg" src="assets/canvas-03-s3.webp" alt="ตารางวงซ้อนเยื้องกันเห็นแถบมัวเร่"></div>
+        <div class="viewer-copy" id="panel-1" role="tabpanel" aria-labelledby="tab-1"><h3>ตะแกรงเยื้อง</h3><p>ตารางวงสองชุดเยื้องกันแล้วเกิดแถบใหม่ให้เห็น</p></div>
+        <div class="viewer-copy" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden><h3>หกวงอคติ</h3><p>วงกลมหกแบบชวนให้ตาหลงทางต่างกัน</p></div>
+        <div class="viewer-copy" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden><h3>เลขในแถบ</h3><p>เส้นตั้งที่เปลี่ยนเฟสจะค่อย ๆ เผยตัวเลขหนึ่งตัว</p></div>
+      </div>
+
+      <div class="round moire" aria-labelledby="moire-title">
+        <h2 id="moire-title">ลองขยับระยะเยื้อง</h2>
+        <p>ตั้งระยะระหว่างตารางสองชุด ระบบจะนับแถบมัวเร่และเลือกความยาวรอบชมให้</p>
+        <div class="moire-stage" aria-hidden="true"><div class="moire-lens" id="moireLens"><div class="rings one"></div><div class="rings two"></div></div><div class="moire-preview"><img id="moirePreview" src="assets/canvas-03-s3.webp" alt=""></div></div>
+        <div class="moire-read" aria-live="polite"><div><span>ระยะเยื้อง</span><b id="gapRead">18 หน่วย</b></div><div><span>แถบมัวเร่</span><b id="fringeRead">3</b></div></div>
+        <div class="moire-control">
+          <label for="gapRange">ระยะเยื้อง 0–36 หน่วย</label>
+          <input id="gapRange" type="range" min="0" max="36" step="6" value="18" aria-label="ระยะเยื้องของตารางวง" aria-valuetext="เยื้อง 18 หน่วย เห็นแถบมัวเร่ 3 แถบ">
+          <div class="moire-scale"><span>0</span><span>18</span><span>36 หน่วย</span></div>
+        </div>
+        <div class="plan-strip"><span>รอบชม <b id="durRead">60 นาที</b></span><span>ค่าที่นั่ง <b id="priceRead">480 บาท</b></span></div>
+      </div>
+
+      <div class="side-stack">
+        <div class="round waitlist">
+          <h3>ยังไม่มีรายชื่อผู้ตอบรับ</h3>
+          <p>รายการจะปรากฏในวงนี้หลังยืนยันคำเชิญ</p>
+          <a class="btn primary" href="#rsvp">ตอบรับตอนนี้</a>
+        </div>
+        <div class="round dark seat-loading" role="status" aria-busy="true">
+          <div><b>กำลังตรวจที่นั่งรอบ 20:15</b><p>รอข้อมูลจากห้องมัวเร่</p></div>
+        </div>
+        <div class="round info">
+          <h3>ก่อนออกจากบ้าน</h3>
+          <p>สถานีรถไฟใต้ดินใกล้ที่สุดอยู่ห่าง 350 เมตร และมีลิฟต์สำหรับผู้ใช้รถเข็น</p>
+          <button class="btn" type="button" data-open-dialog>ดูผังห้อง</button>
+        </div>
+      </div>
+
+      <div class="round rsvp" id="rsvp" aria-labelledby="rsvp-title">
+        <h2 id="rsvp-title">รับคำเชิญ</h2>
+        <p>เลือกเส้นทางชมที่ต้องการ เราจะส่งเวลาและรายละเอียดการเดินทางไปยังอีเมลของคุณ</p>
+        <form id="rsvpForm" novalidate>
+          <div class="field"><label for="guestName">ชื่อผู้มา</label><input id="guestName" type="text" value="คุณอรุณี" placeholder="ชื่อและนามสกุล"><p class="help">แสดงบนป้ายชื่อที่โต๊ะต้อนรับ</p></div>
+          <div class="field"><label for="rsvpEmail">อีเมลยืนยัน</label><input id="rsvpEmail" type="text" value="guest@" aria-invalid="true" aria-describedby="rsvpEmailError"><p class="error" id="rsvpEmailError">ไม่ผ่าน · ต้องมีชื่อโดเมนหลังเครื่องหมาย @</p></div>
+          <div class="field"><label for="visitSelect">เส้นทางชม</label><select id="visitSelect"><option value="45">45 นาที · 350 บาท</option><option value="60" selected>60 นาที · 480 บาท</option><option value="75">75 นาที · 620 บาท</option></select><p class="help" id="visitHelp">ปรับได้จากวงมัวเร่ด้านบน</p></div>
+          <label class="check"><input id="consent" type="checkbox" checked> ยินยอมให้ส่งรายละเอียดงานทางอีเมล</label>
+          <div class="form-actions"><button class="btn primary" type="submit" id="submitRsvp" disabled>ยืนยันการตอบรับ</button><button class="btn" type="button" id="saveRsvp">บันทึกไว้ก่อน</button><button class="btn text" type="button" id="emailLink">ขอลิงก์ทางอีเมล</button></div>
+          <p class="form-state" id="formState">แบบร่าง · ต้องแก้ไขอีเมลก่อนยืนยัน</p>
+        </form>
+        <div class="rsvp-art"><img src="assets/canvas-08-s8.webp" alt="จุดแดงกลางวงแหวนจุดสีเทา"></div>
+        <p class="rsvp-foot">ข้อมูลตัวอย่างสำหรับสาธิต · งานนี้เป็นกิจกรรมสมมติ ไม่มีการรับชำระเงินจริง</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="travelDialog" aria-labelledby="dialogTitle">
+  <h2 id="dialogTitle">ผังห้องและทางเข้า</h2>
+  <p>ทางเข้าอยู่ฝั่งทิศเหนือ ผ่านประตูกระจกเข้าสู่โถงรับเชิญ ห้องวงซ้อนอยู่ทางซ้าย ห้องเส้นเท่ากันอยู่ตรงกลาง และห้องเลขในเส้นอยู่ทางขวา มีลิฟต์และทางลาดเชื่อมทุกห้อง</p>
+  <div class="dialog-actions"><button class="btn primary" type="button" data-close-dialog>เข้าใจแล้ว</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+const gapRange=document.getElementById('gapRange'),gapRead=document.getElementById('gapRead'),fringeRead=document.getElementById('fringeRead'),durRead=document.getElementById('durRead'),priceRead=document.getElementById('priceRead'),visitSelect=document.getElementById('visitSelect'),viewerImg=document.getElementById('viewerImg'),moireLens=document.getElementById('moireLens');
+function paintGap(quiet=false){const gap=+gapRange.value,fr=Math.round(gap/6),short=gap<=6,long=gap>=30,min=short?45:long?75:60,price=short?350:long?620:480;gapRead.textContent=gap+' หน่วย';fringeRead.textContent=fr;durRead.textContent=min+' นาที';priceRead.textContent=price+' บาท';moireLens.style.setProperty('--shift',gap);gapRange.setAttribute('aria-valuetext','เยื้อง '+gap+' หน่วย เห็นแถบมัวเร่ '+fr+' แถบ');visitSelect.value=String(min);document.getElementById('moirePreview').src=short?'assets/canvas-06-s6.webp':long?'assets/canvas-05-s5.webp':'assets/canvas-03-s3.webp';if(!quiet)say('ระยะเยื้อง '+gap+' หน่วย เห็นแถบมัวเร่ '+fr+' แถบ รอบชม '+min+' นาที')}
+function say(msg){const t=document.getElementById('toast');t.textContent=msg;t.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>t.hidden=true,5000)}
+gapRange.addEventListener('input',()=>paintGap());
+visitSelect.addEventListener('change',()=>{const v=+visitSelect.value;gapRange.value=String(v===45?0:v===60?18:36);paintGap();});
+const tabs=[...document.querySelectorAll('[role=tab]')],imgs=['assets/canvas-03-s3.webp','assets/canvas-05-s5.webp','assets/canvas-06-s6.webp'],alts=['ตารางวงซ้อนเยื้องกันเห็นแถบมัวเร่','หกวงอคติบนพื้นจุด','เส้นตั้งซ่อนตัวเลขไว้หนึ่งตัว'];
+function selectTab(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});viewerImg.src=imgs[i];viewerImg.alt=alts[i]}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>selectTab(i));t.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();const j=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[j].focus();selectTab(j)}})});
+const email=document.getElementById('rsvpEmail'),emailError=document.getElementById('rsvpEmailError'),consent=document.getElementById('consent'),submit=document.getElementById('submitRsvp'),formState=document.getElementById('formState');
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+function validate(){const ok=validEmail(email.value.trim());email.setAttribute('aria-invalid',String(!ok));emailError.hidden=ok;if(!ok)emailError.textContent='ไม่ผ่าน · ต้องมีชื่อโดเมนหลังเครื่องหมาย @';submit.disabled=!(ok&&consent.checked);formState.textContent=ok&&consent.checked?'พร้อมยืนยัน · ยังไม่ตัดเงิน':'แบบร่าง · ต้องแก้ไขอีเมลก่อนยืนยัน'}
+email.addEventListener('input',validate);consent.addEventListener('change',validate);
+document.getElementById('rsvpForm').addEventListener('submit',e=>{e.preventDefault();validate();if(!submit.disabled){say('ยืนยันคำเชิญแล้ว · รอบ '+visitSelect.value+' นาที');document.querySelector('.waitlist h3').textContent='มีรายชื่อผู้ตอบรับ 1 คน';document.querySelector('.waitlist p').textContent='คุณ '+document.getElementById('guestName').value.replace(/^คุณ/,'')+' · รอบ '+visitSelect.value+' นาที'}});
+document.getElementById('saveRsvp').addEventListener('click',()=>say('บันทึกไว้ก่อนแล้ว · ยังไม่ยืนยันที่นั่ง'));
+document.getElementById('emailLink').addEventListener('click',()=>say('ส่งลิงก์ไปยังอีเมลแล้ว · กรุณาตรวจกล่องจดหมาย'));
+const dialog=document.getElementById('travelDialog');document.querySelectorAll('[data-open-dialog]').forEach(b=>b.addEventListener('click',()=>dialog.showModal()));document.querySelectorAll('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>dialog.close()));
+paintGap(true);validate();
+</script>
+</body>
+</html>

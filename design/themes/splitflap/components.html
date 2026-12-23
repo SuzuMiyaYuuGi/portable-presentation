@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สถานีปลายฟ้า — เที่ยวบินเย็นนี้</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=K2D:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--a1:#ffc21a;--a2:#e2483d;--a3:#f4f1e6;--bg0:#0e0f11;--bg1:#17191d;--ink:#f4f1e6;--muted:#b9b5a8;--line:rgba(244,241,230,.18);--soft:#252a30;--dark:#101214;--sans:"K2D","Leelawadee UI",sans-serif;--num:"Big Shoulders Display",sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.5 var(--sans)}
+button,input,select{font:inherit}
+button,a,input,select,[role=tab]{touch-action:manipulation}
+.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+.topbar{min-height:60px;border-bottom:2px solid #2c3136;background:#0b0c0e}
+.topbar .wrap{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:17px}
+.brand svg{width:29px;height:29px;color:var(--ink)}
+nav{display:flex;gap:4px}
+nav a{min-height:46px;display:grid;place-items:center;padding:0 13px;color:var(--muted);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{color:var(--a1);border-bottom-color:var(--a1)}
+.board-page{padding:30px 0 54px}
+.board-shell{position:relative;padding:6px;background:linear-gradient(#3b4147,#171c20);border:2px solid #090a0b;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.board{background:#0e1013;border:2px solid #30363c;box-shadow:inset 0 0 0 1px rgba(244,241,230,.12)}
+.board-top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px 24px;border-bottom:2px solid var(--a1);background:#121417}
+.board-title{display:flex;align-items:center;gap:18px}
+.board-title .num{font:800 66px/1 var(--num);color:var(--a1);letter-spacing:-.02em}
+.board-title h1{font:700 clamp(30px,3.4vw,44px)/1.34 var(--sans);margin:0}
+.board-title p{font-size:14px;color:var(--muted);margin:1px 0 0}
+.board-stamp{padding:9px 12px;border:2px solid var(--a1);color:var(--a1);font-weight:700;white-space:nowrap}
+.tabs{display:flex;gap:4px;padding:8px 14px 0;background:#14171a;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{min-height:46px;padding:0 15px;border:0;border-top:3px solid transparent;background:#171a1e;color:var(--muted);font-weight:600;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink);background:var(--soft)}.tab[aria-selected=true]{border-top-color:var(--a1);background:var(--a1);color:var(--bg0)}
+.panel{padding:14px}
+.table-wrap{overflow-x:auto;border:2px solid #2e3338;background:#0b0d0f}
+.flight-table{width:100%;min-width:760px;border-collapse:collapse}
+.flight-table thead th{height:42px;padding:0 12px;background:#14181c;border-bottom:2px solid var(--a1);color:var(--a1);text-align:left;font-size:14px}
+.flight-table thead th.num{text-align:right}
+.flight-table tbody tr.flight > td{padding:0;border-bottom:1px solid var(--line)}
+.flight-button{width:100%;min-height:54px;padding:0 12px;border:0;background:#0f1215;color:var(--ink);display:grid;grid-template-columns:1.14fr .82fr .54fr .94fr 1.08fr;align-items:center;text-align:left;cursor:pointer}
+.flight-button:hover{background:#171b1f}.flight-button[aria-expanded=true]{background:#22262a;box-shadow:inset 4px 0 var(--a1)}
+.flight-button span{padding:0 8px;white-space:nowrap;font-weight:600}
+.flight-button .big{font:800 24px/1 var(--num);letter-spacing:.02em}.flight-button .num{text-align:right}
+.flight-button .cell{display:inline-block;padding:5px 7px;margin:0 2px;background:linear-gradient(#252a30,#111316);border:1px solid #3b4249;border-top-color:#4e565e;border-bottom-color:#060708;font:800 22px/1 var(--num);color:var(--ink)}
+.flight-button .state::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--a1);margin-right:8px}
+.flight-button .state.late{color:var(--a2)}.flight-button .state.late::before{background:var(--a2)}
+.flight-button .state.go::before{background:var(--ink)}
+.drawer-row>td{padding:0;background:#171a1e;border-bottom:2px solid var(--a1)}
+.drawer{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr);gap:24px;padding:18px 22px}
+.drawer[hidden]{display:none}
+.drawer img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;border:1px solid var(--a1)}
+.drawer-info h2{font:700 30px/1.34 var(--sans);margin:0 0 4px}
+.drawer-info p{color:var(--muted);margin:0 0 12px}
+.readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#343b42;border:1px solid #343b42;margin-bottom:14px}
+.readouts div{padding:10px;background:#101214;min-width:0}
+.readouts span{display:block;color:var(--muted);font-size:13px}
+.readouts b{display:block;color:var(--a1);font:800 30px/1.2 var(--num);white-space:nowrap}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.field{display:grid;gap:5px}
+.field.full{grid-column:1/-1}.field label{font-weight:600}.field small{font-size:14px;color:var(--muted)}
+.field input[type=text],.field input[type=tel],.field select{min-height:48px;width:100%;padding:0 12px;border:2px solid #555e67;background:var(--bg1);color:var(--ink)}
+.field.bad input{border-left:4px solid var(--a2)}.error-note{font-size:14px;color:var(--ink)}
+.check{min-height:44px;display:flex;align-items:center;gap:9px}.check input{width:22px;height:22px;accent-color:var(--a1)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:24px 0 0}
+.btn{min-height:48px;padding:0 15px;border:2px solid var(--a1);border-radius:0;background:var(--bg1);color:var(--ink);font-weight:600;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--soft)}.btn.primary{background:var(--a1);border-color:var(--a1);color:var(--bg0)}.btn.primary:hover{background:#ffd45e}
+.btn.text{border-color:transparent;background:transparent;color:var(--ink);text-decoration:underline;text-decoration-color:var(--a1);text-decoration-thickness:2px;text-underline-offset:4px}
+.btn.text:hover{color:var(--a1);background:transparent}.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{background:var(--bg1);border-color:#2c3136;color:var(--muted);cursor:not-allowed}
+:is(button,a,input,select,[role=tab]):focus-visible{outline:4px solid var(--a1);outline-offset:4px;box-shadow:0 0 0 6px var(--bg0)}
+.loading{display:flex;align-items:center;gap:12px;min-height:52px;margin-top:8px;padding:10px 12px;border-top:3px solid var(--a1);background:var(--bg0)}
+.loading[hidden]{display:none}
+.flip-load{display:flex;gap:3px}.flip-load i{width:18px;height:24px;background:#252a30;border:1px solid #4a525a;color:var(--a1);display:grid;place-items:center;font:800 18px/1 var(--num)}
+.empty{min-height:260px;display:grid;place-items:center;text-align:center;padding:26px}
+.empty-board{display:flex;gap:5px}.empty-board i{width:36px;height:48px;border:1px solid #4a525a;background:#171a1e;color:var(--a1);display:grid;place-items:center;font:800 34px/1 var(--num)}
+.empty h3{font:700 26px/1.34 var(--sans);margin:14px 0 4px}.empty p{color:var(--muted);margin:0 0 16px}
+.footer{padding:24px 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:14px}
+.footer strong{color:var(--ink)}
+dialog{width:min(560px,calc(100% - 30px));padding:26px;border:2px solid var(--a1);border-radius:0;background:var(--bg1);color:var(--ink);box-shadow:10px 10px 0 rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog h2{font:700 32px/1.34 var(--sans);margin:0 48px 8px 0}dialog p{color:var(--muted)}
+.dialog-close{position:absolute;right:16px;top:16px;width:48px;height:48px;border:2px solid var(--a1);background:var(--bg0);color:var(--ink);font-weight:700}
+.receipt{list-style:none;padding:14px;margin:18px 0;background:var(--bg0)}
+.receipt li{display:flex;justify-content:space-between;gap:14px;padding:7px 0}.receipt strong{color:var(--a1);white-space:nowrap}
+.dialog-actions{display:flex;gap:10px;flex-wrap:wrap;padding:24px 0 0}
+.toast{position:fixed;left:24px;bottom:24px;max-width:360px;padding:14px 16px;border:2px solid #282d33;border-top:4px solid var(--a1);background:var(--bg1);color:var(--ink);z-index:20;box-shadow:8px 8px 0 rgba(0,0,0,.36)}
+.toast[hidden]{display:none}
+@media(max-width:900px){.drawer{grid-template-columns:1fr}.readouts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.wrap{width:calc(100% - 24px)}.topbar .wrap{min-height:62px}.brand{font-size:15px}nav a{padding:0 9px;font-size:14px}nav a:not([aria-current]){display:none}.board-page{padding:18px 0 42px}.board-top{padding:14px;display:block}.board-title .num{font-size:48px}.board-title h1{font-size:30px}.board-stamp{display:inline-block;margin-top:8px}.panel{padding:8px}.drawer{padding:14px}.readouts{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.actions{display:grid}.actions .btn{width:100%}.footer{display:block;padding:22px 18px}.toast{left:12px;right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 12 22 3l-6 18-3.4-7.5L2 12Zm10.6 1.5L18 5.5l-9 5.2 3.6 2.8Z"/></svg>สถานีปลายฟ้า</a><nav aria-label="เมนูหลัก"><a href="#board" aria-current="page">เที่ยวบินเย็นนี้</a><a href="#board">ขาเข้า</a><a href="#board">ประตู</a></nav></div></header>
+<main class="board-page" id="top"><div class="wrap board-shell"><section class="board" id="board" aria-labelledby="board-title"><header class="board-top"><div class="board-title"><span class="num">06</span><div><h1 id="board-title">เที่ยวบินเย็นนี้</h1><p>สถานีปลายฟ้า · เวลา ราคา และสถานะเป็นข้อมูลสาธิต</p></div></div><span class="board-stamp">บอร์ดมีชีวิต</span></header>
+<div class="tabs" role="tablist" aria-label="ทิศทางเที่ยวบิน"><button class="tab" role="tab" id="tab1" aria-selected="true" aria-controls="panel1">ขาออก</button><button class="tab" role="tab" id="tab2" aria-selected="false" aria-controls="panel2" tabindex="-1">ขาเข้า</button><button class="tab" role="tab" id="tab3" aria-selected="false" aria-controls="panel3" tabindex="-1">ยกเลิกแล้ว</button></div>
+<div class="panel" role="tabpanel" id="panel1" aria-labelledby="tab1"><div class="table-wrap"><table class="flight-table"><thead><tr><th>ปลายทาง</th><th>ออก</th><th>ประตู</th><th class="num">ราคา/คน</th><th>สถานะ</th></tr></thead><tbody>
+<tr class="flight"><td colspan="5"><button class="flight-button" type="button" aria-expanded="true" aria-controls="drawer1" data-row="0"><span>เกาะแก้ว</span><span><b class="cell">17</b><b class="cell">:</b><b class="cell">40</b></span><span><b class="cell">G</b><b class="cell">2</b></span><span class="num">฿2,480</span><span class="state">ตรงเวลา</span></button></td></tr>
+<tr class="drawer-row"><td colspan="5"><div class="drawer" id="drawer1"><div><img src="assets/canvas-01-s1.webp" alt="กระดานเที่ยวบินกว้างในอาคารสนามบินยามค่ำ"><h2>17:40 · เกาะแก้ว</h2><p>ประตู G2 · เดินจากจุดตรวจ 4 นาที · เริ่มขึ้นเครื่อง 17:10</p></div><form class="form" id="ticketForm"><div class="field"><label for="passenger">ชื่อผู้เดินทาง</label><input id="passenger" type="text" value="คุณธนา" aria-describedby="passengerHelp"><small id="passengerHelp">ชื่อจะพิมพ์บนตั๋วและรายการผู้โดยสาร</small></div><div class="field"><label for="fareClass">ชั้นโดยสาร</label><select id="fareClass"><option>ประหยัด · ฿2,480</option><option>ยืดหยุ่น · ฿3,200</option></select></div><div class="field full bad"><label for="phone">เบอร์โทรติดต่อ</label><input id="phone" type="tel" value="08" aria-invalid="true" aria-describedby="phoneError"><div class="error-note" id="phoneError">ไม่ผ่าน · กรุณาใส่เบอร์โทรให้ครบ 10 หลัก</div></div><label class="check full"><input type="checkbox" id="bag" checked><span>มีกระเป๋าใบใหญ่หนึ่งใบไม่เกิน 7 กก.</span></label><div class="actions"><button class="btn primary" type="button" id="openTicket">ตรวจตั๋วก่อนยืนยัน</button><button class="btn" type="button" id="checkSeats">ตรวจที่นั่ง</button><button class="btn text" type="button" id="rules">เงื่อนไขผู้โดยสาร</button><button class="btn" type="button" disabled>ชำระเงินแล้ว</button></div><div class="loading" id="seatLoading" hidden aria-live="polite"><span class="flip-load" aria-hidden="true"><i>–</i><i>–</i></span><span>กำลังอ่านบอร์ดและตรวจที่นั่ง…</span></div></form></div></td></tr>
+<tr class="flight"><td colspan="5"><button class="flight-button" type="button" aria-expanded="false" aria-controls="drawer2" data-row="1"><span>หมู่บ้านคลื่น</span><span><b class="cell">18</b><b class="cell">:</b><b class="cell">15</b></span><span><b class="cell">G</b><b class="cell">5</b></span><span class="num">฿1,960</span><span class="state go">ขึ้นเครื่อง</span></button></td></tr>
+<tr class="drawer-row"><td colspan="5"><div class="drawer" id="drawer2" hidden><div><img src="assets/canvas-02-s2.webp" alt="กระดาน เที่ยวบิน ยาวในอาคารสนามบิน"><h2>18:15 · หมู่บ้านคลื่น</h2><p>ประตู G5 · เดินจากจุดตรวจ 7 นาที · เริ่มขึ้นเครื่อง 17:45</p></div><div class="readouts"><div><span>ออก</span><b>18:15</b></div><div><span>ถึง</span><b>19:05</b></div><div><span>ประตู</span><b>G5</b></div><div><span>ที่นั่งว่าง</span><b>8</b></div></div></div></td></tr>
+<tr class="flight"><td colspan="5"><button class="flight-button" type="button" aria-expanded="false" aria-controls="drawer3" data-row="2"><span>ทุ่งไผ่</span><span><b class="cell">18</b><b class="cell">:</b><b class="cell">50</b></span><span><b class="cell">G</b><b class="cell">1</b></span><span class="num">฿2,240</span><span class="state late">เลื่อน 30 นาที</span></button></td></tr>
+<tr class="drawer-row"><td colspan="5"><div class="drawer" id="drawer3" hidden><div><img src="assets/canvas-03-s3.webp" alt="บอร์ดประตูในอาคารสนามบินกลางคืน"><h2>19:20 · ทุ่งไผ่</h2><p>ประตู G1 ·เวลา เลื่อน 30 นาทีจากกำหนดเดิม · รอประกาศเพิ่มเติม</p></div><div class="readouts"><div><span>ออกใหม่</span><b>19:20</b></div><div><span>ถึง</span><b>20:25</b></div><div><span>ประตู</span><b>G1</b></div><div><span>สถานะ</span><b>รอ</b></div></div></div></td></tr>
+<tr class="flight"><td colspan="5"><button class="flight-button" type="button" aria-expanded="false" aria-controls="drawer4" data-row="3"><span>ดาวเหนือ</span><span><b class="cell">21</b><b class="cell">:</b><b class="cell">05</b></span><span><b class="cell">G</b><b class="cell">6</b></span><span class="num">฿3,120</span><span class="state">ตรงเวลา</span></button></td></tr>
+<tr class="drawer-row"><td colspan="5"><div class="drawer" id="drawer4" hidden><div><img src="assets/canvas-06-s6.webp" alt="ห้านาฬิกาเมืองในอาคารสนามบิน"><h2>21:05 · ดาวเหนือ</h2><p>ประตู G6 · เดินจากจุดตรวจ 9 นาที · เริ่มขึ้นเครื่อง 20:35</p></div><div class="readouts"><div><span>ออก</span><b>21:05</b></div><div><span>ถึง</span><b>22:00</b></div><div><span>ประตู</span><b>G6</b></div><div><span>ที่นั่งว่าง</span><b>3</b></div></div></div></td></tr>
+</tbody></table></div></div>
+<div class="panel" role="tabpanel" id="panel2" aria-labelledby="tab2" hidden><div class="table-wrap"><table class="flight-table"><thead><tr><th>ต้นทาง</th><th>ถึง</th><th>ประตู</th><th class="num">ที่นั่งว่าง</th><th>สถานะ</th></tr></thead><tbody><tr class="flight"><td><span class="big">เกาะแก้ว</span></td><td><span class="cell">18</span><span class="cell">:</span><span class="cell">35</span></td><td><span class="cell">G</span><span class="cell">2</span></td><td class="num">12</td><td>ตรงเวลา</td></tr></tbody></table></div></div>
+<div class="panel" role="tabpanel" id="panel3" aria-labelledby="tab3" hidden><div class="empty"><div class="empty-board" aria-hidden="true"><i>–</i><i>–</i><i>–</i></div><div><h3>ยังไม่มีเที่ยวที่ยกเลิก</h3><p>หากเวลาเปลี่ยน บอร์ดจะย้ายเที่ยวมาไว้ที่นี่พร้อมเหตุผล</p></div></div></div>
+</section></div></main>
+<footer class="footer"><span><strong>สถานีปลายฟ้า</strong> · อาคารผู้โดยสารสมมติ</span><span>เวลา ราคา และเที่ยวบินเป็นข้อมูลสาธิต</span></footer>
+<dialog id="ticketDialog" aria-labelledby="dialogTitle"><button class="dialog-close" type="button" aria-label="ปิดหน้าตรวจตั๋ว">×</button><h2 id="dialogTitle">ตรวจตั๋วก่อนยืนยัน</h2><p>ตั๋วรอบนี้ยังไม่ตัดเงินจนกว่าจะยืนยัน</p><ul class="receipt"><li><span>ผู้เดินทาง</span><strong id="dialogName">คุณธนา</strong></li><li><span>ปลายทาง</span><strong>เกาะแก้ว</strong></li><li><span>ประตู</span><strong>G2</strong></li><li><span>ค่าโดยสาร</span><strong id="dialogFare">฿2,480</strong></li></ul><div class="dialog-actions"><button class="btn primary" type="button" id="confirmTicket">ยืนยันตั๋ว</button><button class="btn" type="button" id="backToBoard">กลับไปบอร์ด</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+const $=s=>document.querySelector(s);const flows=[['เกาะแก้ว','17:40','G2',2480,'assets/canvas-01-s1.webp'],['หมู่บ้านคลื่น','18:15','G5',1960,'assets/canvas-02-s2.webp'],['ทุ่งไผ่','18:50','G1',2240,'assets/canvas-03-s3.webp'],['ดาวเหนือ','21:05','G6',3120,'assets/canvas-06-s6.webp']];let chosen=0;
+const rowBtns=[...document.querySelectorAll('[data-row]')];function openRow(i){chosen=i;document.querySelectorAll('.drawer').forEach((d,j)=>{d.hidden=j!==i});rowBtns.forEach((b,j)=>{b.setAttribute('aria-expanded',String(j===i))});const f=flows[i];$('#dialogFare').textContent='฿'+f[3].toLocaleString('th-TH')}
+rowBtns.forEach((b,i)=>{b.addEventListener('click',()=>openRow(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const j=(i+(e.key==='ArrowDown'?1:-1)+rowBtns.length)%rowBtns.length;rowBtns[j].focus();openRow(j)}})});openRow(0);
+const tabs=[...document.querySelectorAll('[role=tab]')];function choose(i,focus=false){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j});if(focus)tabs[i].focus()}tabs.forEach((t,i)=>{t.addEventListener('click',()=>choose(i));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:e.key==='End'?99:e.key==='Home'?-99:0;if(d){e.preventDefault();choose(Math.max(0,Math.min(tabs.length-1,i+d)),true)}})});
+const dialog=$('#ticketDialog');$('#openTicket').addEventListener('click',()=>dialog.showModal());$('#backToBoard').addEventListener('click',()=>dialog.close());$('.dialog-close').addEventListener('click',()=>dialog.close());const toast=$('#toast');function say(t){toast.textContent=t;toast.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>toast.hidden=true,5000)}$('#confirmTicket').addEventListener('click',()=>{dialog.close();say('ออกตั๋วแล้ว ไปที่ประตู '+flows[chosen][2]+' ก่อนเริ่มขึ้นเครื่อง 20 นาที')});$('#checkSeats').addEventListener('click',()=>{const box=$('#seatLoading'),b=$('#checkSeats');box.hidden=false;b.disabled=true;setTimeout(()=>{box.hidden=true;b.disabled=false;say('เที่ยว '+flows[chosen][0]+' ยังมีที่นั่งว่าง 8 ที่')},1100)});$('#rules').addEventListener('click',()=>say('ถึงประตูก่อนปิด 20 นาที และกระเป๋าหนึ่งใบไม่เกิน 7 กิโลกรัม'));$('#passenger').addEventListener('input',()=>$('#dialogName').textContent=$('#passenger').value.trim()||'ผู้เดินทาง');$('#phone').addEventListener('input',()=>{const e=$('#phone'),ok=/^0\d{9}$/.test(e.value.trim());e.setAttribute('aria-invalid',String(!ok));e.closest('.field').classList.toggle('bad',!ok)});
+</script>
+</body>
+</html>

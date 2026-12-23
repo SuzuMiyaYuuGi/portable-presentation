@@ -1,0 +1,19 @@
+/* Luxury Fashion: tokens for any UI. Generated from implement/assets/templates/luxuryfashion.html */
+:root {
+  --a1: #d4af37;
+  --a2: #151515;
+  --a3: #f6e7c1;
+  --grad: linear-gradient(#d4af37,#d4af37);
+  --bg0: #0b0b0b;
+  --bg1: #1b1b1b;
+  --ink: #f8f4eb;
+  --muted: #c9bfae;
+  --line: rgba(212,175,55,.3);
+  --glass: #1b1b1b;
+  --soft: #2d2d2d;
+  --slide-bg: #0b0b0b;
+  --hdr-ink: #f8f4eb;
+  --hdr-muted: #c9bfae;
+  --sans: "Pridi","Leelawadee UI",serif;
+  --display: "Playfair Display","Pridi",serif;
+}

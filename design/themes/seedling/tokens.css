@@ -1,0 +1,19 @@
+/* Growth Lapse: tokens for any UI. Generated from implement/assets/templates/seedling.html */
+:root {
+  --a1: #7fae4a;
+  --a2: #e0a526;
+  --a3: #2f4a2b;
+  --grad: linear-gradient(#7fae4a,#7fae4a);
+  --bg0: #f3efe2;
+  --bg1: #dfe6c4;
+  --ink: #263923;
+  --muted: #54634a;
+  --line: rgba(47,74,43,.28);
+  --glass: #dfe6c4;
+  --soft: #edf0df;
+  --slide-bg: #f3efe2;
+  --hdr-ink: #263923;
+  --hdr-muted: #54634a;
+  --sans: "Mali","Leelawadee UI",sans-serif;
+  --display: "Bitter","Mali",serif;
+}

@@ -1,0 +1,192 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>โต๊ะบริหารเงินสด · ไตรมาส 4</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap">
+<style>
+:root{--a1:#22c55e;--a2:#111b2e;--a3:#f59e0b;--grad:linear-gradient(#22c55e,#22c55e);--bg0:#0b1220;--bg1:#111b2e;--ink:#e7eef9;--muted:#9fb0c8;--line:#24324a;--glass:#111b2e;--soft:#16233a;--slide-bg:#0b1220;--hdr-ink:#e7eef9;--hdr-muted:#9fb0c8;--sans:"Noto Sans Thai","Azeret Mono",sans-serif;--display:"Noto Sans Thai",sans-serif;--mono:"Azeret Mono","Noto Sans Thai",monospace;--dn:#ff8a93;--red:#f4525e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.5 var(--sans)}
+:is(a,button,input,select,summary):focus-visible,[role=tab]:focus-visible{outline:2px solid var(--a3);outline-offset:2px}
+.slip :focus-visible{outline-color:#0b1220}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.up{color:var(--a1)}.dn{color:var(--dn)}
+.desk{display:grid;grid-template:34px 1fr/56px minmax(0,1fr) 240px;min-height:100dvh}
+.strip{grid-column:1/-1;display:flex;background:#060b14;border-bottom:1px solid var(--line);overflow:hidden}
+.name{flex:none;width:360px;display:flex;align-items:center;gap:0;padding-left:12px;background:var(--a3);color:var(--bg0);font:700 13px/1.4 var(--mono);white-space:nowrap}
+.name i{width:34px;height:34px;background:var(--bg0);display:grid;place-items:center;margin-right:12px}.name svg{width:20px;height:20px;fill:none;stroke:var(--a3);stroke-width:2.6}
+.tape{flex:1;overflow:hidden;position:relative}
+.tape div{display:inline-flex;white-space:nowrap;animation:tape 48s linear infinite;height:34px;align-items:center}
+.tape.stop div{animation-play-state:paused}
+.tape:hover div{animation-play-state:paused}
+.tape span{padding:0 22px;border-right:1px solid var(--line);font:400 15px/34px var(--mono)}.tape b{font-weight:700;margin-right:10px}
+@keyframes tape{to{transform:translateX(-50%)}}
+.rail{background:#060b14;border-right:1px solid var(--line)}
+.rail a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:60px;color:var(--muted);text-decoration:none;font:400 13px/1.4 var(--sans);border-left:3px solid transparent}
+.rail svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.rail a:hover{background:var(--soft);color:var(--ink)}
+.rail a[aria-current=page]{border-left-color:var(--a3);color:var(--ink);background:var(--bg1)}
+main{min-width:0;padding:0 0 40px}
+.pad{padding:0 40px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:28px 40px 0;flex-wrap:wrap}
+h1{margin:0;font:700 clamp(28px,3vw,36px)/1.34 var(--sans)}h2{margin:0 0 16px;font:700 26px/1.34 var(--sans)}
+.lab{font:600 13px/1.4 var(--mono);color:var(--muted);letter-spacing:.04em}
+.hero{position:relative;margin-top:24px;padding:20px 40px 160px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--bg0)}
+.hero>img{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;opacity:.9}
+.hero>*:not(img){position:relative}
+.star{font:700 clamp(30px,7vw,92px)/1.3 var(--mono);letter-spacing:-.04em;margin:6px 0}.star small{font-size:.56em;color:var(--muted)}
+.chg{font:600 15px/1.5 var(--mono)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:24px 40px 0}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--a1);border-radius:0;background:var(--a1);color:var(--bg0);font:600 16px/1.5 var(--sans);cursor:pointer;display:inline-flex;align-items:center;transition:background .1s}
+.btn:hover{background:#5ee08e;border-color:#5ee08e}.btn:active{background:var(--ink);border-color:var(--ink)}
+.btn.alt{background:var(--bg1);border-color:var(--muted);color:var(--ink)}.btn.alt:hover{background:var(--soft);border-color:var(--ink)}.btn.alt:active{background:var(--ink);color:var(--bg0)}
+.btn.sell{background:var(--bg0);border-color:var(--red);color:var(--dn)}.btn.sell:hover{background:var(--red);color:var(--bg0)}
+.btn.txt{background:none;border-color:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:4px}.btn.txt:hover{color:var(--a1);background:none}.btn.txt:active{color:var(--a3)}
+.btn:disabled{background:var(--soft);border-color:var(--line);color:var(--muted);pointer-events:none}
+.panes{display:grid;grid-template-columns:repeat(3,1fr);margin:32px 40px 0}
+.pane{border:1px solid var(--line);margin-left:-1px;color:inherit;text-decoration:none}.pane:first-child{margin-left:0}
+.pane header{display:flex;justify-content:space-between;align-items:center;min-height:34px;padding:0 12px;border-bottom:1px solid var(--line);color:var(--muted);font:600 13px/1.4 var(--mono)}
+a.pane:hover header{background:var(--soft)}
+.pane .v{padding:12px;font:700 26px/1.3 var(--mono)}.pane p{margin:0;padding:0 12px 12px;color:var(--muted);font-size:15px}
+section{margin-top:48px;padding:0 40px}
+form{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 32px;max-width:860px}
+.f{display:flex;flex-direction:column;gap:6px}.f label{font:600 13px/1.4 var(--mono);color:var(--muted)}.f small{font-size:14px;color:var(--muted)}
+.input{min-height:48px;padding:0 14px;border:1px solid var(--muted);border-radius:0;background:var(--bg1);color:var(--ink);font:400 16px/1.5 var(--sans);width:100%}
+.input:focus{border-color:var(--a3)}
+.amt{text-align:right;font:700 22px/1.3 var(--mono)}
+.fld{position:relative}.fld .u{position:absolute;left:14px;top:50%;transform:translateY(-50%);font:600 14px var(--mono);color:var(--muted)}
+.f.err .input{border-color:var(--red)}.f.err small{color:var(--dn);font-weight:600;font-size:15px}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--a1)}
+.tabs{display:flex;flex-wrap:wrap;margin-bottom:16px}
+[role=tab]{min-height:44px;padding:0 18px;border:1px solid var(--line);margin-left:-1px;background:var(--bg1);color:var(--ink);font:600 16px/1.5 var(--sans);cursor:pointer}
+[role=tab]:hover{background:var(--soft)}[role=tab][aria-selected=true]{background:var(--a1);border-color:var(--a1);color:var(--bg0)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{padding:8px 10px;border-bottom:2px solid var(--a1);color:var(--muted);text-align:left;font:600 14px/1.5 var(--mono)}
+td{height:40px;padding:0 10px;border-bottom:1px solid var(--line);font:400 15px/1.5 var(--mono)}td.t{font-family:var(--sans);font-size:16px}
+td.r,th.r{text-align:right}tbody tr:nth-child(odd){background:#0f1829}tbody tr:hover{background:var(--soft)}tr.sel td:first-child{box-shadow:inset 3px 0 var(--a3)}
+.st{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:1px solid;font:600 13px/1.4 var(--mono)}
+.st.ok{color:var(--a1)}.st.wait{color:var(--a3)}.st.bad{color:var(--dn)}.st.void{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.box{border:1px solid var(--line);padding:24px;margin-left:-1px}
+.grid{height:90px;background:repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px);border-bottom:1px dashed var(--line);position:relative;margin-bottom:12px}
+.grid::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--muted)}
+.book{grid-row:2;grid-column:3;background:#080e1a;border-left:1px solid var(--line);padding:10px 12px}
+.book h3{margin:0 0 6px;font:600 13px/1.4 var(--mono);color:var(--muted)}
+.lvl{position:relative;display:flex;justify-content:space-between;padding:6px;font:400 15px/1.5 var(--mono)}
+.lvl::before{content:"";position:absolute;inset:2px 0 2px auto;width:var(--q);background:var(--c);opacity:.22}
+.lvl span:first-child{color:var(--c2)}
+.mid{margin:6px 0;padding:8px 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:700 22px/1.3 var(--mono)}.mid small{display:block;font:400 14px var(--sans);color:var(--muted)}
+dialog.slip{width:min(400px,calc(100% - 24px));padding:30px 30px 34px;border:0;border-radius:0;background:#eef1f6;color:#0b1220}
+dialog::backdrop{background:rgba(6,11,20,.8)}
+.slip h2{font:700 22px/1.4 var(--sans);margin:0 40px 14px 0}
+.slip .row{display:flex;justify-content:space-between;gap:12px;font:400 15px/1.6 var(--mono)}.slip .row b.ok{color:#0f6b33}
+.slip hr{border:0;border-top:2px dashed #8b97aa;margin:12px 0}
+.slip .code{height:46px;background:repeating-linear-gradient(90deg,#0b1220 0 3px,transparent 3px 5px,#0b1220 5px 6px,transparent 6px 9px)}
+.slip menu{display:flex;gap:12px;justify-content:flex-end;margin:16px 0 0;padding:0;flex-wrap:wrap}
+.slip .btn{background:#0f6b33;border-color:#0f6b33;color:#fff}.slip .btn.alt{background:#eef1f6;color:#0b1220;border-color:#4b5a70}
+.slip .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font:700 22px var(--mono);cursor:pointer;color:#0b1220}
+#toast{position:fixed;left:0;right:0;top:0;height:48px;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--soft);border-left:3px solid var(--a1);z-index:80;font-size:16px;transform:translateY(-100%);transition:transform .15s}
+#toast.on{transform:none}
+footer{padding:20px 40px;color:var(--muted);font-size:13px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+@media(max-width:1100px){.desk{grid-template-columns:56px minmax(0,1fr)}.book{display:none}.panes,.two{grid-template-columns:1fr}.pane{margin:-1px 0 0}.box{margin:-1px 0 0}form{grid-template-columns:1fr}}
+@media(max-width:720px){
+ .desk{grid-template-columns:1fr;padding-bottom:64px}.name{width:auto;flex:1}.tape{display:none}
+ .rail{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-right:0}
+ .rail a{height:64px;border-left:0;border-top:3px solid transparent}.rail a[aria-current=page]{border-top-color:var(--a3)}
+ .pad,.head,section,footer{padding-left:22px;padding-right:22px}.hero{padding:20px 22px 120px}.hero>img{height:110px}.panes{margin:28px 22px 0}.btns{padding:20px 22px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="desk">
+ <div class="strip"><div class="name"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-9M14 7h6v6"/></svg></i>TREASURY · ภาพรวม</div>
+  <div class="tape" id="tape" aria-hidden="true"><div><span><b>THB/USD</b>34.12 <i class="up" style="font-style:normal">▲ 0.21</i></span><span><b>PROMPT</b>1,204 รายการ <i class="up" style="font-style:normal">▲ 3.4%</i></span><span><b>MMF-A</b>10.482 <i class="dn" style="font-style:normal">▼ 0.02</i></span><span><b>FX-FWD</b>34.40 <i class="up" style="font-style:normal">▲ 0.05</i></span><span><b>THB/USD</b>34.12 <i class="up" style="font-style:normal">▲ 0.21</i></span><span><b>PROMPT</b>1,204 รายการ <i class="up" style="font-style:normal">▲ 3.4%</i></span><span><b>MMF-A</b>10.482 <i class="dn" style="font-style:normal">▼ 0.02</i></span><span><b>FX-FWD</b>34.40 <i class="up" style="font-style:normal">▲ 0.05</i></span></div></div></div>
+
+ <nav class="rail" aria-label="เมนูหลัก">
+  <a href="#top" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l8-6 8 6v10zM9 20v-6h6v6"/></svg>ภาพรวม</a>
+  <a href="#send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>โอนเงิน</a>
+  <a href="#list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6"/></svg>รายการ</a>
+  <a href="#state"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>ตั้งค่า</a>
+ </nav>
+
+ <main id="top">
+  <div class="head"><div><div class="lab">บัญชีหลัก · 14:02:11 น.</div><h1>ยอดเงินสดรวมสิ้นไตรมาส</h1></div><button class="btn alt" type="button" id="pause" aria-pressed="false">หยุดแถบราคา</button></div>
+  <div class="hero"><img src="assets/art-01-s5.svg" alt="" preserveAspectRatio="none">
+   <div class="lab">ยอดสะสมถึง 31 ธ.ค. 2569 · หน่วย บาท</div>
+   <div class="star">12,480,350<small>.25</small></div>
+   <div class="chg up">▲ +18.2% จากไตรมาส 3 (10,556,190.00)</div></div>
+  <div class="btns"><button class="btn" type="button" id="open">ยืนยันการโอน</button><button class="btn alt" type="button">ส่งออกรายงาน</button><button class="btn sell" type="button">ยกเลิกคำสั่ง</button><button class="btn txt" type="button">ดูวิธีคำนวณ</button><button class="btn" type="button" disabled>รอรอบตัดยอด 16:00</button></div>
+
+  <div class="panes">
+   <a class="pane" href="#list"><header><span>เงินเข้าวันนี้</span><span>→</span></header><div class="v up">+2,140,000</div><p>บาท จาก 38 รายการ</p></a>
+   <a class="pane" href="#list"><header><span>เงินออกวันนี้</span><span>→</span></header><div class="v dn">−1,305,500</div><p>บาท จาก 21 รายการ</p></a>
+   <a class="pane" href="#list"><header><span>ค้างชำระ T+1</span><span>→</span></header><div class="v" style="color:var(--a3)">640,000</div><p>บาท ครบกำหนดพรุ่งนี้ 09:00</p></a>
+  </div>
+
+  <section id="send"><h2>โอนระหว่างบัญชี</h2>
+   <form onsubmit="return false" novalidate>
+    <div class="f"><label for="fa">จากบัญชี</label><select class="input" id="fa"><option>บัญชีเดินสะพัด 001-2-34567-8</option><option>บัญชีออมทรัพย์ 002-1-98765-4</option></select></div>
+    <div class="f"><label for="ta">ไปยังบัญชี</label><select class="input" id="ta"><option>บัญชีเงินเดือน 003-3-11111-2</option><option>กองทุนตลาดเงิน MMF-A</option></select></div>
+    <div class="f"><label for="am">จำนวนเงิน</label><div class="fld"><span class="u">บาท</span><input class="input amt" id="am" type="text" value="75,000" aria-describedby="ah"></div><small id="ah">คงเหลือในบัญชี 4,210,000.00 บาท</small></div>
+    <div class="f err"><label for="lm">วงเงินต่อวัน</label><div class="fld"><span class="u">บาท</span><input class="input amt" id="lm" type="text" value="80,000" aria-invalid="true" aria-describedby="lh"></div><small id="lh">เกินวงเงินต่อวัน 50,000 บาท</small></div>
+    <label class="chk" style="grid-column:1/-1"><input type="checkbox" checked> ส่งใบเสร็จทางอีเมลหลังโอนสำเร็จ</label>
+    <div style="grid-column:1/-1"><button class="btn" type="button" id="send">ตรวจสอบรายการ</button></div>
+   </form></section>
+
+  <section id="list"><h2>รายการล่าสุด</h2>
+   <div class="tabs" role="tablist" aria-label="กรองรายการ">
+    <button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0" type="button">ทั้งหมด</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1" type="button">รอชำระ</button>
+    <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1" type="button">ไม่สำเร็จ</button></div>
+   <div id="p1" role="tabpanel" aria-labelledby="t1"><div class="scroll"><table><thead><tr><th>เลขที่</th><th>ผู้รับ</th><th class="r">จำนวน (บาท)</th><th>สถานะ</th></tr></thead><tbody>
+    <tr><td>TX-20691</td><td class="t">บริษัท ตัวอย่างขนส่ง</td><td class="r">+420,000.00</td><td><span class="st ok">✓ ชำระแล้ว</span></td></tr>
+    <tr class="sel"><td>TX-20692</td><td class="t">ร้านวัสดุเจริญ</td><td class="r">−85,500.00</td><td><span class="st wait">◷ รอชำระ T+1</span></td></tr>
+    <tr><td>TX-20693</td><td class="t">ผู้ให้บริการระบบคลาวด์</td><td class="r">−312,000.00</td><td><span class="st bad">✕ ไม่สำเร็จ</span></td></tr>
+    <tr><td>TX-20694</td><td class="t">บริษัท ตัวอย่างอาหาร</td><td class="r">−54,000.00</td><td><span class="st void">– ยกเลิก</span></td></tr></tbody></table></div></div>
+   <div id="p2" role="tabpanel" aria-labelledby="t2" hidden><p class="num" style="margin:0">TX-20692 รอชำระ 85,500.00 บาท ครบกำหนด 09:00 น.</p></div>
+   <div id="p3" role="tabpanel" aria-labelledby="t3" hidden><p class="num" style="margin:0">TX-20693 ไม่สำเร็จ: วงเงินบัตรคลาวด์ไม่พอ</p></div>
+  </section>
+
+  <section id="state"><div class="two">
+   <div class="box"><div class="grid" aria-hidden="true"></div><h3 style="margin:0 0 4px;font-size:19px">ยังไม่มีรายการในไตรมาสนี้</h3><p style="margin:0 0 12px;color:var(--muted)">เส้นศูนย์จะขยับเมื่อมีรายการแรก</p><button class="btn alt" type="button" id="add">เพิ่มรายการ</button></div>
+   <div class="box" role="group" aria-label="สถานะการโหลด"><div class="lab">กำลังรับราคา · 14:02:11</div><div class="star" style="font-size:44px;color:var(--muted)">—</div><p style="margin:0;color:var(--muted)">แสดงข้อมูลเดิมของ 14:01:40 ไว้ก่อน</p></div>
+  </div></section>
+  <footer><span>ข้อมูลสมมติ · ราคาและยอดทั้งหมดเป็นตัวอย่าง</span><span class="num">หน่วย: บาท</span></footer>
+ </main>
+
+ <aside class="book" aria-label="คิวค้างรับและค้างจ่าย">
+  <h3>ค้างจ่าย (บาท)</h3>
+  <div class="lvl" style="--q:90%;--c:var(--red);--c2:var(--dn)"><span>912,000</span><span>ผู้ขาย A</span></div>
+  <div class="lvl" style="--q:62%;--c:var(--red);--c2:var(--dn)"><span>640,000</span><span>ผู้ขาย B</span></div>
+  <div class="lvl" style="--q:30%;--c:var(--red);--c2:var(--dn)"><span>312,000</span><span>ผู้ขาย C</span></div>
+  <div class="mid">+1.24M<small>สุทธิค้างรับ ▲ เทียบเมื่อวาน</small></div>
+  <h3>ค้างรับ (บาท)</h3>
+  <div class="lvl" style="--q:100%;--c:var(--a1);--c2:#5ee08e"><span>1,420,000</span><span>ลูกค้า X</span></div>
+  <div class="lvl" style="--q:55%;--c:var(--a1);--c2:#5ee08e"><span>780,000</span><span>ลูกค้า Y</span></div>
+  <div class="lvl" style="--q:20%;--c:var(--a1);--c2:#5ee08e"><span>290,000</span><span>ลูกค้า Z</span></div>
+ </aside>
+</div>
+
+<dialog class="slip" id="dlg" aria-labelledby="dt"><button class="x" type="button" id="cl" aria-label="ปิดหน้าต่าง">×</button>
+ <h2 id="dt">ใบยืนยันการโอน</h2><p style="margin:0 0 8px;font-size:13px;color:#4b5a70">ตัวอย่างเอกสาร</p>
+ <div class="row"><span>ผู้รับ</span><span>บัญชีเงินเดือน</span></div><div class="row"><span>ค่าธรรมเนียม</span><span>0.00</span></div><hr>
+ <div class="row"><span>จำนวนเงิน</span><b style="font-size:26px">75,000.00</b></div><div class="row"><span>ถึงบัญชีภายใน</span><b class="ok">ทันที</b></div><hr><div class="code" aria-hidden="true"></div>
+ <menu><button class="btn alt" type="button" id="no">ยกเลิก</button><button class="btn" type="button" id="ok">ยืนยัน 75,000 บาท</button></menu></dialog>
+<div id="toast" role="status" aria-live="polite">บันทึกแล้ว</div>
+<script>
+const $=s=>document.querySelector(s),tabs=[...document.querySelectorAll('[role=tab]')],dlg=$('#dlg');let tm;
+function sel(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{const n=tabs.length,k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:n-1}[e.key];if(k!==undefined){e.preventDefault();sel((k+n)%n)}}});
+function toast(m){const t=$('#toast');t.textContent='✓ '+m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+$('#pause').onclick=e=>{const p=$('#tape').classList.toggle('stop');e.currentTarget.setAttribute('aria-pressed',p);e.currentTarget.textContent=p?'เล่นแถบราคา':'หยุดแถบราคา'};
+$('#open').onclick=()=>dlg.showModal();$('#cl').onclick=$('#no').onclick=()=>dlg.close();
+$('#ok').onclick=()=>{dlg.close();toast('โอน 75,000.00 บาท สำเร็จ')};
+$('#send').onclick=()=>toast('ตรวจสอบรายการแล้ว แก้วงเงินต่อวันก่อนโอน');$('#add').onclick=()=>toast('เพิ่มรายการแรกแล้ว');
+</script>
+</body>
+</html>

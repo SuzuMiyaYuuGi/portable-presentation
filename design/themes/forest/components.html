@@ -1,0 +1,148 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เส้นทางเดินป่าห้วยหมอก · จองรอบเดิน</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Mitr:wght@400;600;700&display=swap">
+<style>
+:root{--a1:#9bc53d;--a2:#1f5d42;--a3:#d2a84a;--bg0:#102d22;--bg1:#173c2c;--ink:#f1f5d7;--muted:#c0c9a8;--line:rgba(155,197,61,.35);--glass:#1b4633;--soft:#2a5842;--dk:#0a2118;--clay:#ff9d7a;--sans:"Bree Serif","Mitr","Leelawadee UI",serif;--th:"Mitr","Bree Serif",sans-serif}
+html{overflow-x:clip;min-height:100%;background:#0d271d}
+*{box-sizing:border-box}
+body{margin:0;background-color:#0d271d;background-image:linear-gradient(140deg,#0d271d,#1e4c35 55%,#112f23);background-repeat:no-repeat;color:var(--ink);font:400 16px/1.6 var(--th);border-left:10px solid var(--a1);min-height:100vh;overflow-x:hidden}
+.m{max-width:1140px;margin:0 auto;padding:0 56px}
+.top{display:flex;align-items:center;gap:20px;min-height:72px;flex-wrap:wrap}
+.mark{display:grid;place-items:center;width:56px;height:56px;border-radius:4px 26px;background:var(--a1);box-shadow:6px 8px 0 var(--dk);flex:none}
+.mark svg{width:28px;height:28px;fill:var(--bg0)}
+.brand{font:700 20px/1.4 var(--th);margin-right:auto;margin-left:6px}
+.top nav{display:flex;gap:6px;flex-wrap:wrap}
+.top nav a{display:flex;align-items:center;min-height:48px;padding:0 16px;color:var(--ink);text-decoration:none;font-weight:600;border-left:4px solid transparent;border-radius:4px 18px 4px 18px}
+.top nav a:hover{background:var(--glass)}
+.top nav a[aria-current=page]{border-left-color:var(--a1);background:var(--glass)}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.notice :is(a,button):focus-visible{outline-color:#0b2219}
+.hero{position:relative;padding:48px 0 0;display:grid;grid-template-columns:1.28fr .72fr;gap:50px;align-items:start}
+.hero::before{content:"";position:absolute;inset:-40px -6% auto -6%;height:520px;background:radial-gradient(ellipse at 85% 18%,rgba(155,197,61,.18) 0 12%,transparent 13%),radial-gradient(ellipse at 10% 10%,rgba(155,197,61,.24) 0 9%,transparent 10%),radial-gradient(ellipse at 70% 88%,rgba(210,168,74,.12) 0 11%,transparent 12%);transform:rotate(-8deg);pointer-events:none;z-index:0}
+.hero>*{position:relative;z-index:1}
+h1{margin:0 0 12px;font:600 51px/1.34 var(--th)}h1 em{display:block;font-style:normal;color:var(--a1)}
+h2{margin:0 0 14px;font:600 24px/1.34 var(--th)}
+.lead{font-size:22px;line-height:1.5;margin:0 0 20px;max-width:34ch}
+.fig{font:400 52px/1.3 var(--sans);color:var(--a1)}
+.lab{font-size:15px;font-weight:500;color:var(--muted)}
+.leaf{padding:22px 24px;border:1px solid #5f7d3e;border-radius:4px 26px;background:var(--glass);box-shadow:7px 9px 0 rgba(6,24,16,.45);min-width:0}
+a.leaf{display:block;color:var(--ink);text-decoration:none;transition:transform .14s,box-shadow .14s}
+a.leaf:hover{transform:translate(-2px,-2px);box-shadow:9px 11px 0 rgba(6,24,16,.45)}
+.btns{display:flex;gap:16px;flex-wrap:wrap;margin:22px 0}
+.btn{min-height:48px;padding:0 24px;border:1px solid var(--a1);border-radius:4px 18px;background:var(--a1);color:#102d22;font:600 16px/1.5 var(--th);box-shadow:4px 5px 0 var(--dk);cursor:pointer}
+.btn:hover{background:#b3d957}.btn:active{transform:translate(4px,5px);box-shadow:none}
+.btn.alt{background:var(--glass);color:var(--ink)}.btn.alt:hover{background:var(--soft)}
+.btn.txt{background:none;border-color:transparent;box-shadow:none;color:var(--a1);text-decoration:underline;text-underline-offset:4px;padding:0 10px}.btn.txt:hover{background:none;color:var(--ink)}.btn.txt:active{transform:none;color:var(--a3)}
+.btn:disabled{background:var(--soft);border-color:#5f7d3e;color:var(--muted);box-shadow:none;cursor:not-allowed}
+.notice{display:flex;gap:24px;align-items:center;padding:24px 28px;border-radius:28px 4px;background:var(--a3);color:#0b2219;box-shadow:8px 10px 0 var(--dk);margin:44px 0 0}
+.notice .num{font:400 52px/1.3 var(--sans);color:#0b2219}.notice h3{margin:0;font:700 21px/1.4 var(--th)}.notice p{margin:2px 0 0;font-size:15.5px}
+.band{display:block;width:100%;height:150px;margin-top:40px}
+.sec{padding:56px 0 0}
+.cards{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
+.cards .leaf svg{display:block;width:100%;height:110px;margin-bottom:14px;border-radius:4px 26px 4px 26px}
+.leaf h3{margin:0 0 8px;font:600 21px/1.4 var(--th)}
+.facts{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--muted)}.facts b{color:var(--ink);font-weight:500}
+.trail{position:relative;height:12px;border-radius:99px;background:var(--soft)}
+.trail i{display:block;height:100%;width:var(--v);border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a3))}
+.trail::after{content:"";position:absolute;left:var(--v);top:-1px;width:14px;height:14px;margin-left:-10px;border-radius:50%;background:#f1f5d7}
+.bars{display:grid;gap:20px;margin-top:12px}
+.bars div.l{display:flex;justify-content:space-between;font-size:14.5px;font-weight:700;margin-bottom:8px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 24px}
+label.l2{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.input{width:100%;min-height:48px;padding:0 16px;border:1px solid #8fae5e;border-radius:4px 18px;background:var(--bg1);color:var(--ink);font:400 16px/1.5 var(--th)}
+.input:hover{border-color:var(--a1)}.input:focus{border:2px solid var(--a1);padding:0 15px}
+.help{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.bad .input{border:2px solid var(--clay)}.bad .help{color:var(--clay);font-weight:500}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px}.chk input{width:22px;height:22px;accent-color:var(--a1)}
+[role=tablist]{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:18px}
+[role=tab]{min-height:44px;padding:0 20px;border:0;border-radius:4px 14px 4px 14px;background:var(--glass);color:var(--ink);font:600 16px/1.5 var(--th);cursor:pointer}
+[role=tab]:hover{background:var(--soft)}[role=tab][aria-selected=true]{background:var(--a1);color:#102d22}
+.frame{border:1px solid #5f7d3e;border-radius:4px 26px;box-shadow:7px 9px 0 rgba(6,24,16,.45);background:var(--glass);overflow:hidden}
+.tw{overflow-x:auto}
+table{width:100%;min-width:560px;border-collapse:collapse}
+th{background:var(--soft);font-weight:600;text-align:left;padding:0 20px;height:44px}
+td{padding:0 20px;height:52px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}td:first-child{font-weight:700}
+.st{display:inline-flex;align-items:center;gap:10px;font-weight:500}.st i{width:12px;height:12px;border-radius:2px 5px 2px 5px;background:var(--a1)}
+.st.o i{background:var(--a3)}.st.c i{background:var(--clay)}.st.h i{background:none;border:2px solid #8fae5e}
+.empty,.load{padding:28px;text-align:center}.empty svg{width:320px;max-width:100%;height:140px;margin-bottom:12px}
+.load .trail{max-width:360px;margin:16px auto}.load .trail::after{animation:walk 1.6s linear infinite}.load .trail i{width:100%;background:var(--soft)}
+@keyframes walk{from{left:0}to{left:100%}}
+dialog{width:min(560px,calc(100% - 28px));padding:32px;border:1px solid #5f7d3e;border-radius:4px 36px;background:var(--glass);color:var(--ink);box-shadow:10px 12px 0 var(--dk)}
+dialog::backdrop{background:rgba(6,20,14,.72)}dialog h2{font-size:24px}
+.toast{position:fixed;left:24px;bottom:24px;max-width:calc(100% - 48px);padding:14px 22px;border-radius:14px 4px;background:var(--a3);color:#0b2219;font-weight:500;opacity:0;pointer-events:none;transition:opacity .14s;z-index:9}
+.toast.on{opacity:1}
+footer{padding:56px 0 110px;font-size:14px;color:var(--muted)}
+.dock{display:none}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+@media(max-width:720px){body{border-left-width:6px}.m{padding:0 20px}.top nav{display:none}h1{font-size:34px}.lead{font-size:18px}.notice{align-items:flex-start;padding:20px}.notice .num{font-size:40px}
+.dock{display:flex;position:fixed;left:6px;right:0;bottom:0;height:64px;background:var(--bg1);z-index:5;padding:6px;gap:4px}.dock a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;border-radius:4px 14px}.dock a[aria-current=page]{background:var(--a1);color:#102d22}.toast{bottom:80px;left:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.load .trail::after{animation:none;left:50%}}
+</style>
+</head>
+<body>
+<div class="m">
+<header class="top"><div class="mark"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128 20 52 130h40L60 190h56v46h24v-46h56l-32-60h40Z"/></svg></div><div class="brand">ห้วยหมอก เดินป่าชุมชน</div>
+<nav aria-label="หลัก"><a href="#">เส้นทาง</a><a href="#" aria-current="page">จองรอบเดิน</a><a href="#">ที่พัก</a><a href="#">ติดต่อ</a></nav></header>
+
+<section class="hero">
+<div><h1>ตื่นขึ้นในหมอก<em>และเดินไปกับป่า</em></h1>
+<p class="lead">ทริปนี้เดินไม่หนัก แต่ต้องใส่รองเท้าที่เกาะพื้น เดินวันละไม่เกิน 7 กิโลเมตร ข้อมูลทั้งหมดเป็นตัวอย่างสมมติ</p>
+<div class="btns"><button class="btn" id="openDlg">จองรอบเดิน</button><button class="btn alt" id="toastBtn">เก็บเส้นทางไว้</button><button class="btn txt">ดูแผนที่</button><button class="btn" disabled>รอบนี้เต็มแล้ว</button></div></div>
+<div class="leaf"><div class="fig">7 กม.</div><div class="lab">ระยะเดินต่อวัน เวลา 4–5 ชั่วโมง มี 2 จุดน้ำ</div>
+<div class="bars"><div><div class="l"><span>วันที่ 1 · ห้วยหมอก</span><span>5 กม.</span></div><div class="trail" style="--v:62%"><i></i></div></div><div><div class="l"><span>วันที่ 2 · ผาน้ำตก</span><span>7 กม.</span></div><div class="trail" style="--v:88%"><i></i></div></div></div></div>
+</section>
+<div class="notice"><div class="num">!</div><div><h3>หากฝนตกหนัก ทางกลุ่มจะเลื่อนวันเดินให้ฟรี</h3><p>แจ้งก่อนเวลา 18.00 น. ของวันก่อนเดิน โทร 000-000-0000 (ตัวอย่าง)</p></div></div>
+<svg class="band" viewBox="0 0 1000 150" preserveAspectRatio="none" role="img" aria-label="แนวต้นไม้ในป่า"><path fill="#1e4c35" d="M0 150V80l30-40 30 40 30-60 40 70 30-50 40 60 40-40 40 50 40-70 40 60 30-30 40 50 40-60 40 70 30-40 40 40 40-60 40 70 40-50 40 60 30-30 40 40 30-70 40 60 30-20 20 20v30Z"/><path fill="#173c2c" d="M0 150V110l40-30 40 40 40-50 40 60 40-30 40 40 40-60 40 60 40-40 40 40 40-50 40 50 40-30 40 40 40-60 40 60 40-30 40 40 40-50 40 50 40-30 30 20v30Z"/><path fill="#0b1f16" d="M0 150v-20l50-20 50 20 50-30 50 30 50-20 50 20 50-30 50 30 50-20 50 20 50-30 50 30 50-20 50 20 50-30 50 30 50-20 50 20 50-30 50 30 50-20 50 20v20Z"/><circle cx="120" cy="30" r="6" fill="#f1f5d7"/></svg>
+
+<section class="sec"><h2>เส้นทางที่เปิดรับ</h2>
+<div class="cards">
+<a class="leaf" href="#"><svg viewBox="0 0 300 110" aria-hidden="true" preserveAspectRatio="none"><rect width="300" height="110" fill="#173c2c"/><path d="M0 110V70l30-30 30 40 30-50 30 50 30-30 30 40 30-50 30 60 30-40 30 40v50Z" fill="#1e4c35"/><path d="M0 110V90l40-20 40 30 40-30 40 30 40-30 40 30 40-20 40 20v30Z" fill="#0b1f16"/></svg><h3>ห้วยหมอก</h3><div class="facts"><span><b>5 กม.</b></span><span><b>3 ชม.</b></span><span><b>1 จุดน้ำ</b></span></div></a>
+<a class="leaf" href="#"><svg viewBox="0 0 300 110" aria-hidden="true" preserveAspectRatio="none"><rect width="300" height="110" fill="#1b4633"/><path d="M0 110V60l50-30 50 50 50-60 50 60 50-40 50 50v50Z" fill="#1e4c35"/><circle cx="240" cy="26" r="8" fill="#f1f5d7"/></svg><h3>ผาน้ำตก</h3><div class="facts"><span><b>7 กม.</b></span><span><b>5 ชม.</b></span><span><b>2 จุดน้ำ</b></span></div></a>
+<a class="leaf" href="#"><svg viewBox="0 0 300 110" aria-hidden="true" preserveAspectRatio="none"><rect width="300" height="110" fill="#173c2c"/><path d="M0 110V80l40-40 40 50 40-40 40 40 40-50 40 50 40-30 20 20v50Z" fill="#0b1f16"/></svg><h3>สันเขาเช้า</h3><div class="facts"><span><b>6 กม.</b></span><span><b>4 ชม.</b></span><span><b>2 จุดน้ำ</b></span></div></a>
+</div></section>
+
+<section class="sec"><h2>ข้อมูลผู้เดิน</h2>
+<div class="leaf"><div class="form">
+<div><label class="l2" for="n">ชื่อหัวหน้ากลุ่ม</label><input class="input" id="n" type="text" value="คำใส ตัวอย่าง"><p class="help">ใช้ติดต่อก่อนวันเดิน</p></div>
+<div><label class="l2" for="r">เส้นทาง</label><select class="input" id="r"><option>ห้วยหมอก</option><option>ผาน้ำตก</option><option>สันเขาเช้า</option></select></div>
+<div class="bad"><label class="l2" for="d">วันที่เริ่มเดิน</label><input class="input" id="d" type="text" aria-invalid="true" aria-describedby="dh" value="1 ธ.ค. 2570"><p class="help" id="dh">เลือกวันเดินหลัง 12 ธันวาคม 2570</p></div>
+<div><label class="chk"><input type="checkbox"> มีรองเท้าที่เกาะพื้น</label></div></div></div></section>
+
+<section class="sec"><h2>รอบเดิน</h2>
+<div role="tablist" aria-label="วัน">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1">วันที่ 1</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">วันที่ 2</button>
+<button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">วันที่ 3</button></div>
+<div role="tabpanel" id="p1" aria-labelledby="t1"><div class="frame"><div class="tw"><table>
+<thead><tr><th>รอบ</th><th>เส้นทาง</th><th>วันเดิน</th><th>สถานะ</th></tr></thead>
+<tbody>
+<tr><td>A-12</td><td>ห้วยหมอก</td><td>12 ธ.ค. 2570</td><td><span class="st"><i></i>เปิดรับ</span></td></tr>
+<tr><td>B-14</td><td>ผาน้ำตก</td><td>14 ธ.ค. 2570</td><td><span class="st o"><i></i>เหลือ 3 ที่</span></td></tr>
+<tr><td>C-19</td><td>สันเขาเช้า</td><td>19 ธ.ค. 2570</td><td><span class="st c"><i></i>ปิดเส้นทาง</span></td></tr>
+<tr><td>D-26</td><td>ห้วยหมอก</td><td>26 ธ.ค. 2570</td><td><span class="st h"><i></i>ยังไม่เปิด</span></td></tr>
+</tbody></table></div></div></div>
+<div role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="leaf load" role="status"><p>กำลังค้นเส้นทาง</p><div class="trail" style="--v:50%"><i></i></div></div></div>
+<div role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="leaf empty"><svg viewBox="0 0 320 140" aria-hidden="true"><rect width="320" height="140" rx="4" fill="#173c2c"/><path d="M0 140V90l40-40 40 50 40-60 40 60 40-40 40 50 40-50 40 40v50Z" fill="#1e4c35"/><path d="M0 140v-30l50-20 50 30 50-30 50 30 50-30 70 30v20Z" fill="#0b1f16"/></svg><h3>ยังไม่มีรอบเดินในเดือนนี้</h3><button class="btn alt" type="button">ดูเดือนถัดไป</button></div></div>
+</section>
+<footer>ห้วยหมอก เป็นชื่อสมมติ · ข้อมูลทั้งหมดใช้เพื่อแสดงตัวอย่าง</footer>
+</div>
+<nav class="dock" aria-label="เมนูล่าง"><a href="#">เส้นทาง</a><a href="#" aria-current="page">จองรอบ</a><a href="#">ที่พัก</a><a href="#">ติดต่อ</a></nav>
+
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">ยืนยันการจอง</h2><p>รอบ 12 ธันวาคม 2570 เส้นทางห้วยหมอก เดินวันละไม่เกิน 7 กิโลเมตร</p><div class="btns" style="margin-bottom:0"><button class="btn" id="ok">ยืนยันการจอง</button><button class="btn alt" id="cancel">ยกเลิก</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),op=$('#openDlg');let tm;
+function say(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+op.onclick=()=>dlg.showModal();$('#cancel').onclick=()=>dlg.close();$('#ok').onclick=()=>{dlg.close();say('จองรอบ 12 ธันวาคมแล้ว')};dlg.onclose=()=>op.focus();
+$('#toastBtn').onclick=()=>say('เก็บเส้นทางไว้แล้ว');
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel(tabs[(i+k+tabs.length)%tabs.length])}}});
+</script>
+</body>
+</html>

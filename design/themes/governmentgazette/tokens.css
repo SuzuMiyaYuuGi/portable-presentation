@@ -1,0 +1,19 @@
+/* Government Gazette: tokens for any UI. Generated from implement/assets/templates/governmentgazette.html */
+:root {
+  --a1: #1e3a8a;
+  --a2: #334155;
+  --a3: #b08a35;
+  --grad: linear-gradient(#1e3a8a,#1e3a8a);
+  --bg0: #e2dccb;
+  --bg1: #fffefa;
+  --ink: #1e293b;
+  --muted: #4e5b6c;
+  --line: rgba(30,41,59,.2);
+  --glass: #fffefa;
+  --soft: #e9e4d6;
+  --slide-bg: #e2dccb;
+  --hdr-ink: #1e293b;
+  --hdr-muted: #4e5b6c;
+  --sans: "Sarabun","Arimo",sans-serif;
+  --display: "Sarabun","Arimo",sans-serif;
+}

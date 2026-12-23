@@ -1,0 +1,156 @@
+/* Local workspaces. All labels and details are ordinary selectable text. */
+.im-pass{background-image:var(--fr-pass)}.im-mina{background-image:var(--fr-mina)}.im-anon{background-image:var(--fr-anon)}.im-horizon{background-image:var(--fr-horizon)}.im-core{background-image:var(--fr-core)}.im-cabin{background-image:var(--fr-cabin)}.im-basin{background-image:var(--fr-basin)}
+.fr-img,[role=tab] i{background-size:cover;background-position:center;background-repeat:no-repeat}
+.fr-img,.fr-edges{pointer-events:none}
+.fr-panel[hidden]{display:none!important}
+html[data-style=frontier] .tabs .fr-panel{animation:none}
+html[data-style=frontier] .tabs [role=tablist]{position:relative;z-index:4;gap:6px;flex-wrap:nowrap;margin:0}
+html[data-style=frontier] .tabs [role=tab]{display:flex;align-items:center;border-radius:0;line-height:1.6;font-size:16px;border:0;text-align:left;padding:0;min-height:46px;position:relative;background:#171f29;color:white}
+html[data-style=frontier] .tabs [role=tab]:hover{background:#364758}
+html[data-style=frontier] .tabs [role=tab][aria-selected=true]{color:#111519;background:var(--a1)}
+html[data-style=frontier] .tabs [role=tab]:focus-visible,.fr-repeat:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #005090;z-index:5}
+.fr-panel h3{font:760 42px/1.32 var(--display);margin:0}
+.fr-panel dl{margin:0}
+.fr-panel dl>div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:18px;line-height:1.6;padding:10px 0;border-top:1px solid var(--line)}
+.fr-panel dd{margin:0;font-weight:670;text-align:right}
+.fr-edges{position:absolute;inset:14px;z-index:2;color:white;background:linear-gradient(currentColor 0 0) left top/20px 2px,linear-gradient(currentColor 0 0) left top/2px 20px,linear-gradient(currentColor 0 0) right bottom/20px 2px,linear-gradient(currentColor 0 0) right bottom/2px 20px;background-repeat:no-repeat}
+.fr-command,.fr-geography,.fr-files,.fr-journal{height:100%;position:relative}
+html[data-style=frontier] .slide:is(.fr-mission,.fr-profile,.fr-sector,.fr-field) .content{padding:0;display:block}
+html[data-style=frontier] .slide.fr-mission{--slide-bg:#10141b}
+.fr-command,.fr-geography{isolation:isolate}
+html[data-style=frontier] .fr-command h2{position:absolute;top:85px;left:12px;font-size:46px}
+html[data-style=frontier] .fr-jobs-tabs [role=tablist]{position:absolute;left:12px;top:175px;flex-direction:column;width:287px;gap:9px}
+html[data-style=frontier] .fr-jobs-tabs button[role=tab]{min-height:88px;gap:20px;background:#0e151fee;border:1px solid #647382;padding:8px 18px;clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%)}
+html[data-style=frontier] .fr-jobs-tabs [role=tab][aria-selected=true]{border-color:white}
+.fr-jobs-tabs button b{font:800 29px var(--wide);font-stretch:125%;letter-spacing:-.05em}
+.fr-jobs-tabs button small{display:block;font-size:14px;font-weight:550}
+.fr-jobs-tabs button strong{font-size:20px;font-weight:770}
+.fr-jobs-tabs button::after{content:"";width:10px;height:10px;background:currentColor;transform:rotate(45deg);margin-left:auto;opacity:.38}
+.fr-jobs-tabs button[aria-selected=true]::after{opacity:1}
+.fr-jobs-tabs .fr-img{position:absolute;inset:-76px -58px -54px;z-index:-1}
+.fr-jobs-tabs .fr-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07131aef,transparent 45%,#050b1426 54%,#080e17ed 91%),linear-gradient(180deg,#070e18cb,transparent 30%,transparent 65%,#080e17fc)}
+.fr-jobcopy{position:absolute;right:2px;top:56px;width:397px;padding:26px 28px;background:#0e141cea;clip-path:polygon(22px 0,100% 0,100% 100%,0 100%,0 22px);border-bottom:5px solid var(--a1)}
+.fr-logid,.fr-number,.fr-unitid{display:flex;gap:13px;align-items:center;font-size:17px;font-weight:650;margin-bottom:20px}
+.fr-logid b,.fr-number span,.fr-unitid b{font:750 18px/1.25 var(--mono);padding:5px 12px;background:var(--a1);color:#12161c}
+html[data-style=frontier] .fr-panel p{font-size:19px;line-height:1.65;margin:13px 0 23px}
+html[data-style=frontier] .fr-jobcopy p{color:#eff3f6;min-height:95px}
+/* The region selector is the map itself. Labels stay anchored as the map comes into focus. */
+html[data-style=frontier] .slide.fr-sector{--slide-bg:#0c161f}
+.fr-geography>.fr-img{position:absolute;inset:-76px -58px -54px 186px;z-index:-1}
+.fr-geography>.fr-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c161f 0%,#0c161fe3 10%,transparent 38%),linear-gradient(0deg,#0c161fef,transparent 25%,transparent 72%,#0c161fde)}
+.fr-regionhead{position:absolute;top:44px;left:8px}
+.fr-regionhead .fr-code{color:var(--a1);margin-bottom:8px}
+.fr-where{position:absolute;top:225px;left:8px;padding:22px 23px 25px;background:#101a24f5;width:360px;border:1px solid #687883;clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%)}
+.fr-number{margin-bottom:18px;font-size:16px}
+.fr-where h3{font-size:35px}
+html[data-style=frontier] .fr-where p{font-size:18px;min-height:62px;color:#eef5fa}
+.fr-metrics{display:flex;justify-content:space-between;gap:6px;border-top:1px solid #677783;padding-top:12px}
+.fr-metrics small{display:block;font-size:15px;line-height:1.6}
+.fr-metrics strong{font:700 25px/1.4 var(--sans);color:var(--a1)}
+html[data-style=frontier] .fr-places-tabs [role=tablist]{position:absolute;inset:-76px -58px -54px 186px;pointer-events:none}
+html[data-style=frontier] .fr-places-tabs button[role=tab]{position:absolute;left:var(--x);top:var(--y);margin:-23px;pointer-events:auto;padding-right:17px;gap:14px;box-shadow:0 2px 12px #05142060}
+.fr-places-tabs button:nth-child(1){--x:28%;--y:68%}
+.fr-places-tabs button:nth-child(2){--x:54%;--y:48%}
+.fr-places-tabs button:nth-child(3){--x:77%;--y:26%}
+.fr-places-tabs button span{display:grid;place-items:center;width:46px;height:46px;font:700 18px var(--mono);border:2px solid currentColor}
+.fr-places-tabs button[aria-selected=true] span::before{content:"";position:absolute;left:-8px;top:-8px;width:60px;height:60px;border:1px solid var(--a1);outline:1px solid #141a23}
+.fr-scale{position:absolute;right:0;bottom:20px;width:120px;height:10px;border-bottom:2px solid #fff;background:repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 10px)}
+/* Operator dossier. Portrait and data panel are separate plates. */
+html[data-style=frontier] .fr-profile{--slide-bg:#fff}
+.fr-files{isolation:isolate}
+html[data-style=frontier] .fr-files h2{position:absolute;top:34px;left:59%;font-size:25px;font-weight:800;letter-spacing:.02em}
+.fr-portrait{position:absolute;left:-58px;top:0;bottom:0;width:61%;isolation:isolate;overflow:hidden}
+.fr-portrait::before{content:"";position:absolute;inset:0;background:linear-gradient(-66deg,transparent 10%,var(--a1) 10% 22%,transparent 22% 67%,var(--a1) 67% 70%,transparent 70% 71%,var(--a1) 71% 88%,transparent 88%),radial-gradient(#dae1e8 1.1px,transparent 1.2px) 0 0/10px 10px;mask:linear-gradient(90deg,transparent,#000 22% 94%,transparent)}
+.fr-portrait>i:first-child{position:absolute;inset:8% 2% 8% 15%;background:repeating-linear-gradient(0deg,#fff7 0 2px,transparent 2px 8px);clip-path:polygon(60% 0,100% 0,60% 100%,20% 100%)}
+.fr-portrait .fr-img{position:absolute;inset:0;background-size:contain;background-position:center bottom;mix-blend-mode:multiply}
+.fr-portrait .fr-edges{color:#14191e;inset:16px 24px 16px 68px}
+.fp-1 .fr-portrait{--a1:#60d7ed}
+.fr-bio{position:absolute;top:104px;left:59%;right:18px}
+.fr-unitid{margin-bottom:10px}
+.fr-unitid b{background:#10141a;color:white}
+.fr-bio h3{font:900 100px/1 var(--wide);font-stretch:125%;letter-spacing:-.075em;margin:0 0 8px -4px}
+.fr-bio>strong{font-size:34px;line-height:1.4;background:linear-gradient(transparent 55%,var(--a1) 55% 89%,transparent 89%)}
+html[data-style=frontier] .fr-bio p{min-height:64px;margin:12px 0 18px}
+.fr-bio dl>div{padding:7px 0}
+html[data-style=frontier] .fr-unit-tabs [role=tablist]{position:absolute;bottom:20px;left:59%;gap:10px}
+html[data-style=frontier] .fr-unit-tabs [role=tab]{padding-right:26px;gap:13px}
+.fr-unit-tabs button i{width:59px;height:52px;background-color:white;background-position:center 4%;background-size:155%}
+.fr-unit-tabs button[aria-selected=true] i{mix-blend-mode:multiply}
+/* Skills, stills and receiver */
+html[data-style=frontier] .slide.fr-skill{--slide-bg:linear-gradient(110deg,#314753 0 30%,#131b24 30% 54%,#0f151d 54%)}
+.fr-ability{display:grid;grid-template-columns:39% 55%;gap:6%;align-items:center}
+.fr-passport{position:relative;height:100%;min-height:515px;isolation:isolate;background:linear-gradient(118deg,var(--a1) 21%,#fff 21% 84%,var(--a1) 84%);clip-path:polygon(0 0,92% 0,100% 7%,100% 100%,0 100%)}
+.fr-passport .fr-img{position:absolute;inset:0;mix-blend-mode:multiply;background-position:48% top;background-size:auto 115%}
+.fr-passport>div:last-child{position:absolute;bottom:0;width:100%;padding:70px 26px 26px;background:linear-gradient(transparent,#0a101bed 53%);display:grid;grid-template-columns:68px 1fr;gap:0 15px}
+.fr-passport b{font:800 26px var(--wide);grid-row:span 2;display:grid;place-items:center;background:var(--a1);color:#14171b}
+.fr-passport strong{font:750 28px/1.3 var(--sans)}
+.fr-passport span{font-size:18px}
+html[data-style=frontier] .fr-tactics h2{font-size:48px}
+html[data-style=frontier] .fr-skills-tabs [role=tablist]{margin:20px 0;gap:5px}
+html[data-style=frontier] .fr-skills-tabs [role=tab]{flex:1;gap:11px;justify-content:center;background:#2b3948}
+.fr-skills-tabs b{font:700 14px var(--mono)}
+.fr-crop,.fr-vista{position:relative;isolation:isolate;overflow:hidden}
+.fr-crop{height:220px;margin-bottom:18px}
+.fr-crop .fr-img,.fr-vista .fr-img{position:absolute;inset:0}
+.fr-crop span{position:absolute;bottom:18px;left:18px;color:white;background:#0a101bee;padding:5px 15px;font-size:16px}
+.fr-tactics h3{font-size:30px}
+html[data-style=frontier] .fr-tactics p{margin:6px 0 0;min-height:64px}
+html[data-style=frontier] .slide.fr-field{--slide-bg:linear-gradient(110deg,#171b23 20%,#0d1015 78%)}
+html[data-style=frontier] .fr-journal h2{position:absolute;left:0;top:42px;font-size:32px}
+.fr-vista{position:absolute;left:34%;right:0;bottom:25px;top:25px;clip-path:polygon(0 0,100% 0,100% 94%,95% 100%,0 100%)}
+.fr-focus{position:absolute;inset:34% 38%;border:1px solid #fff9;outline:1px solid #10141944;clip-path:polygon(0 0,14% 0,14% 84%,86% 84%,86% 0,100% 0,100% 14%,0 14%,0 86%,100% 86%,100% 100%,86% 100%,86% 16%,14% 16%,14% 100%,0 100%)}
+.fr-captionbox{position:absolute;left:0;top:147px;width:31%}
+.fr-captionbox time{font:800 84px/1.1 var(--wide);font-stretch:125%;letter-spacing:-.075em;color:var(--a1)}
+.fr-captionbox h3{margin-top:26px}
+html[data-style=frontier] .fr-film-tabs [role=tablist]{position:absolute;left:0;bottom:34px;width:31%;gap:7px}
+html[data-style=frontier] .fr-film-tabs button[role=tab]{flex:1;flex-direction:column;gap:0;padding:0 0 6px;background:#293541}
+.fr-film-tabs button i{width:100%;height:64px;margin-bottom:6px}
+.fr-film-tabs button b{font:700 16px var(--mono)}
+.fr-film-tabs button span{font-size:15px}
+html[data-style=frontier] .slide.fr-signal{--slide-bg:linear-gradient(112deg,#e7ebeb 0 46%,#fafafa 46%)}
+.fr-signal .content{display:grid;grid-template-columns:54% 44%;gap:2%;align-items:center}
+.fr-tuner{height:auto;width:87%;aspect-ratio:1;position:relative;border-radius:50%;background:radial-gradient(circle,#253541 0,#10171f 62%,#090e17 63%);box-shadow:0 0 0 6px #fff,0 0 0 7px #7a898e}
+.fr-tuner i{position:absolute;inset:0;border-radius:50%}
+.fr-tuner .fr-scope{inset:2%;background:repeating-conic-gradient(#b6cbce 0deg .32deg,transparent .32deg 2deg);mask:radial-gradient(closest-side,transparent 94%,black 94%)}
+.fr-tuner .fr-grid{inset:10%;background:linear-gradient(#8a9ca9 0 0) center/1px 100%,linear-gradient(#8a9ca9 0 0) center/100% 1px,repeating-radial-gradient(closest-side,transparent 0 calc(20% - 1px),#b5d3e34d calc(20% - 1px) 20%),radial-gradient(#fff5 1px,transparent 1.2px) center/13px 13px;background-repeat:no-repeat,no-repeat,no-repeat,repeat}
+.fr-tuner .fr-spin{inset:10%;background:conic-gradient(from -14deg,transparent 0 2%,#ffea0040 17%,var(--a1) 17% 17.24%,transparent 17.24%)}
+.fr-tuner .fr-echo{width:6%;height:6%;border:3px solid var(--a1);top:28%;left:68%;transform:rotate(45deg);border-radius:0}
+.fr-echo:before,.fr-echo:after{content:"";position:absolute;inset:-65%;border:1px solid var(--a1)}
+.fr-echo:after{inset:15%;background:var(--a1)}
+.fr-tuner .fr-zero{inset:4.5%;background:conic-gradient(var(--a1) 0 15deg,transparent 15deg 85deg,var(--a1) 85deg 90deg,transparent 90deg 220deg,#dedede 220deg 253deg,transparent 253deg);mask:radial-gradient(closest-side,transparent 97%,#000 97%)}
+.fr-frequency{display:flex;align-items:center;gap:26px;margin:30px 0 18px}
+.fr-frequency b{font:900 140px/1 var(--wide);font-stretch:125%;letter-spacing:-.09em;padding-right:10px}
+.fr-frequency span{padding:6px 14px;background:var(--a1);font:700 20px/1.6 var(--sans)}
+.fr-repeat{font:650 18px/1.6 var(--sans);padding:10px 24px;background:#12151c;color:#fff;border:0;cursor:pointer;margin-top:28px;display:flex;align-items:center;gap:18px}
+.fr-repeat::before{content:"";width:15px;height:15px;border:2px solid var(--a1);border-left-color:transparent;border-radius:50%}
+.fr-repeat:hover{background:#284054}
+.fr-repeat:active{transform:translateY(1px)}
+
+@media(min-width:721px){
+ html[data-style=frontier] .slide:is(.fr-mission,.fr-sector) .content,.fr-geography,.fr-command{position:static;isolation:auto;z-index:auto}
+ .fr-jobs-tabs .fr-img{inset:0}
+ .fr-jobcopy{top:132px;right:60px}
+ html[data-style=frontier] .fr-command h2{top:161px;left:70px}
+ html[data-style=frontier] .fr-jobs-tabs [role=tablist]{left:70px;top:251px}
+ .fr-geography>.fr-img,html[data-style=frontier] .fr-places-tabs [role=tablist]{inset:0 0 0 244px}
+ .fr-scale{right:58px;bottom:74px}
+ .fr-regionhead{top:120px;left:66px}
+ .fr-where{top:301px;left:66px}
+}
+/* Mission index. All navigation is on demand. Thumbnails share the same inline plates. */
+html[data-style=frontier] .ov{background:#0b1018f5}
+html[data-style=frontier] .ov-grid{width:min(1240px,97%);padding:17px;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(156px,20%),1fr));max-height:95svh;scrollbar-color:#a6abae #131920}
+html[data-style=frontier] .ov-grid:has(>:nth-child(12)){grid-template-columns:repeat(6,minmax(0,1fr))}
+html[data-style=frontier] .ov-item{position:relative;padding:0 0 10px;overflow:hidden;border:0;display:flex;flex-direction:column;gap:8px;justify-content:start;min-height:0;border-bottom:3px solid #526271}
+html[data-style=frontier] .ov-item:before{content:"";width:100%;height:clamp(46px,11svh,112px);background:#fff var(--fr-thumb) var(--fr-eye,50% 50%)/cover no-repeat;opacity:.73}
+html[data-style=frontier] .ov-item:hover:before,html[data-style=frontier] .ov-item:is(.cur,:focus-visible):before{opacity:1}
+html[data-style=frontier] .ov-item b{position:absolute;top:0;left:0;background:#10151b;color:#fff;font:700 15px/1.5 var(--mono);padding:2px 10px 2px 8px;clip-path:polygon(0 0,100% 0,100% 76%,86% 100%,0 100%)}
+html[data-style=frontier] .ov-item.cur b{background:var(--a1);color:#111}
+html[data-style=frontier] .ov-item span{padding:0 11px;font-size:16px;line-height:1.6}
+html[data-style=frontier] .ov-item:is(:hover,.cur){border-color:var(--a1)}
+html[data-style=frontier] .ov-item:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.fr-side button{gap:10px;padding:5px 11px 5px 8px;min-height:41px}
+.fr-side button:after{content:"";width:52px;height:30px;margin-left:auto;background:#fff var(--fr-thumb) var(--fr-eye,50% 50%)/cover no-repeat;clip-path:polygon(7px 0,100% 0,100% 100%,0 100%,0 7px)}
+.fr-side button[aria-current]:after{outline:2px solid #0a1119;outline-offset:-2px}
+html[data-style=frontier] .fr-jobs-tabs button[role=tab]:focus-visible{clip-path:none}
+@media screen and (max-width:960px){html[data-style=frontier] .ov-grid:has(>:nth-child(12)){grid-template-columns:repeat(4,minmax(0,1fr))}}

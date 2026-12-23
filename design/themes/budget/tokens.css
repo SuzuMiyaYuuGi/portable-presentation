@@ -1,0 +1,26 @@
+/* Budget Scorecard: tokens for any UI. Generated from implement/assets/templates/budget.html */
+:root {
+  --a1: #0a625b;
+  --a2: #173c38;
+  --a3: #8ea9a4;
+  --grad: linear-gradient(90deg,#0a625b,#0a625b);
+  --bg0: #f8fbf9;
+  --bg1: #ffffff;
+  --ink: #102321;
+  --muted: #465855;
+  --line: #cfdcd8;
+  --glass: #ffffff;
+  --soft: #e3ece9;
+  --ok: #2d7b58;
+  --warn: #8a5d0f;
+  --bad: #a73c3c;
+  --on-a1: #ffffff;
+  --slide-bg: #f8fbf9;
+  --th-ink: #ffffff;
+  --media-r: 0px;
+  --bd-rule: #0a625b;
+  --bd-acc: #0a625b;
+  --bd-zebra: #e8f0ed;
+  --sans: "Figtree","Krub","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Figtree","Krub","Leelawadee UI",sans-serif;
+}

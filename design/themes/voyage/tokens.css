@@ -1,0 +1,25 @@
+/* Voyage Journal: tokens for any UI. Generated from implement/assets/templates/voyage.html */
+:root {
+  --a1: #164f56;
+  --a2: #a77c43;
+  --a3: #c66d4e;
+  --grad: linear-gradient(90deg,#a77c43,#a77c43);
+  --bg0: #f1e4cd;
+  --bg1: #f6eddc;
+  --ink: #142727;
+  --muted: #443e34;
+  --line: #cdbb9b;
+  --glass: #f6eddc;
+  --soft: #e8d8bc;
+  --on-a1: #ffffff;
+  --slide-bg: #f1e4cd;
+  --media-r: 0;
+  --th-ink: #ffffff;
+  --vy-sea: #164f56;
+  --vy-route: #b0563a;
+  --vy-brass: #a77c43;
+  --vy-zebra: #e9dbc0;
+  --sans: "DM Sans","Taviraj","Leelawadee UI",Tahoma,sans-serif;
+  --display: "DM Serif Display","Taviraj","Noto Serif Thai",Georgia,serif;
+  --thai: "Taviraj","Leelawadee UI",serif;
+}

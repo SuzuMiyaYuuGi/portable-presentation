@@ -1,0 +1,19 @@
+/* Sports Broadcast: tokens for any UI. Generated from implement/assets/templates/sportsbroadcast.html */
+:root {
+  --a1: #f97316;
+  --a2: #172554;
+  --a3: #22c55e;
+  --grad: linear-gradient(#f97316,#f97316);
+  --bg0: #0b1120;
+  --bg1: #17203b;
+  --ink: #f8fafc;
+  --muted: #b7c3dc;
+  --line: rgba(249,115,22,.3);
+  --glass: #17203b;
+  --soft: #20305a;
+  --slide-bg: #0b1120;
+  --hdr-ink: #f8fafc;
+  --hdr-muted: #b7c3dc;
+  --sans: "Prompt",sans-serif;
+  --display: "Prompt",sans-serif;
+}

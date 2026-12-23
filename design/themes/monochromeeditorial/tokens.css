@@ -1,0 +1,19 @@
+/* Monochrome Editorial: tokens for any UI. Generated from implement/assets/templates/monochromeeditorial.html */
+:root {
+  --a1: #111111;
+  --a2: #b91c1c;
+  --a3: #57534e;
+  --grad: linear-gradient(#111111,#111111);
+  --bg0: #ffffff;
+  --bg1: #f7f7f5;
+  --ink: #111111;
+  --muted: #57534e;
+  --line: rgba(17,17,17,.2);
+  --glass: #f7f7f5;
+  --soft: #e7e5e4;
+  --slide-bg: #ffffff;
+  --hdr-ink: #111111;
+  --hdr-muted: #57534e;
+  --sans: "Noto Serif Thai",serif;
+  --display: "Noto Serif Thai",serif;
+}

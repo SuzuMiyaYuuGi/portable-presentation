@@ -1,0 +1,25 @@
+/* Impact Report: tokens for any UI. Generated from implement/assets/templates/impact.html */
+:root {
+  --a1: #b64b2d;
+  --a2: #416844;
+  --a3: #e8a949;
+  --grad: linear-gradient(90deg,#b64b2d,#b64b2d);
+  --bg0: #fbf2e2;
+  --bg1: #fffaf0;
+  --ink: #302a22;
+  --muted: #56493b;
+  --line: #e2cfb4;
+  --glass: #fff9ed;
+  --soft: #efdfca;
+  --on-a1: #fffaf0;
+  --slide-bg: #fbf4e6;
+  --th-ink: #fffaf0;
+  --media-r: 0px;
+  --person-r: 50%;
+  --ip-terra: #963a22;
+  --ip-leaf: #3c6340;
+  --ip-sun: #d98f2b;
+  --ip-zebra: #f3e6d0;
+  --sans: "Sarabun","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Newsreader","Sarabun","Noto Serif Thai",serif;
+}

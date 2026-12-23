@@ -1,0 +1,19 @@
+/* Vaporwave Sunset: tokens for any UI. Generated from implement/assets/templates/vaporwave.html */
+:root {
+  --a1: #ff4ecd;
+  --a2: #6c2bd9;
+  --a3: #21d4fd;
+  --grad: linear-gradient(#ff4ecd,#ff4ecd);
+  --bg0: #140b2c;
+  --bg1: #25164a;
+  --ink: #fff4ff;
+  --muted: #dccbf0;
+  --line: rgba(255,78,205,.4);
+  --glass: #25164a;
+  --soft: #372369;
+  --slide-bg: #140b2c;
+  --hdr-ink: #fff4ff;
+  --hdr-muted: #dccbf0;
+  --sans: "Kanit","Leelawadee UI",sans-serif;
+  --display: "Orbitron","Kanit",sans-serif;
+}

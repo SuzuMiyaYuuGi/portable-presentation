@@ -1,0 +1,171 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ชั้นนิทานห้องสมุดชุมชน · โคมดวงเล็ก</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Noto+Sans+Thai:wght@400;600;700&display=swap">
+<style>
+:root{--a1:#f97316;--a2:#2563eb;--a3:#facc15;--grad:linear-gradient(#f97316,#f97316);--bg0:#fff7ed;--bg1:#fffefa;--ink:#24324a;--muted:#5f6c7f;--line:rgba(36,50,74,.18);--glass:#fffefa;--soft:#ffe9c7;--slide-bg:#fff7ed;--hdr-ink:#24324a;--hdr-muted:#5f6c7f;--sans:"Noto Sans Thai","Leelawadee UI",sans-serif;--display:"Baloo 2","Noto Sans Thai",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--sans);padding-bottom:24px}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+a{color:#1d4ed8;text-underline-offset:4px;text-decoration-thickness:2px}a:hover{color:var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;padding:8px 28px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border-radius:999px;background:var(--bg1);box-shadow:0 3px 0 var(--line);font:700 18px/1.5 var(--sans);color:var(--ink);text-decoration:none}
+.pill i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--a1);color:#fff;font:800 16px var(--display);font-style:normal}
+nav ul{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;font-size:18px;color:var(--ink);text-decoration:none;border-bottom:4px solid transparent}
+nav a:hover{background:var(--soft)}
+nav a[aria-current=page]{color:#1d4ed8;font-weight:700;border-bottom-color:var(--a3)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:8px auto 0;max-width:1180px;border:3.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--bg1)}
+.spread::after{content:"";position:absolute;inset:0 45% 0 45%;background:linear-gradient(90deg,rgba(36,50,74,0),rgba(36,50,74,.13) 50%,rgba(36,50,74,0));pointer-events:none}
+.spread .l{padding:40px 64px 40px 40px;align-self:center}
+.spread img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
+h1{font:700 40px/1.34 var(--sans);margin:0 0 12px}
+h2{font:600 26px/1.4 var(--sans);margin:0 0 12px}
+h3{font:700 22px/1.4 var(--sans);margin:0}
+p{margin:0 0 12px}.note{font-size:14px;color:var(--muted)}
+section{margin:56px auto 0}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}
+.btn{min-height:52px;padding:0 28px;border:3.5px solid var(--ink);border-radius:999px;background:var(--a2);color:#fff;font:700 20px/1.5 var(--sans);box-shadow:0 4px 0 var(--ink);cursor:pointer}
+.btn:hover{background:#1d4ed8}
+.btn:active{transform:translateY(4px);box-shadow:none}
+.btn.alt{background:var(--bg1);color:var(--ink)}.btn.alt:hover{background:var(--soft)}
+.btn.txt{background:none;border-color:transparent;box-shadow:none;color:#1d4ed8;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;padding:0 12px}
+.btn.txt:hover{color:var(--ink)}.btn.txt:active{color:#c2410c;transform:none}
+.btn:disabled{border-color:var(--muted);background:var(--soft);color:var(--muted);box-shadow:none;cursor:not-allowed}
+.btn.txt:disabled{background:none;text-decoration:none}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 28px}
+.field label{display:block;font-weight:600;font-size:18px}.help{display:block;font-size:14px;color:var(--muted);margin:0 0 6px}
+.in{width:100%;min-height:56px;padding:0 16px;border:3px solid var(--ink);border-radius:14px;background:var(--bg1);color:var(--ink);font:400 18px/1.5 var(--sans)}
+.in:hover{background:#fff}
+.err .in{border-color:#c2410c}
+.errmsg{display:flex;gap:8px;align-items:center;font-weight:600;color:#9a3412;margin:6px 0 0}
+.errmsg b{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--a1);color:var(--ink);font:800 16px var(--display)}
+.chk{display:flex;align-items:center;gap:12px;min-height:56px;font-size:18px}
+.chk input{width:28px;height:28px;accent-color:var(--a2)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.book{border:3.5px solid var(--ink);border-radius:14px;background:var(--bg1);overflow:hidden;display:flex;flex-direction:column}
+.book img{width:100%;aspect-ratio:1280/680;object-fit:cover;display:block;border-bottom:3.5px solid var(--ink)}
+.book div{padding:14px 16px 16px}
+.book p{margin:4px 0 8px;font-size:16px}
+.book:hover .lan{box-shadow:0 0 0 6px rgba(250,204,21,.5)}
+.lan{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.lan::before{content:"";width:16px;height:16px;border-radius:50%;border:3px solid var(--ink);background:transparent;transition:box-shadow .2s}
+.lan.half::before{background:linear-gradient(90deg,var(--a3) 50%,transparent 50%)}
+.lan.full::before{background:var(--a3);box-shadow:0 0 0 4px rgba(250,204,21,.45)}
+.tw{overflow-x:auto;border:3px solid var(--ink);border-radius:12px;background:var(--bg1)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+caption{text-align:left;padding:12px 16px;font-size:14px;color:var(--muted)}
+th{text-align:left;padding:12px 16px;background:var(--soft);font-weight:700;border-bottom:2px solid var(--line)}
+td{padding:14px 16px;height:56px;border-bottom:2px solid var(--line)}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fffbeb}
+[role=tablist]{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+[role=tab]{min-height:56px;padding:0 22px;border:3.5px solid var(--ink);border-bottom:0;border-radius:14px 14px 6px 6px;color:#fff;font:700 18px/1.5 var(--sans);cursor:pointer;box-shadow:inset 0 0 0 6px rgba(255,255,255,.18)}
+[role=tab]:nth-child(1){background:#2563eb}[role=tab]:nth-child(2){background:#c2410c}[role=tab]:nth-child(3){background:#0f766e}
+[role=tab]:hover{filter:brightness(.92)}
+[role=tab][aria-selected=true]{background:#fffbeb;color:var(--ink);box-shadow:none;min-height:64px}
+[role=tabpanel]{border:3.5px solid var(--ink);border-radius:0 14px 14px 14px;background:#fffbeb;padding:20px 24px}
+dialog{width:min(480px,calc(100% - 32px));border:3.5px solid var(--ink);border-radius:24px 24px 10px 10px;background:var(--bg0);color:var(--ink);padding:0;overflow:hidden}
+dialog::backdrop{background:rgba(23,37,84,.6)}
+dialog img{width:100%;height:120px;object-fit:cover;display:block;border-bottom:3.5px solid var(--ink)}
+dialog .in-d{padding:20px 24px 24px}dialog h2{font-size:30px;line-height:1.4}
+dialog .btns{justify-content:space-between}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:8px;max-width:calc(100% - 24px);padding:10px 20px;border:3px solid var(--ink);border-radius:999px;background:#fff;font-weight:600;z-index:30}
+#toast.on{display:flex}
+.state{display:flex;gap:20px;align-items:center;padding:24px;border:3px dashed var(--ink);border-radius:14px;background:var(--bg1)}
+.state svg{flex:none}
+.swing{transform-origin:50% 0;animation:sw 1.6s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+footer{text-align:center;font-size:14px;color:var(--muted);margin-top:56px}
+.bottom{display:none}
+@media(max-width:760px){
+ .spread{grid-template-columns:1fr}.spread::after{display:none}.spread .l{padding:24px 20px;order:2}.spread img{min-height:0;height:200px;order:1}
+ h1{font-size:30px}.cols{grid-template-columns:1fr}.bar{padding:8px 16px}nav{display:none}
+ .bottom{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--bg1);border-top:3.5px solid var(--ink);z-index:20;padding:6px 8px;gap:8px}
+ .bottom a{flex:1;min-height:64px;display:flex;align-items:center;justify-content:center;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;text-align:center}
+ nav.bottom a[aria-current=page]{background:var(--a3);color:var(--ink);font-weight:700;border-bottom:0}
+ body{padding-bottom:96px}[role=tab]{padding:0 14px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+ <a class="pill" href="#"><i aria-hidden="true">ด</i>โคมดวงเล็ก</a>
+ <nav aria-label="เมนูหลัก"><ul><li><a href="#" aria-current="page">ชั้นนิทาน</a></li><li><a href="#">ที่อ่านแล้ว</a></li><li><a href="#">กิจกรรมห้องสมุด</a></li></ul></nav>
+</header>
+<main>
+<div class="wrap">
+ <div class="spread">
+  <div class="l"><h1>ข้าวปั้นถือโคมไปห้องสมุด</h1><p style="font-size:20px">เลือกนิทานเล่มใหม่ แล้วอ่านด้วยกันก่อนนอนนะ</p><div class="btns" style="margin-bottom:0"><button class="btn" id="open" type="button">เลือกนิทานเล่มแรก</button></div></div>
+  <img src="assets/art-04-s4.svg" alt="ข้าวปั้นกับโคมดวงเล็กบนเนินหญ้ายามเช้า">
+ </div>
+ <p class="note" style="margin-top:12px;text-align:center">ห้องสมุดชุมชนบ้านทุ่งฝ้าย (ตัวอย่าง) · สำหรับเด็กอายุ 4 ถึง 6 ปี และผู้ใหญ่ที่อ่านให้ฟัง</p>
+
+ <section><h2>ปุ่มและการกระทำ</h2>
+ <div class="btns"><button class="btn" type="button" id="save">ยืมเล่มนี้</button><button class="btn alt" type="button">ดูตัวอย่าง</button><button class="btn txt" type="button">อ่านวิธียืมหนังสือ</button><button class="btn" type="button" disabled>คืนเล่มนี้</button></div></section>
+
+ <section><h2>ลงทะเบียนสมาชิกครอบครัว</h2>
+ <form class="form" onsubmit="return false" novalidate>
+  <div class="field"><label for="n">ชื่อเด็ก</label><span class="help" id="nh">ตัวอย่าง: ข้าวปั้น</span><input class="in" id="n" type="text" aria-describedby="nh"></div>
+  <div class="field"><label for="a">อายุ</label><span class="help">เลือกช่วงอายุที่ใกล้ที่สุด</span><select class="in" id="a"><option>4 ปี</option><option>5 ปี</option><option>6 ปี</option></select></div>
+  <div class="field err"><label for="p">เบอร์โทรผู้ใหญ่</label><span class="help">ใช้ติดต่อเรื่องวันคืนหนังสือ</span><input class="in" id="p" type="text" value="081234" aria-invalid="true" aria-describedby="pe"><p class="errmsg" id="pe"><b aria-hidden="true">!</b>ขอเบอร์โทรให้ครบ 10 ตัวนะคะ</p></div>
+  <div class="field"><label class="chk"><input type="checkbox" checked>ยินดีรับข่าวกิจกรรมเล่านิทาน</label></div>
+ </form></section>
+
+ <section><h2>นิทานแนะนำ</h2>
+ <div class="shelf">
+  <article class="book"><img src="assets/art-06-s6.svg" alt="" ><div><h3>ถนนไปห้องสมุด</h3><p>เดินตามทางสีครีมไปทีละป้าย</p><span class="lan full">อ่านจบแล้ว</span></div></article>
+  <article class="book"><img src="assets/art-01-s1.svg" alt=""><div><h3>ข้าวปั้นทักทายบ้านทุ่งฝ้าย</h3><p>ใครอยู่ในบ้านหลังนี้นะ</p><span class="lan half">กำลังอ่าน</span></div></article>
+  <article class="book"><img src="assets/art-08-s8.svg" alt=""><div><h3>ดาวดวงเล็กก่อนนอน</h3><p>นับดาวด้วยกันแล้วหลับฝันดี</p><span class="lan">ยังไม่อ่าน</span></div></article>
+ </div></section>
+
+ <section><h2>ประวัติการยืมของครอบครัว</h2>
+ <div class="tw" tabindex="0" role="region" aria-label="ตารางประวัติการยืม"><table>
+  <caption>ข้อมูลตัวอย่าง · วันที่ใช้เลข 1 ถึง 31</caption>
+  <thead><tr><th>ชื่อเรื่อง</th><th>วันยืม</th><th>กำหนดคืน</th><th>สถานะ</th></tr></thead>
+  <tbody>
+   <tr><td>ถนนไปห้องสมุด</td><td>3 ธ.ค.</td><td>17 ธ.ค.</td><td><span class="lan full">อ่านจบแล้ว</span></td></tr>
+   <tr><td>ข้าวปั้นทักทายบ้านทุ่งฝ้าย</td><td>10 ธ.ค.</td><td>24 ธ.ค.</td><td><span class="lan half">กำลังอ่าน</span></td></tr>
+   <tr><td>ดาวดวงเล็กก่อนนอน</td><td>12 ธ.ค.</td><td>26 ธ.ค.</td><td><span class="lan">ยังไม่อ่าน</span></td></tr>
+   <tr><td>ปลาสีแดงในทะเลลึก</td><td>14 ธ.ค.</td><td>28 ธ.ค.</td><td><span class="lan">ยังไม่อ่าน</span></td></tr>
+  </tbody></table></div></section>
+
+ <section><h2>เลือกประตูดูกิจกรรม</h2>
+ <div role="tablist" aria-label="กิจกรรม">
+  <button role="tab" id="t1" aria-selected="true" aria-controls="p1">ประตูสีฟ้า</button>
+  <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">ประตูสีแดง</button>
+  <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">ประตูสีเขียว</button>
+ </div>
+ <div role="tabpanel" id="p1" aria-labelledby="t1"><h3>เล่านิทานวันเสาร์</h3><p>เสาร์นี้ 9 โมงตรง ที่มุมหนังสือเด็ก ฟังพี่ๆ เล่านิทานเรื่องโคมดวงเล็ก</p></div>
+ <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><h3>วาดรูปปลาสีแดง</h3><p>วันอาทิตย์ 10 โมง ใช้สีเทียนวาดปลาแล้วนำกลับบ้านได้</p></div>
+ <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><h3>เดินสำรวจสวนผัก</h3><p>วันพุธ 4 โมงเย็น พาเด็กๆ ไปดูแปลงผักหลังห้องสมุด</p></div>
+ </section>
+
+ <section class="cols">
+  <div><h2>ชั้นหนังสือยังว่างอยู่</h2><div class="state"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="38" r="22" fill="#fef3c7" opacity=".4"/><rect x="22" y="26" width="20" height="26" rx="6" fill="#fffefa" stroke="#24324a" stroke-width="3.5"/><path d="M26 26v-6a6 6 0 0112 0v6" fill="none" stroke="#24324a" stroke-width="3.5" stroke-linecap="round"/></svg><div><p>ยังไม่มีเล่มที่ยืม</p><button class="btn alt" type="button">เลือกนิทานเล่มแรก</button></div></div></div>
+  <div><h2>กำลังโหลด</h2><div class="state" role="status"><svg width="64" height="72" viewBox="0 0 64 72" aria-hidden="true"><g class="swing"><path d="M32 2v18" stroke="#24324a" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="44" r="22" fill="#fde68a" opacity=".5"/><rect x="22" y="26" width="20" height="26" rx="8" fill="#facc15" stroke="#24324a" stroke-width="3.5"/></g></svg><p style="margin:0">กำลังจุดโคม</p></div></div>
+ </section>
+</div>
+</main>
+<footer class="wrap">โคมดวงเล็ก ข้าวปั้น และหมู่บ้านทุ่งฝ้าย เป็นเรื่องสมมติ</footer>
+<nav class="bottom" aria-label="เมนูมือถือ"><a href="#" aria-current="page">ชั้นนิทาน</a><a href="#">ที่อ่านแล้ว</a><a href="#">กิจกรรม</a></nav>
+
+<dialog id="dlg" aria-labelledby="dt"><img src="assets/art-02-s2.svg" alt=""><div class="in-d"><h2 id="dt">อยากอ่านเล่มไหนก่อนนะ</h2><p>เลือกนิทานแล้วเราจะวางไว้บนชั้นของข้าวปั้น</p><div class="btns" style="margin-bottom:0"><button class="btn alt" id="back" type="button">ย้อนกลับ</button><button class="btn" id="ok" type="button">เลือกเล่มนี้</button></div></div></dialog>
+<div id="toast" role="status"><span aria-hidden="true" style="color:#b45309">★</span><span>วางไว้บนชั้นแล้วจ้ะ</span></div>
+<script>
+const $=s=>document.querySelector(s),d=$('#dlg'),t=$('#toast');let timer;
+const say=()=>{t.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('on'),6000)};
+$('#open').onclick=()=>d.showModal();$('#back').onclick=()=>d.close();$('#ok').onclick=()=>{d.close();say()};$('#save').onclick=say;
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(i){tabs.forEach((x,j)=>{const on=i===j;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});tabs[i].focus()}
+tabs.forEach((x,i)=>{x.onclick=()=>pick(i);x.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();pick((i+k+tabs.length)%tabs.length)}}});
+</script>
+</body>
+</html>

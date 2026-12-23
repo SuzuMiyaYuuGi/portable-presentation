@@ -1,0 +1,19 @@
+/* Scandinavian Calm: tokens for any UI. Generated from implement/assets/templates/scandiancalm.html */
+:root {
+  --a1: #52796f;
+  --a2: #2f4858;
+  --a3: #cad2c5;
+  --grad: linear-gradient(#52796f,#52796f);
+  --bg0: #e7ece7;
+  --bg1: #fbfcf8;
+  --ink: #25302d;
+  --muted: #4d5c57;
+  --line: rgba(37,48,45,.18);
+  --glass: #fbfcf8;
+  --soft: #dce7df;
+  --slide-bg: #e7ece7;
+  --hdr-ink: #25302d;
+  --hdr-muted: #4d5c57;
+  --sans: "Anuphan","DM Sans",sans-serif;
+  --display: "DM Sans","Anuphan",sans-serif;
+}

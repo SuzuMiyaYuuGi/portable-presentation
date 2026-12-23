@@ -1,0 +1,181 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ข่าวริมดอย · ฉบับเช้า</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Sarabun:wght@400;600;700;800&display=swap">
+<style>
+:root{--a1:#8b1e2d;--a2:#1f2937;--a3:#c29a4b;--grad:linear-gradient(#8b1e2d,#8b1e2d);--bg0:#f4efe3;--bg1:#fffdf5;--ink:#1f2937;--muted:#4f4f49;--line:rgba(31,41,55,.22);--glass:#fffdf5;--soft:#e8dfcd;--slide-bg:#f4efe3;--hdr-ink:#1f2937;--hdr-muted:#4f4f49;--sans:"Sarabun",sans-serif;--display:"Sarabun","Libre Baskerville",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 17px/1.6 var(--sans)}
+.paper{max-width:1280px;margin:0 auto;padding:0 40px 80px}
+:is(a,button,input,select,[role=tab],summary):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.rv :is(a,button):focus-visible,.strip :is(a,button):focus-visible{outline-color:var(--bg0)}
+.folio{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--ink);font:600 13px/2.4 var(--sans)}
+.folio b{font:700 13px/2.4 "Libre Baskerville",serif}.folio span:last-child{margin-left:auto}
+.masthead{margin:12px 0 8px;text-align:center;font:700 clamp(40px,7.2vw,92px)/1.28 "Libre Baskerville",serif;letter-spacing:-.01em}
+.ears{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ear{width:170px;padding:8px 10px;border:1px solid var(--ink);font-size:14px;line-height:1.45}.ear b{display:block;font-size:22px;line-height:1.4}
+.dateline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:6px 0;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);font:600 14px/1.5 var(--sans)}
+nav.sec{display:flex;overflow-x:auto;border-bottom:1px solid var(--ink);border-top:0;gap:24px}
+nav.sec a{flex:none;display:flex;align-items:center;min-height:48px;font:700 15px/1.5 var(--sans);color:var(--ink);text-decoration:none;border-top:3px solid transparent}
+nav.sec a:hover{color:var(--a1)}
+nav.sec a[aria-current=page]{color:var(--a1);border-top-color:var(--a1)}
+.front{display:grid;grid-template-columns:2fr 1fr;margin-top:20px}
+.front>*+*{margin-left:16px;padding-left:20px;border-left:1px solid var(--ink)}
+.tag{display:block;color:var(--a1);font:700 14px/1.5 var(--sans);margin-bottom:8px}
+.head{margin:0 0 8px;font:800 var(--h,30px)/1.34 var(--sans)}
+.head a{color:inherit;text-decoration:none}.head a:hover{text-decoration:underline 2px}
+.lead .head{--h:clamp(32px,4.2vw,48px)}
+.first::first-letter{float:left;margin:4px 10px 0 0;color:var(--a1);font:800 84px/1 var(--sans)}
+.by{color:var(--muted);font-size:15px;margin:0 0 12px}
+.fig{margin:0 0 16px}.fig img{display:block;width:100%;height:auto;background:var(--bg0)}
+.fig figcaption{font-size:15px;line-height:1.45;border-top:1px solid var(--ink);padding-top:6px;margin-top:4px;color:var(--muted)}
+.cols{columns:2;column-gap:28px;column-rule:1px solid var(--ink)}
+.cols p{margin:0 0 12px;text-indent:1.4em}
+.story{padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid var(--ink)}.story:last-child{border:0}
+.story p{margin:0;font-size:15px;line-height:1.5}.story .head{--h:21px}
+.cut{margin:24px 0;padding:12px 24px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);font:700 clamp(21px,2.6vw,28px)/1.45 var(--sans);text-align:center}
+.cut small{display:block;font:400 15px/1.5 var(--sans);color:var(--muted)}
+h2.sect{margin:40px 0 16px;padding-top:8px;border-top:3px solid var(--ink);font:800 30px/1.4 var(--sans)}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:0;background:var(--ink);color:var(--bg0);font:700 16px/1.5 var(--sans);cursor:pointer}
+.btn:hover{background:var(--a1);border-color:var(--a1)}.btn:active{background:#6d1723}
+.btn.alt{background:none;color:var(--ink)}.btn.alt:hover{background:var(--ink);color:var(--bg0)}.btn.alt:active{border-color:var(--a1);color:var(--a1);background:none}
+.btn.txt{border:0;background:none;color:var(--ink);text-decoration:underline;padding:0 6px}.btn.txt:hover{color:var(--a1);background:none}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed}
+.btn.alt:disabled{border:1px dotted var(--muted);background:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
+.coupon{border:1px dashed var(--ink);padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;align-items:start;max-width:880px}
+label{display:block;font:700 15px/1.5 var(--sans);margin-bottom:4px}
+.help{font-size:15px;color:var(--muted);margin:4px 0 0;line-height:1.45}
+.input{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--ink);border-radius:0;background:var(--bg1);color:var(--ink);font:400 16px/1.5 var(--sans)}
+.input:focus{border-width:2px;padding:0 11px}
+.err{color:var(--a1);font-weight:600;font-size:15px;margin:4px 0 0}
+.check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:20px;height:20px;accent-color:var(--ink)}.check label{margin:0;font-weight:400}
+.scroll{overflow-x:auto}
+.prices{width:100%;border-collapse:collapse;font:400 15px/1.4 var(--sans);font-variant-numeric:tabular-nums;min-width:420px}
+.prices th{border-bottom:2px solid var(--ink);padding:4px 6px;text-align:right;font-size:14px}
+.prices td{height:44px;padding:4px 6px;border-bottom:1px dotted rgba(31,41,55,.35);text-align:right}
+.prices :is(td,th):first-child{text-align:left}
+.prices tbody tr:hover{background:var(--soft)}
+.up{color:#1f6b3a}.dn{color:var(--a1)}.eq{color:var(--muted)}
+.ntag{display:inline-block;padding:0 8px;border:1px solid var(--ink);font:700 14px/1.6 var(--sans)}
+.ntag.rush{color:var(--a1);border-color:var(--a1)}.ntag.ok{background:var(--ink);color:var(--bg0)}.ntag.fix{text-decoration:line-through}
+.tabs{display:flex;flex-wrap:wrap;gap:8px 20px;border-top:3px solid var(--ink)}
+[role=tab]{min-height:48px;padding:0 14px;border:0;border-radius:0;background:none;color:var(--ink);font:700 16px/1.5 var(--sans);cursor:pointer}
+[role=tab]:hover{color:var(--a1)}
+[role=tab][aria-selected=true]{background:var(--ink);color:var(--bg0);font-weight:800}
+[role=tabpanel]{padding:16px 0;max-width:640px}
+.ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));grid-auto-flow:dense;gap:8px}
+.ads>*{padding:6px 10px;border:1px solid var(--ink);background:var(--bg1);font-size:15px;line-height:1.45}
+.ads h3{margin:0;font:700 16px/1.5 var(--sans)}
+.ads .rv{background:var(--ink);color:var(--bg0);grid-column:span 2}.ads .rv h3{font-size:24px;line-height:1.4}
+.empty{display:grid;grid-template-columns:minmax(0,240px) 1fr;gap:24px;align-items:center;border-top:4px double var(--ink);padding-top:16px}
+.empty img{width:100%;height:auto}
+.hatch{height:90px;background:repeating-linear-gradient(0deg,rgba(31,41,55,.2) 0 1px,transparent 1px 6px);border-top:1px solid var(--ink)}
+dialog{width:min(480px,calc(100% - 32px));padding:20px 24px;border:3px double var(--ink);border-radius:0;background:var(--bg0);color:var(--ink)}
+dialog::backdrop{background:rgba(31,41,55,.6)}
+dialog h2{margin:0 0 8px;font:800 24px/1.4 var(--sans)}
+.strip{position:fixed;left:0;right:0;bottom:0;min-height:48px;display:none;align-items:center;gap:12px;padding:6px 40px;background:var(--ink);color:var(--bg0);z-index:9}
+.strip.on{display:flex}.strip b{background:var(--a1);color:#fff;padding:0 10px;font-size:15px}.strip button{margin-left:auto;background:none;border:1px solid var(--bg0);color:var(--bg0);min-height:44px;padding:0 14px;font:700 15px var(--sans);cursor:pointer}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.head{animation:up .6s both}
+@media(max-width:900px){.front{grid-template-columns:1fr}.front>*+*{margin:20px 0 0;padding:20px 0 0;border-left:0;border-top:1px solid var(--ink)}}
+@media(max-width:600px){.paper{padding:0 16px 96px}.ear{display:none}.cols{columns:1}.empty{grid-template-columns:1fr}.strip{padding:6px 16px}.ads .rv{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="folio"><b>ข่าวริมดอย</b><span>หน้า 1 · หน้าแรก</span><span>25 ธันวาคม 2569</span></div>
+  <div class="ears"><div class="ear"><b>ฉบับที่ 214</b>ราคา 10 บาท</div><h1 class="masthead">ข่าวริมดอย</h1><div class="ear"><b>28°C</b>ท้องฟ้าโปร่ง ลมเบา</div></div>
+  <div class="dateline"><span>นครริมดอย</span><span>วันศุกร์ที่ 25 ธันวาคม 2569</span><span>ถนนสายกลาง 12</span></div>
+  <nav class="sec" aria-label="หมวดข่าว">
+    <a href="#top" aria-current="page">หน้าแรก</a><a href="#price">ตลาดและราคา</a><a href="#ed">ฉบับวันนี้</a><a href="#ads">ประกาศ</a><a href="#send">ส่งข่าว</a>
+  </nav>
+
+  <main id="top">
+  <div class="front">
+    <article class="lead">
+      <span class="tag">เมือง</span>
+      <h2 class="head"><a href="#top">รถรางสายแรกพร้อมวิ่ง 1 ก.พ. ค่าโดยสารตลอดสาย 15 บาท</a></h2>
+      <p class="by">เทศบาลนครริมดอยยืนยัน · อัปเดต 07:30 น.</p>
+      <figure class="fig"><img src="assets/art-05-s1.svg" alt="ภาพลายเส้นรถรางที่ตีนเนิน"><figcaption>รถรางคันแรกจอดทดสอบที่ตีนเนินวัดเก่า เมื่อวันพุธ</figcaption></figure>
+      <div class="cols"><p class="first">นางบัวเรียม ใจดี ผู้อำนวยการกองการขนส่ง แถลงว่ารถรางสายแรกจะออกทุก 8 นาที ตั้งแต่ 06:00 ถึง 21:00 น. ตลอดเส้นทาง 14 ป้าย</p><p>ผู้โดยสารชำระเงินได้ทั้งเงินสดและบัตร ผู้สูงอายุ 60 ปีขึ้นไปนั่งฟรีในวันธรรมดา ช่วงก่อน 09:00 น. เงื่อนไข: ต้องแสดงบัตรประชาชน</p></div>
+      <blockquote class="cut" style="margin-inline:0">“รถรางต้องมาตรงเวลา ไม่เช่นนั้นไม่มีใครรอ”<small>นางบัวเรียม ใจดี กองการขนส่ง</small></blockquote>
+    </article>
+    <aside>
+      <div class="story"><span class="tag">ด่วน</span><h3 class="head"><a href="#top">ปิดถนนสายกลาง 3 คืน ซ่อมท่อประปา</a></h3><p>ปิดตั้งแต่ 22:00 ถึง 05:00 น. ใช้ถนนเลียบคลองแทน</p></div>
+      <div class="story"><span class="tag">ตลาด</span><h3 class="head"><a href="#price">ข้าวสารหอมใหม่ ราคาลดลง 4 บาท</a></h3><p>พ่อค้าตลาดเช้าบอกว่าผลผลิตออกมากกว่าปีก่อน</p></div>
+      <div class="story"><span class="tag">กีฬา</span><h3 class="head"><a href="#top">ทีมเยาวชนริมดอยชนะ 3 ต่อ 1</a></h3><p>นัดต่อไปวันเสาร์ที่ 3 มกราคม 2570</p></div>
+    </aside>
+  </div>
+  <div class="row"><button class="btn" id="open">ส่งข่าวถึงกองบรรณาธิการ</button><button class="btn alt" id="late">รับข่าวล่าสุด</button><button class="btn txt">อ่านต่อหน้า 2</button><button class="btn" disabled>พิมพ์ฉบับนี้</button></div>
+
+  <h2 class="sect" id="send">ส่งข่าวหรือแจ้งเหตุ</h2>
+  <form class="coupon" novalidate onsubmit="return false">
+    <div><label for="nm">ชื่อผู้แจ้ง</label><input class="input" id="nm" aria-describedby="nmh"><p class="help" id="nmh">ใช้ชื่อจริงหรือชื่อที่คนในชุมชนรู้จัก</p></div>
+    <div><label for="ph">เบอร์โทรกลับ</label><input class="input" id="ph" value="081-23" aria-invalid="true" aria-describedby="phe"><p class="err" id="phe"><span aria-hidden="true">▼</span> ใส่เบอร์โทรให้ครบ 10 หลัก</p></div>
+    <div><label for="ct">หมวดข่าว</label><select class="input" id="ct"><option>เมือง</option><option>ตลาด</option><option>กีฬา</option></select></div>
+    <div class="check"><input type="checkbox" id="ok" checked><label for="ok">อนุญาตให้ลงชื่อใต้ข่าว</label></div>
+  </form>
+
+  <h2 class="sect" id="price">ตลาดและราคา</h2>
+  <div class="scroll"><table class="prices">
+    <thead><tr><th>รายการ</th><th>บาท/กก.</th><th>เปลี่ยน</th><th>สถานะ</th></tr></thead>
+    <tbody>
+      <tr><td>ข้าวสารหอมใหม่</td><td>38</td><td class="dn"><span role="img" aria-label="ลดลง">▼</span> 4</td><td><span class="ntag ok">ยืนยันแล้ว</span></td></tr>
+      <tr><td>หอมแดง</td><td>62</td><td class="up"><span role="img" aria-label="เพิ่มขึ้น">▲</span> 3</td><td><span class="ntag rush">ด่วน</span></td></tr>
+      <tr><td>มะนาว</td><td>45</td><td class="eq"><span role="img" aria-label="ไม่เปลี่ยน">■</span> 0</td><td><span class="ntag">รอตรวจสอบ</span></td></tr>
+      <tr><td>ไข่ไก่ (ฟอง)</td><td>4.50</td><td class="up"><span role="img" aria-label="เพิ่มขึ้น">▲</span> 0.50</td><td><span class="ntag fix">แก้ไขแล้ว</span> 06:40</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 class="sect" id="ed">ฉบับวันนี้</h2>
+  <div class="tabs" role="tablist" aria-label="ฉบับของวัน">
+    <button role="tab" id="t1" aria-selected="true" aria-controls="p1">ฉบับเช้า</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">ฉบับบ่าย</button>
+    <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">ฉบับค่ำ</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">ข่าวหลัก 6 เรื่อง ราคาตลาดเช้า และตารางรถรางทดสอบ ส่งถึงมือผู้อ่านก่อน 07:00 น.</div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>สรุปประชุมสภาเทศบาล และผลบอลเยาวชน ส่งถึงมือผู้อ่านก่อน 15:00 น.</div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>ข่าวด่วนข้ามวันและพยากรณ์อากาศวันพรุ่งนี้ ส่งถึงมือผู้อ่านก่อน 20:00 น.</div>
+
+  <h2 class="sect" id="ads">ประกาศเล็ก</h2>
+  <div class="ads">
+    <div class="rv"><h3>รับสมัครคนขับรถราง</h3>10 ตำแหน่ง · เงินเดือน 18,000 บาท · สมัครถึง 15 ม.ค.</div>
+    <div><h3>ขายจักรยานมือสอง</h3>ตลาดนัดวัดเก่า 2,500 บาท เปิด 08:00 ถึง 12:00</div>
+    <div><h3>หาแมวหาย</h3>สีส้ม ใกล้ซอย 4 โทร 081-000-0000 (เบอร์สมมติ)</div>
+    <div><h3>สอนว่ายน้ำเด็ก</h3>เสาร์ 09:00 น. คนละ 600 บาท</div>
+  </div>
+
+  <h2 class="sect">ข่าวที่ยังไม่มา</h2>
+  <div class="empty"><img src="assets/art-03-s5.svg" alt="ภาพลายเส้นป้ายรถรางว่าง"><div><h3 class="head" style="--h:24px">วันนี้ยังไม่มีข่าว</h3><button class="btn txt" style="padding:0">ดูฉบับเมื่อวาน</button></div></div>
+  <div role="status" style="margin-top:20px"><p style="margin:0 0 8px">กำลังพิมพ์หน้า 3</p><div class="hatch" aria-hidden="true"></div></div>
+  </main>
+</div>
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt">ส่งข่าวถึงกองบรรณาธิการ</h2>
+  <p>กองบรรณาธิการจะตรวจข้อเท็จจริงก่อนลงพิมพ์ ใช้เวลาไม่เกิน 1 วันทำการ ข่าวและชื่อในหน้านี้เป็นข้อมูลสมมติ</p>
+  <div class="row"><button class="btn" id="yes">ส่งข่าว</button><button class="btn alt" id="no">ยกเลิก</button></div>
+</dialog>
+<div class="strip" id="strip" role="status"><b>ล่าสุด</b><span>มีข่าวใหม่ 2 เรื่อง รถรางทดสอบเสร็จเร็วกว่ากำหนด</span><button id="x">ปิด</button></div>
+<script>
+const dlg=document.getElementById('dlg'),strip=document.getElementById('strip');let last,tm;
+const show=()=>{strip.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>strip.classList.remove('on'),8000)};
+document.getElementById('open').onclick=e=>{last=e.currentTarget;dlg.showModal()};
+dlg.addEventListener('close',()=>last&&last.focus());
+document.getElementById('no').onclick=()=>dlg.close();
+document.getElementById('yes').onclick=()=>{dlg.close();show()};
+document.getElementById('late').onclick=show;
+document.getElementById('x').onclick=()=>strip.classList.remove('on');
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();pick((i+k+tabs.length)%tabs.length)}}});
+const nav=[...document.querySelectorAll('nav.sec a')];
+nav.forEach(a=>a.onclick=()=>nav.forEach(b=>b===a?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')));
+</script>
+</body>
+</html>

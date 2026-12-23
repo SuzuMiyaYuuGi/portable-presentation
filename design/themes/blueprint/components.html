@@ -1,0 +1,176 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ทะเบียนความเสี่ยง BP-2607</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&family=Bai+Jamjuree:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--a1:#0f4c8a;--a2:#e86a12;--a3:#0a2540;--grad:linear-gradient(90deg,#e86a12,#e86a12);--bg0:#eef3f8;--bg1:#ffffff;--ink:#0a2540;--muted:#3b5370;--line:#b9c9db;--glass:#ffffff;--soft:#e2eaf3;--on-a1:#ffffff;--slide-bg:#eef3f8;--th-ink:#ffffff;--media-r:2px;--person-r:2px;--bp-blue:#0f4c8a;--bp-orange:#e86a12;--bp-zebra:#e2eaf3;--sans:"Space Grotesk","Bai Jamjuree","Leelawadee UI",Tahoma,sans-serif;--display:var(--sans);--mono:"JetBrains Mono","Bai Jamjuree",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.55 var(--sans);border-top:6px solid var(--bp-orange);padding-bottom:52px}
+:is(a,button,input,select):focus-visible,[role=tab]:focus-visible{outline:3px solid var(--bp-blue);outline-offset:3px}
+.night :is(a,button):focus-visible{outline-color:#9cc8f2}
+header{height:56px;display:flex;align-items:center;gap:14px;padding:0 22px;border-bottom:1px solid var(--line)}
+.sq{width:34px;height:34px;border-radius:2px;background:var(--bp-blue);color:#fff;display:grid;place-items:center;font:600 13px/1 var(--mono)}
+header b{font-weight:600}header span.code{margin-left:auto;font:600 13px/1.4 var(--mono);letter-spacing:.04em;color:var(--muted)}
+.shell{display:grid;grid-template-columns:240px 1fr;max-width:1500px;margin:auto}
+nav{border-right:1px solid var(--line);padding:16px 0}
+nav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;color:var(--ink);text-decoration:none;position:relative}
+nav a i{font:600 14px/1 var(--mono);color:var(--bp-blue);font-style:normal}
+nav a:hover{background:var(--soft)}
+nav a[aria-current=page]{font-weight:600}nav a[aria-current=page]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--bp-orange)}
+main{padding:28px 66px 40px;min-width:0}
+h1,h2,h3{font-family:var(--sans);font-weight:600;margin:0}
+h1{font-size:clamp(28px,3.6vw,40px);line-height:1.34;text-wrap:balance}h1 .nw{white-space:nowrap}h2{font-size:22px;line-height:1.35;margin-bottom:8px}h3{font-size:20px;line-height:1.35}
+.kick{display:flex;align-items:center;gap:14px;font:600 13px/1.4 var(--mono);letter-spacing:.14em;color:var(--bp-blue);margin-bottom:14px}
+.kick::before{content:"";width:36px;height:4px;background:var(--bp-orange)}
+.ctx{font-size:20px;line-height:1.5;color:var(--muted);margin:10px 0 22px;max-width:720px}
+.hero{display:grid;grid-template-columns:1fr 38%;gap:0;border-bottom:1px solid var(--line);margin:-28px -66px 0;padding-left:66px}
+.hero .txt{padding:36px 40px 32px 0}
+.fig{background:#041a31;border-left:1px solid #3a5d82;margin:0;position:relative;min-height:300px}
+.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.fig figcaption{position:absolute;left:24px;bottom:22px;font:600 13px/1.4 var(--mono);letter-spacing:.1em;color:#bcd0e4}
+section{margin-top:56px}
+.set{display:grid;grid-template-columns:repeat(3,1fr)}
+.set>*{padding:0 24px 6px 28px;border-left:1px solid var(--line)}.set>:first-child{padding-left:0;border:0}
+.dim{display:flex;align-items:center;gap:14px;margin-bottom:18px;font:600 34px/1.15 var(--mono);color:var(--bp-blue)}
+.dim::after{content:"";flex:1;height:12px;border:solid var(--line);border-width:0 2px;background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat}
+.set>:last-child .dim::after{border-color:var(--bp-orange);background-image:linear-gradient(var(--bp-orange),var(--bp-orange))}
+.set p{margin:6px 0 0;color:var(--muted)}
+.set a{color:var(--ink);text-decoration:none;display:block}.set a:hover h3{text-decoration:underline}
+.take{padding:2px 0 2px 18px;border-left:5px solid var(--bp-orange);font:600 18px/1.5 var(--sans);margin-top:24px}
+.btns{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{min-height:44px;padding:0 20px;border:2px solid var(--bp-blue);border-radius:2px;background:var(--bp-blue);color:#fff;font:600 16px/1.5 var(--sans);cursor:pointer;display:inline-flex;align-items:center;transition:background .12s}
+.btn:hover{background:var(--ink);border-color:var(--ink)}.btn:active{box-shadow:inset 0 -4px var(--bp-orange)}
+.btn.alt{background:none;color:var(--bp-blue)}.btn.alt:hover{background:var(--soft)}.btn.alt:active{color:var(--ink);border-color:var(--ink)}
+.btn.txt{background:none;border-color:transparent;color:var(--bp-blue);text-decoration:underline;text-underline-offset:4px;padding:0 10px}
+.btn.txt:hover{color:var(--ink);text-decoration-thickness:2px;background:none}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);pointer-events:none}
+.btn.alt:disabled{background:none;border:2px dashed var(--muted)}
+form{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 40px;max-width:900px}
+.f{display:flex;flex-direction:column;gap:4px;position:relative}
+.f label{font-weight:600}.f small{font-size:14px;color:var(--muted)}
+.fld{position:relative}
+.input{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--muted);border-radius:2px;background:#fff;color:var(--ink);font:400 16px/1.5 var(--sans)}
+.input:focus{border:2px solid var(--bp-blue);padding:0 11px}
+.unit{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:600 13px/1 var(--mono);color:var(--muted);pointer-events:none}
+.f.err{border-left:5px solid var(--bp-orange);padding-left:14px}
+.f.err small{color:var(--ink)}
+.chk{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--bp-blue)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th{background:var(--ink);color:#fff;font:600 14px/1.5 var(--mono);text-align:left;padding:11px 16px}
+td{padding:10px 16px;border-bottom:1px solid var(--line);font-size:17px}
+tbody tr:nth-child(odd){background:var(--bp-zebra)}
+td:first-child{font:600 15px/1.5 var(--mono);color:var(--bp-blue)}
+tbody tr:hover{background:#d5e1ee}
+.stat{display:inline-block;font:600 13px/1.4 var(--mono);border:1px solid var(--ink);padding:2px 8px;margin-right:8px}
+.stat.pass{background:var(--bp-blue);color:#fff;border-color:var(--bp-blue)}.stat.hold{border-left:4px solid var(--bp-orange)}
+.stat.void+span{text-decoration:line-through}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:20px;gap:8px;flex-wrap:wrap}
+[role=tab]{min-height:44px;padding:0 16px 14px;background:none;border:0;font:400 16px/1.5 var(--sans);color:var(--muted);cursor:pointer;position:relative}
+[role=tab] i{font:600 14px/1 var(--mono);font-style:normal;margin-right:8px;color:var(--bp-blue)}
+[role=tab]:hover{color:var(--ink)}
+[role=tab][aria-selected=true]{color:var(--ink);font-weight:600}
+[role=tab][aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:12px;border:solid var(--bp-blue);border-width:0 2px;background:linear-gradient(var(--bp-blue),var(--bp-blue)) center/100% 2px no-repeat}
+.night{--ink:#f4f9ff;--muted:#bcd0e4;--line:#3a5d82;--bp-blue:#9cc8f2;--bp-orange:#ff8a33;background:#062240;color:var(--ink);margin:56px -66px 0;padding:36px 66px 40px}
+.night .kick{color:#9cc8f2}
+.reads{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:22px}
+.reads div{border-top:4px solid var(--bp-blue);padding-top:18px}.reads div:last-child{border-color:var(--bp-orange)}
+.reads b{font:600 clamp(44px,6vw,76px)/1.1 var(--mono);letter-spacing:-.03em;color:var(--bp-blue)}
+.reads span{white-space:nowrap;font:600 26px/1.4 var(--sans);margin-left:8px;color:var(--ink)}.reads p{margin:4px 0 0;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.empty{padding:20px;border:1px dashed var(--muted)}
+.empty .hd{display:flex;gap:24px;font:600 14px/1.5 var(--mono);color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:20px}
+.empty h3{margin-bottom:6px}.empty p{margin:0 0 14px}
+.load{padding:20px;border:1px solid var(--line)}
+.ln{display:flex;align-items:center;height:12px;border:solid var(--bp-blue);border-width:0 2px;margin:20px 0 14px;position:relative}
+.ln::before{content:"";height:2px;background:var(--bp-blue);transform-origin:left;animation:ext .9s ease-in-out infinite;flex:1}
+@keyframes ext{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+dialog{width:min(560px,calc(100% - 24px));padding:0;border:2px solid var(--ink);border-top:6px solid var(--bp-orange);background:var(--bg0);color:var(--ink)}
+dialog::backdrop{background:rgba(4,26,49,.72)}
+dialog .b{padding:28px}dialog h2{font-size:24px}
+dialog menu{display:flex;gap:14px;justify-content:flex-end;margin:22px 0 0;padding:0;flex-wrap:wrap}
+dialog .strip{margin:0;padding:8px 28px;border-top:1px solid var(--line)}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:2px solid var(--ink);background:none;border-radius:2px;font:600 20px/1 var(--sans);cursor:pointer;color:var(--ink)}
+.strip{display:flex;justify-content:space-between;gap:24px;font:600 13px/1.4 var(--mono);letter-spacing:.04em;color:var(--muted)}
+.status{position:fixed;left:0;right:0;bottom:0;height:36px;background:var(--bg0);border-top:1px solid var(--line);padding:0 22px;align-items:center;z-index:30}
+#toast{position:fixed;right:24px;bottom:52px;width:360px;max-width:calc(100% - 32px);padding:14px 18px;background:#0a2540;color:#fff;border-left:5px solid #ff8a33;z-index:50;opacity:0;visibility:hidden;transition:opacity .16s}
+#toast.on{opacity:1;visibility:visible}
+@media(max-width:1100px){.shell{grid-template-columns:1fr}nav{border:0;border-bottom:1px solid var(--line);padding:0;display:flex;overflow-x:auto}nav a{white-space:nowrap}nav a[aria-current=page]::before{width:auto;height:4px;top:auto;right:0;bottom:0}main{padding:24px 22px 32px}.hero{margin:-24px -22px 0;padding-left:22px}.night{margin:56px -22px 0;padding:32px 22px}}
+@media(max-width:860px){.hero,.set,.reads,.two,form{grid-template-columns:1fr}.hero{padding:0}.hero .txt{padding:8px 22px 20px}.fig{height:300px;min-height:0;border-left:0}.fig figcaption{display:none}.set>*{padding:16px 0;border:0;border-top:1px solid var(--line)}.set>:first-child{border:0}.dim{font-size:26px;margin-bottom:10px}.reads{gap:24px}.reads b{font-size:46px}.hero{margin:-24px -22px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><span class="sq" aria-hidden="true">MR</span><b>เมอริเดียน ระบบน้ำ</b><span class="code">BP-2607 · REV C</span></header>
+<div class="shell">
+<nav aria-label="ดัชนีแผ่นงาน">
+ <a href="#top" aria-current="page"><i>01</i>ภาพรวม</a><a href="#risk"><i>02</i>ทะเบียนความเสี่ยง</a><a href="#form"><i>03</i>บันทึกความเสี่ยง</a><a href="#cost"><i>04</i>งบประมาณ</a>
+</nav>
+<main id="top">
+ <div class="hero"><div class="txt">
+  <div class="kick">RISK REGISTER</div>
+  <h1>24 สัปดาห์ พร้อม<span class="nw">จุดตัดสินใจ 4 จุด</span></h1>
+  <p class="ctx">คณะกรรมการโครงการทบทวนทะเบียนนี้ทุกวันพุธ ต้องมีหลักฐานแนบก่อนปิดความเสี่ยงแต่ละข้อ</p>
+  <div class="btns"><button class="btn" type="button" id="open">อนุมัติรอบนี้</button><button class="btn alt" type="button">ส่งออกทะเบียน</button><button class="btn txt" type="button">ดูประวัติ REV</button><button class="btn" type="button" disabled>รอเอกสารผู้รับเหมา</button></div>
+ </div>
+ <figure class="fig"><img src="assets/art-01-s1.svg" alt="ภาพตัดเสาวัดระดับน้ำ มีเส้นระดับน้ำสูงสุด"><figcaption>SECTION A–A · GAUGE MAST</figcaption></figure></div>
+
+ <section id="risk"><div class="kick">PHASE 01 · SCOPE</div><h2>สามช่วงของงานติดตั้ง</h2>
+ <div class="set">
+  <a href="#risk"><div class="dim">W01–06</div><h3>สำรวจพื้นที่</h3><p>ตรวจฐานราก 12 จุด เจ้าของความเสี่ยง: ฝ่ายโยธา</p></a>
+  <a href="#risk"><div class="dim">W07–16</div><h3>ติดตั้งเสาวัด</h3><p>ตอกเสาเข็มช่วงน้ำลด ขอใบอนุญาต 1 ฉบับ</p></a>
+  <a href="#risk"><div class="dim">W17–24</div><h3>ทดสอบรับมอบ</h3><p>วัดซ้ำ 45 นาทีต่อจุด ผ่านเกณฑ์ ±0.02 ม.</p></a>
+ </div><p class="take">ปิดความเสี่ยงได้ เมื่อมีหลักฐานครบเท่านั้น</p></section>
+
+ <section id="form"><div class="kick">FORM · ENTRY</div><h2>บันทึกความเสี่ยงใหม่</h2>
+ <form onsubmit="return false" novalidate>
+  <div class="f"><label for="a">ชื่อความเสี่ยง</label><input class="input" id="a" type="text" value="ระดับน้ำสูงกว่าแผน" aria-describedby="ah"><small id="ah">เขียนเป็นเหตุการณ์ที่ตรวจสอบได้</small></div>
+  <div class="f"><label for="b">เจ้าของความเสี่ยง</label><select class="input" id="b"><option>ฝ่ายโยธา</option><option>ฝ่ายไฟฟ้า</option><option>สำนักงานโครงการ</option></select></div>
+  <div class="f err"><label for="c">ระดับน้ำสูงสุดที่คาด</label><div class="fld"><input class="input" id="c" type="text" value="สองเมตร" aria-invalid="true" aria-describedby="ch"><span class="unit" aria-hidden="true">ม.</span></div><small id="ch">ต้องแก้: กรอกเป็นตัวเลข เช่น 2.40</small></div>
+  <div class="f"><label for="d">งบสำรอง</label><div class="fld"><input class="input" id="d" type="text" value="1,200,000" aria-describedby="dh"><span class="unit" aria-hidden="true">บาท</span></div><small id="dh">ไม่เกินร้อยละ 5 ของงบรวม</small></div>
+  <label class="chk" style="grid-column:1/-1"><input type="checkbox" checked> ส่งสำเนาให้ผู้ตรวจสอบภายนอก</label>
+  <div class="btns" style="grid-column:1/-1"><button class="btn" type="button" id="send">บันทึกรายการ</button></div>
+ </form></section>
+
+ <section><div class="kick">TABLE · REGISTER</div><h2>ทะเบียนตามสัปดาห์</h2>
+ <div class="tabs" role="tablist" aria-label="เลือกช่วงสัปดาห์">
+  <button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0" type="button"><i>01</i>W01–06</button>
+  <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1" type="button"><i>02</i>W07–16</button>
+  <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1" type="button"><i>03</i>W17–24</button></div>
+ <div id="p1" role="tabpanel" aria-labelledby="t1"><div class="scroll"><table><thead><tr><th>รหัส</th><th>ความเสี่ยง</th><th>เจ้าของ</th><th>สถานะ</th></tr></thead><tbody>
+  <tr><td>R-014</td><td>ระดับน้ำสูงกว่าแผน</td><td>ฝ่ายโยธา</td><td><span class="stat">OPEN</span><span>เปิดอยู่</span></td></tr>
+  <tr><td>R-015</td><td>ใบอนุญาตตอกเสาเข็มล่าช้า</td><td>สำนักงานโครงการ</td><td><span class="stat hold">HOLD</span><span>รอหลักฐาน</span></td></tr>
+  <tr><td>R-016</td><td>ฐานรากจุดที่ 7 ทรุด</td><td>ฝ่ายโยธา</td><td><span class="stat pass">PASS</span><span>ผ่านเกณฑ์</span></td></tr>
+  <tr><td>R-017</td><td>สัญญาณเซนเซอร์ขาดช่วง</td><td>ฝ่ายไฟฟ้า</td><td><span class="stat void">VOID</span><span>ยกเลิก</span></td></tr></tbody></table></div></div>
+ <div id="p2" role="tabpanel" aria-labelledby="t2" hidden><p class="ctx" style="margin:0">W07–16 ยังไม่มีรายการเปิด ทบทวนครั้งถัดไปวันพุธที่ 11 มีนาคม 2570</p></div>
+ <div id="p3" role="tabpanel" aria-labelledby="t3" hidden><p class="ctx" style="margin:0">W17–24 ใช้เกณฑ์ทดสอบรับมอบฉบับร่าง ยังไม่อนุมัติ</p></div></section>
+
+ <div class="night" id="cost"><div class="kick">READINGS · SAMPLE</div><h2>ตัวเลขที่ต้องตรวจก่อนอนุมัติ</h2>
+ <div class="reads"><div><b>12</b><span>จุด</span><p>จุดสำรวจฐานราก</p></div><div><b>2.40</b><span>ม.</span><p>ระดับน้ำสูงสุดที่ใช้ออกแบบ</p></div><div><b>48.5</b><span>ล้านบาท</span><p>งบรวมโครงการ ตัวอย่าง</p></div></div></div>
+
+ <section><div class="two">
+  <div class="empty"><div class="hd" aria-hidden="true"><span>รหัส</span><span>ความเสี่ยง</span><span>สถานะ</span></div><h3>ยังไม่มีรายการในทะเบียน</h3><p>เพิ่มความเสี่ยงข้อแรกเพื่อเริ่มติดตาม</p><button class="btn alt" type="button" id="add">เพิ่มความเสี่ยง</button></div>
+  <div class="load" role="group" aria-label="สถานะการโหลด"><h3>กำลังอ่านข้อมูล</h3><div class="ln" aria-hidden="true"></div><p style="margin:0;color:var(--muted)">โหลดทะเบียน W07–16</p></div>
+ </div></section>
+</main></div>
+<div class="strip status"><span>ข้อมูลตัวอย่าง · ตัวเลขสมมติ</span><span>BP-2607 · REV C · SHEET 02 / 10</span></div>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="b"><button class="x" type="button" id="cl" aria-label="ปิดหน้าต่าง">×</button>
+ <h2 id="dt">อนุมัติทะเบียนรอบวันพุธ</h2><p>รายการเปิด 1 ข้อ รอหลักฐาน 1 ข้อ การอนุมัติจะบันทึกเป็น REV D ของ BP-2607</p>
+ <menu><button class="btn alt" type="button" id="no">ยกเลิก</button><button class="btn" type="button" id="ok">อนุมัติ</button></menu></div><p class="strip">BP-2607 · REV C → D</p></dialog>
+<div id="toast" role="status" aria-live="polite">บันทึกแล้ว</div>
+<script>
+const $=s=>document.querySelector(s),tabs=[...document.querySelectorAll('[role=tab]')],dlg=$('#dlg');let tm;
+function sel(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{const n=tabs.length,k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:n-1}[e.key];if(k!==undefined){e.preventDefault();sel((k+n)%n)}}});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+$('#open').onclick=()=>dlg.showModal();$('#cl').onclick=$('#no').onclick=()=>dlg.close();
+$('#ok').onclick=()=>{dlg.close();toast('อนุมัติแล้ว บันทึกเป็น REV D')};
+$('#send').onclick=()=>toast('แก้ระดับน้ำสูงสุดก่อนบันทึก');$('#add').onclick=()=>toast('เพิ่มรายการ R-018 แล้ว');
+</script>
+</body>
+</html>

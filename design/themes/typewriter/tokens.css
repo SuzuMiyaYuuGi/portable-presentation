@@ -1,0 +1,19 @@
+/* Typed Manuscript: tokens for any UI. Generated from implement/assets/templates/typewriter.html */
+:root {
+  --a1: #a63a2b;
+  --a2: #4b5d52;
+  --a3: #ddd5c3;
+  --grad: linear-gradient(#a63a2b,#a63a2b);
+  --bg0: #ece7db;
+  --bg1: #ddd5c3;
+  --ink: #26231f;
+  --muted: #655e53;
+  --line: rgba(38,35,31,.22);
+  --glass: #ddd5c3;
+  --soft: #e1d9c9;
+  --slide-bg: #ece7db;
+  --hdr-ink: #26231f;
+  --hdr-muted: #655e53;
+  --sans: "Sarabun","Leelawadee UI",sans-serif;
+  --display: "Special Elite","Sarabun",serif;
+}

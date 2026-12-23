@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บ้านเจ็ดห้อง · บ้านพร้อมอยู่ 7 ห้อง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#f6d9d0;--soft:#f7e5dd;--bg1:#fff7ef;--ink:#355070;--ink2:#24324a;--muted:#5b526b;--body:#303449;--a1:#e56b6f;--a2:#eaac8b;--plum:#6d597a;--gold:#e8b76d;--off:#f8e5de;--line:rgba(53,80,112,.22);--line2:rgba(53,80,112,.34);--sans:"Mali","Leelawadee UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg0);color:var(--ink);font:500 16px/1.6 var(--sans)}
+img{display:block;max-width:100%}
+a{color:var(--ink)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{width:min(1220px,calc(100% - 48px));margin-inline:auto}
+.eyebrow{display:block;margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.5;font-weight:600;letter-spacing:.04em}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+h1{font-size:42px;line-height:1.34}
+h2{font-size:clamp(30px,4vw,40px);line-height:1.34}
+h3{font-size:24px;line-height:1.4}
+p{margin:0}
+.note{font-size:14px;line-height:1.55;color:var(--muted)}
+.nowrap{white-space:nowrap}
+.site-head{background:var(--bg0);border-bottom:2px solid var(--line)}
+.head-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-height:48px}
+.mark{width:31px;height:31px;flex:none;color:var(--a1)}
+.brand b{display:block;font-size:17px;line-height:1.35;font-weight:600}
+.brand small{display:block;color:var(--muted);font-size:14px;line-height:1.45}
+.floor-nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.floor-nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:2px solid transparent;border-radius:4px;text-decoration:none;font-size:15px;font-weight:600}
+.floor-nav a:hover{background:var(--bg1);border-color:var(--line)}
+.floor-nav a[aria-current=page]{background:var(--bg1);border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--a1)}
+.hero{position:relative;background:var(--bg0)}
+.hero-media{height:560px;overflow:hidden;background:var(--bg0)}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.hero-plate{position:absolute;z-index:2;left:48px;top:18px;width:304px;background:var(--bg1);border:2px solid var(--ink);border-radius:6px;padding:18px 20px 24px;box-shadow:0 3px 0 rgba(53,80,112,.22)}
+.hero-plate h1{margin-bottom:10px}
+.hero-plate p{font-size:15px;line-height:1.6;color:var(--body)}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px}
+.hero-facts span{display:block;font-size:14px;line-height:1.45;color:var(--muted)}
+.hero-facts b{display:block;font-size:19px;line-height:1.35;font-weight:600;color:var(--ink);white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 18px;border:2px solid var(--ink);border-radius:4px;background:var(--bg1);color:var(--ink);text-decoration:none;font:600 16px/1.4 var(--sans);box-shadow:0 3px 0 rgba(53,80,112,.22);text-align:center;white-space:nowrap;transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+.btn:hover{background:var(--soft);transform:translateY(-2px);box-shadow:0 5px 0 rgba(53,80,112,.22)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg1)}
+.btn.primary:hover{background:var(--ink2);border-color:var(--ink2)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn:disabled{background:var(--soft);border:2px dashed var(--muted);color:var(--muted);box-shadow:none;transform:none;cursor:not-allowed}
+.hero-caption{font-size:14px;line-height:1.5;color:var(--muted);padding:12px 0 0}
+.floor{padding:56px 0 64px;border-top:2px solid var(--line);scroll-margin-top:84px}
+.floor-one{background:var(--bg0)}
+.floor-two{background:var(--soft)}
+.floor-attic{background:var(--bg1)}
+.floor-head{max-width:840px;margin-bottom:28px}
+.floor-head p{font-size:17px;line-height:1.65;color:var(--body);margin-top:10px}
+.floor-number{display:inline-block;margin-bottom:10px;padding:4px 10px;border:1.5px solid var(--ink);border-radius:4px;background:var(--bg1);font-size:14px;font-weight:600;letter-spacing:.04em}
+.room-card{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:0;margin-top:24px;background:var(--bg1);border:2px solid var(--ink);border-radius:6px;box-shadow:0 3px 0 rgba(53,80,112,.22)}
+.room-scene{position:relative;margin:0;min-height:360px;overflow:hidden;border-right:2px solid var(--ink);background:var(--bg0)}
+.room-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.room-note{padding:26px;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.room-note h3{margin-bottom:8px}
+.room-note>p{font-size:15px;line-height:1.6;color:var(--body)}
+.price-list,.tile-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0}
+.price-list li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.price-list li:last-child{border-bottom:1px solid var(--line)}
+.dot{display:block;width:18px;height:18px;border:2px solid var(--ink);border-radius:3px}
+.dot.coral{background:var(--a1)}.dot.peach{background:var(--a2)}.dot.plum{background:var(--plum)}.dot.gold{background:var(--gold)}
+.price-list b{display:block;font-size:16px;line-height:1.4;font-weight:600}
+.price-list small{display:block;font-size:14px;line-height:1.45;color:var(--muted)}
+.price-list .price{font-size:17px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.room-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:2px solid var(--ink);font-size:16px;font-weight:600}
+.room-total b{font-size:22px;white-space:nowrap}
+.tile-list li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.tile-list li:last-child{border-bottom:1px solid var(--line)}
+.swatch{display:block;width:34px;height:34px;border:2px solid var(--ink);border-radius:4px;box-shadow:inset 0 -4px 0 rgba(53,80,112,.12)}
+.swatch.ok{background:#f1dfcf}.swatch.edge{background:var(--a2)}.swatch.new{background:var(--a1)}
+.tile-list b{font-size:16px;font-weight:600}
+.tile-list small{display:block;font-size:14px;color:var(--muted)}
+.tile-list .count{font-size:20px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.light-board{margin-top:24px}
+.lights-stage{position:relative;height:clamp(280px,44vw,560px);min-height:280px;overflow:hidden;background:var(--bg0);border:2px solid var(--ink);border-radius:6px 6px 0 0}
+.lights-stage img{width:100%;height:100%;object-fit:cover;object-position:center;transition:filter .22s ease}
+.lights-glow{position:absolute;inset:0;background:radial-gradient(circle at 54% 47%,rgba(255,221,143,.68),rgba(255,221,143,0) 58%);opacity:var(--glow,.57);pointer-events:none;transition:opacity .22s ease}
+.light-console{background:var(--bg1);border:2px solid var(--ink);border-top:0;border-radius:0 0 6px 6px;box-shadow:0 3px 0 rgba(53,80,112,.22);padding:22px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.metric{padding:10px 14px;border-top:2px solid var(--line2);min-width:0}
+.metric+.metric{border-left:2px solid var(--line2)}
+.metric span{display:block;font-size:14px;line-height:1.5;color:var(--muted)}
+.metric b{display:block;margin-top:4px;font-size:clamp(18px,2.6vw,28px);line-height:1.2;font-weight:600;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.switch-bank{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:20px}
+.switch{position:relative;min-height:48px;padding:8px 8px 8px 46px;border:1.5px solid var(--line2);border-radius:8px;background:var(--off);color:var(--ink);font:600 16px/1.3 var(--sans);text-align:left;transition:background .16s ease,box-shadow .16s ease}
+.switch::before{content:"";position:absolute;left:12px;top:14px;width:22px;height:20px;border-radius:10px;background:var(--plum);box-shadow:inset 0 0 0 1px rgba(53,80,112,.28)}
+.switch::after{content:"";position:absolute;left:14px;top:16px;width:12px;height:16px;border-radius:8px;background:var(--bg1);transition:transform .16s ease}
+.switch[aria-pressed=true]{background:var(--bg1);box-shadow:inset 0 -3px 0 var(--a1)}
+.switch[aria-pressed=true]::before{background:var(--a1)}
+.switch[aria-pressed=true]::after{transform:translateX(9px)}
+.switch:hover{background:var(--bg1)}
+.switch-note{margin:14px 0 0;font-size:15px;color:var(--muted)}
+.stair-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;margin-top:32px;align-items:stretch}
+.stair-scene{position:relative;margin:0;min-height:400px;overflow:hidden;border:2px solid var(--ink);border-radius:6px;box-shadow:0 3px 0 rgba(53,80,112,.22);background:var(--bg0)}
+.stair-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stair-panel{background:var(--bg1);border:2px solid var(--ink);border-radius:6px;box-shadow:0 3px 0 rgba(53,80,112,.22);padding:26px;min-width:0}
+.purchase-steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.purchase-steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;margin-left:calc(var(--step)*10px);padding:10px 12px;background:var(--soft);border:2px solid var(--line2);border-radius:4px;min-height:56px}
+.purchase-steps b{display:block;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg1);text-align:center;font-size:17px;line-height:30px;font-weight:600}
+.purchase-steps strong{display:block;font-size:16px;line-height:1.4;font-weight:600}
+.purchase-steps small{display:block;font-size:14px;line-height:1.45;color:var(--muted)}
+.facade-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;margin-top:24px;align-items:start}
+.facade-scene{position:relative;aspect-ratio:16/9;margin:0;overflow:hidden;border:2px solid var(--ink);border-radius:6px;box-shadow:0 3px 0 rgba(53,80,112,.22);background:var(--bg0)}
+.facade-scene img{width:100%;height:100%;object-fit:cover}
+.facade-focus{position:absolute;left:4.22%;top:20.3%;width:20.31%;height:58.3%;border:4px solid var(--a1);border-radius:6px;box-shadow:0 0 0 3px var(--bg1);transition:left .2s ease;pointer-events:none}
+.facade-panel{background:var(--bg1);border:2px solid var(--ink);border-radius:6px;box-shadow:0 3px 0 rgba(53,80,112,.22);padding:24px;min-width:0}
+.facade-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.facade-btn{min-height:48px;padding:8px 10px;border:2px solid var(--ink);border-radius:4px;background:var(--soft);color:var(--ink);font:600 16px/1.35 var(--sans);text-align:center;transition:transform .16s ease,background .16s ease}
+.facade-btn:hover{background:var(--bg1);transform:translateY(-2px)}
+.facade-btn[aria-pressed=true]{background:var(--ink);border-color:var(--a1);color:var(--bg1)}
+.facade-detail{font-size:16px;line-height:1.6;color:var(--body)}
+.plan-block{margin-top:32px}
+.plan-frame{position:relative;aspect-ratio:16/9;margin:16px 0 0;overflow:hidden;border:2px solid var(--ink);border-radius:6px;box-shadow:0 3px 0 rgba(53,80,112,.22);background:var(--bg0)}
+.plan-frame img{width:100%;height:100%;object-fit:cover}
+.plan-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.plan-fact{padding-left:14px;border-left:3px solid var(--a1)}
+.plan-fact b{display:block;font-size:18px;line-height:1.4;font-weight:600}
+.plan-fact span{display:block;font-size:14px;line-height:1.5;color:var(--muted)}
+.table-wrap{margin-top:22px;max-width:100%;overflow-x:auto;border:2px solid var(--ink);border-radius:6px;background:var(--bg1);box-shadow:0 3px 0 rgba(53,80,112,.22)}
+table{width:100%;min-width:760px;border-collapse:collapse}
+th{background:var(--bg0);color:var(--ink);padding:12px 14px;text-align:left;font:600 14px/1.5 var(--sans);white-space:nowrap;border-bottom:2px solid var(--ink)}
+td{padding:11px 14px;text-align:left;font:500 15px/1.55 var(--sans);color:var(--body);border-top:1px solid var(--line)}
+tbody tr:first-child td{border-top:0}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total-row td{background:var(--soft);color:var(--ink);font-weight:600;border-top:2px solid var(--ink)}
+.front-door{background:var(--bg0);border-top:2px solid var(--line);scroll-margin-top:84px}
+.door-stage{position:relative;min-height:860px;background:var(--bg0)}
+.door-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 38%}
+.door-plate{position:relative;z-index:2;width:min(520px,calc(100% - 40px));margin:34px 0 34px clamp(20px,4vw,64px);background:var(--bg1);border:2px solid var(--ink);border-radius:6px;box-shadow:0 12px 28px rgba(53,80,112,.28);padding:24px}
+.door-plate h2{margin-bottom:8px}
+.door-plate>p{font-size:15px;line-height:1.6;color:var(--body)}
+.day-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.day-tabs [role=tab]{flex:1 1 150px;min-height:48px;padding:8px 12px;border:2px solid var(--ink);border-radius:4px;background:var(--soft);color:var(--ink);font:600 15px/1.4 var(--sans);text-align:center}
+.day-tabs [role=tab]:hover{background:var(--bg1)}
+.day-tabs [role=tab][aria-selected=true]{background:var(--ink);border-color:var(--a1);color:var(--bg1)}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.slot-btn{min-height:48px;padding:8px 10px;border:2px solid var(--ink);border-radius:4px;background:var(--bg1);color:var(--ink);font:600 15px/1.35 var(--sans);white-space:nowrap}
+.slot-btn:hover{background:var(--soft)}
+.slot-btn[aria-pressed=true]{background:var(--ink);border-color:var(--a1);color:var(--bg1)}
+.empty-state{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px 14px;align-items:center;margin-top:14px;padding:18px;border:2px dashed var(--ink);border-radius:6px;background:var(--soft)}
+.empty-room{display:block;width:58px;height:64px;border:2px solid var(--ink);border-radius:4px;background:linear-gradient(90deg,transparent 47%,var(--ink) 47% 53%,transparent 53%),linear-gradient(180deg,transparent 47%,var(--ink) 47% 53%,transparent 53%),var(--plum)}
+.empty-state h3{font-size:19px;line-height:1.35}
+.empty-state p{font-size:15px;line-height:1.5;color:var(--muted);margin-top:4px}
+.empty-state .btn{grid-column:2;justify-self:start}
+.slot-loading{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}
+.loading-windows{display:inline-flex;gap:4px;flex:none}
+.loading-windows i{display:block;width:10px;height:12px;border:1.5px solid var(--ink);border-radius:2px;background:var(--bg1);animation:windowGlow .9s ease-in-out infinite alternate}
+.loading-windows i:nth-child(2){animation-delay:.18s}
+.loading-windows i:nth-child(3){animation-delay:.36s}
+@keyframes windowGlow{from{background:var(--bg1);opacity:.55}to{background:var(--gold);opacity:1}}
+.viewing-form{display:grid;gap:12px;margin-top:16px}
+.field label{display:block;margin-bottom:5px;font-size:15px;line-height:1.45;font-weight:600;color:var(--ink)}
+.field input,.field select{width:100%;min-height:48px;padding:0 12px;border:2px solid var(--ink);border-radius:4px;background:var(--bg1);color:var(--ink);font:500 16px/1.5 var(--sans)}
+.field input::placeholder{color:var(--muted);opacity:1}
+.field input[aria-invalid=true]{border-color:var(--a1)}
+.help{font-size:14px;line-height:1.5;color:var(--muted);margin-top:5px}
+.error{font-size:14px;line-height:1.5;font-weight:600;color:var(--ink);margin-top:5px;padding-left:12px;border-left:3px solid var(--a1)}
+.check-line{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:6px 0;font-size:15px;line-height:1.5;color:var(--ink);cursor:pointer}
+.check-line input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.slot-summary{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--soft);font-size:15px;line-height:1.5;font-weight:600;color:var(--ink)}
+.booking-result{margin-top:14px;padding:14px;border:2px solid var(--ink);border-radius:4px;background:var(--soft);font-size:15px;line-height:1.55;color:var(--ink)}
+footer{background:var(--bg1);border-top:2px solid var(--line);padding:18px 0;color:var(--muted);font-size:14px}
+.foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 20px}
+.toast{position:fixed;z-index:30;right:24px;bottom:24px;max-width:min(420px,calc(100% - 32px));min-height:48px;display:flex;align-items:center;padding:12px 16px 12px 18px;border:2px solid var(--ink);border-left:6px solid var(--a1);border-radius:4px;background:var(--ink);color:var(--bg1);font-size:15px;line-height:1.5;box-shadow:0 8px 24px rgba(37,54,84,.25)}
+dialog{border:2px solid var(--ink);border-radius:8px;padding:0;width:min(620px,calc(100% - 32px));background:var(--bg1);color:var(--ink);box-shadow:0 18px 48px rgba(37,54,84,.28)}
+dialog::backdrop{background:rgba(37,54,84,.55)}
+.dialog-inner{padding:26px}
+.dialog-inner h2{margin-bottom:10px}
+.dialog-inner>p{font-size:16px;line-height:1.6;color:var(--body)}
+.dialog-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.dialog-list li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.dialog-list b{white-space:nowrap;font-weight:600}
+.dialog-actions{display:flex;justify-content:flex-end;margin-top:24px}
+@media(max-width:1200px){
+.hero-media{height:480px}
+.hero-plate{position:relative;left:auto;top:auto;width:min(560px,calc(100% - 32px));margin:18px auto 24px}
+.hero-plate h1{font-size:38px}
+}
+@media(max-width:1100px){
+.door-stage{min-height:0;padding-bottom:4px}
+.door-bg{position:relative;display:block;height:420px;object-position:72% 45%}
+.door-plate{width:calc(100% - 32px);margin:-40px auto 24px}
+}
+@media(max-width:980px){
+.room-card,.stair-layout,.facade-layout{grid-template-columns:1fr}
+.room-scene{aspect-ratio:16/9;min-height:0;border-right:0;border-bottom:2px solid var(--ink)}
+.stair-scene{min-height:0;aspect-ratio:16/9}
+}
+@media(max-width:900px){
+.wrap{width:calc(100% - 32px)}
+.switch-bank{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:720px){
+.plan-facts{grid-template-columns:1fr}
+.metrics{grid-template-columns:1fr}
+.metric+.metric{border-left:0;border-top:2px solid var(--line2)}
+.facade-buttons{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.wrap{width:calc(100% - 28px)}
+.floor{padding:40px 0 48px}
+.hero-media{height:360px}
+.hero-media img{object-position:88% 50%}
+.hero-plate{width:calc(100% - 28px);padding:18px;margin:14px auto 20px}
+.hero-plate h1{font-size:34px}
+.hero-actions .btn,.form-actions .btn{flex:1 1 100%}
+.room-note,.stair-panel,.facade-panel,.light-console{padding:18px}
+.door-bg{height:360px;object-position:88% 50%}
+.door-plate{width:calc(100% - 28px);padding:18px;margin:-36px auto 20px}
+.slots{grid-template-columns:1fr}
+.switch-bank{grid-template-columns:repeat(2,minmax(0,1fr))}
+.day-tabs [role=tab]{flex:1 1 100%}
+.empty-state{grid-template-columns:1fr}
+.empty-state .btn{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.btn,.switch,.facade-focus,.lights-stage img,.lights-glow{transition:none!important}
+.loading-windows i{animation:none!important;background:var(--a2)!important;opacity:1!important}
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="head-row wrap">
+    <a class="brand" href="#top" aria-label="บ้านเจ็ดห้อง กลับด้านบน">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2.5 14.2 16 2.6l13.5 11.6v14.1h-8.8v-9.2h-9.4v9.2H2.5z"/><path fill="var(--gold)" d="M13.2 18.6h5.6v9.7h-5.6z"/></svg>
+      <span><b>บ้านเจ็ดห้อง</b><small>บ้านพร้อมอยู่ · 7 ห้อง</small></span>
+    </a>
+    <nav class="floor-nav" aria-label="ชั้นของบ้าน">
+      <a href="#floor1" aria-current="page">ชั้นล่าง</a>
+      <a href="#floor2">ชั้นบน</a>
+      <a href="#attic">ใต้หลังคา</a>
+      <a href="#front-door">หน้าบ้าน</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-media">
+      <img src="assets/canvas-01-s1.webp" alt="บ้านผ่าครึ่งเจ็ดห้อง เผยให้เห็นสามห้องต่อชั้นและห้องใต้หลังคา">
+    </div>
+    <div class="hero-plate">
+      <span class="eyebrow">บ้านพร้อมอยู่ · 7 ห้อง · 14 × 9 ม.</span>
+      <h1 id="hero-title">เห็นทุกห้อง<br>ก่อนตัดสินใจ</h1>
+      <p>บ้านหลังเดียวที่เปิดให้ดูตั้งแต่ห้องนั่งเล่นถึงใต้หลังคา พร้อมราคา เฟอร์นิเจอร์ และค่าส่วนกลางที่คำนวณจากสวิตช์ไฟจริง</p>
+      <div class="hero-facts">
+        <span><b>4,890,000 บาท</b>ราคาเริ่มต้น</span>
+        <span><b>96 ตร.ม.</b>พื้นที่ใช้สอย</span>
+        <span><b>4 แบบ</b>หน้าบ้าน</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="#front-door">นัดดูบ้านหลังนี้</a>
+        <button class="btn" type="button" data-open-dialog>ดูขนาดทุกห้อง</button>
+      </div>
+    </div>
+  </section>
+  <div class="wrap"><p class="hero-caption">ภาพบ้านผ่าครึ่งเจ็ดห้อง · แบบบ้านและตัวเลขทั้งหมดเป็นข้อมูลสมมติเพื่อสาธิต</p></div>
+
+  <section id="floor1" class="floor floor-one" aria-labelledby="floor1-title">
+    <div class="wrap">
+      <header class="floor-head">
+        <span class="floor-number">ชั้นล่าง · FLOOR 01</span>
+        <h2 id="floor1-title">ห้องนั่งเล่นและครัวที่ใช้เวลามากที่สุด</h2>
+        <p>สองห้องแรกถูกวัดและตรวจนับชิ้นส่วนจริงก่อนส่งมอบ ทั้งราคาเฟอร์นิเจอร์และผลตรวจกระเบื้องจึงเทียบกันได้ในหน้าเดียว</p>
+      </header>
+
+      <article class="room-card" aria-labelledby="living-title">
+        <figure class="room-scene">
+          <img src="assets/canvas-02-s2.webp" alt="ห้องนั่งเล่นพร้อมโซฟา โคม ชั้นหนังสือ พรม และแมวนั่งอยู่ข้างโต๊ะ">
+        </figure>
+        <div class="room-note">
+          <span class="eyebrow">ห้องนั่งเล่น · เฟอร์นิเจอร์ 4 ชิ้น</span>
+          <h3 id="living-title">ชุดนั่งเล่นครบชุด 51,000 บาท</h3>
+          <p>ราคาในภาพรวมโซฟา โคมตั้งพื้น ชั้นหนังสือ และพรมทอมือ โดยทุกชิ้นใช้มาตราส่วนเดียวกับแบบบ้าน</p>
+          <ul class="price-list">
+            <li><span class="dot coral" aria-hidden="true"></span><span><b>โซฟาสองที่นั่ง</b><small>410 × 160 ซม.</small></span><span class="price">24,900 บาท</span></li>
+            <li><span class="dot peach" aria-hidden="true"></span><span><b>โคมตั้งพื้น</b><small>สูง 150 ซม.</small></span><span class="price">5,400 บาท</span></li>
+            <li><span class="dot plum" aria-hidden="true"></span><span><b>ชั้นหนังสือ</b><small>กว้าง 168 ซม.</small></span><span class="price">12,800 บาท</span></li>
+            <li><span class="dot gold" aria-hidden="true"></span><span><b>พรมทอมือ</b><small>200 × 140 ซม.</small></span><span class="price">7,900 บาท</span></li>
+          </ul>
+          <div class="room-total"><span>รวมเฟอร์นิเจอร์ในภาพ</span><b class="nowrap">51,000 บาท</b></div>
+        </div>
+      </article>
+
+      <article class="room-card" aria-labelledby="kitchen-title">
+        <figure class="room-scene">
+          <img src="assets/canvas-05-s5.webp" alt="ผนังครัวกระเบื้อง 84 ช่องพร้อมอ่างล้างจาน ชั้นวาง และไอจากกาต้มน้ำ">
+        </figure>
+        <div class="room-note">
+          <span class="eyebrow">ผนังครัว · 84 ช่อง</span>
+          <h3 id="kitchen-title">ตรวจกระเบื้องครบทุกแผ่น</h3>
+          <p>นับจากผนังครัวจริงทั้งหมด 84 ช่อง ช่างจะบันทึกผลตรวจแต่ละแผ่นและเก็บภาพก่อนกับหลังซ่อมไว้ในเอกสารของบ้านหลังนี้</p>
+          <ul class="tile-list">
+            <li><i class="swatch ok" aria-hidden="true"></i><span><b>ผ่านทันที</b><small>ไม่ต้องแก้ไข</small></span><span class="count">71 ช่อง<small>84.5%</small></span></li>
+            <li><i class="swatch edge" aria-hidden="true"></i><span><b>รอซ่อมขอบ</b><small>ขัดและยาแนวใหม่</small></span><span class="count">8 ช่อง<small>9.5%</small></span></li>
+            <li><i class="swatch new" aria-hidden="true"></i><span><b>เปลี่ยนใหม่</b><small>เปลี่ยนแผ่นก่อนส่งมอบ</small></span><span class="count">5 ช่อง<small>6.0%</small></span></li>
+          </ul>
+          <p class="note" style="margin-top:14px">ทั้งหมด 84 ช่อง ตรงกับผนังครัวในภาพ 1 ช่อง = 1 แผ่น</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="floor2" class="floor floor-two" aria-labelledby="floor2-title">
+    <div class="wrap">
+      <header class="floor-head">
+        <span class="floor-number">ชั้นบน · FLOOR 02</span>
+        <h2 id="floor2-title">เปิดไฟห้องไหน บ้านก็เปลี่ยน</h2>
+        <p>สวิตช์ทั้งเจ็ดห้องทำงานกับภาพและตัวเลขจริง กดเพื่อดูไฟรวม เสียง และค่าไฟต่อเดือนก่อนตัดสินใจขึ้นบันไดสู่ขั้นตอนซื้อบ้าน</p>
+      </header>
+
+      <div class="light-board">
+        <div class="lights-stage">
+          <img id="lightsImage" src="assets/canvas-03-s3.webp" alt="บ้านผ่าครึ่งเจ็ดห้องที่ห้องเปิดไฟสว่างและห้องปิดไฟเป็นสีน้ำเงิน dusk">
+          <div class="lights-glow" id="lightsGlow" aria-hidden="true"></div>
+        </div>
+        <div class="light-console">
+          <div class="metrics" aria-live="polite" aria-label="สรุปไฟและเสียง">
+            <div class="metric"><span>ไฟรวม</span><b id="kwhOut">148 kWh</b></div>
+            <div class="metric"><span>เสียง</span><b id="noiseOut">ปานกลาง</b></div>
+            <div class="metric"><span>ค่าไฟ</span><b id="costOut">622 บาท</b></div>
+          </div>
+          <div class="switch-bank" role="group" aria-label="สวิตช์ไฟรายห้อง">
+            <button class="switch" type="button" data-room="0" aria-pressed="true">นั่งเล่น</button>
+            <button class="switch" type="button" data-room="1" aria-pressed="true">บันได</button>
+            <button class="switch" type="button" data-room="2" aria-pressed="true">ครัว</button>
+            <button class="switch" type="button" data-room="3" aria-pressed="true">นอนหลัก</button>
+            <button class="switch" type="button" data-room="4" aria-pressed="false">นอนรอง</button>
+            <button class="switch" type="button" data-room="5" aria-pressed="false">ห้องน้ำ</button>
+            <button class="switch" type="button" data-room="6" aria-pressed="false">หลังคา</button>
+          </div>
+          <p class="switch-note" id="lightNote">เปิดอยู่ 4 ห้อง · ปิดอยู่ 3 ห้อง · ค่าไฟคิด 4.2 บาทต่อ kWh</p>
+        </div>
+      </div>
+
+      <div class="stair-layout">
+        <figure class="stair-scene">
+          <img src="assets/canvas-04-s4.webp" alt="บันไดบ้านสิบขั้นพร้อมราวกันตกและสามคนยืนอยู่บนขั้นต่างกัน">
+        </figure>
+        <div class="stair-panel">
+          <span class="eyebrow">เส้นทางซื้อบ้าน · 5 ขั้น</span>
+          <h3>ขึ้นบันไดจนได้รับกุญแจ</h3>
+          <ol class="purchase-steps">
+            <li style="--step:0"><b>1</b><span><strong>จองแบบ 10,000 บาท</strong><small>เลือกฝั่งบ้านและวันโอน</small></span></li>
+            <li style="--step:1"><b>2</b><span><strong>ตรวจที่ดิน 7 วัน</strong><small>ชี้แนวเขตและตรวจเอกสาร</small></span></li>
+            <li style="--step:2"><b>3</b><span><strong>อนุมัติสินเชื่อ 14 วัน</strong><small>ยื่นเอกสารชุดเดียว</small></span></li>
+            <li style="--step:3"><b>4</b><span><strong>ตรวจบ้าน 2 รอบ</strong><small>แก้รายการก่อนนัดรับ</small></span></li>
+            <li style="--step:4"><b>5</b><span><strong>รับกุญแจ</strong><small>เข้าอยู่ได้ตามกำหนด</small></span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="attic" class="floor floor-attic" aria-labelledby="attic-title">
+    <div class="wrap">
+      <header class="floor-head">
+        <span class="floor-number">ใต้หลังคา · ATTIC &amp; PLAN</span>
+        <h2 id="attic-title">สี่แบบหน้าบ้านและแปลนพื้น 14 × 9 เมตร</h2>
+        <p>เลือกแบบบ้านที่เข้ากับครอบครัว แล้วเทียบทุกห้องบนตารางพื้นที่ใช้สอย 96 ตร.ม. พร้อมเฟอร์นิเจอร์ที่รวมอยู่ในแบบ</p>
+      </header>
+
+      <div class="facade-layout">
+        <figure class="facade-scene">
+          <img src="assets/canvas-06-s6.webp" alt="สี่หน้าบ้านเรียงกัน โดยบ้านแบบที่เลือกเปิดประตูให้เห็นภายใน">
+          <span class="facade-focus" id="facadeFocus" aria-hidden="true"></span>
+        </figure>
+        <div class="facade-panel">
+          <span class="eyebrow">สี่ครอบครัว สี่หน้าบ้าน</span>
+          <h3>เลือกแบบที่เข้ากับครอบครัวคุณ</h3>
+          <div class="facade-buttons" role="group" aria-label="แบบหน้าบ้าน">
+            <button class="facade-btn" type="button" data-facade="0" aria-pressed="true">บ้านริมสวน</button>
+            <button class="facade-btn" type="button" data-facade="1" aria-pressed="false">บ้านหลังยาว</button>
+            <button class="facade-btn" type="button" data-facade="2" aria-pressed="false">บ้านชั้นเดียว</button>
+            <button class="facade-btn" type="button" data-facade="3" aria-pressed="false">บ้านมุมถนน</button>
+          </div>
+          <p class="facade-detail" id="facadeDetail" aria-live="polite">ครอบครัวสี่คน · ห้องนั่งเล่นสองฝั่งและครัวเปิด</p>
+          <p class="note">ทุกแบบใช้โครงสร้างและขนาดห้องชุดเดียวกัน ต่างกันที่หน้าบ้านและทางเข้า</p>
+        </div>
+      </div>
+
+      <div class="plan-block">
+        <span class="eyebrow">FLOOR PLAN · 14 × 9 ม.</span>
+        <h3>ทุกห้องมีมาตราส่วน</h3>
+        <figure class="plan-frame">
+          <img src="assets/canvas-07-s7.webp" alt="แปลนพื้น 14 คูณ 9 เมตร แสดงห้าห้อง เฟอร์นิเจอร์ตามมาตราส่วน และประตูเปิด">
+        </figure>
+        <div class="plan-facts">
+          <div class="plan-fact"><b>1 ช่อง = 1 เมตร</b><span>ตารางทั้งหลังใช้หน่วยเดียวกัน</span></div>
+          <div class="plan-fact"><b>96 ตร.ม. ใช้สอย</b><span>จากพื้นที่รวม 126 ตร.ม.</span></div>
+          <div class="plan-fact"><b>ทางเดิน 1.2 ม.</b><span>กว้างพอสำหรับเก้าอี้และรถเข็น</span></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ห้อง</th><th class="num">กว้าง × ยาว (ม.)</th><th class="num">พื้นที่ (ตร.ม.)</th><th>สิ่งที่รวมในแบบ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ห้องนั่งเล่น</td><td class="num">4.5 × 4.0</td><td class="num">18.0</td><td>โซฟา โคม ชั้นหนังสือ พรม</td></tr>
+              <tr><td>ครัว</td><td class="num">3.5 × 3.0</td><td class="num">10.5</td><td>เคาน์เตอร์ เตา อ่างล้างจาน</td></tr>
+              <tr><td>ห้องรับประทานอาหาร</td><td class="num">3.0 × 2.5</td><td class="num">7.5</td><td>โต๊ะ 6 ที่นั่ง</td></tr>
+              <tr><td>ห้องนอนหลัก</td><td class="num">4.0 × 3.5</td><td class="num">14.0</td><td>เตียง 6 ฟุต ตู้เสื้อผ้า</td></tr>
+              <tr><td>ห้องนอนรอง</td><td class="num">3.5 × 3.0</td><td class="num">10.5</td><td>เตียง 5 ฟุต โต๊ะทำงาน</td></tr>
+              <tr><td>ห้องน้ำ</td><td class="num">2.5 × 2.0</td><td class="num">5.0</td><td>ฝักบัว เคาน์เตอร์อ่าง</td></tr>
+              <tr><td>โถงและบันได</td><td class="num">4.5 × 2.5</td><td class="num">11.25</td><td>ราวกันตก ไฟทางเดิน</td></tr>
+              <tr><td>ใต้หลังคา</td><td class="num">7.0 × 2.75</td><td class="num">19.25</td><td>ห้องทำงาน โซฟาเบด</td></tr>
+              <tr class="total-row"><td>รวมพื้นที่ใช้สอย</td><td class="num">14.0 × 9.0</td><td class="num">96.0</td><td>ไม่รวมผนังและเฉลียง</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="front-door" class="front-door" aria-labelledby="door-title">
+    <div class="door-stage">
+      <img class="door-bg" src="assets/canvas-08-s8.webp" alt="ประตูหน้าบ้านไม้สีเข้มพร้อมพวงมาลัย กล่องจดหมายทองเหลือง และกุญแจแขวนอยู่">
+      <div class="door-plate">
+        <span class="eyebrow">FRONT DOOR · นัดดูบ้าน</span>
+        <h2 id="door-title">กุญแจรออยู่ในมือคุณ</h2>
+        <p>เลือกวันเสาร์หรืออาทิตย์ แล้วส่งคำขอนัดดูบ้านหลังนี้ เจ้าหน้าที่จะยืนยันรอบทางอีเมลภายในหนึ่งวันทำการ</p>
+        <div class="day-tabs" role="tablist" aria-label="วันนัดดูบ้าน">
+          <button role="tab" id="tab-sat" aria-controls="panel-sat" aria-selected="true" tabindex="0" data-day="sat">เสาร์ 10:00–17:00</button>
+          <button role="tab" id="tab-sun" aria-controls="panel-sun" aria-selected="false" tabindex="-1" data-day="sun">อาทิตย์ 13:00–17:00</button>
+        </div>
+        <div role="tabpanel" id="panel-sat" aria-labelledby="tab-sat">
+          <div class="slots" role="group" aria-label="รอบวันเสาร์">
+            <button class="slot-btn" type="button" data-slot="10:00–11:00" aria-pressed="true">10:00–11:00</button>
+            <button class="slot-btn" type="button" data-slot="11:30–12:30" aria-pressed="false">11:30–12:30</button>
+            <button class="slot-btn" type="button" data-slot="13:30–14:30" aria-pressed="false">13:30–14:30</button>
+            <button class="slot-btn" type="button" data-slot="15:00–16:00" aria-pressed="false">15:00–16:00</button>
+          </div>
+        </div>
+        <div role="tabpanel" id="panel-sun" aria-labelledby="tab-sun" hidden>
+          <div class="empty-state">
+            <span class="empty-room" aria-hidden="true"></span>
+            <div><h3>วันอาทิตย์ยังไม่มีรอบว่าง</h3><p>รอบบ่ายเต็มแล้ว คุณสามารถฝากอีเมลไว้เพื่อรับแจ้งเตือนเมื่อมีรอบใหม่</p></div>
+            <button class="btn" type="button" id="notifyEmpty">แจ้งเตือนรอบถัดไป</button>
+          </div>
+        </div>
+        <div class="slot-loading" id="slotLoading" aria-busy="true"><span class="loading-windows" aria-hidden="true"><i></i><i></i><i></i></span><span id="slotLoadingText">กำลังตรวจรอบว่างล่าสุด…</span></div>
+
+        <form class="viewing-form" id="viewingForm" novalidate aria-label="ขอเวลานัดดูบ้าน">
+          <div class="field"><label for="viewerName">ชื่อผู้เข้าชม</label><input id="viewerName" type="text" value="คุณสมชาย" autocomplete="name"></div>
+          <div class="field"><label for="viewerEmail">อีเมลรับนัดหมาย</label><input id="viewerEmail" type="text" value="viewer@" aria-invalid="true" aria-describedby="emailHelp emailError" autocomplete="email"><p class="help" id="emailHelp">ใช้รับรอบยืนยันและแผนที่ก่อนเข้าชม</p><p class="error" id="emailError">กรุณากรอกอีเมลให้มีชื่อโดเมนหลัง @</p></div>
+          <div class="field"><label for="viewerPhone">เบอร์โทรศัพท์</label><input id="viewerPhone" type="text" value="0812345678" inputmode="tel" autocomplete="tel"></div>
+          <div class="field"><label for="viewerModel">แบบบ้านที่สนใจ</label><select id="viewerModel"><option value="0">บ้านริมสวน</option><option value="1">บ้านหลังยาว</option><option value="2">บ้านชั้นเดียว</option><option value="3">บ้านมุมถนน</option></select></div>
+          <label class="check-line"><input type="checkbox" id="brochure"> ต้องการใบเสนอราคาและตารางผ่อนทางอีเมล</label>
+          <div class="form-actions">
+            <button class="btn primary" type="submit" id="submitViewing">ส่งคำขอนัดดูบ้าน</button>
+            <button class="btn" type="button" id="saveViewing">บันทึกร่าง</button>
+            <button class="btn" type="button" disabled>ชำระเงินมัดจำ</button>
+          </div>
+          <p class="slot-summary" id="slotSummary">รอบที่เลือก: เสาร์ 10:00–11:00 · บ้านริมสวน</p>
+          <div class="booking-result" id="bookingResult" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot-row"><span>บ้านเจ็ดห้อง · แบบบ้านและตัวเลขทั้งหมดเป็นข้อมูลสมมติเพื่อสาธิต</span><span>14 × 9 ม. · 7 ห้อง · 4 หน้าบ้าน</span></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="specDialog" aria-labelledby="specTitle">
+  <div class="dialog-inner">
+    <h2 id="specTitle">ขนาดห้องและเงื่อนไขการนัด</h2>
+    <p>บ้านหลังนี้มีพื้นที่ใช้สอย 96 ตร.ม. จากพื้นที่รวม 126 ตร.ม. ทุกห้องในตารางใช้หน่วยเมตรเดียวกัน และมีห้องใต้หลังคาเพิ่มอีก 19.25 ตร.ม.</p>
+    <ul class="dialog-list">
+      <li><span>ห้องนั่งเล่น</span><b>4.5 × 4.0 ม.</b></li>
+      <li><span>ครัว</span><b>3.5 × 3.0 ม.</b></li>
+      <li><span>ห้องนอนหลัก</span><b>4.0 × 3.5 ม.</b></li>
+      <li><span>ห้องนอนรอง</span><b>3.5 × 3.0 ม.</b></li>
+      <li><span>ใต้หลังคา</span><b>7.0 × 2.75 ม.</b></li>
+      <li><span>เงินจองแบบ</span><b>10,000 บาท</b></li>
+    </ul>
+    <div class="dialog-actions"><button class="btn" type="button" data-close-dialog>ปิด</button></div>
+  </div>
+</dialog>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => new Intl.NumberFormat('th-TH', { maximumFractionDigits: 0 }).format(n);
+const roomNames = ['นั่งเล่น', 'บันได', 'ครัว', 'นอนหลัก', 'นอนรอง', 'ห้องน้ำ', 'หลังคา'];
+const H = [42, 16, 56, 34, 29, 28, 18];
+const L = [1, 0, 2, 1, 2, 1, 0];
+let roomOn = [1, 1, 1, 1, 0, 0, 0];
+const switchBtns = [...document.querySelectorAll('.switch')];
+const lightsImage = $('lightsImage'), lightsGlow = $('lightsGlow');
+
+function updateLights() {
+  let kwh = 0, noiseScore = 0, lit = 0;
+  roomOn.forEach((on, i) => { if (on) { kwh += H[i]; noiseScore += L[i]; lit++; } });
+  const noise = noiseScore <= 3 ? 'เงียบ' : noiseScore <= 6 ? 'ปานกลาง' : 'ดัง';
+  const cost = Math.round(4.2 * kwh);
+  $('kwhOut').textContent = kwh + ' kWh';
+  $('noiseOut').textContent = noise;
+  $('costOut').textContent = fmt(cost) + ' บาท';
+  $('lightNote').textContent = 'เปิดอยู่ ' + lit + ' ห้อง · ปิดอยู่ ' + (7 - lit) + ' ห้อง · ค่าไฟคิด 4.2 บาทต่อ kWh';
+  switchBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(Boolean(roomOn[i]))));
+  lightsImage.style.filter = 'brightness(' + (0.82 + lit * 0.045).toFixed(3) + ') saturate(' + (0.72 + lit * 0.07).toFixed(3) + ') sepia(' + (lit * 0.025).toFixed(3) + ')';
+  lightsGlow.style.setProperty('--glow', (0.08 + (lit / 7) * 0.62).toFixed(3));
+}
+switchBtns.forEach(btn => btn.addEventListener('click', () => {
+  const i = Number(btn.dataset.room);
+  roomOn[i] = roomOn[i] ? 0 : 1;
+  updateLights();
+}));
+
+const facades = [
+  { name: 'บ้านริมสวน', detail: 'ครอบครัวสี่คน · ห้องนั่งเล่นสองฝั่งและครัวเปิด', left: 4.22 },
+  { name: 'บ้านหลังยาว', detail: 'สองรุ่นพี่น้อง · ห้องทำงานยาวและห้องใต้หลังคาร่วม', left: 26.56 },
+  { name: 'บ้านชั้นเดียว', detail: 'คู่ใหม่ · ทางลาดหน้าบ้านและห้องนอนหลักขนาดใหญ่', left: 48.91 },
+  { name: 'บ้านมุมถนน', detail: 'ครอบครัวขยาย · ห้องรับประทานเชื่อมระเบียงมุมถนน', left: 71.25 }
+];
+const facadeBtns = [...document.querySelectorAll('.facade-btn')];
+const facadeFocus = $('facadeFocus'), facadeDetail = $('facadeDetail'), viewerModel = $('viewerModel');
+let selectedFacade = 0, selectedSlot = '10:00–11:00', selectedDay = 'sat';
+function selectFacade(i) {
+  selectedFacade = i;
+  facadeBtns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+  facadeFocus.style.left = facades[i].left + '%';
+  facadeDetail.textContent = facades[i].detail;
+  viewerModel.value = String(i);
+  updateSummary();
+}
+facadeBtns.forEach(b => b.addEventListener('click', () => selectFacade(Number(b.dataset.facade))));
+viewerModel.addEventListener('change', () => selectFacade(Number(viewerModel.value)));
+
+const dayTabs = [...document.querySelectorAll('[role=tab]')];
+const dayPanels = [...document.querySelectorAll('[role=tabpanel]')];
+function selectDay(i) {
+  selectedDay = dayTabs[i].dataset.day;
+  dayTabs.forEach((t, j) => { const on = i === j; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+  dayPanels.forEach((p, j) => { p.hidden = i !== j; });
+  updateSummary();
+}
+dayTabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectDay(i));
+  t.addEventListener('keydown', e => {
+    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? dayTabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + dayTabs.length) % dayTabs.length;
+    dayTabs[next].focus();
+    selectDay(next);
+  });
+});
+
+const slotBtns = [...document.querySelectorAll('.slot-btn')];
+slotBtns.forEach(b => b.addEventListener('click', () => {
+  selectedSlot = b.dataset.slot;
+  slotBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  updateSummary();
+}));
+
+const viewerName = $('viewerName'), viewerEmail = $('viewerEmail'), viewerPhone = $('viewerPhone');
+function updateSummary() {
+  const modelName = facades[selectedFacade].name;
+  $('slotSummary').textContent = selectedDay === 'sun' ? 'วันอาทิตย์ยังไม่มีรอบว่าง · ' + modelName : 'รอบที่เลือก: เสาร์ ' + selectedSlot + ' · ' + modelName;
+}
+[viewerName, viewerEmail, viewerPhone].forEach(el => el.addEventListener('input', updateSummary));
+
+const emailError = $('emailError');
+const emailOk = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+function setEmailState(valid) {
+  if (valid) { viewerEmail.removeAttribute('aria-invalid'); emailError.hidden = true; }
+  else { viewerEmail.setAttribute('aria-invalid', 'true'); emailError.hidden = false; }
+}
+viewerEmail.addEventListener('input', () => setEmailState(emailOk(viewerEmail.value)));
+
+let toastTimer = 0;
+function showToast(text) {
+  clearTimeout(toastTimer);
+  const toast = $('toast');
+  toast.textContent = text;
+  toast.hidden = false;
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 6000);
+}
+
+$('viewingForm').addEventListener('submit', e => {
+  e.preventDefault();
+  let ok = true;
+  if (!viewerName.value.trim()) { viewerName.setAttribute('aria-invalid', 'true'); viewerName.focus(); ok = false; }
+  else viewerName.removeAttribute('aria-invalid');
+  if (!emailOk(viewerEmail.value)) { setEmailState(false); if (ok) viewerEmail.focus(); ok = false; }
+  if (!ok) { showToast('กรุณาตรวจชื่อและอีเมลก่อนส่งคำขอ'); return; }
+  if (selectedDay === 'sun') { showToast('วันอาทิตย์ยังไม่มีรอบว่าง กรุณาเลือกรอบวันเสาร์'); return; }
+  const result = $('bookingResult');
+  result.hidden = false;
+  result.textContent = 'ส่งคำขอนัดดูบ้านแล้ว: วันเสาร์ ' + selectedSlot + ' · ' + facades[selectedFacade].name + ' · เจ้าหน้าที่จะยืนยันทาง ' + viewerEmail.value.trim();
+  showToast('ส่งคำขอนัดดูบ้านแล้ว');
+});
+$('saveViewing').addEventListener('click', () => showToast('บันทึกร่างคำขอนัดดูบ้านแล้ว ยังไม่ส่งให้เจ้าหน้าที่'));
+$('notifyEmpty').addEventListener('click', () => showToast('จะแจ้งเตือนทางอีเมลเมื่อมีรอบวันอาทิตย์ว่าง'));
+
+const dialog = $('specDialog');
+let lastTrigger = null;
+document.querySelectorAll('[data-open-dialog]').forEach(btn => btn.addEventListener('click', () => {
+  lastTrigger = btn;
+  dialog.showModal();
+  dialog.querySelector('[data-close-dialog]').focus();
+}));
+document.querySelectorAll('[data-close-dialog]').forEach(btn => btn.addEventListener('click', () => dialog.close()));
+dialog.addEventListener('close', () => { if (lastTrigger) lastTrigger.focus(); });
+dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+
+document.querySelectorAll('.floor-nav a').forEach(a => a.addEventListener('click', () => {
+  document.querySelectorAll('.floor-nav a').forEach(x => x.removeAttribute('aria-current'));
+  a.setAttribute('aria-current', 'page');
+}));
+
+setTimeout(() => {
+  const loading = $('slotLoading');
+  if (loading) loading.hidden = true;
+}, 2400);
+
+selectFacade(0);
+selectDay(0);
+updateLights();
+updateSummary();
+</script>
+</body>
+</html>

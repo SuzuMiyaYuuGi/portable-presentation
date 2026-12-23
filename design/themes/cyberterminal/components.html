@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>d7-box · งานสำรองข้อมูลประจำสัปดาห์</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Noto+Sans+Thai:wght@400;600;700&display=swap">
+<style>
+:root{--a1:#39ff14;--a2:#0c1d17;--a3:#ffb000;--bg0:#07100d;--bg1:#0c1d17;--ink:#d7ffe1;--muted:#8db29b;--line:rgba(57,255,20,.3);--soft:#123426;--sel:#163a2b;--red:#ff6b6b;--sans:"Share Tech Mono","Noto Sans Thai","DejaVu Sans Mono",monospace;--th:"Noto Sans Thai",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--sans);padding-bottom:30px}
+.tile{display:grid;grid-template-columns:320px minmax(0,1fr);gap:10px;padding:26px 10px 14px}
+.col{display:grid;gap:26px;align-content:start;min-width:0}
+.pane{position:relative;padding:26px 32px 22px;border:2px solid rgba(57,255,20,.38);background:var(--bg0);min-width:0}
+.pane:focus-within,.pane.on{border-color:var(--a1)}
+.lab{position:absolute;left:16px;top:-12px;padding:0 8px;background:var(--bg0);color:var(--a1);font:400 15px/1.3 var(--sans)}
+.side{position:sticky;top:26px;align-self:start;max-height:calc(100dvh - 70px);overflow:auto}
+.side ul{list-style:none;margin:0;padding:0}
+.side a{display:flex;align-items:center;min-height:40px;padding:0 8px;color:var(--a1);text-decoration:none;gap:8px}
+.side a .br{color:var(--muted)}
+.side a:hover{background:var(--sel)}
+.side a[aria-current=page]{background:var(--a1);color:var(--bg0)}.side a[aria-current=page] .br{color:var(--bg0)}
+.side button.mn{display:none}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:2px solid var(--a3);outline-offset:3px}
+.cmd{font:400 18px/1.4 var(--sans);margin:0}.cmd b{font-weight:400;color:var(--a3)}.cmd i{font-style:normal;color:var(--a1)}
+h1{margin:12px 0 6px;font:600 34px/1.34 var(--th)}
+h1::before,h2::before{content:"# ";color:var(--a1);font-family:var(--sans)}
+h2{margin:0 0 12px;font:600 22px/1.4 var(--th)}h2::before{content:"## ";color:var(--a3)}
+p{margin:0 0 10px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 4px}
+.btn{min-height:44px;padding:0 18px;border:2px solid var(--a1);border-radius:0;background:var(--a1);color:var(--bg0);font:400 16px/1.5 var(--sans);cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink)}.btn:active{background:var(--bg0);color:var(--a1);border-color:var(--a1)}
+.btn.alt{background:none;color:var(--ink)}.btn.alt:hover{background:var(--a1);color:var(--bg0);border-color:var(--a1)}.btn.alt:active{background:var(--sel);color:var(--ink)}
+.btn.txt{background:none;border-color:transparent;color:var(--a1);text-decoration:underline;padding:0 8px}.btn.txt:hover{background:none;color:var(--ink)}.btn.txt:active{color:var(--a3);background:none}
+.btn.del{background:none;border-color:var(--red);color:var(--red)}.btn.del:hover{background:#3a1114;color:#ffd5d5}.btn.del:active{background:var(--red);color:var(--bg0)}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed}
+.cells{height:30px;background:linear-gradient(90deg,transparent 0 80%,var(--bg0) 80%) 0 0/2.5% 100%,linear-gradient(90deg,var(--c,var(--a1)) 0 var(--w),#163a2b var(--w))}
+.job{display:grid;grid-template-columns:150px 1fr 64px;gap:14px;align-items:center;margin:10px 0}
+.job span:last-child{text-align:right;color:var(--a1);font-size:20px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fh{background:var(--bg1);color:var(--muted);padding:8px 12px;font-size:16px}
+.dl{display:grid;grid-template-columns:30px 22px 1fr;gap:6px;padding:9px 10px;min-height:46px;align-items:center}
+.dl.del{background:#3a1114;color:#ffd5d5}.dl.del b{color:var(--red)}.dl.add{background:#0f3a1c;color:#d9ffe0}.dl.add b{color:var(--a1)}
+.dl b{font-weight:400}.dl span:first-child{color:var(--muted)}.dl.del span:first-child,.dl.add span:first-child{color:inherit}
+.form{display:grid;gap:18px;max-width:600px}
+label.l{display:block;margin-bottom:6px}
+.fld{position:relative}.fld>b{position:absolute;left:12px;top:0;line-height:44px;color:var(--a3);font-weight:400;pointer-events:none}
+.input{width:100%;min-height:44px;padding:0 12px;border:2px solid #5f8c72;border-radius:0;background:var(--bg1);color:var(--ink);caret-color:var(--a1);font:400 16px/1.5 var(--sans)}
+.fld .input{padding-left:34px}
+.input:hover{border-color:var(--muted)}.input:focus{border-color:var(--a1)}
+.help{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.fail{margin:6px 0 0}.fail b{font-weight:400;color:var(--red)}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--a1)}
+.tw{overflow-x:auto}
+table{width:100%;min-width:560px;border-collapse:collapse}
+th{background:var(--a1);color:var(--bg0);font-weight:400;text-align:left;padding:6px 8px}
+td{padding:9px 8px;border-bottom:1px dashed rgba(57,255,20,.22)}
+td.n,th.n{text-align:right;color:var(--a1)}th.n{color:var(--bg0)}
+tbody tr.cur{background:var(--sel)}tbody tr:hover{background:var(--sel)}
+.ok{color:var(--a1)}.wt{color:var(--a3)}.fl{color:var(--red)}.sk{color:var(--muted)}
+[role=tablist]{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+[role=tab]{min-height:44px;padding:0 14px;border:0;background:none;color:var(--ink);font:400 16px/1.5 var(--sans);cursor:pointer}
+[role=tab]:hover{background:var(--sel)}[role=tab][aria-selected=true]{background:var(--a1);color:var(--bg0)}
+.cursor{display:inline-block;width:.6em;height:1em;background:var(--a1);vertical-align:-2px;animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+pre{margin:0;font:400 16px/1.6 var(--sans);white-space:pre-wrap}
+.hist{width:100%;max-width:540px;height:auto}
+dialog{width:min(640px,calc(100% - 24px));padding:26px 32px;border:2px solid var(--a1);border-radius:0;background:var(--bg0);color:var(--ink);overflow:visible}
+dialog::backdrop{background:rgba(7,16,13,.8)}
+dialog .lab{background:var(--bg0)}
+.toast{position:fixed;left:10px;right:10px;bottom:40px;max-width:640px;min-height:44px;display:flex;align-items:center;padding:0 14px;background:var(--a2);border:1px solid var(--line);opacity:0;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.bar{position:fixed;left:0;right:0;bottom:0;height:30px;display:flex;background:var(--bg1);font-size:14px;z-index:8;align-items:stretch}
+.bar i{display:grid;place-items:center;width:30px;background:var(--bg0);color:var(--a1);font-style:normal}
+.bar .l{width:530px;max-width:60%;background:var(--a1);color:var(--bg0);display:flex;align-items:center;padding:0 12px}
+.bar .r{flex:1;display:flex;align-items:center;padding:0 24px;overflow:hidden;white-space:nowrap}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+@media(max-width:720px){body{padding-bottom:48px}.tile{display:block;padding:14px 22px}.col{gap:18px}.pane{border:0;border-top:2px solid rgba(57,255,20,.38);padding:16px 0}.lab{position:static;padding:0;display:block;margin-bottom:8px}.side{position:static;max-height:none}.side ul{display:none}.side ul.open{display:block}.side button.mn{display:flex;align-items:center;min-height:44px;width:100%;padding:0 12px;border:2px solid var(--a1);background:none;color:var(--a1);font:400 16px var(--sans)}h1{font-size:27px}.job{grid-template-columns:90px 1fr 54px;gap:8px}.bar{height:48px}.bar .l{width:auto;flex:1;max-width:none}.bar .r{display:none}.toast{bottom:56px}dialog{padding:20px}}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
+</style>
+</head>
+<body>
+<div class="tile">
+<aside class="pane side on"><span class="lab">1:tree</span>
+<nav aria-label="ไฟล์"><button class="mn" type="button" id="menuBtn" aria-expanded="false" aria-controls="tree">[menu]</button>
+<ul id="tree"><li><a href="#"><span class="br" aria-hidden="true">├──</span>w01-intro/</a></li><li><a href="#"><span class="br" aria-hidden="true">├──</span>w05-web/</a></li><li><a href="#" aria-current="page"><span class="br" aria-hidden="true">├──</span>w10-backup/</a></li><li><a href="#"><span class="br" aria-hidden="true">└──</span>README.th</a></li></ul></nav></aside>
+<main class="col">
+<section class="pane on"><span class="lab">2:htop</span>
+<p class="cmd"><b>byte@d7</b>:<i>~/cohort7</i>$ jobs -l --week 10</p>
+<h1>เครื่องเดียว รับ 32 คน</h1>
+<p>เวลา 20:40 คอร์ 5 เกือบเต็ม ข้อมูลทั้งหมดเป็นตัวอย่างสมมติ</p>
+<div class="job"><span>backup.db</span><div class="cells" style="--w:100%" role="img" aria-label="เสร็จ 100 เปอร์เซ็นต์"></div><span>100%</span></div>
+<div class="job"><span>sync.media</span><div class="cells" style="--w:60%;--c:var(--a3)" role="img" aria-label="กำลังทำ 60 เปอร์เซ็นต์"></div><span>60%</span></div>
+<div class="job"><span>verify.sha</span><div class="cells" style="--w:25%;--c:var(--red)" role="img" aria-label="ล้มเหลว 25 เปอร์เซ็นต์"></div><span>25%</span></div>
+<div class="btns"><button class="btn" id="openDlg">[ ลบไฟล์สำรอง ]</button><button class="btn alt" id="toastBtn">[ รันอีกครั้ง ]</button><button class="btn txt">ดู log</button><button class="btn del" type="button">[ หยุดงาน ]</button><button class="btn" disabled>[ บันทึก ]</button></div>
+</section>
+<section class="pane"><span class="lab">3:load</span>
+<p class="cmd"><b>byte@d7</b>:<i>~/cohort7</i>$ uptime --every 10m</p>
+<h2>ค่าโหลดเฉลี่ย</h2>
+<img class="hist" src="assets/art-02-s2.svg" alt="ค่าโหลดเฉลี่ยทุก 10 นาที ตั้งแต่ 19:00 ถึง 21:20 สูงสุด 7.6 ตอน 20:40">
+</section>
+<section class="pane"><span class="lab">4:diff plan.yml</span>
+<h2>แผนเดิมเทียบแผนใหม่</h2>
+<div class="two"><div><div class="fh">plan.old</div><div class="dl"><span>1</span><b> </b><span>เวลาสำรอง 02:00</span></div><div class="dl del"><span>2</span><b>-</b><span>เก็บไว้ 7 วัน</span></div></div>
+<div><div class="fh">plan.new</div><div class="dl"><span>1</span><b> </b><span>เวลาสำรอง 02:00</span></div><div class="dl add"><span>2</span><b>+</b><span>เก็บไว้ 30 วัน</span></div></div></div>
+</section>
+<section class="pane"><span class="lab">5:jobs</span>
+<div role="tablist" aria-label="หน้าต่าง">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1">1:htop</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">2:ps*</button>
+<button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">3:logs</button></div>
+<div role="tabpanel" id="p1" aria-labelledby="t1"><div class="tw"><table>
+<thead><tr><th>JOB</th><th>ทีม</th><th class="n">เวลา ms</th><th>สถานะ</th></tr></thead>
+<tbody>
+<tr class="cur"><td>backup.db</td><td>ทีมนก</td><td class="n">38</td><td class="ok">[ OK ] เสร็จแล้ว</td></tr>
+<tr><td>sync.media</td><td>ทีมปลา</td><td class="n">212</td><td class="wt">[ WAIT ] รอคิว</td></tr>
+<tr><td>verify.sha</td><td>ทีมนก</td><td class="n">990</td><td class="fl">[ FAIL ] ไม่ผ่าน</td></tr>
+<tr><td>prune.old</td><td>ทีมช้าง</td><td class="n">–</td><td class="sk">[ SKIP ] ข้าม</td></tr>
+</tbody></table></div></div>
+<div role="tabpanel" id="p2" aria-labelledby="t2" hidden><div role="status"><pre>กำลังเชื่อมต่อ d7-box <span class="cursor"></span></pre></div></div>
+<div role="tabpanel" id="p3" aria-labelledby="t3" hidden><pre>$ ls backups/
+ยังไม่มีไฟล์สำรอง</pre><div class="btns"><button class="btn" type="button">[ สำรองครั้งแรก ]</button></div></div>
+</section>
+<section class="pane"><span class="lab">6:vim settings</span>
+<h2>ตั้งค่างานสำรอง</h2>
+<div class="form">
+<div><label class="l" for="n">ชื่องาน</label><div class="fld"><b aria-hidden="true">$</b><input class="input" id="n" type="text" value="backup.db"></div><p class="help">ใช้ตัวอักษรอังกฤษและขีดกลาง</p></div>
+<div><label class="l" for="h">ปลายทาง</label><select class="input" id="h"><option>d7-box:/srv/backup</option><option>s3://d7-archive</option></select></div>
+<div><label class="l" for="t">เวลาเริ่ม (ชั่วโมง)</label><div class="fld"><b aria-hidden="true">$</b><input class="input" id="t" type="text" aria-invalid="true" aria-describedby="th" value="สอง"></div><p class="fail" id="th"><b>[ FAIL ]</b> ต้องเป็นตัวเลข 0 ถึง 23 เช่น 2</p></div>
+<label class="chk"><input type="checkbox"> [x] แจ้งเตือนเมื่อล้มเหลว</label>
+</div></section>
+</main></div>
+
+<dialog id="dlg" aria-labelledby="dt"><span class="lab">confirm</span><h2 id="dt" style="margin-top:8px">ยืนยันการลบ</h2><p class="cmd">ลบไฟล์สำรอง 3 ชุด? [y/N]</p><div class="btns"><button class="btn alt" id="cancel" autofocus>[ N ยกเลิก ]</button><button class="btn del" id="ok">[ y ลบ ]</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<div class="bar"><i aria-hidden="true">&gt;_</i><div class="l">d7-box · 2:htop</div><div class="r">env=lab · เชื่อมต่อแล้ว · 20:40</div></div>
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),op=$('#openDlg');let tm;
+function say(m){const t=$('#toast');t.innerHTML=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+op.onclick=()=>dlg.showModal();$('#cancel').onclick=()=>dlg.close();$('#ok').onclick=()=>{dlg.close();say('<span class="ok">[  OK  ]</span>&nbsp;ลบไฟล์สำรอง 3 ชุดแล้ว')};dlg.onclose=()=>op.focus();
+$('#toastBtn').onclick=()=>say('<span class="wt">[ WAIT ]</span>&nbsp;เริ่มรัน backup.db ใหม่');
+$('#menuBtn').onclick=e=>{const o=$('#tree').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel(tabs[(i+k+tabs.length)%tabs.length])}}});
+</script>
+</body>
+</html>

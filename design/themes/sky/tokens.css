@@ -1,0 +1,18 @@
+/* Open Sky: tokens for any UI. Generated from implement/assets/templates/sky.html */
+:root {
+  --a1: #1769e0;
+  --a2: #f47558;
+  --a3: #f6bf45;
+  --grad: linear-gradient(90deg,#1769e0,#1769e0);
+  --bg0: #dff2ff;
+  --bg1: #f8fcff;
+  --ink: #17304e;
+  --muted: #4f6981;
+  --line: rgba(23,48,78,.2);
+  --glass: #fff;
+  --soft: #cbe5f5;
+  --sans: "Jost","Prompt","Leelawadee UI",sans-serif;
+  --display: "Jost","Prompt","Leelawadee UI",sans-serif;
+  --raster-hero: .62;
+  --raster-rest: .1;
+}

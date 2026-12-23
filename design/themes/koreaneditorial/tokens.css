@@ -1,0 +1,19 @@
+/* Korean Editorial: tokens for any UI. Generated from implement/assets/templates/koreaneditorial.html */
+:root {
+  --a1: #ff5c35;
+  --a2: #141414;
+  --a3: #3650e8;
+  --grad: linear-gradient(#ff5c35,#ff5c35);
+  --bg0: #f7f5f2;
+  --bg1: #fff;
+  --ink: #141414;
+  --muted: #555555;
+  --line: rgba(20,20,20,.18);
+  --glass: #fff;
+  --soft: #ece9e3;
+  --slide-bg: #f7f5f2;
+  --hdr-ink: #141414;
+  --hdr-muted: #555555;
+  --sans: "Noto Sans Thai","Noto Sans KR",sans-serif;
+  --display: "Noto Sans KR","Noto Sans Thai",sans-serif;
+}

@@ -1,0 +1,181 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ระบบยื่นคำขอ · เทศบาลตำบลตัวอย่าง</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Sarabun:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --a1: #1e3a8a;
+  --a2: #334155;
+  --a3: #b08a35;
+  --grad: linear-gradient(#1e3a8a,#1e3a8a);
+  --bg0: #e2dccb;
+  --bg1: #fffefa;
+  --ink: #1e293b;
+  --muted: #4e5b6c;
+  --line: rgba(30,41,59,.2);
+  --glass: #fffefa;
+  --soft: #e9e4d6;
+  --slide-bg: #e2dccb;
+  --hdr-ink: #1e293b;
+  --hdr-muted: #4e5b6c;
+  --sans: "Sarabun","Arimo",sans-serif;
+  --display: "Sarabun","Arimo",sans-serif;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 17px/1.65 var(--sans)}
+a{color:var(--a1)}
+.bar{min-height:64px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding:8px 24px}
+.emb{width:44px;height:44px;border:2px dashed var(--muted);display:grid;place-items:center;font-size:14px;line-height:1.2;color:var(--muted);text-align:center;flex:none}
+.bar b{font-size:17px;line-height:1.4}.bar b small{display:block;font:400 14px/1.4 var(--sans);color:var(--muted)}
+nav{margin-left:auto}nav ul{display:flex;flex-wrap:wrap;gap:0 24px;list-style:none;margin:0;padding:0}
+nav a{display:flex;align-items:center;min-height:48px;color:var(--ink);text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover{text-decoration:underline 1px}
+nav a[aria-current=page]{font-weight:700;border-bottom-color:var(--a1)}
+.desk{padding:16px 16px 64px}
+.sheet{max-width:860px;margin:auto;padding:48px 60px 72px;background:var(--bg1);box-shadow:0 1px 0 rgb(30 41 59/.12),0 8px 24px rgb(30 41 59/.12)}
+.run{font-size:16px;color:var(--muted);text-align:center;margin:0}
+.run b{color:var(--ink)}
+h1{font:700 36px/1.5 var(--display);text-align:center;margin:8px 0 4px}
+.rule{width:160px;border-top:1.5px solid var(--ink);margin:12px auto 8px}
+.date{text-align:center;margin:0 0 28px}
+h2{font:700 24px/1.34 var(--display);margin:40px 0 14px}
+.pre{text-indent:3em;font-size:19px;line-height:1.6;margin:0 0 22px}
+.clauses{list-style:none;margin:0;padding:0;font-size:19px;line-height:1.6}
+.clauses li{display:grid;grid-template-columns:66px 1fr;margin-bottom:22px}
+.clauses b{font-weight:700}.term{font-weight:700;color:var(--a1)}
+del{color:var(--muted);text-decoration:line-through 2px #9f1d2b}
+ins{font-weight:600;text-decoration:underline 2px var(--a1);text-underline-offset:4px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{min-height:48px;padding:0 24px;border:1.5px solid var(--a1);border-radius:0;background:var(--a1);color:#fff;font:700 17px/1.5 var(--sans);cursor:pointer}
+.btn:hover{background:#172e6e}.btn:active{background:var(--ink)}
+.btn.alt{background:var(--bg1);color:var(--ink);border-color:var(--ink)}.btn.alt:hover{background:#eef1f5}.btn.alt:active{background:var(--soft)}
+.btn.txt{background:none;border:0;color:var(--a1);text-decoration:underline 1px;text-underline-offset:4px;padding:0 8px}.btn.txt:hover{text-decoration-thickness:2px;background:none}.btn.txt:active{color:var(--ink);background:none}
+.btn:disabled{background:var(--soft);color:var(--muted);border:1px dashed var(--muted);cursor:not-allowed}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+.step{font-size:16px;color:var(--muted);margin:0}
+.track{height:3px;background:rgba(30,41,59,.2);margin:6px 0 20px}.track i{display:block;width:25%;height:3px;background:var(--a1)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 28px;align-items:start}
+label,.lbl{display:block;font-weight:700;margin-bottom:2px}
+.help{font-size:16px;color:var(--muted);margin:2px 0 6px;line-height:1.5}
+.input,select{width:100%;min-height:48px;padding:0 12px;border:1.5px solid var(--ink);border-radius:0;background:var(--bg1);color:var(--ink);font:400 17px/1.5 var(--sans)}
+.input[aria-invalid=true]{border-color:#9f1d2b;border-left-width:4px}
+.err{color:#9f1d2b;font-weight:600;font-size:16px;margin:4px 0 0;line-height:1.5}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:400}
+.chk input{appearance:none;width:24px;height:24px;border:1.5px solid var(--ink);background:var(--bg1);margin:0;flex:none}
+.chk input:checked{background:linear-gradient(45deg,transparent 44%,var(--ink) 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--ink) 44% 56%,transparent 56%)}
+.entries{width:100%;border-collapse:collapse}
+.entries td,.entries th{padding:14px;border-bottom:1px solid rgba(30,41,59,.18);text-align:left;vertical-align:top}
+.entries th{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);font-weight:700}
+.entries td:first-child{width:150px;white-space:nowrap}.entries td:last-child{width:160px}
+.scroll{overflow-x:auto}.scroll table{min-width:640px}
+.defs{width:100%;border-collapse:collapse}
+.defs :is(td,th){border:1.5px solid var(--ink);padding:13px 14px;text-align:left;vertical-align:top;height:56px}
+.defs th{background:#eef1f5}.defs td:first-child{width:190px;font-weight:700;color:var(--a1)}
+.defs td.n{text-align:right;font-weight:700;font-size:20px;white-space:nowrap}
+.st b{color:var(--a1)}.st .r{color:#9f1d2b;font-weight:700}.dr{border:1px dashed var(--ink);padding:0 8px}
+[role=tablist]{display:flex;flex-wrap:wrap;border-bottom:1.5px solid var(--ink)}
+[role=tab]{min-height:48px;padding:0 20px;background:none;border:1.5px solid transparent;border-bottom:0;font:700 17px/1.5 var(--sans);color:var(--muted);cursor:pointer;margin-bottom:-1.5px}
+[role=tab]:hover{text-decoration:underline}
+[role=tab][aria-selected=true]{background:var(--bg1);color:var(--ink);border-color:var(--ink)}
+[role=tabpanel]{padding:18px 0}
+dialog{width:min(560px,calc(100% - 32px));padding:40px;border:0;border-radius:0;background:var(--bg1);color:var(--ink);box-shadow:0 1px 0 rgb(30 41 59/.12),0 8px 24px rgb(30 41 59/.12)}
+dialog::backdrop{background:rgba(226,220,203,.85)}
+dialog h2{text-align:center;margin:0 0 14px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(420px,calc(100% - 32px));background:var(--ink);color:#fff;padding:12px 18px}
+.toast[hidden]{display:none}
+.stamp{width:190px;height:190px;border:5px solid #9f1d2b;border-radius:50%;outline:2px solid #9f1d2b;outline-offset:-20px;display:grid;place-items:center;text-align:center;color:#9f1d2b;font:700 20px/1.35 var(--sans);margin:0 auto}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.box{border:1.5px solid var(--ink);padding:20px}
+.lines i{display:block;height:1.2em;border-bottom:1.5px dotted var(--ink);margin:12px 0}
+footer{text-align:center;font-size:14px;color:var(--muted);padding:0 16px 32px}
+@media(max-width:720px){body{background:var(--bg1)}.desk{padding:0}.sheet{padding:24px 22px 48px;box-shadow:none}h1{font-size:26px}.clauses li{grid-template-columns:52px 1fr}.bar{padding:8px 22px}nav{margin-left:0}dialog{padding:28px 22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+ <div class="emb" aria-hidden="true">ตรา<br>หน่วยงาน</div>
+ <b>เทศบาลตำบลตัวอย่าง<small>สำนักงานเทศบาล ฝ่ายอนุญาต</small></b>
+ <nav aria-label="เมนูหลัก"><ul><li><a href="#" aria-current="page">ประกาศ</a></li><li><a href="#">แบบฟอร์ม</a></li><li><a href="#">ค่าธรรมเนียม</a></li><li><a href="#">ติดต่อ</a></li></ul></nav>
+</header>
+<div class="desk"><main class="sheet">
+ <p class="run">เล่ม <b>๑๔</b> · ตอนที่ <b>๗ ง</b> · หน้า <b>๓๒</b></p>
+ <h1>ประกาศเทศบาลตำบลตัวอย่าง<br>เรื่อง การวางสิ่งของริมทางเท้า พ.ศ. ๒๕๗๐</h1>
+ <div class="rule"></div>
+ <p class="date">ประกาศ ณ วันที่ ๑๘ ธันวาคม พ.ศ. ๒๕๖๙</p>
+ <p class="pre">เพื่อให้ทางเท้าใช้เดินได้สะดวกและปลอดภัย จึงกำหนดหลักเกณฑ์การขออนุญาตวางสิ่งของริมทางเท้า ดังต่อไปนี้ (ตัวอย่างสมมติ ไม่ใช่ประกาศจริง)</p>
+ <ol class="clauses">
+  <li><b>ข้อ ๑</b><span>ในประกาศนี้ <span class="term">“ทางเท้า”</span> หมายถึงพื้นที่สำหรับคนเดินเท้าริมถนนสาธารณะ</span></li>
+  <li><b>ข้อ ๔</b><span>ผู้ขออนุญาตต้องเว้นช่องทางเดินกว้างไม่น้อยกว่า ๑.๕ เมตร <del>ตลอดวัน</del> <ins>ตลอดเวลาเปิดทำการ</ins></span></li>
+ </ol>
+
+ <h2>ยื่นคำขอ</h2>
+ <p class="step">ส่วนที่ ๑ จาก ๔</p><div class="track"><i></i></div>
+ <form class="form" onsubmit="return false">
+  <div><label for="n">ชื่อผู้ขออนุญาต (ต้องกรอก)</label><p class="help">ตามบัตรประจำตัวประชาชน</p><input class="input" id="n" type="text" value="นางสาวสมหมาย ตัวอย่าง"></div>
+  <div><label for="k">ประเภทสิ่งของ</label><p class="help">เลือกประเภทที่ใกล้เคียงที่สุด</p><select id="k"><option>แผงขายของ</option><option>ป้ายตั้งพื้น</option><option>กระถางต้นไม้</option></select></div>
+  <div><label for="w">ความกว้างช่องทางเดินที่เหลือ (ต้องกรอก)</label><p class="help">หน่วยเป็นเมตร เช่น ๑.๕</p><input class="input" id="w" type="text" aria-invalid="true" aria-describedby="we" value="๑.๒"><p class="err" id="we">กว้างไม่ถึง ๑.๕ เมตร ตามข้อ ๔ กรุณาแก้ไขก่อนดำเนินการต่อ</p></div>
+  <div><span class="lbl">การรับรอง</span><label class="chk"><input type="checkbox"> ข้าพเจ้ายืนยันว่าข้อความข้างต้นเป็นความจริง</label></div>
+ </form>
+ <div class="btns" style="margin-top:20px">
+  <button class="btn" type="button" id="openDlg">ยื่นคำขอ</button>
+  <button class="btn alt" type="button" id="toastBtn">บันทึกร่าง</button>
+  <button class="btn txt" type="button" id="loadBtn">เปิดเอกสารอีกครั้ง</button>
+  <button class="btn" type="button" disabled>พิมพ์แบบ ผค. ๑</button>
+ </div>
+
+ <h2>รายการประกาศ</h2>
+ <div class="scroll" tabindex="0" role="region" aria-label="รายการประกาศ"><table class="entries">
+  <thead><tr><th>วันที่</th><th>ชื่อประกาศ</th><th>สถานะ</th></tr></thead>
+  <tbody>
+   <tr><td>๑๘ ธ.ค. ๒๕๖๙</td><td><a href="#">การวางสิ่งของริมทางเท้า พ.ศ. ๒๕๗๐</a></td><td class="st"><b>มีผลใช้บังคับ</b> <span class="r">๑ ม.ค. ๒๕๗๐</span></td></tr>
+   <tr><td>๕ พ.ย. ๒๕๖๙</td><td><a href="#">อัตราค่าธรรมเนียมแผงลอย</a></td><td class="st"><span class="dr">ร่าง</span></td></tr>
+   <tr><td>๒ ต.ค. ๒๕๖๘</td><td><del>ข้อกำหนดการใช้ทางเท้า พ.ศ. ๒๕๖๘</del></td><td class="st"><span class="r">ยกเลิกแล้ว</span></td></tr>
+   <tr><td>๙ ก.ย. ๒๕๖๘</td><td><a href="#">เวลาเปิดปิดตลาดนัดเทศบาล</a></td><td class="st"><b>มีผลใช้บังคับ</b></td></tr>
+  </tbody>
+ </table></div>
+
+ <h2>บทนิยามและค่าธรรมเนียม</h2>
+ <div role="tablist" aria-label="ส่วนของประกาศ">
+  <button role="tab" id="t1" aria-selected="true" aria-controls="p1">ฉบับเต็ม</button>
+  <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">ฉบับย่อ</button>
+  <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">ประวัติการแก้ไข</button>
+ </div>
+ <div role="tabpanel" id="p1" aria-labelledby="t1"><div class="scroll"><table class="defs">
+  <thead><tr><th>ข้อกำหนด</th><th>ความหมาย</th><th>อัตรา (บาท)</th></tr></thead>
+  <tbody><tr><td>แผงขายของ</td><td>โครงสร้างถอดได้ ขนาดไม่เกิน ๒ ตารางเมตร</td><td class="n">๓๐๐</td></tr><tr><td>ป้ายตั้งพื้น</td><td>ป้ายที่ไม่ยึดติดกับพื้นทางเท้า</td><td class="n">๑๐๐</td></tr></tbody>
+ </table></div></div>
+ <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>ผู้ประสงค์วางสิ่งของริมทางเท้าต้องขออนุญาตและเว้นช่องทางเดินกว้างไม่น้อยกว่า ๑.๕ เมตร</p></div>
+ <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>แก้ไขข้อ ๔ เมื่อวันที่ ๑๘ ธันวาคม ๒๕๖๙ โดยเปลี่ยนช่วงเวลาที่ต้องเว้นช่องทางเดิน</p></div>
+
+ <h2>สถานะหน้า</h2>
+ <div class="states">
+  <div class="box"><b>ไม่พบประกาศตามเงื่อนไขที่ค้น</b><p class="help" style="margin-bottom:8px">คำค้น: “ตลาดนัดกลางคืน”</p><button class="btn alt" type="button">ล้างคำค้น</button></div>
+  <div class="box" id="loading" role="status"><b>กำลังเปิดเอกสาร</b><div class="lines"><i></i><i style="width:70%"></i></div></div>
+ </div>
+ <p style="margin:32px 0 0"><span class="stamp">สำเนา<br>ถูกต้อง</span></p>
+</main></div>
+<footer>ข้อมูลทั้งหมดเป็นตัวอย่าง ไม่ใช่การเผยแพร่ในราชกิจจานุเบกษา</footer>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">ยืนยันการยื่นคำขอ</h2><p>เมื่อยื่นแล้ว ระบบจะออกเลขรับเรื่องและส่งคำขอไปยังฝ่ายอนุญาต แก้ไขข้อมูลไม่ได้ภายหลัง</p>
+ <div class="btns"><button class="btn" data-close>ยื่นคำขอ</button><button class="btn alt" data-close>ยกเลิก</button></div></dialog>
+<div class="toast" id="toast" role="status" hidden>บันทึกร่างคำขอแล้ว</div>
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();pick(tabs[(i+k+tabs.length)%tabs.length])}if(e.key==='Home'){e.preventDefault();pick(tabs[0])}if(e.key==='End'){e.preventDefault();pick(tabs[tabs.length-1])}}});
+const dlg=document.getElementById('dlg');
+document.getElementById('openDlg').onclick=()=>dlg.showModal();
+dlg.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>dlg.close());
+const toast=document.getElementById('toast');let tm;
+document.getElementById('toastBtn').onclick=()=>{toast.hidden=false;clearTimeout(tm);tm=setTimeout(()=>toast.hidden=true,6000)};
+const ld=document.getElementById('loadBtn');
+if(ld)ld.onclick=()=>{const s=document.getElementById('loading');s.setAttribute('aria-busy','true');s.dataset.on='1';setTimeout(()=>{s.removeAttribute('aria-busy');delete s.dataset.on},2400)};
+
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* Frontier Industrial: tokens for any UI. Generated from implement/assets/templates/frontier.html */
+:root {
+  --a1: #ffea00;
+  --a2: #111419;
+  --a3: #006581;
+  --grad: linear-gradient(90deg,var(--a1),var(--a1));
+  --bg0: #f4f5f3;
+  --bg1: #fff;
+  --ink: #121519;
+  --muted: #424d55;
+  --line: #b9c2c4;
+  --glass: #fff;
+  --soft: #dce2e3;
+  --chip: #e4e9ea;
+  --sans: "Outfit","Noto Sans Thai","Leelawadee UI",sans-serif;
+  --display: "Outfit","Noto Sans Thai",sans-serif;
+  --wide: "Archivo","Noto Sans Thai",sans-serif;
+  --mono: "Space Mono","Noto Sans Thai",monospace;
+  --media-r: 0px;
+  --on-a1: #101317;
+}

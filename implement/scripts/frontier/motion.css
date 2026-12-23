@@ -1,0 +1,141 @@
+/* Cut and reveal are independent. The cut never owns focus, navigation or a timeout. */
+html[data-style=frontier]{--fr-ease:cubic-bezier(.16,.82,.16,1);--fr-blade:cubic-bezier(.58,.04,.17,1)}
+@media screen and (prefers-reduced-motion:no-preference){
+ @media (min-width:721px){
+  html[data-style=frontier][data-transition] .deck[data-dir] .slide.active{animation:frFrame 490ms var(--fr-blade) backwards}
+  html[data-style=frontier] .deck .slide.leaving:not(.fr-atlas){animation:frRetire 480ms cubic-bezier(.48,.08,.3,1) both}
+  [data-dir=prev]{--fr-away:28px;--fr-in:-32px}
+  .active .fr-cut{display:block;position:absolute;z-index:10;inset:0;pointer-events:none;animation:frClear 510ms both}
+  [data-dir=prev] .fr-cut{transform:scaleX(-1)}
+  .fr-cut i{display:block;position:absolute}
+  /* CUTS */
+  [data-fr-cut=gate].active .fr-cut i:first-child{width:12%;height:104%;top:-2%;left:-20%;transform-origin:center;background:linear-gradient(90deg,transparent 0 3%,#12171c 3% 6%,transparent 6% 12%,var(--a1) 12% 26%,#10151a 26% 80%,var(--a1) 80%);animation:frBlade 490ms var(--fr-blade) both}
+  [data-fr-cut=gate] .fr-cut i:first-child:before{content:"";position:absolute;inset:34% 35%;background:repeating-linear-gradient(0deg,#fff 0 2px,transparent 2px 6px)}
+  [data-fr-cut=index].active .fr-cut i{height:20.12%;width:14.2%;background:linear-gradient(90deg,transparent 0 11%,#10151b 11% 14%,transparent 14% 22%,#10151b 22% 82%,var(--a1) 82%);animation:frLane 490ms var(--fr-blade) both}
+  [data-fr-cut=index].active .fr-cut i:nth-child(even){background:linear-gradient(90deg,transparent 0 10%,var(--a1) 10% 80%,white 80% 86%,#15191d 86%)}
+  [data-fr-cut=index] .fr-cut i:after{content:"";position:absolute;inset:46% 30%;background:repeating-linear-gradient(-60deg,#889198 0 5px,transparent 5px 8px)}
+  html[data-style=frontier] .deck[data-dir] .slide.active[data-fr-cut=aperture]{animation-name:frIris}
+  [data-fr-cut=aperture].active .fr-cut i:nth-child(-n+2){top:50%;left:0;width:100%;height:22px;background:linear-gradient(90deg,transparent 7%,var(--a1) 7% 18%,transparent 18% 86%,var(--a1) 86% 90%,transparent 90%),repeating-linear-gradient(90deg,#14191d 0 2px,white 2px 3px,#14191d 3px 8px);border:solid var(--a1);border-width:2px 0;animation:frUpper 490ms var(--fr-blade) both}
+  [data-fr-cut=aperture].active .fr-cut i:nth-child(2){animation-name:frLower;margin-top:-22px}
+  [data-fr-cut=lock].active .fr-cut i:first-child{inset:0;border:22px solid var(--a1);outline:6px solid #10151b;outline-offset:-28px;animation:frBrackets 490ms var(--fr-blade) both}
+  html[data-style=frontier] .deck[data-dir] .slide.active[data-fr-cut=prism]{animation-name:frPrism;animation-duration:520ms}
+  [data-fr-cut=prism].active .fr-cut i{top:0;bottom:0;width:22%;background:var(--a1);animation:frShard 465ms var(--fr-blade) both}
+  [data-fr-cut=prism] .fr-cut i:nth-child(1){left:-4%}
+  [data-fr-cut=prism] .fr-cut i:nth-child(2){left:18%;background:#12161b;animation-delay:35ms}
+  [data-fr-cut=prism] .fr-cut i:nth-child(3){left:40%;background:#66dce9;animation-delay:55ms}
+  [data-fr-cut=prism] .fr-cut i:nth-child(4){left:62%;background:#fff;animation-delay:75ms}
+  [data-fr-cut=prism] .fr-cut i:nth-child(5){left:84%;animation-delay:95ms}
+  /* Reading order. A short code stamps in, headings uncover, then supporting lines settle. */
+  html[data-style=frontier] .deck .slide.active [data-animate]{animation:frArrive .38s var(--fr-ease) calc(215ms + var(--d,0ms)*.63) backwards}
+  html[data-style=frontier] .deck .slide.active :is(h1,h2)[data-animate]{animation:frType .43s var(--fr-ease) .225s backwards}
+  html[data-style=frontier] .deck .slide.active :is(.fr-code,.fr-time,.fr-fraction)[data-animate]{animation:frRead .34s var(--fr-ease) .24s backwards}
+  html[data-style=frontier] .deck .slide.active .fr-code[data-animate]{animation-delay:.15s}
+  .active .fr-code::before,.active .mark{animation:frSnap .33s var(--fr-ease) .22s backwards}
+  .active .brand-text,.active .kicker,.active .footer span{animation:frRead .34s var(--fr-ease) .21s backwards}
+  .active .kicker:after,.active .footer i,.active .fr-title:after,.active .fr-caption:before{transform-origin:left;animation:frTag .54s var(--fr-ease) .27s backwards}
+  .active .fr-story h2 span.fr-line{display:block;animation:frRead .43s var(--fr-ease) .27s backwards}
+  .active .fr-story h2 span.fr-line:last-child{animation-delay:.36s}
+  .active .fr-title h1,.active .fr-details h2,.active .fr-time,.active .fr-quote{position:relative}
+  .active :is(.fr-title h1,.fr-details h2,.fr-time,.fr-quote)::after{content:"";position:absolute;inset:5% 0;pointer-events:none;background:var(--a1);animation:frBlock .41s var(--fr-ease) .21s both}
+  .active :is(.fr-time,.fr-details h2)::after{background:#121518}
+  /* Independent instruments and material layers. */
+  /* Keep the lock brackets, title and instrument motion without stacked masks. */
+  html[data-style=frontier][data-transition] .deck[data-dir] .slide.fr-cover.active{animation-name:frDock}
+  .active .fr-peak{animation:frArt .68s var(--fr-ease) .14s backwards}
+  .active .fr-crawler{animation:frAssemble .68s var(--fr-ease) .14s backwards}
+  .active .fr-cabin,.active .fr-core,.active .fr-passport{animation:frArt .6s var(--fr-ease) .16s backwards}
+  .active :is(.fr-horizon,.fr-night,.fr-geography>.fr-img){animation:frLens 1.28s var(--fr-ease) backwards}
+  .active .fr-orbit,.active .fr-dial:before,.active .fr-scope{animation:frWheel .85s var(--fr-ease) .16s backwards}
+  .active .fr-specimen:before,.active .fr-tuner{animation:frSnap .56s var(--fr-ease) .17s backwards}
+  .active .fr-sub:before,.active .fr-stencil,.active .fr-tablehead:after{animation:frTag .54s var(--fr-ease) .27s backwards}
+  .active .fr-wave i{animation:frAudio .42s ease-out calc(.22s + var(--lag)) backwards}
+  .active .fr-trace{stroke-dasharray:1;animation:frRoute .89s cubic-bezier(.33,.7,.25,1) .22s backwards}
+  .active .fr-ticks,.active .fr-plate{animation:frRuler .51s var(--fr-ease) .12s backwards}
+  .active .fr-dial:after,.active .fr-zero{animation:frWheel .77s var(--fr-ease) .08s backwards}
+  .active .fr-map .hotspot,.active .fr-map .hs-pop:not([hidden]){animation:frLand .32s var(--fr-ease) backwards}
+  .active .fr-map button:first-of-type{animation-delay:.24s}
+  .active .fr-map button:nth-of-type(2){animation-delay:.41s}
+  .active .fr-map button:nth-of-type(3){animation-delay:.65s}
+  html[data-style=frontier] .active .fr-options .flip[data-animate]{animation:frCard .46s var(--fr-ease) calc(.17s + var(--d)*.88) backwards}
+  .active .fr-plan .flip-back,.active .fr-plan .flip-front{transition-duration:.4s}
+  .active :is(.fr-readout .bar,.fr-facts>div,.fr-table tbody tr,.fr-team b){animation:frArrive .39s var(--fr-ease) calc(.29s + var(--row,0)*65ms) backwards}
+  .active .fr-timeline li:before{animation:frLand .36s var(--fr-ease) calc(.3s + var(--row,0)*68ms) backwards}
+  .active .fr-table th{animation:frRead .38s var(--fr-ease) .24s backwards}
+  .active .tabs [role=tab]{animation:frArrive .34s var(--fr-ease) calc(.21s + var(--i)*55ms) backwards}
+  .active .fr-places-tabs [role=tab]{animation-name:frLand}
+  .active .fr-scope,.active .fr-spin,.active .fr-echo,.active .fr-zero,.active .fr-grid{animation-fill-mode:backwards}
+  .active .fr-spin{animation:frTune 1.2s cubic-bezier(.34,.21,.07,1) .19s backwards}
+  .active .fr-echo{animation:frBeacon .44s var(--fr-ease) .71s backwards}
+  .active .fr-frequency b{animation:frRead .37s var(--fr-ease) .46s backwards}
+  .active .fr-grid{animation:frLand .45s var(--fr-ease) .28s backwards}
+  .active .fr-repeat{animation:frArrive .37s var(--fr-ease) .62s backwards}
+  .active .fr-repeat:before{animation:frTune 1s var(--fr-ease) .28s backwards}
+  .fr-side button{transition:background-color .14s,color .14s}
+  body.ui .fr-side button,body.ovon .ov-item{animation:frMenu .18s ease-out calc(var(--row,0)*12ms) backwards}
+  .active .fr-plan em:after{transition:translate .18s}
+  .active .fr-plan:hover em:after{translate:3px -3px}
+ }
+ /* Picking a subpanel never restarts the cut. */
+ .active .fr-panel:not([hidden]) :is(.fr-jobcopy,.fr-bio,.fr-where,.fr-captionbox),.active .fr-skills-tabs .fr-panel:not([hidden]) h3{animation:frDock .31s var(--fr-ease) backwards}
+ .active .fr-panel:not([hidden]) :is(.fr-jobcopy dl>div,.fr-bio dl>div,.fr-metrics,.fr-captionbox p),.active .fr-skills-tabs .fr-panel:not([hidden]) p{animation:frArrive .28s var(--fr-ease) .085s backwards}
+ .active .fr-panel:not([hidden]) :is(.fr-vista,.fr-crop,.fr-portrait .fr-img),.active .fr-jobs-tabs .fr-panel:not([hidden]) .fr-img{animation:frPhoto .37s var(--fr-ease) backwards}
+ .active .fr-panel:not([hidden]) .fr-portrait:before{animation:frTag .36s var(--fr-ease) backwards}
+ .active .fr-panel:not([hidden]) .fr-focus{animation:frLand .32s var(--fr-ease) .07s backwards}
+ .active .fr-panel:not([hidden]) .fr-bio h3{animation:frRead .32s var(--fr-ease) .045s backwards}
+ .tabs button{transition:background-color .14s,color .14s}
+ .active .fr-places-tabs [aria-selected=true] span:before{animation:frLand .28s var(--fr-ease) backwards}
+}
+@keyframes frFrame{from{clip-path:inset(42% 48%)}to{clip-path:inset(-3%)}}
+@keyframes frBrackets{from{transform:scale(.04,.16)}to{transform:scale(1.06)}}
+@keyframes frRetire{from{opacity:1;transform:none}to{opacity:.46;transform:translateX(var(--fr-away,-28px)) scale(.97)}}
+@keyframes frClear{0%,91%{visibility:visible;opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes frBlade{from{transform:translateX(0) skewX(-15.6deg)}to{transform:translateX(992%) skewX(-15.6deg)}}
+@keyframes frLane{from{transform:translateX(0)}to{transform:translateX(930%)}}
+@keyframes frUpper{from{transform:translateY(0)}to{transform:translateY(-390px)}}
+@keyframes frLower{from{transform:translateY(0)}to{transform:translateY(390px)}}
+@keyframes frIris{from{clip-path:inset(50% -3%)}to{clip-path:inset(-4% -3%)}}
+/* The five moving shards already draw the diagonal cut. Compositing the
+   profile as a single layer avoids repainting a moving full-screen mask. */
+@keyframes frPrism{from{opacity:0;transform:translateX(var(--fr-in,32px))}42%{opacity:1}to{opacity:1;transform:none}}
+@keyframes frShard{from{transform:skewX(-22deg) translateY(0)}to{transform:skewX(-22deg) translateY(-101%)}}
+@keyframes frArrive{from{opacity:0;transform:translateX(var(--fr-in,32px))}to{opacity:1;transform:none}}
+@keyframes frDock{from{opacity:.1;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes frArt{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes frRead{from{clip-path:inset(-.55em 105% -.55em -.55em)}to{clip-path:inset(-.55em)}}
+@keyframes frType{from{opacity:0;transform:translateY(22px);clip-path:inset(-.6em 110% -.6em -.6em)}to{opacity:1;transform:none;clip-path:inset(-.6em)}}
+@keyframes frBlock{0%{transform:scaleX(0);transform-origin:left}38%{transform:scaleX(1);transform-origin:left}39%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+@keyframes frAssemble{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(-5%)}}
+@keyframes frPhoto{from{opacity:.38;transform:scale(1.045)}to{opacity:1;transform:none}}
+@keyframes frLens{from{transform:scale(1.09)}to{transform:none}}
+@keyframes frWheel{from{transform:rotate(-115deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes frSnap{from{transform:scale(.3);opacity:0}64%{transform:scale(1.038)}to{transform:none;opacity:1}}
+@keyframes frTag{from{transform:scaleX(0)}}
+@keyframes frAudio{from{transform:scaleY(.02)}65%{transform:scaleY(1.24)}to{transform:none}}
+@keyframes frRoute{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes frRuler{from{clip-path:inset(46% 0);opacity:0}to{clip-path:inset(-5%);opacity:1}}
+@keyframes frLand{from{scale:1.32;opacity:0}70%{scale:.96}to{scale:1;opacity:1}}
+@keyframes frCard{from{transform:perspective(980px) rotateX(-15deg) translateY(42px);opacity:0}to{transform:none;opacity:1}}
+@keyframes frTune{from{transform:rotate(-328deg)}70%{transform:rotate(13deg)}to{transform:none}}
+@keyframes frBeacon{from{scale:2.7;opacity:0}60%{scale:.81}to{scale:1;opacity:1}}
+@keyframes frMenu{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+.fr-story h2 .fr-line{display:block}
+@media screen and (prefers-reduced-motion:no-preference){
+ @media(min-width:721px){
+  .slide.active:not([data-picked]) .fr-panel:not([hidden]) :is(.fr-jobcopy,.fr-where,.fr-bio,.fr-captionbox,.fr-portrait .fr-img,.fr-crop,.fr-vista,.fr-jobcopy dl>div,.fr-bio dl>div,.fr-metrics,h3,p){animation-delay:.29s}
+  .slide.active:not([data-picked]) .fr-panel:not([hidden]) :is(.fr-jobcopy dl>div,.fr-bio dl>div,.fr-metrics,p){animation-delay:.42s}
+ }
+ .fr-signal.active .fr-tuner.fr-searching .fr-spin{animation:frTuneAgain 1.05s cubic-bezier(.34,.21,.07,1) backwards}
+ .fr-signal.active .fr-tuner.fr-searching .fr-echo{animation:frFound .36s var(--fr-ease) .61s backwards}
+}
+@keyframes frTuneAgain{from{transform:rotate(-345deg)}72%{transform:rotate(9deg)}to{transform:none}}
+@keyframes frFound{from{scale:2;opacity:0}65%{scale:.85}to{scale:1;opacity:1}}
+@media(prefers-reduced-motion:reduce){.fr-panel *,[role=tab],.fr-places-tabs button span:before{transition:none!important;animation:none!important}}
+@media screen and (prefers-reduced-motion:no-preference){
+ @media(min-width:721px){
+  .slide.active strong[data-drum]{position:relative;display:inline-block;vertical-align:baseline;overflow:clip;padding-inline:.07em;margin-left:-.065em;line-height:inherit;letter-spacing:-.035em;animation:frReading .76s steps(1,end) backwards}
+  .slide.active strong[data-drum]::before{content:attr(data-drum);content:attr(data-drum) / "";white-space:pre;position:absolute;inset:0 .07em auto .07em;color:var(--ink);text-align:center;line-height:inherit;opacity:0;pointer-events:none;animation:frDrum .76s cubic-bezier(.22,.68,.16,1) backwards}
+ }
+}
+@keyframes frReading{from{color:transparent}to{color:var(--ink)}}
+@keyframes frDrum{0%,25%{transform:translateY(0);opacity:1}100%{transform:translateY(-83.333333%);opacity:1}}

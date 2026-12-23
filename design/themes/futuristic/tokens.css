@@ -1,0 +1,16 @@
+/* Futuristic Signal Lab: tokens for any UI. Generated from implement/assets/templates/futuristic.html */
+:root {
+  --a1: #49d6ff;
+  --a2: #ffb000;
+  --a3: #e5f4ff;
+  --grad: linear-gradient(90deg,#49d6ff,#ffb000);
+  --bg0: #05080d;
+  --bg1: #0b1119;
+  --ink: #e5f4ff;
+  --muted: #91a7b8;
+  --line: rgba(73,214,255,.28);
+  --glass: #0d1720;
+  --soft: #142735;
+  --sans: "Oxanium","Chakra Petch","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Oxanium","Chakra Petch","Leelawadee UI",sans-serif;
+}

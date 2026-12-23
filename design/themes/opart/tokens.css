@@ -1,0 +1,19 @@
+/* Op Art: tokens for any UI. Generated from implement/assets/templates/opart.html */
+:root {
+  --a1: #0a0a0a;
+  --a2: #ff2e4d;
+  --a3: #555555;
+  --grad: linear-gradient(#0a0a0a,#0a0a0a);
+  --bg0: #ffffff;
+  --bg1: #f4f4f4;
+  --ink: #0a0a0a;
+  --muted: #333333;
+  --line: rgba(10,10,10,.28);
+  --glass: #f4f4f4;
+  --soft: #e8e8e8;
+  --slide-bg: #ffffff;
+  --hdr-ink: #0a0a0a;
+  --hdr-muted: #333333;
+  --sans: "Mitr","Leelawadee UI",sans-serif;
+  --display: "Syncopate","Mitr",sans-serif;
+}

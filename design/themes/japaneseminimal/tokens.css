@@ -1,0 +1,19 @@
+/* Japanese Minimal: tokens for any UI. Generated from implement/assets/templates/japaneseminimal.html */
+:root {
+  --a1: #b8352f;
+  --a2: #263238;
+  --a3: #d6a756;
+  --grad: linear-gradient(#b8352f,#b8352f);
+  --bg0: #f6f4ef;
+  --bg1: #fffefa;
+  --ink: #263238;
+  --muted: #4a5053;
+  --line: rgba(38,50,56,.18);
+  --glass: #fffefa;
+  --soft: #e7e3d9;
+  --slide-bg: #f6f4ef;
+  --hdr-ink: #263238;
+  --hdr-muted: #4a5053;
+  --sans: "Noto Serif Thai","Zen Kaku Gothic New",serif;
+  --display: "Noto Serif Thai","Zen Kaku Gothic New",serif;
+}

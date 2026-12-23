@@ -1,0 +1,19 @@
+/* Isometric City: tokens for any UI. Generated from implement/assets/templates/isocity.html */
+:root {
+  --a1: #f28f3b;
+  --a2: #2a9d8f;
+  --a3: #c8553d;
+  --grad: linear-gradient(#f28f3b,#f28f3b);
+  --bg0: #dfeee9;
+  --bg1: #eef5f1;
+  --ink: #1f4b5b;
+  --muted: #557078;
+  --line: rgba(31,75,91,.22);
+  --glass: #eef5f1;
+  --soft: #d5e8e3;
+  --slide-bg: #dfeee9;
+  --hdr-ink: #1f4b5b!important;
+  --hdr-muted: #304f57!important;
+  --sans: "IBM Plex Sans Thai Looped","Leelawadee UI",sans-serif;
+  --display: "IBM Plex Sans Thai Looped","Red Rose",sans-serif;
+}

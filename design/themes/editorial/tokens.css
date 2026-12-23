@@ -1,0 +1,16 @@
+/* Editorial Review: tokens for any UI. Generated from implement/assets/templates/editorial.html */
+:root {
+  --a1: #d62828;
+  --a2: #111111;
+  --a3: #777;
+  --grad: linear-gradient(90deg,#d62828,#d62828);
+  --bg0: #f8f7f2;
+  --bg1: #fff;
+  --ink: #111;
+  --muted: #565656;
+  --line: rgba(17,17,17,.25);
+  --glass: transparent;
+  --soft: #e8e5dc;
+  --sans: "Lora","Prompt","Leelawadee UI",Georgia,serif;
+  --display: "Lora","Prompt","Noto Serif Thai",Georgia,serif;
+}

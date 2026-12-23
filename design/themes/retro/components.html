@@ -1,0 +1,170 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ห้องส่งคลื่นเก่า · ชั้นแผ่นเสียง</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&family=Chonburi&family=Mitr:wght@400;500;600&display=swap">
+<style>
+:root{--a1:#e75d2f;--a2:#18706a;--a3:#e8b83f;--grad:linear-gradient(90deg,#e75d2f,#e8b83f);--bg0:#f0d49a;--bg1:#f6e2b2;--ink:#39261d;--muted:#654b3c;--line:#39261d;--glass:#f6e2b2;--soft:#d5b56f;--sans:"Mitr","Leelawadee UI",sans-serif;--display:"Righteous","Chonburi","Leelawadee UI",sans-serif;--raster-hero:.38;--raster-rest:.06;--raster-saturation:.9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--sans);background-image:linear-gradient(rgba(57,38,29,.13) 1px,transparent 1px);background-size:100% 5px}
+body::before{content:"";display:block;height:8px;background:linear-gradient(90deg,#39261d 0 18%,#e75d2f 18% 46%,#e8b83f 46% 72%,#18706a 72%)}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:3px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 7px var(--bg1)}
+a{color:#7f331a;text-underline-offset:4px;text-decoration-thickness:2px}a:hover{color:var(--ink)}
+.wrap{max-width:1156px;margin:0 auto;padding:0 22px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap}
+.knob{display:flex;align-items:center;gap:12px;font:400 22px/1.4 var(--display);text-decoration:none;color:var(--ink)}
+.disc{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--a1);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.disc svg{width:30px;height:30px}
+nav ul{display:flex;gap:8px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid transparent;border-radius:99px;font:500 17px var(--sans);color:var(--ink);text-decoration:none}
+nav a:hover{border-bottom:3px solid var(--a2)}
+nav a[aria-current=page]{background:var(--a3);border-color:var(--ink)}
+.hero{position:relative;padding:40px 0 24px;min-height:340px;overflow:hidden}
+.target{position:absolute;right:-60px;top:0;width:min(46vw,440px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e8b83f 0 15%,#e75d2f 15% 28%,#f0d49a 28% 40%,#18706a 40% 52%,transparent 52%);z-index:0}
+.hero>*:not(.target){position:relative;z-index:1}
+.chip{display:inline-block;padding:2px 16px;background:var(--bg1);border:2px solid var(--ink);border-radius:99px;font:500 15px/1.6 var(--sans)}
+h1{font:400 50px/1.36 var(--display);margin:12px 0;max-width:640px}
+h2{font:400 28px/1.36 var(--display);margin:0 0 16px}
+h3{font:400 21px/1.4 var(--display);margin:0 0 4px}
+em{font-style:normal;color:#7f331a}
+.lead{font-size:20px;max-width:520px;line-height:1.5}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin:20px 0}
+.btn{min-height:50px;padding:0 24px;border:3px solid var(--ink);border-radius:25px;background:var(--a2);color:#fff5cf;font:500 17px/1.5 var(--sans);box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+.btn:hover{background:#11544f}
+.btn.alt{background:var(--bg1);color:var(--ink);box-shadow:4px 4px 0 var(--a2)}.btn.alt:hover{background:var(--a3)}
+.btn:active{transform:translate(4px,4px);box-shadow:none}
+.btn.txt{background:none;border-color:transparent;box-shadow:none;color:#7f331a;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;padding:0 12px}
+.btn.txt:hover{color:var(--ink)}
+.btn:disabled{background:var(--soft);color:var(--ink);border-style:dashed;box-shadow:none;transform:none;cursor:not-allowed}
+.btn.txt:disabled{background:none;border-color:transparent;color:var(--muted);text-decoration:none}
+.plates{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:20px;padding:0 8px 9px 0}
+.plate{border:3px solid var(--ink);border-radius:28px;background:var(--bg1);box-shadow:6px 7px 0 var(--a2);padding:22px 24px;transition:box-shadow .1s}
+.plate:nth-child(even){border-radius:8px 34px}
+.plate:hover{box-shadow:8px 9px 0 var(--a2)}
+.plate b{display:block;font:400 52px/1.3 "Righteous",sans-serif;color:#a24320}
+.plate p{margin:4px 0 0;font-size:16px}
+.tag{display:inline-block;padding:2px 14px;border:2px solid var(--ink);border-radius:99px;background:var(--a3);font:500 14px/1.6 var(--sans)}
+.tag.on{background:var(--a2);color:#fff5cf}.tag.soon{background:var(--bg1)}.tag.off{background:var(--soft);text-decoration:line-through}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 24px;padding:24px;border:3px solid var(--ink);border-radius:28px;background:var(--bg1);box-shadow:6px 7px 0 var(--a2);margin:0 8px 9px 0}
+.field label{display:block;font-weight:500;font-size:17px}.help{display:block;font-size:15px;color:var(--muted);margin-bottom:6px}
+.in{width:100%;min-height:50px;padding:0 16px;border:3px solid var(--ink);border-radius:14px;background:#fff5cf;color:var(--ink);font:400 17px/1.5 var(--sans)}
+.err .in{border-color:#7a2e13}
+.em{display:flex;gap:8px;align-items:center;margin:6px 0 0;color:#7a2e13;font-weight:500}
+.em b{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #7a2e13;font:400 15px var(--display)}
+.chk{display:flex;align-items:center;gap:12px;min-height:50px;font-size:17px}.chk input{width:26px;height:26px;accent-color:var(--a2)}
+.tw{overflow-x:auto;max-width:100%;min-width:0;border:3px solid var(--ink);border-radius:28px;background:var(--bg1);box-shadow:6px 7px 0 var(--a2);margin:0 8px 9px 0}
+table{border-collapse:collapse;width:100%;min-width:600px}
+caption{text-align:left;padding:12px 20px;font-size:15px;color:var(--muted)}
+th{background:var(--soft);font:500 14px/1.5 var(--sans);text-align:left;padding:10px 16px}
+td{padding:8px 16px;height:48px;border-top:1px solid var(--ink)}
+td:first-child{font-weight:500}.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:#f0d49a}tr.play{background:var(--a3)}
+.seg{display:inline-flex;max-width:100%;border:3px solid var(--ink);border-radius:25px;overflow-x:auto;background:var(--bg1)}
+[role=tab]{min-height:50px;padding:0 28px;border:0;background:transparent;font:500 19px var(--sans);color:var(--ink);cursor:pointer}
+[role=tab]+[role=tab]{border-left:3px solid var(--ink)}
+[role=tab]:hover{background:var(--soft)}
+[role=tab][aria-selected=true]{background:var(--a3);text-decoration:underline;text-underline-offset:5px}
+[role=tabpanel]{margin:20px 8px 9px 0;padding:20px 24px;border:3px solid var(--ink);border-radius:28px;background:var(--bg1);box-shadow:6px 7px 0 var(--a2)}
+.banner{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:24px 28px;border:3px solid var(--ink);border-radius:36px;background:var(--a2);color:#fff5cf;box-shadow:7px 7px 0 var(--ink);margin:0 8px 9px 0}
+.banner .sign{font:400 52px/1.3 "Righteous",sans-serif;color:var(--bg1)}
+.banner strong{display:block;font:500 21px/1.5 var(--sans)}.banner span.s{font-size:15.5px}
+.banner .btn.alt{box-shadow:4px 4px 0 var(--ink)}
+.banner :focus-visible{outline-color:#fff5cf;box-shadow:none}
+.trk{height:8px;background:#11544f;border-radius:9px;margin-top:8px;border:2px solid var(--ink)}.trk i{display:block;height:100%;width:55%;background:var(--a3);border-radius:9px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.state{display:flex;gap:20px;align-items:center;padding:22px 24px;border:3px solid var(--ink);border-radius:28px;background:var(--bg1)}
+.rec{width:56px;height:56px;flex:none;border-radius:50%;border:3px solid var(--ink);background:radial-gradient(circle,var(--a1) 0 22%,var(--ink) 23%);animation:spin 1.8s linear infinite}
+.rec.empty{animation:none;background:radial-gradient(circle,var(--bg0) 0 22%,var(--soft) 23%);width:96px;height:96px}
+@keyframes spin{to{transform:rotate(360deg)}}
+dialog{width:min(520px,calc(100% - 32px));padding:32px;border:3px solid var(--ink);border-radius:36px;background:var(--bg1);color:var(--ink);box-shadow:10px 10px 0 var(--a2)}
+dialog::backdrop{background:rgba(57,38,29,.6)}dialog h2{font-size:28px}
+#toast{position:fixed;right:16px;bottom:16px;width:min(340px,calc(100% - 32px));display:none;padding:12px 20px;border:3px solid var(--ink);border-radius:25px;background:var(--a2);color:#fff5cf;box-shadow:4px 4px 0 var(--ink);z-index:30}
+#toast.on{display:block}
+footer{margin:72px 0 24px;font-size:14px;color:var(--muted)}
+.dock{display:none}
+@keyframes tune{from{opacity:.4;transform:translateY(14px) rotate(2deg)}to{opacity:1;transform:none}}
+.plate{animation:tune .7s both}.plate:nth-child(2){animation-delay:.1s}.plate:nth-child(3){animation-delay:.2s}
+@media(max-width:760px){
+ .plates,.cols{grid-template-columns:minmax(0,1fr)}h1{font-size:34px}.target{opacity:.18;right:-100px}.banner{grid-template-columns:minmax(0,1fr);padding:20px 22px;border-radius:28px}
+ nav{display:none}.wrap{padding:0 22px}body{padding-bottom:104px}
+ .dock{display:flex;position:fixed;left:12px;right:12px;bottom:12px;gap:6px;padding:8px;background:var(--bg1);border:3px solid var(--ink);border-radius:36px;z-index:20;box-sizing:border-box;max-width:calc(100% - 24px)}
+ .dock a{display:flex;flex:1 1 0;min-width:0;align-items:center;justify-content:center;min-height:56px;padding:2px 6px;font-size:13px;color:var(--ink);text-decoration:none;border-radius:20px;border:2px solid transparent;white-space:nowrap}
+ .dock a[aria-current=page]{background:var(--a3);border-color:var(--ink)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <a class="knob" href="#"><span class="disc" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#f6e2b2"/><circle cx="16" cy="16" r="5" fill="#e75d2f"/><circle cx="16" cy="16" r="1.6" fill="#39261d"/></svg></span>ห้องส่งคลื่นเก่า</a>
+ <nav aria-label="เมนูหลัก"><ul><li><a href="#" aria-current="page">ชั้นแผ่น</a></li><li><a href="#">รายการวิทยุ</a></li><li><a href="#">ร้านแผ่นเสียง</a></li></ul></nav>
+</header>
+<main>
+ <div class="hero">
+  <div class="target" aria-hidden="true"></div>
+  <span class="chip">ชั้นแผ่นเสียง · ข้อมูลตัวอย่าง</span>
+  <h1>ฟังให้จบทั้งด้าน <em>ช่วงเวลาหนึ่งของบ้าน</em></h1>
+  <p class="lead">วางเข็มลงแล้วฟังให้จบทั้งด้าน ความเงียบระหว่างแทร็กก็เป็นส่วนหนึ่งของเพลง</p>
+  <div class="btns"><button class="btn" id="open" type="button">เปิดแผ่นแรก</button><button class="btn alt" id="save" type="button">เก็บเข้าชั้น</button><button class="btn txt" type="button">อ่านเรื่องของแผ่น</button><button class="btn" type="button" disabled>ส่งคำขอเพลง</button></div>
+ </div>
+
+ <section><h2>แผ่นประจำเดือน <em>สามแผ่นที่วนซ้ำ</em></h2>
+ <div class="plates">
+  <article class="plate"><span class="tag on">ออนแอร์</span><b>36</b><h3>เพลงในแผ่น ด้าน A</h3><p>รวมเพลงช่วงปี 2559–2569 จากห้องส่งสมมติ</p></article>
+  <article class="plate"><span class="tag">ใหม่</span><b>3</b><h3>แผ่นเดือนนี้</h3><p>ปกวาดมือ พิมพ์สี่สี</p></article>
+  <article class="plate"><span class="tag soon">เร็ว ๆ นี้</span><b>1</b><h3>ห้องเปิดแผ่น</h3><p>เปิดทุกเสาร์ ตั้งแต่ 6 โมงเย็น</p></article>
+ </div></section>
+
+ <section><h2>ขอเพลงถึง <em>คุณผู้ฟัง</em></h2>
+ <form class="form" onsubmit="return false" novalidate>
+  <div class="field"><label for="s">ชื่อเพลง</label><span class="help" id="sh">ชื่อเพลง ศิลปิน หรือปี</span><input class="in" id="s" type="text" aria-describedby="sh" value="ค่ำคืนริมระเบียง"></div>
+  <div class="field"><label for="d">ด้านของแผ่น</label><span class="help">เลือกด้านที่อยากฟัง</span><select class="in" id="d"><option>ด้าน A</option><option>ด้าน B</option></select></div>
+  <div class="field err"><label for="n">ชื่อที่ให้เรียก</label><span class="help">ผู้จัดรายการจะอ่านชื่อนี้ทางวิทยุ</span><input class="in" id="n" type="text" aria-invalid="true" aria-describedby="ne"><p class="em" id="ne"><b aria-hidden="true">!</b>กรุณาบอกชื่อที่ให้เรียกสักหน่อย</p></div>
+  <div class="field"><label class="chk"><input type="checkbox" checked>ให้อ่านชื่อทางวิทยุได้</label></div>
+ </form></section>
+
+ <section><h2>รายการเพลง <em>ด้าน A</em></h2>
+ <div class="tw" tabindex="0" role="region" aria-label="รายการเพลง"><table>
+  <caption>ข้อมูลตัวอย่าง · เวลาเป็นนาที:วินาที</caption>
+  <thead><tr><th>เพลง</th><th>ศิลปิน</th><th class="num">ความยาว</th><th>สถานะ</th></tr></thead>
+  <tbody>
+   <tr class="play"><td>▶ ค่ำคืนริมระเบียง</td><td>วงลมร้อน</td><td class="num">4:05</td><td><span class="tag on">กำลังเล่น</span></td></tr>
+   <tr><td>ฝนแรกของปี</td><td>แพรไหม</td><td class="num">3:32</td><td><span class="tag">ใหม่</span></td></tr>
+   <tr><td>รถไฟสายเช้า</td><td>วงลมร้อน</td><td class="num">2:58</td><td><span class="tag soon">เร็ว ๆ นี้</span></td></tr>
+   <tr><td>วันที่ไม่มีใครโทรมา</td><td>ต้นข้าว</td><td class="num">4:41</td><td><span class="tag off">ปิดรับแล้ว</span></td></tr>
+  </tbody></table></div></section>
+
+ <section><h2>เลือก <em>ด้านของแผ่น</em></h2>
+ <div class="seg" role="tablist" aria-label="ด้านของแผ่น"><button role="tab" id="t1" aria-selected="true" aria-controls="p1">ด้าน A</button><button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">ด้าน B</button></div>
+ <div role="tabpanel" id="p1" aria-labelledby="t1"><h3>ด้าน A · 6 เพลง</h3><p style="margin:0">เพลงจังหวะอุ่น เหมาะกับตอนเย็น ฟังได้ 24 นาที</p></div>
+ <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><h3>ด้าน B · 5 เพลง</h3><p style="margin:0">เพลงช้า ปิดท้ายคืนวันเสาร์ ฟังได้ 21 นาที</p></div>
+ </section>
+
+ <section class="cols">
+  <div><h2>ชั้นว่าง</h2><div class="state"><div class="rec empty" aria-hidden="true"></div><div><p style="margin:0 0 8px">ยังไม่มีเพลงในชั้นนี้</p><button class="btn alt" type="button">เลือกแผ่นแรก</button></div></div></div>
+  <div><h2>กำลังโหลด</h2><div class="state" role="status"><div class="rec" aria-hidden="true"></div><p style="margin:0">กำลังวางเข็ม</p></div></div>
+ </section>
+
+ <section><div class="banner"><span class="sign" aria-hidden="true">A</span><div><strong>กำลังเล่น ค่ำคืนริมระเบียง</strong><span class="s">วงลมร้อน · 2:14 / 4:05</span><div class="trk" aria-hidden="true"><i></i></div></div><button class="btn alt" type="button">หยุดชั่วคราว</button></div></section>
+</main>
+<footer>ห้องส่งคลื่นเก่าและรายชื่อเพลงทั้งหมดเป็นข้อมูลสมมติ</footer>
+</div>
+<nav class="dock" aria-label="เมนูมือถือ"><a href="#" aria-current="page">ชั้นแผ่น</a><a href="#">รายการ</a><a href="#">ร้านแผ่น</a></nav>
+
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">เปิดแผ่น <em>ด้าน A</em> เลยไหม</h2><p>เราจะวางเข็มและเล่นต่อเนื่องจนจบด้าน ใช้เวลาประมาณ 24 นาที</p><div class="btns" style="margin-bottom:0"><button class="btn" id="ok" type="button">วางเข็มเลย</button><button class="btn alt" id="no" type="button">ไว้ก่อน</button></div></dialog>
+<div id="toast" role="status">เก็บแผ่นเข้าชั้นแล้ว</div>
+<script>
+const $=s=>document.querySelector(s),d=$('#dlg'),t=$('#toast');let k;
+const say=()=>{t.classList.add('on');clearTimeout(k);k=setTimeout(()=>t.classList.remove('on'),6000)};
+$('#open').onclick=()=>d.showModal();$('#no').onclick=()=>d.close();$('#ok').onclick=()=>{d.close();say()};$('#save').onclick=say;
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(i){tabs.forEach((x,j)=>{const on=i===j;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});tabs[i].focus()}
+tabs.forEach((x,i)=>{x.onclick=()=>pick(i);x.onkeydown=e=>{const v={ArrowRight:1,ArrowLeft:-1}[e.key];if(v){e.preventDefault();pick((i+v+tabs.length)%tabs.length)}}});
+</script>
+</body>
+</html>

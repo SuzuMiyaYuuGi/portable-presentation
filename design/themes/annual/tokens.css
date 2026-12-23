@@ -1,0 +1,23 @@
+/* Annual Report: tokens for any UI. Generated from implement/assets/templates/annual.html */
+:root {
+  --a1: #8a6812;
+  --a2: #0d3028;
+  --a3: #799489;
+  --grad: linear-gradient(90deg,#c8a447,#c8a447);
+  --bg0: #f3eee2;
+  --bg1: #f7f1e5;
+  --ink: #10251f;
+  --muted: #4c5a54;
+  --line: #cfc6b0;
+  --glass: #f7f1e5;
+  --soft: #e9e2d2;
+  --on-a1: #ffffff;
+  --slide-bg: #f3eee2;
+  --th-ink: #f4eddc;
+  --media-r: 0px;
+  --ar-gold: #7d5e10;
+  --ar-rule: #c8a447;
+  --ar-zebra: #ebe4d3;
+  --sans: "Source Sans 3","Noto Serif Thai","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Libre Caslon Text","Noto Serif Thai","Leelawadee UI",Georgia,serif;
+}

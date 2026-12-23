@@ -1,0 +1,257 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ศูนย์เตือนภัยอ่าวตัวอย่าง · แผนรับมือพายุ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;700&family=Bai+Jamjuree:wght@400;600&display=swap">
+<style>
+:root{--a1:#ffb703;--a2:#6fb1d6;--a3:#e63946;--grad:linear-gradient(#ffb703,#ffb703);--bg0:#16202b;--bg1:#24384a;--ink:#e8eef2;--muted:#b8c6d0;--line:rgba(111,177,214,.34);--glass:#24384a;--soft:#1f3242;--slide-bg:#16202b;--sans:"Bai Jamjuree","Leelawadee UI",sans-serif;--display:"Sofia Sans Condensed","Bai Jamjuree",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--sans)}img{display:block;max-width:100%}a{color:var(--a2)}button,input,select{font:inherit}.skip{position:absolute;left:-9999px;top:8px;z-index:20;padding:10px 14px;background:var(--a1);color:#17212a}.skip:focus{left:12px}
+.topbar{position:sticky;top:0;z-index:10;min-height:64px;background:#111b25;border-bottom:1px solid rgba(111,177,214,.28);display:flex;align-items:center;gap:24px;padding:0 48px}.brand{display:flex;align-items:center;gap:10px;min-width:240px;color:var(--ink);text-decoration:none}.brand b{display:block;font:600 14px/1.4 var(--sans)}.brand small{display:block;color:var(--muted);font:400 13px/1.4 var(--sans)}.brand-mark{width:30px;height:30px;flex:0 0 30px}.nav{display:flex;align-items:stretch;gap:2px;overflow-x:auto;max-width:100%;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{display:flex;align-items:center;min-height:64px;padding:0 14px;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}.nav a:hover{color:var(--ink);background:rgba(111,177,214,.1)}.nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--a1);font-weight:600}
+:where(a,button,input,select,[role=slider],[role=tab]):focus-visible{outline:3px solid var(--ink);outline-offset:4px}.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;border:1px solid var(--a2);border-radius:0;background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;font:600 16px/1.5 var(--sans)}.btn:hover{background:rgba(111,177,214,.12)}.btn.primary{border-color:var(--a1);background:var(--a1);color:#17212a}.btn.primary:hover{background:#ffd166}.btn.primary:active,.btn:active{transform:translateY(1px)}.btn.text{border-color:transparent;padding:0 6px;color:var(--a1);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed;transform:none}
+.hero{position:relative;min-height:560px;overflow:hidden;border-bottom:1px solid var(--line)}.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,26,.96) 0%,rgba(14,24,34,.88) 34%,rgba(16,29,40,.2) 68%,rgba(16,29,40,.05) 100%)}.hero-inner{position:relative;z-index:1;max-width:620px;padding:76px 56px 54px}.kicker{margin:0 0 12px;color:var(--a1);font:700 16px/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase}.hero h1{margin:0;max-width:560px;font:600 clamp(48px,7vw,72px)/1.34 var(--sans);letter-spacing:-.02em;text-shadow:0 2px 14px rgba(6,12,18,.8)}.hero .lead{max-width:480px;margin:16px 0 26px;font-size:19px;line-height:1.6;text-shadow:0 2px 10px rgba(6,12,18,.85)}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.hero .meta{margin:24px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
+.section{max-width:1280px;margin:0 auto;padding:64px 48px}.section+.section{border-top:1px solid var(--line)}.section-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:end;margin-bottom:28px}.section-head h2,.shelter-copy h2,.register-copy h2{margin:0;font:600 clamp(32px,4vw,50px)/1.34 var(--sans);letter-spacing:-.01em}.section-head p,.shelter-copy p,.register-copy p{margin:0;color:var(--muted);line-height:1.6}.time-ruler{background:var(--bg1);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 28px}.time-ruler label{display:block;margin-bottom:14px;font:600 16px/1.5 var(--sans)}.ruler-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;line-height:1.5}.range{display:block;width:100%;height:44px;margin:5px 0 0;accent-color:var(--a1);cursor:grab;background:linear-gradient(90deg,var(--a2),var(--a1),var(--a3)) center/100% 3px no-repeat}.range:active{cursor:grabbing}.range::-webkit-slider-thumb{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff3c4,var(--a1) 48%,#9b5e00 100%)}.range::-moz-range-thumb{width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;background:var(--a1)}.time-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:28px;margin-top:28px;align-items:stretch}.stage{margin:0;background:var(--bg1);border-top:1px solid var(--line)}.stage img{width:100%;aspect-ratio:16/9;object-fit:cover}.stage figcaption{padding:12px 16px;color:var(--muted);font-size:14px;line-height:1.5}.decision{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-content:start;padding:20px;border-left:3px solid var(--a1);background:#111b25}.decision .big{grid-column:1/-1}.decision span{display:block;color:var(--muted);font-size:14px;line-height:1.5}.big strong{display:block;margin-top:4px;font:600 60px/1.2 var(--sans);letter-spacing:-.025em}.decision strong{font:600 24px/1.35 var(--sans)}.order{grid-column:1/-1;margin:0;color:var(--a1);font:600 27px/1.4 var(--sans)}
+.observations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg0)}.obs{padding:22px 24px 26px;border-top:1px solid var(--a2);border-right:1px solid var(--line)}.obs:first-child{border-left:3px solid var(--a1)}.obs:last-child{border-right:0}.obs span{display:block;color:var(--muted);font-size:14px;line-height:1.5}.obs b{display:block;margin:4px 0;font:600 30px/1.3 var(--sans)}.obs p{margin:0;font-size:15px;line-height:1.55}
+.shelter-grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px;align-items:start}.shelter-readout{margin-top:28px;padding-left:18px;border-left:3px solid var(--a1)}.shelter-readout h3{margin:0;color:var(--muted);font:600 20px/1.5 var(--sans)}.shelter-readout b{display:block;font:600 72px/1.15 var(--sans);letter-spacing:-.03em}.shelter-readout small{font-size:22px;color:var(--a2);margin-left:6px}.map-frame{position:relative;margin:0;overflow:hidden;border:1px solid var(--line);background:#0d1720}.map-frame img{width:100%;aspect-ratio:16/9;object-fit:cover}.pin{position:absolute;left:var(--x);top:var(--y);width:44px;height:44px;transform:translate(-50%,-50%);display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:rgba(22,32,43,.86);color:var(--ink);font:700 16px/1 var(--display);cursor:pointer}.pin:hover{background:var(--bg1)}.pin[aria-pressed=true]{border-color:var(--a1);background:var(--a1);color:#17212a;box-shadow:0 0 0 6px rgba(255,183,3,.24)}
+.register-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:36px;align-items:start}.form{margin-top:24px;display:grid;gap:16px}.field label{display:block;margin-bottom:6px;font-weight:600}.field small{display:block;margin-top:5px;color:var(--muted);font-size:14px;line-height:1.5}input,select{width:100%;min-height:44px;border:1px solid var(--a2);border-radius:0;background:#111b25;color:var(--ink);padding:0 14px;font:400 16px/1.5 var(--sans)}input::placeholder{color:var(--muted)}[aria-invalid=true]{border-color:var(--a3);box-shadow:inset 3px 0 var(--a3)}.err{margin:6px 0 0;color:var(--a1);font-size:14px;line-height:1.5}.check{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:10px}.check input{width:20px;height:20px;min-height:20px;flex:0 0 20px;accent-color:var(--a1)}.form-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:8px;border-top:1px solid var(--line);margin-top:4px}
+.ledger{min-width:0;max-width:100%;border-top:1px solid var(--a2);background:#111b25;padding:20px}.ledger-head{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}.ledger-head h3{margin:0;font:600 24px/1.35 var(--sans)}.sync{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;line-height:1.5}.spinner{width:18px;height:18px;border:2px solid rgba(111,177,214,.34);border-top-color:var(--a1);border-radius:50%;animation:spin 1.2s linear infinite}.tabs{display:flex;gap:4px;overflow-x:auto;margin:18px 0 0;border-bottom:1px solid var(--line);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}[role=tab]{min-height:44px;padding:0 14px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);white-space:nowrap;cursor:pointer;font:600 15px/1.5 var(--sans)}[role=tab]:hover{color:var(--a2)}[role=tab][aria-selected=true]{color:var(--a1);border-bottom-color:var(--a1)}.panel{padding-top:18px}.table-wrap{max-width:100%;overflow-x:auto}table{width:100%;min-width:560px;border-collapse:collapse}th,td{padding:10px 12px;border-bottom:1px solid rgba(111,177,214,.24);text-align:left;font-size:15px;line-height:1.55}th{color:var(--muted);font-weight:600}td.num{text-align:right;font-variant-numeric:tabular-nums}.status{display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:0 10px;border:1px solid var(--line);white-space:nowrap;font-size:14px}.dot{width:8px;height:8px;border-radius:50%;background:var(--a2)}.dot.watch{background:var(--a1)}.dot.critical{background:var(--a3)}.empty,.loading-panel{display:grid;justify-items:center;gap:10px;padding:46px 20px;text-align:center}.empty h4,.loading-panel h4{margin:0;font:600 25px/1.4 var(--sans)}.empty p,.loading-panel p{max-width:480px;margin:0;color:var(--muted);font-size:15px}.radar-empty{width:120px;height:120px;border-radius:50%;border:1px solid var(--a2);position:relative;background:radial-gradient(circle,transparent 0 24%,rgba(111,177,214,.2) 25% 26%,transparent 27% 51%,rgba(111,177,214,.2) 52% 53%,transparent 54%)}.radar-empty:before,.radar-empty:after{content:"";position:absolute;inset:18px;border:1px solid rgba(111,177,214,.45);border-radius:50%}.radar-empty:after{inset:41px;border:0;width:18px;height:18px;background:var(--a1)}.load-ring{width:48px;height:48px;border:2px solid var(--a2);border-top-color:var(--a1);border-radius:50%;animation:spin 1.2s linear infinite}
+footer{max-width:1280px;margin:0 auto;padding:24px 48px 40px;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line)}dialog{width:min(560px,calc(100vw - 32px));padding:24px;border:1px solid var(--a2);border-top:3px solid var(--a1);background:var(--bg1);color:var(--ink)}dialog::backdrop{background:rgba(5,10,15,.72)}dialog h2{margin:0 40px 10px 0;font:600 32px/1.34 var(--sans)}dialog p{color:var(--muted);line-height:1.6}.dialog-top{display:flex;justify-content:flex-end}.dialog-close{width:44px;height:44px;padding:0;border:1px solid var(--a2);background:transparent;color:var(--ink);cursor:pointer;font-size:22px}.dialog-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.toast{position:fixed;left:24px;bottom:24px;z-index:15;max-width:360px;padding:14px 16px;background:#111b25;border:1px solid var(--line);border-left:3px solid var(--a1);color:var(--ink);font-size:14px;line-height:1.55}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.topbar{padding:0 20px;gap:12px}.brand{min-width:0}.nav a{padding:0 10px}.section{padding:48px 22px}.section-head,.time-grid,.shelter-grid,.register-grid{grid-template-columns:minmax(0,1fr)}.observations{grid-template-columns:1fr}.obs{border-right:0;border-bottom:1px solid var(--line)}.obs:last-child{border-bottom:0}.stage img{aspect-ratio:16/10}.ledger{padding:16px}}
+@media(max-width:720px){.topbar{min-height:60px;padding:0 14px;align-items:stretch}.brand{min-width:0;padding:10px 0}.brand small{display:none}.brand b{font-size:13px}.brand-mark{width:26px;height:26px;flex-basis:26px}.nav{margin-left:auto}.nav a{min-height:60px;padding:0 8px;font-size:14px}.hero{min-height:460px}.hero:after{background:linear-gradient(180deg,rgba(10,18,26,.2) 0%,rgba(10,18,26,.76) 43%,rgba(10,18,26,.96) 100%)}.hero-inner{padding:222px 20px 30px}.hero .lead{font-size:17px}.hero-actions{align-items:flex-start}.section{padding:44px 18px}.section-head{margin-bottom:20px}.time-ruler{padding:18px 16px;margin:0 -18px}.time-grid{gap:18px}.decision{padding:18px;grid-template-columns:1fr 1fr}.big strong{font-size:48px}.shelter-readout b{font-size:58px}.pin{width:44px;height:44px}.register-grid{gap:28px}.ledger{margin:0 -18px}.toast{left:16px;right:16px;bottom:16px;max-width:none}footer{padding:22px 18px 34px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหาหลัก</a>
+<header class="topbar">
+  <a class="brand" href="#main">
+    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path fill="#ffb703" d="M20 3C11 3 4 9 4 18c0 10 8 19 16 19s16-9 16-19c0-9-7-15-16-15Zm0 11c4 0 7 3 7 7s-3 7-7 7-7-3-7-7 3-7 7-7Z"/><path fill="none" stroke="#ffb703" stroke-width="2" d="M8 14C2 17 2 24 8 27M32 14c6 3 6 10 0 13"/></svg>
+    <span><b>ศูนย์เตือนภัยอ่าวตัวอย่าง</b><small>ศูนย์ปฏิบัติการพายุ</small></span>
+  </a>
+  <nav class="nav" aria-label="หน้าหลัก">
+    <a href="#main" aria-current="page">ภาพรวมพายุ</a>
+    <a href="#shelters">ศูนย์พักพิง</a>
+    <a href="#register">ลงทะเบียนครัวเรือน</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <img class="hero-img" src="assets/canvas-01-s1.webp" alt="พายุหมุนขนาดใหญ่บนจอเรดาร์">
+    <div class="hero-inner">
+      <p class="kicker">จับตาอ่าวตัวอย่าง · 23 ธ.ค. 2569</p>
+      <h1 id="page-title">พายุเข้าใกล้</h1>
+      <p class="lead">ช่วงขึ้นฝั่งโดยประมาณ 27 ธ.ค. ระหว่าง 04:00–10:00 ฝนหนักจะมาก่อนขึ้นฝั่ง 12 ชั่วโมง</p>
+      <div class="hero-actions">
+        <button class="btn primary" type="button" data-open-dialog>ตรวจแผนอพยพ</button>
+        <button class="btn" type="button" id="toShelters">ไปดูศูนย์พักพิง</button>
+      </div>
+      <p class="meta">ข้อมูล สถานี และพื้นที่ทั้งหมดเป็นเรื่องสมมติ · ใช้เพื่อการอบรม</p>
+    </div>
+  </section>
+
+  <section class="section" id="time" aria-labelledby="time-title">
+    <div class="section-head">
+      <div><p class="kicker">คันเวลาพายุ</p><h2 id="time-title">เลื่อนเวลาเพื่อดูคำสั่งเปลี่ยน</h2></div>
+      <p>ลากตัวควบคุมหรือใช้ปุ่มลูกศร ภาพพายุ ลม ฝน และจำนวนผู้ต้องย้ายจะใช้เวลาเดียวกันทั้งหน้า</p>
+    </div>
+    <div class="time-ruler">
+      <label for="hourRange">เวลาเทียบกับเวลาที่พายุขึ้นฝั่ง</label>
+      <input class="range" id="hourRange" type="range" min="-48" max="12" step="1" value="-48" aria-describedby="hourHint">
+      <div class="ruler-ends"><span>−48 ชม. เตรียมพร้อม</span><span id="hourHint">+12 ชม. ตรวจพื้นที่</span></div>
+    </div>
+    <div class="time-grid">
+      <figure class="stage">
+        <img id="stageImg" src="assets/canvas-03-s3.webp" alt="แนวเคลื่อนที่ของพายุบนจอเรดาร์">
+        <figcaption id="stageCap">เฝ้าระวังแนวเคลื่อนที่ล่วงหน้า 48 ชั่วโมง</figcaption>
+      </figure>
+      <div class="decision" aria-live="polite">
+        <div class="big"><span>ชั่วโมงถึงฝั่ง</span><strong id="hourOut">−48 ชม.</strong></div>
+        <p class="order" id="orderOut">เตรียมอพยพ</p>
+        <div><span>ลมกระโชก</span><strong id="windOut">65 กม./ชม.</strong></div>
+        <div><span>ฝนสะสม 6 ชม.</span><strong id="rainOut">28 มม.</strong></div>
+        <div><span>ประชาชนต้องย้าย</span><strong id="peopleOut">12,000 คน</strong></div>
+        <div><span>รุ่นข้อมูล</span><strong>ชุดสมมติ 15:00</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="observations" aria-label="ข้อสังเกตจากสถานี">
+    <article class="obs"><span>ประภาคาร</span><b>190 มม.</b><p>ฝนสูงสุด 6 ชั่วโมง · เฝ้าระวัง</p></article>
+    <article class="obs"><span>ท่าเรือ</span><b>96 มม.</b><p>เตรียมระงับเที่ยวเดินเรือก่อน 36 ชั่วโมง</p></article>
+    <article class="obs"><span>โรงเรียนบ้านท่าเรือ</span><b>210 ที่ว่าง</b><p>จาก 900 ที่นั่ง · พร้อมเปิดเมื่อสั่งการ</p></article>
+  </section>
+
+  <section class="section" id="shelters" aria-labelledby="shelter-title">
+    <div class="shelter-grid">
+      <div class="shelter-copy">
+        <p class="kicker">ศูนย์พักพิง 5 แห่ง</p>
+        <h2 id="shelter-title">ศูนย์พักพิงยังเหลือที่เท่าไร</h2>
+        <p>เลือกหมุดบนแผนที่หรือกดปุ่มตัวอักษรเพื่อดูจำนวนที่นั่งว่างของแต่ละศูนย์</p>
+        <div class="shelter-readout" aria-live="polite">
+          <h3 id="shelterName">โรงเรียนบ้านท่าเรือ</h3>
+          <b><span id="shelterSeats">210</span><small>ที่</small></b>
+          <p id="shelterCap">ว่างจาก 900 ที่นั่ง</p>
+        </div>
+      </div>
+      <figure class="map-frame" aria-label="แผนที่ศูนย์พักพิง">
+        <img src="assets/canvas-06-s6.webp" alt="แผนที่ชายฝั่งพร้อมบ้านศูนย์พักพิงห้าแห่ง">
+        <button class="pin" type="button" style="--x:50.8%;--y:32.8%" data-shelter="0" aria-pressed="true" aria-label="ศูนย์พักพิง A โรงเรียนบ้านท่าเรือ เหลือ 210 ที่">A</button>
+        <button class="pin" type="button" style="--x:67.2%;--y:43.1%" data-shelter="1" aria-pressed="false" aria-label="ศูนย์พักพิง B วัดคลองใหม่ เหลือ 85 ที่">B</button>
+        <button class="pin" type="button" style="--x:81.3%;--y:60.8%" data-shelter="2" aria-pressed="false" aria-label="ศูนย์พักพิง C ศูนย์กีฬาเขต 2 เหลือ 480 ที่">C</button>
+        <button class="pin" type="button" style="--x:61.7%;--y:66.1%" data-shelter="3" aria-pressed="false" aria-label="ศูนย์พักพิง D อาคารเทศบาล เหลือ 145 ที่">D</button>
+        <button class="pin" type="button" style="--x:43.8%;--y:57.5%" data-shelter="4" aria-pressed="false" aria-label="ศูนย์พักพิง E สถานีรถไฟเก่า เหลือ 0 ที่">E</button>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="register" aria-labelledby="register-title">
+    <div class="register-grid">
+      <div class="register-copy">
+        <p class="kicker">ลงทะเบียนและขอความช่วยเหลือ</p>
+        <h2 id="register-title">ลงทะเบียนครัวเรือน</h2>
+        <p>ส่งข้อมูลเพื่อให้เจ้าหน้าที่ตรวจสอบก่อนเปิดศูนย์พักพิง ข้อมูลในหน้านี้เป็นชุดสาธิต</p>
+        <form class="form" id="helpForm" novalidate>
+          <div class="field">
+            <label for="household">ชื่อครัวเรือนหรือหัวหน้าครัวเรือน</label>
+            <input id="household" name="household" type="text" autocomplete="name" placeholder="เช่น ครัวเรือนบ้านคลองเหนือ 4" aria-describedby="householdHelp">
+            <small id="householdHelp">ใช้ชื่อที่เจ้าหน้าที่เรียกได้ตอนรับที่ศูนย์</small>
+          </div>
+          <div class="field">
+            <label for="shelterSelect">ศูนย์พักพิงที่เลือก</label>
+            <select id="shelterSelect" name="shelter">
+              <option>โรงเรียนบ้านท่าเรือ</option>
+              <option>วัดคลองใหม่</option>
+              <option>ศูนย์กีฬาเขต 2</option>
+              <option>อาคารเทศบาล</option>
+              <option>สถานีรถไฟเก่า</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="phone">เบอร์โทรศัพท์ติดต่อ</label>
+            <input id="phone" name="phone" type="text" inputmode="tel" aria-invalid="true" aria-describedby="phoneError" placeholder="08xxxxxxxx">
+            <p class="err" id="phoneError">ไม่ผ่าน · กรุณากรอกเบอร์โทรศัพท์ 9–10 หลัก</p>
+          </div>
+          <label class="check"><input id="assist" type="checkbox" name="assist"><span>มีผู้อาศัยที่ต้องช่วยเคลื่อนย้ายหรือไม่</span></label>
+          <div class="form-actions">
+            <button class="btn primary" type="submit" id="reviewForm">ตรวจสอบก่อนยืนยัน</button>
+            <button class="btn text" type="button" id="draftBtn">บันทึกฉบับร่าง</button>
+            <button class="btn" type="button" disabled>ส่งข้อมูลแล้ว</button>
+          </div>
+        </form>
+      </div>
+      <div class="ledger" aria-labelledby="ledger-title">
+        <div class="ledger-head">
+          <h3 id="ledger-title">ทะเบียนครัวเรือนล่าสุด</h3>
+          <span class="sync" aria-busy="true"><span class="spinner" aria-hidden="true"></span>กำลังตรวจข้อมูลล่าสุด</span>
+        </div>
+        <div class="tabs" role="tablist" aria-label="กรองทะเบียนครัวเรือน">
+          <button role="tab" id="tab-all" aria-controls="panel-all" aria-selected="true" tabindex="0">ครัวเรือนทั้งหมด</button>
+          <button role="tab" id="tab-follow" aria-controls="panel-follow" aria-selected="false" tabindex="-1">ต้องติดตาม</button>
+          <button role="tab" id="tab-sync" aria-controls="panel-sync" aria-selected="false" tabindex="-1">กำลังซิงก์</button>
+        </div>
+        <section class="panel" id="panel-all" role="tabpanel" aria-labelledby="tab-all">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>รหัส</th><th>ครัวเรือน</th><th>ศูนย์พักพิง</th><th>สถานะ</th></tr></thead>
+              <tbody>
+                <tr><td>อว-014</td><td>บ้านคลองเหนือ 4</td><td>โรงเรียนบ้านท่าเรือ</td><td><span class="status"><i class="dot"></i>รอตรวจ</span></td></tr>
+                <tr><td>อว-021</td><td>บ้านท่าเรือ 2</td><td>อาคารเทศบาล</td><td><span class="status"><i class="dot watch"></i>เฝ้าระวัง</span></td></tr>
+                <tr><td>อว-027</td><td>ชุมชนหลังวัดคลองใหม่</td><td>วัดคลองใหม่</td><td><span class="status"><i class="dot critical"></i>วิกฤต</span></td></tr>
+                <tr><td>อว-031</td><td>กลุ่มอาสาสมัครประภาคาร</td><td>ศูนย์กีฬาเขต 2</td><td><span class="status"><i class="dot"></i>พร้อม</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel" id="panel-follow" role="tabpanel" aria-labelledby="tab-follow" hidden>
+          <div class="empty"><div class="radar-empty" aria-hidden="true"></div><h4>ยังไม่มีรายการต้องติดตาม</h4><p>เมื่อมีครัวเรือนที่ต้องทวนข้อมูล ระบบจะแสดงรายการที่นี่โดยไม่ซ่อนรายการจากตารางหลัก</p><button class="btn" type="button" id="emptyBack">กลับไปดูครัวเรือนทั้งหมด</button></div>
+        </section>
+        <section class="panel" id="panel-sync" role="tabpanel" aria-labelledby="tab-sync" hidden>
+          <div class="loading-panel" aria-busy="true"><div class="load-ring" aria-hidden="true"></div><h4>กำลังรับข้อมูลจากสถานี</h4><p>ท้ายรายการล่าสุดจะอัปเดตเมื่อการซิงก์เสร็จสิ้น โดยไม่ล้างตารางที่โหลดไว้แล้ว</p></div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>ศูนย์เตือนภัยอ่าวตัวอย่าง · ข้อมูล สถานี และพื้นที่ทั้งหมดเป็นเรื่องสมมติ · ใช้เพื่อการอบรม</footer>
+
+<dialog id="planDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-top"><button class="dialog-close" type="button" id="closeDialog" aria-label="ปิดแผนอพยพ">×</button></div>
+  <h2 id="dialogTitle">แผนอพยพที่แนะนำ</h2>
+  <p id="dialogText">เมื่อถึง −36 ชั่วโมง ให้ยืนยันจุดรับการขนย้ายและเตรียมเอกสารประจำครัวเรือน หากถึง −24 ชั่วโมงแล้วยังไม่ได้ยืนยัน ให้ติดต่อศูนย์พักพิงโดยตรง</p>
+  <dl class="metrics"><div><dt>ศูนย์ที่เลือก</dt><dd id="dialogShelter">โรงเรียนบ้านท่าเรือ</dd></div><div><dt>ที่นั่งว่างที่ตรวจล่าสุด</dt><dd id="dialogSeats">210 ที่</dd></div></dl>
+  <div class="dialog-actions"><button class="btn primary" type="button" id="confirmDialog">ยืนยันแผนนี้</button><button class="btn" type="button" id="cancelDialog">กลับไปตรวจข้อมูล</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>บันทึกฉบับร่างแล้ว ระบบยังไม่ส่งข้อมูลถึงเจ้าหน้าที่</div>
+
+<script>
+const knots=[-48,-24,0,12], windKnots=[65,105,155,78], rainKnots=[28,72,190,60], peopleKnots=[12000,18000,29000,29000];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const mixLine=(h,a,b,av,bv)=>av+(bv-av)*clamp((h-a)/(b-a),0,1);
+const fmt=n=>n.toLocaleString('en-US');
+function stageAt(h){
+  let j=0; for(let i=0;i<knots.length-1;i++) if(h>=knots[i]&&h<=knots[i+1]) j=i;
+  return {
+    wind:Math.round(mixLine(h,knots[j],knots[j+1],windKnots[j],windKnots[j+1])),
+    rain:Math.round(mixLine(h,knots[j],knots[j+1],rainKnots[j],rainKnots[j+1])),
+    people:Math.round(mixLine(h,knots[j],knots[j+1],peopleKnots[j],peopleKnots[j+1])/500)*500,
+    order:h<=-30?'เตรียมอพยพ':h<=-8?'เริ่มอพยพ':h<=6?'อพยพทันที':'ตรวจพื้นที่'
+  };
+}
+const hourRange=document.getElementById('hourRange');
+function paintHour(){
+  const v=+hourRange.value, q=stageAt(v), signed=(v<0?'−'+(v*-1):'+'+v)+' ชม.';
+  document.getElementById('hourOut').textContent=signed;
+  document.getElementById('orderOut').textContent=q.order;
+  document.getElementById('windOut').textContent=q.wind+' กม./ชม.';
+  document.getElementById('rainOut').textContent=q.rain+' มม.';
+  document.getElementById('peopleOut').textContent=fmt(q.people)+' คน';
+  const img=document.getElementById('stageImg'), cap=document.getElementById('stageCap');
+  if(v<=-8){img.src='assets/canvas-03-s3.webp';img.alt='แนวเคลื่อนที่ของพายุบนจอเรดาร์';cap.textContent='เฝ้าระวังแนวเคลื่อนที่ล่วงหน้า '+(v<0?(v*-1):v)+' ชั่วโมง';}
+  else if(v<=6){img.src='assets/canvas-01-s1.webp';img.alt='พายุหมุนขนาดใหญ่บนจอเรดาร์';cap.textContent='พายุอยู่ใกล้แนวชายฝั่ง ใช้คำสั่ง '+q.order;}
+  else{img.src='assets/canvas-07-s7.webp';img.alt='หน้าปัดตัดสินใจหลังพายุขึ้นฝั่ง';cap.textContent='หลังพายุขึ้นฝั่ง ตรวจพื้นที่และรอประกาศเปิดเส้นทาง';}
+}
+hourRange.addEventListener('input',paintHour); paintHour();
+
+const shelters=[
+  {name:'โรงเรียนบ้านท่าเรือ',seats:210,cap:900},
+  {name:'วัดคลองใหม่',seats:85,cap:620},
+  {name:'ศูนย์กีฬาเขต 2',seats:480,cap:1200},
+  {name:'อาคารเทศบาล',seats:145,cap:760},
+  {name:'สถานีรถไฟเก่า',seats:0,cap:500}
+];
+const pins=[...document.querySelectorAll('.pin')], shelterSelect=document.getElementById('shelterSelect');
+function pickShelter(i){
+  const s=shelters[i];
+  pins.forEach((p,j)=>{p.setAttribute('aria-pressed',j===i?'true':'false');});
+  document.getElementById('shelterName').textContent=s.name;
+  document.getElementById('shelterSeats').textContent=fmt(s.seats);
+  document.getElementById('shelterCap').textContent='ว่างจาก '+fmt(s.cap)+' ที่นั่ง';
+  shelterSelect.selectedIndex=i;
+}
+pins.forEach((p,i)=>{p.addEventListener('click',()=>pickShelter(i));p.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();const j=(i+d+pins.length)%pins.length;pins[j].focus();pickShelter(j);}});});
+pickShelter(0); document.getElementById('toShelters').addEventListener('click',()=>document.getElementById('shelters').scrollIntoView({behavior:'smooth'}));
+
+const tabs=[...document.querySelectorAll('[role=tab]')], panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+function selectTab(i,focus=true){tabs.forEach((t,j)=>{const on=j===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[j].hidden=!on;});if(focus)tabs[i].focus();}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>selectTab(i,false));t.addEventListener('keydown',e=>{let n=i;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();selectTab(n);});});
+document.getElementById('emptyBack').addEventListener('click',()=>selectTab(0));
+
+const dialog=document.getElementById('planDialog');let opener=null;
+function openPlan(trigger){opener=trigger;dialog.showModal();}
+document.querySelectorAll('[data-open-dialog]').forEach(b=>b.addEventListener('click',()=>openPlan(b)));
+dialog.addEventListener('close',()=>opener?.focus());
+document.getElementById('closeDialog').addEventListener('click',()=>dialog.close());
+document.getElementById('cancelDialog').addEventListener('click',()=>dialog.close());
+document.getElementById('confirmDialog').addEventListener('click',()=>{dialog.close();showToast('ยืนยันแผนสำหรับ '+shelters[shelterSelect.selectedIndex].name+' แล้ว');});
+
+const toast=document.getElementById('toast');let toastTimer;
+function showToast(text){toast.textContent=text;toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.hidden=true;},5000);}
+document.getElementById('draftBtn').addEventListener('click',()=>showToast('บันทึกฉบับร่างแล้ว ระบบยังไม่ส่งข้อมูลถึงเจ้าหน้าที่'));
+const phone=document.getElementById('phone'),phoneError=document.getElementById('phoneError');
+phone.addEventListener('input',()=>{const ok=/^\d{9,10}$/.test(phone.value.replace(/\D/g,''));phone.setAttribute('aria-invalid',ok?'false':'true');phoneError.hidden=ok;});
+document.getElementById('helpForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('household');if(!name.value.trim()){name.focus();showToast('กรุณากรอกชื่อครัวเรือนก่อนตรวจสอบแผน');return;}if(phone.getAttribute('aria-invalid')==='true'){phone.focus();showToast('กรุณาตรวจสอบเบอร์โทรศัพท์ก่อนยืนยัน');return;}const s=shelters[shelterSelect.selectedIndex];document.getElementById('dialogShelter').textContent=s.name;document.getElementById('dialogSeats').textContent=fmt(s.seats)+' ที่';document.getElementById('dialogText').textContent='ตรวจสอบชื่อครัวเรือนและศูนย์พักพิงที่เลือกแล้ว เมื่อยืนยัน ระบบจะส่งคำขอให้เจ้าหน้าที่ตรวจอีกครั้งก่อนเปิดศูนย์';openPlan(e.submitter||document.getElementById('reviewForm'));});
+</script>
+</body>
+</html>

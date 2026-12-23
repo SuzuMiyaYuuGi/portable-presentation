@@ -1,0 +1,24 @@
+/* Street Market: tokens for any UI. Generated from implement/assets/templates/streetfood.html */
+:root {
+  --a1: #d92d1b;
+  --a2: #f3bd27;
+  --a3: #b9d83f;
+  --grad: linear-gradient(90deg,#d92d1b,#d92d1b);
+  --bg0: #f2e0b8;
+  --bg1: #fff0ca;
+  --ink: #1d1712;
+  --muted: #382820;
+  --line: #d3b98a;
+  --glass: #fff0ca;
+  --soft: #efd29a;
+  --on-a1: #fff9eb;
+  --slide-bg: #f4e4c1;
+  --media-r: 0;
+  --th-ink: #fff8e9;
+  --sf-red: #b3231a;
+  --sf-hot: #d92d1b;
+  --sf-zebra: #ecd8ad;
+  --sans: "Bricolage Grotesque","Thasadith","Leelawadee UI",sans-serif;
+  --display: "Pattaya","Bricolage Grotesque","Thasadith",sans-serif;
+  --thai: "Thasadith","Leelawadee UI",sans-serif;
+}

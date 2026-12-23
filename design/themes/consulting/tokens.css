@@ -1,0 +1,23 @@
+/* Consulting Proposal: tokens for any UI. Generated from implement/assets/templates/consulting.html */
+:root {
+  --a1: #0a7356;
+  --a2: #e3621a;
+  --a3: #0b3e37;
+  --bg0: #f6f7f3;
+  --bg1: #ffffff;
+  --ink: #113c37;
+  --muted: #3d5a56;
+  --grad: linear-gradient(90deg,var(--a2),var(--a2));
+  --line: color-mix(in srgb,var(--a1) 24%,var(--bg0));
+  --glass: var(--bg1);
+  --soft: color-mix(in srgb,var(--a1) 9%,var(--bg0));
+  --on-a1: #ffffff;
+  --slide-bg: var(--bg0);
+  --th-ink: #ffffff;
+  --cx-green: var(--a1);
+  --cx-orange: var(--a2);
+  --cx-zebra: color-mix(in srgb,var(--a1) 6%,var(--bg0));
+  --cx-rule: color-mix(in srgb,var(--a1) 28%,var(--bg0));
+  --sans: "DM Sans","Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif;
+  --display: var(--sans);
+}

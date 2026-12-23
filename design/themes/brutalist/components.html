@@ -1,0 +1,208 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MANIFESTO 01 · ข้อเรียกร้องของเรา</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&family=Mitr:wght@400;600;700&display=swap">
+<style>
+:root {
+  --a1: #e32b22; --a2: #111; --a3: #1557ff;
+  --grad: linear-gradient(90deg,#e32b22,#e32b22);
+  --bg0: #f0e62c; --bg1: #f0e62c; --ink: #111; --muted: #292929; --line: #111;
+  --glass: #fff; --soft: #d7cf25;
+  --sans: "Archivo","Mitr","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Archivo","Mitr","Arial Black",Impact,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.5 var(--sans);overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+.wall{position:relative;overflow:hidden;border-top:14px solid var(--ink)}
+.wall::before{content:"";position:absolute;right:-102px;bottom:-108px;width:538px;height:590px;background:var(--a3);transform:rotate(-8deg)}
+.wall>*{position:relative}
+.wrap{max-width:1192px;margin:0 auto;padding:0 44px}
+header.nav{display:flex;align-items:center;gap:8px;min-height:72px;flex-wrap:wrap}
+.stamp{width:56px;height:56px;background:var(--ink);box-shadow:6px 6px 0 var(--a1);color:var(--bg0);display:grid;place-items:center;font:900 26px/1 var(--display);margin-right:16px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--ink);font:700 16px/1.5 var(--sans);text-decoration:none}
+.nav a:hover{text-decoration:underline 3px;text-underline-offset:6px}
+.nav a[aria-current=page]{background:var(--ink);color:var(--bg0);text-decoration:none}
+:is(a,button,input,select,summary,[role=tab]):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.board :is(a,button,input,select):focus-visible{outline-color:var(--a3)}
+:is(.hot,.verdict,.dlgh,[role=tab][aria-selected=true]) :is(a,button):focus-visible,.hot:focus-visible,.verdict :focus-visible{outline-color:#fff}
+.hero{padding:32px 0 56px;max-width:62%}
+.kicker{font:600 13px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+h1{font:700 64px/1.34 var(--display);margin:8px 0 16px;text-wrap:balance}
+h1 span,h2 span{color:var(--a1)}
+h1 span{display:block}
+.lead{font:400 24px/1.5 var(--sans);color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+.btn{min-height:48px;padding:0 24px;border:3px solid var(--line);border-radius:0;background:var(--a1);color:#fff;font:700 16px/1.5 var(--sans);box-shadow:4px 4px 0 var(--line);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg0)}
+.btn:active{transform:translate(4px,4px);box-shadow:none}
+.btn.alt{background:var(--glass);color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--bg0)}
+.btn.txt{background:none;border-color:transparent;box-shadow:none;color:var(--ink);text-decoration:underline 3px;text-underline-offset:4px;padding:0 10px}
+.btn.txt:hover{background:var(--ink);color:var(--bg0)}
+.btn.txt:active{background:var(--a1);color:#fff;transform:none}
+.btn:disabled{background:var(--soft);color:var(--ink);border-style:dashed;box-shadow:none;transform:none;cursor:not-allowed}
+.btn.txt:disabled{background:none;border-color:transparent;color:var(--muted);text-decoration:none}
+h2{font:700 40px/1.34 var(--display);margin:48px 0 20px;max-width:62%}
+.board{padding:22px 24px;border:3px solid var(--line);background:var(--glass);color:var(--muted);box-shadow:8px 8px 0 var(--line)}
+.board h3{color:var(--ink);font:700 21px/1.34 var(--display)}
+.board .n{color:var(--a1);font:900 52px/1.3 var(--display);letter-spacing:-.03em}
+.board.hot{background:var(--a1);color:#fff}
+.board.hot :is(h3,.n){color:#fff}
+.boards{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:20px}
+.tag{display:inline-block;padding:8px 14px;border:2px solid var(--line);background:#fff;color:var(--ink);font:700 13px/1.4 var(--sans)}
+.tag.red{background:var(--a1);color:#fff}.tag.blue{background:var(--a3);color:#fff}.tag.blk{background:var(--ink);color:var(--bg0)}
+.tag s{color:var(--ink)}
+.verdict{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:24px 28px;border:4px solid var(--line);background:var(--a3);color:#fff;box-shadow:10px 10px 0 var(--line);margin-top:36px}
+.verdict b{font:900 52px/1.3 var(--display)}
+.verdict strong{display:block;font:700 21px/1.34 var(--sans)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label,.f .l{font-weight:700}
+.help{font-size:14px;color:var(--muted)}
+.input{min-height:48px;width:100%;padding:0 14px;border:3px solid var(--line);border-radius:0;background:var(--glass);color:var(--ink);font:400 16px/1.5 var(--sans)}
+.input:hover{background:#fffbd0}
+.input:focus{box-shadow:4px 4px 0 var(--line)}
+.input[aria-invalid=true]{border-color:var(--a1)}
+.errb{background:var(--a1);color:#fff;font:700 14px/1.5 var(--sans);padding:4px 10px;margin-top:-6px;align-self:flex-start}
+.chk{display:flex;gap:12px;align-items:center;min-height:48px}
+.chk input{width:24px;height:24px;margin:0;accent-color:var(--ink)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:600px;background:#fff;color:var(--ink)}
+th{background:var(--soft);font:700 13px/1.5 var(--sans);text-align:left;padding:10px 14px;border-bottom:3px solid var(--line)}
+td{padding:8px 14px;height:48px;border-bottom:1px solid var(--line)}
+td:first-child{font-weight:700}
+tr.sel td{background:var(--ink);color:var(--bg0)}
+.tablist{display:flex;overflow-x:auto}
+[role=tab]{min-height:44px;padding:0 24px;border:3px solid var(--line);margin-right:-3px;background:var(--glass);color:var(--ink);font:700 16px/1.5 var(--sans);cursor:pointer;white-space:nowrap}
+[role=tab]:hover{background:var(--soft)}
+[role=tab][aria-selected=true]{background:var(--ink);color:var(--bg0)}
+.tp{border:3px solid var(--line);margin-top:-3px;background:#fff;padding:20px 24px;box-shadow:8px 8px 0 var(--line)}
+.states{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.empty{border:3px dashed var(--line);padding:28px;display:flex;flex-direction:column;gap:16px;align-items:flex-start;min-height:200px;justify-content:center}
+.empty p{font:700 24px/1.34 var(--sans)}
+.load{display:flex;align-items:center;gap:12px;min-height:200px;padding:28px;border:3px solid var(--line);background:#fff}
+.load .tag{background:var(--ink);color:var(--bg0)}
+.sq{display:flex;gap:8px}.sq i{width:14px;height:14px;border:2px solid var(--ink);background:#fff;animation:sq .9s steps(1) infinite}
+.sq i:nth-child(2){animation-delay:.3s}.sq i:nth-child(3){animation-delay:.6s}
+@keyframes sq{0%{background:#fff}33%,100%{background:var(--a1)}}
+dialog{border:4px solid var(--line);border-radius:0;padding:0;max-width:560px;width:calc(100% - 32px);box-shadow:10px 10px 0 var(--line);background:#fff;color:var(--ink);overflow:visible}
+dialog::backdrop{background:rgba(17,17,17,.8)}
+.dlgh{display:flex;justify-content:space-between;align-items:center;min-height:48px;background:var(--ink);color:var(--bg0);padding:0 0 0 20px;font:700 18px/1.5 var(--sans)}
+.dlgh button{width:48px;height:48px;border:0;background:var(--bg0);color:var(--ink);font:900 20px/1 var(--display);cursor:pointer}
+.dlgh button:focus-visible{outline-color:#fff}
+.dlgb{padding:24px}
+.dlgb .btns{margin-top:20px}
+#toast{position:fixed;left:24px;bottom:24px;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg0);border:3px solid var(--line);padding:12px 20px;font:700 16px/1.5 var(--sans);z-index:20;opacity:0;pointer-events:none;max-width:calc(100% - 24px)}
+#toast.on{opacity:1}#toast b{font:900 28px/1 var(--display)}
+footer{padding:40px 0 60px;font-size:13px}
+@media(max-width:720px){
+  .wall::before{display:none}
+  .wrap{padding:0 22px}
+  .hero,h2{max-width:none}
+  h1{font-size:36px}h2{font-size:31px}
+  .lead{font-size:18px}
+  .boards,.form,.states{grid-template-columns:1fr}
+  .board{box-shadow:5px 5px 0 var(--line)}
+  .board .n{font-size:40px}
+  .verdict{grid-template-columns:1fr;gap:8px}
+  header.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg0);border-top:3px solid var(--ink);min-height:64px;padding:0 8px;justify-content:space-around;gap:0}
+  .stamp{display:none}
+  .nav a{padding:0 8px;font-size:14px}
+  body{padding-bottom:84px}
+  #toast{bottom:80px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sq i{background:var(--a1)}}
+</style>
+</head>
+<body>
+<div class="wall">
+<div class="wrap">
+  <header class="nav" role="banner">
+    <div class="stamp" aria-hidden="true">!</div>
+    <nav style="display:flex;flex-wrap:wrap;gap:4px" aria-label="เมนูหลัก">
+      <a href="#" aria-current="page">ข้อเรียกร้อง</a><a href="#">ร่วมลงชื่อ</a><a href="#">ความคืบหน้า</a><a href="#">ถามตอบ</a>
+    </nav>
+  </header>
+  <div class="hero">
+    <div class="kicker">MANIFESTO 01 · คณะทำงานวัฒนธรรมตัวอย่าง</div>
+    <h1>ประชุมไม่ตัดสินใจ <span>เราขอเลิก</span></h1>
+    <p class="lead">ห้าข้อที่เราขออย่างตรงไปตรงมา ทุกข้อมีกำหนดวันและตัวเลขให้ตรวจได้</p>
+    <div class="btns">
+      <button class="btn" id="open">ลงชื่อสนับสนุน</button>
+      <button class="btn alt" id="tst">เก็บไว้อ่านทีหลัง</button>
+      <button class="btn txt">อ่านเหตุผลครบ</button>
+      <button class="btn" disabled>ส่งถึงผู้บริหาร</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<main class="wrap">
+  <h2>ตัวเลขที่ทำให้เรา<span>ต้องลุกขึ้นพูด</span></h2>
+  <div class="boards">
+    <article class="board"><span class="tag">ข้อ 1</span><div class="n">39%</div><h3>ของเวลาประชุมไม่มีข้อสรุป</h3><p>สำรวจพนักงาน 120 คน ใน 3 เดือน ข้อมูลสมมติ</p></article>
+    <article class="board hot"><span class="tag blk">ข้อ 2</span><div class="n">14 วัน</div><h3>ตอบข้อเสนอเป็นลายลักษณ์อักษร</h3></article>
+    <article class="board"><span class="tag">ข้อ 3</span><div class="n">3 เดือน</div><h3>รายงานความคืบหน้าทุกเดือน</h3></article>
+  </div>
+  <div class="verdict" role="note"><b aria-hidden="true">&gt;</b><p><strong>คณะทำงานนี้ไม่มีอำนาจแต่งตั้งหรือตัดสินใจแทนผู้บริหาร</strong>เราเสนอ และขอคำตอบภายใน 14 วัน</p></div>
+
+  <h2>กรอกชื่อ <span>ให้ครบ</span></h2>
+  <form class="form board" onsubmit="return false" novalidate>
+    <div class="f"><label for="nm">ชื่อที่ใช้แสดง</label><input class="input" id="nm" type="text" value="ทีมบัญชี"><span class="help">ใช้ชื่อทีมแทนชื่อคนก็ได้</span></div>
+    <div class="f"><label for="dp">แผนก</label><select class="input" id="dp"><option>บัญชี</option><option>ขาย</option><option>ปฏิบัติการ</option></select></div>
+    <div class="f"><label for="em">อีเมลติดต่อกลับ</label><input class="input" id="em" type="text" value="" aria-invalid="true" aria-describedby="em-e"><span class="errb" id="em-e">ต้องกรอกอีเมล</span></div>
+    <div class="f"><span class="l">การยืนยัน</span><div class="chk"><input id="ag" type="checkbox"><label for="ag">ฉันเห็นด้วยกับทั้งห้าข้อ</label></div></div>
+  </form>
+
+  <h2>สถานะ<span>ข้อเรียกร้อง</span></h2>
+  <div class="board tw" style="padding:0"><table>
+    <thead><tr><th>ข้อ</th><th>เรื่อง</th><th>กำหนด</th><th>สถานะ</th></tr></thead>
+    <tbody>
+      <tr class="sel"><td>1</td><td>ประชุมต้องมีมติ</td><td>31 ม.ค. 2570</td><td><span class="tag red">! ยังไม่ตอบ</span></td></tr>
+      <tr><td>2</td><td>ตอบเป็นลายลักษณ์อักษร</td><td>14 วัน</td><td><span class="tag blue">&gt; กำลังคุย</span></td></tr>
+      <tr><td>3</td><td>รายงานทุกเดือน</td><td>3 เดือน</td><td><span class="tag blk">✓ ทำแล้ว</span></td></tr>
+      <tr><td>4</td><td>เพิ่มเวลาเงียบทำงาน</td><td>1 เมษายน</td><td><span class="tag"><s>– ไม่รับ</s></span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>ดูตามหมวด</h2>
+  <div class="tablist" role="tablist" aria-label="หมวด">
+    <button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0">ทั้งหมด</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">รอคำตอบ</button>
+    <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">เสร็จแล้ว</button>
+  </div>
+  <div class="tp" role="tabpanel" id="p1" aria-labelledby="t1"><p>ทั้งหมด 5 ข้อ ตอบแล้ว 2 ข้อ</p></div>
+  <div class="tp" role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>รอคำตอบ 2 ข้อ เกินกำหนดแล้ว 1 ข้อ</p></div>
+  <div class="tp" role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>เสร็จแล้ว 1 ข้อ คือรายงานทุกเดือน</p></div>
+
+  <h2>เมื่อ<span>ยังว่าง</span></h2>
+  <div class="states">
+    <div class="empty"><p>ยังไม่มีข้อเรียกร้อง</p><button class="btn">เขียนข้อแรก</button></div>
+    <div class="load"><span class="tag">กำลังโหลด</span><span class="sq" aria-hidden="true"><i></i><i></i><i></i></span></div>
+  </div>
+</main>
+<footer class="wrap">คณะทำงานวัฒนธรรมตัวอย่าง · Manifesto 01 · ข้อมูลทั้งหมดเป็นข้อมูลสมมติ</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dlgh"><span id="dt">ยืนยันการลงชื่อ</span><button id="close" aria-label="ปิด">×</button></div>
+  <div class="dlgb"><p>เราจะส่งชื่อทีมบัญชีให้ผู้บริหารพร้อมข้อเรียกร้องทั้งห้าข้อ ถอนชื่อได้ภายใน 7 วัน</p>
+  <div class="btns"><button class="btn alt" id="no">ยกเลิก</button><button class="btn" id="ok">ลงชื่อ</button></div></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),t=$('#toast');let tm;
+function toast(m){t.innerHTML='<b aria-hidden="true">!</b><span></span>';t.lastChild.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),6000)}
+$('#open').onclick=()=>dlg.showModal();$('#close').onclick=$('#no').onclick=()=>dlg.close();
+$('#ok').onclick=()=>{dlg.close();toast('ลงชื่อแล้ว ขอบคุณที่ร่วมพูด')};
+$('#tst').onclick=()=>toast('เก็บไว้อ่านทีหลังแล้ว');
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(i){tabs.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=i!==j});tabs[i].focus()}
+tabs.forEach((b,i)=>{b.onclick=()=>sel(i);b.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel((i+k+tabs.length)%tabs.length)}}});
+</script>
+</body>
+</html>

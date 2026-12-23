@@ -1,0 +1,376 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หอภาพม้วนหมอก · นิทรรศการภาพม้วนหมึก</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Charm:wght@700&family=Ma+Shan+Zheng&family=Pridi:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#e9e1cf;--bg1:#cfc4ab;--ink:#22262a;--muted:#4d5350;--a2:#a8322a;--a3:#6d7f7a;--soft:#d8ceba;--line:rgba(34,38,42,.24);--sans:"Pridi","Leelawadee UI",sans-serif;--display:"Charm","Pridi",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--sans)}
+img{display:block;max-width:100%}
+a{color:var(--a2);text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--a2);outline-offset:4px}
+.wrap{width:min(1240px,calc(100% - 48px));margin-inline:auto}
+.masthead{background:var(--bg0);border-bottom:1px solid var(--line)}
+.mast-row{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.seal-mark{width:32px;height:32px;background:var(--a2);border-radius:3px;position:relative;flex:none;box-shadow:inset 0 0 0 4px rgba(233,225,207,.2)}
+.seal-mark::before,.seal-mark::after{content:"";position:absolute;left:7px;right:7px;height:2px;background:var(--bg0)}
+.seal-mark::before{top:10px}.seal-mark::after{bottom:10px}
+.brand b{display:block;font:700 15px/1.35 var(--display)}
+.brand small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.sitenav{display:flex;align-items:center;gap:4px}
+.sitenav a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
+.sitenav a:hover{background:var(--soft)}
+.sitenav a[aria-current=page]{border-bottom-color:var(--a2);font-weight:700}
+.scroll-stage{background:var(--bg0);border-top:1px solid var(--line);border-bottom:2px solid var(--ink)}
+.scroll-viewport{position:relative;height:580px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-x:contain;background:var(--bg0)}
+.scroll-viewport::-webkit-scrollbar{height:8px}
+.scroll-viewport::-webkit-scrollbar-track{background:var(--soft)}
+.scroll-viewport::-webkit-scrollbar-thumb{background:var(--a3)}
+.scroll-strip{display:flex;width:max-content;height:100%}
+.scroll-place{position:relative;flex:0 0 520px;height:580px;overflow:hidden;scroll-snap-align:start;border-right:1px solid rgba(34,38,42,.18)}
+.scroll-place img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover-mist{position:absolute;left:0;top:0;bottom:0;width:320px;padding:30px 22px 34px 24px;background:var(--bg0);border-right:2px solid var(--a2);display:flex;flex-direction:column;justify-content:flex-end}
+.cover-mist h1{font:700 52px/1.34 var(--display);letter-spacing:-.015em;margin:8px 0 12px}
+.cover-mist p{font-size:16px;line-height:1.6;margin:0 0 14px}
+.cover-mist .place-name{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.eyebrow{display:block;color:var(--a2);font-size:14px;font-weight:700;letter-spacing:.06em}
+.btn{min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:400 17px/1.3 var(--sans)}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--a2);border-color:var(--a2);color:var(--bg0)}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--bg0)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed}
+.btn.text{border-color:transparent;padding:0 8px;color:var(--a2);text-decoration:underline;text-decoration-color:var(--a3);text-underline-offset:5px}
+.btn.text:hover{background:transparent;color:var(--ink)}
+.place-caption{position:absolute;left:0;right:0;bottom:0;padding:16px 18px 18px;background:var(--bg0);border-top:2px solid var(--a2)}
+.place-caption h2{font:700 28px/1.34 var(--display);margin:0 0 4px}
+.place-caption p{font-size:15px;line-height:1.55;color:var(--muted);margin:0}
+.pavilion-caption{padding-top:14px}
+.season-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0 8px}
+.season-tools button{min-height:44px;padding:0 6px;border:2px solid var(--ink);border-radius:0;background:var(--bg0);color:var(--ink);font-size:15px}
+.season-tools button[aria-pressed=true]{background:var(--ink);color:var(--bg0);border-color:var(--a2)}
+.last-silk{position:absolute;left:0;top:0;bottom:0;width:64%;padding:30px 26px;background:var(--bg0);border-right:2px solid var(--a2);display:flex;flex-direction:column;justify-content:center}
+.last-silk h2{font:700 34px/1.34 var(--display);margin:6px 0 10px}
+.last-silk p{font-size:15px;line-height:1.55;color:var(--muted);margin:0 0 18px}
+.ticket-seal{width:186px;min-height:170px;padding:16px;border:0;border-radius:0;background:var(--a2);color:var(--bg0);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;box-shadow:inset 0 0 0 4px rgba(233,225,207,.28)}
+.ticket-seal b{font:700 32px/1.2 var(--display)}
+.ticket-seal .seal-price{font:700 22px/1.3 var(--display);white-space:nowrap}
+.ticket-seal small{font-size:14px;line-height:1.4}
+.place-rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:24px 0 22px;border-top:1px solid var(--line)}
+.place-tab{min-height:54px;padding:8px 10px;border:2px solid var(--ink);border-radius:0;background:var(--bg0);color:var(--ink);font-size:14px;line-height:1.4;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0}
+.place-tab b{font:700 18px/1.2 var(--display)}
+.place-tab[aria-selected=true]{background:var(--a2);border-color:var(--a2);color:var(--bg0)}
+.place-tab:hover{background:var(--soft)}
+.place-tab[aria-selected=true]:hover{background:var(--ink);border-color:var(--ink);color:var(--bg0)}
+.scroll-desk{padding:0 0 24px}
+.travel-box{padding:8px 0 6px}
+.travel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:4px}
+.travel-head span:last-child{font-size:15px;color:var(--muted);white-space:nowrap}
+.travel{min-height:64px;padding:0 24px;display:flex;align-items:center;touch-action:pan-y;cursor:grab}
+.travel[data-dragging=true]{cursor:grabbing}
+.travel-track{position:relative;height:3px;width:100%;background:linear-gradient(90deg,rgba(109,127,122,.45),var(--ink) 55%,var(--a2))}
+.travel-knob{position:absolute;top:50%;left:var(--p,0%);width:48px;height:48px;margin:-24px 0 0 -24px;border:3px solid var(--bg0);border-radius:50%;background:var(--a2);box-shadow:0 0 0 2px var(--ink)}
+.travel-knob::after{content:"";position:absolute;inset:12px;border:2px solid rgba(233,225,207,.9);border-radius:50%}
+.travel-scale{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;color:var(--muted);font-size:13px;text-align:center;margin-top:-4px}
+.chapter-details{min-height:142px;margin:14px 0 18px;padding:14px 0 14px 18px;border-left:3px solid var(--a2)}
+.detail-panel h2{font:700 28px/1.34 var(--display);margin:0 0 6px}
+.detail-panel p{font-size:16px;line-height:1.55;color:var(--muted);margin:0 0 10px;max-width:720px}
+.detail-facts{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
+.detail-facts span{white-space:nowrap}
+.detail-facts b{font-weight:400;font-variant-numeric:tabular-nums}
+.desk-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 0 16px}
+.silk-sheet{background:var(--bg0);border-top:4px solid var(--a2);padding:54px 0 58px}
+.sheet-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:26px}
+.sheet-head h2{font:700 44px/1.34 var(--display);margin:6px 0 8px}
+.sheet-head p{font-size:16px;line-height:1.6;color:var(--muted);margin:0;max-width:620px}
+.sheet-stamp{flex:none;min-width:170px;padding:14px 18px;border:3px solid var(--a2);background:var(--bg0);text-align:right}
+.sheet-stamp b{display:block;font:700 34px/1.2 var(--display);color:var(--a2)}
+.sheet-stamp span{display:block;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sheet-stamp small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.table-wrap{overflow-x:auto;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:14px;font-weight:400;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover{background:var(--soft)}
+tbody tr[aria-selected=true]{box-shadow:inset 2px 0 0 var(--a2)}
+.status{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 10px;border:2px solid var(--ink);border-radius:0;background:var(--bg0);font-size:15px;white-space:nowrap}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a2);flex:none}
+.status.check::before{background:transparent;border:2px solid var(--a3)}
+.status.closed::before{border-radius:0;background:var(--muted)}
+.sheet-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:24px 0}
+.ticket-form{max-width:760px;padding:6px 0 0}
+.ticket-form h3{font:700 28px/1.34 var(--display);margin:0 0 14px}
+.field-line{display:grid;gap:6px;padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.field-line label{font-size:14px;color:var(--muted)}
+.field-line input,.field-line select{min-height:44px;width:100%;padding:0 4px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font-size:17px}
+.field-line input:focus-visible,.field-line select:focus-visible{outline:3px solid var(--a2);outline-offset:2px}
+.field-line input[aria-invalid=true]{border-bottom:3px solid var(--a2)}
+.help,.error{font-size:14px;line-height:1.5;margin:0}
+.help{color:var(--muted)}.error{color:var(--a2)}
+.check-line{display:flex;align-items:center;gap:10px;min-height:44px;padding:14px 0 0}
+.check-line input{width:20px;height:20px;accent-color:var(--a2)}
+.form-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:24px 0;margin:24px 0 0}
+.form-note{font-size:14px;line-height:1.5;color:var(--muted);margin:0}
+.booking-state{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.booking-state p{margin:0;color:var(--muted);font-size:15px}
+.stamp-states{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid var(--line)}
+.stamp-state{display:flex;align-items:flex-start;gap:16px;padding:24px 22px 24px 0;min-width:0}
+.stamp-state+ .stamp-state{padding-left:22px;border-left:1px solid var(--line)}
+.blank-seal{width:54px;height:54px;border:2px dashed var(--a2);border-radius:3px;flex:none;position:relative}
+.blank-seal::after{content:"";position:absolute;inset:9px;border:1px solid var(--a2);opacity:.45}
+.ink-lines{display:grid;gap:5px;width:54px;flex:none;padding-top:8px}
+.ink-lines i{display:block;height:2px;background:var(--ink);transform-origin:left center;animation:inkDry 1.8s ease-in-out infinite}
+.ink-lines i:nth-child(2){width:74%;animation-delay:.25s}.ink-lines i:nth-child(3){width:52%;animation-delay:.5s}
+@keyframes inkDry{0%,100%{opacity:.25;transform:scaleX(.55)}50%{opacity:1;transform:scaleX(1)}}
+.stamp-state h3,.stamp-state b{display:block;font:700 22px/1.35 var(--display);margin:0 0 4px}
+.stamp-state p{font-size:14px;line-height:1.5;color:var(--muted);margin:0 0 8px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.toast{position:fixed;top:84px;right:24px;z-index:9;max-width:360px;background:var(--bg0);border:2px solid var(--ink);border-left:5px solid var(--a2);padding:14px 16px;font-size:15px;line-height:1.5;box-shadow:0 0 0 4px rgba(233,225,207,.92)}
+dialog{width:min(560px,calc(100% - 32px));border:2px solid var(--ink);border-radius:15px;background:var(--bg0);color:var(--ink);padding:30px;box-shadow:0 0 0 4px rgba(233,225,207,.92)}
+dialog::backdrop{background:rgba(34,38,42,.45)}
+dialog h2{font:700 32px/1.34 var(--display);margin:0 0 12px}
+dialog p{color:var(--muted);line-height:1.6;margin:0 0 14px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+@media(max-width:900px){.scroll-place{flex-basis:440px}.cover-mist{width:290px}.sheet-head{display:block}.sheet-stamp{display:inline-block;margin-top:18px}.stamp-states{grid-template-columns:1fr}.stamp-state+ .stamp-state{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:720px){.wrap{width:min(100% - 40px,1240px)}body{padding-bottom:82px}.mast-row{min-height:60px}.brand small{display:none}.sitenav{position:fixed;left:0;right:0;bottom:0;z-index:8;height:64px;background:var(--bg0);border-top:1px solid var(--line);gap:0}.sitenav a{flex:1;justify-content:center;padding:0 8px;font-size:14px}.scroll-viewport{height:540px}.scroll-place{flex-basis:min(82vw,360px);height:540px}.cover-mist{left:0;right:0;top:auto;bottom:0;width:100%;height:250px;padding:16px 18px;border-right:0;border-top:2px solid var(--a2)}.cover-mist h1{font-size:38px;margin:6px 0 8px}.cover-mist p{font-size:15px;line-height:1.55;margin-bottom:8px}.place-caption{padding:14px 16px}.place-caption h2{font-size:24px}.season-tools{grid-template-columns:1fr 1fr}.last-silk{width:100%;padding:22px 18px}.last-silk h2{font-size:28px}.ticket-seal{width:170px;min-height:150px}.place-rail{grid-template-columns:repeat(3,1fr);gap:7px;padding:18px 0}.place-tab{min-height:52px;padding:7px 8px;font-size:13px}.scroll-desk{padding-bottom:18px}.travel-head{display:block}.travel-head span:last-child{display:block;margin-top:2px}.travel-scale{font-size:13px}.chapter-details{min-height:0}.sheet-head h2{font-size:34px}.silk-sheet{padding:40px 0 44px}.toast{top:72px;left:16px;right:16px;max-width:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap mast-row">
+    <a class="brand" href="#scrollTop" aria-label="หอภาพม้วนหมอก หน้าแรก">
+      <span class="seal-mark" aria-hidden="true"></span>
+      <span><b>หอภาพม้วนหมอก</b><small>นิทรรศการภาพม้วนหมึกมีชีวิต</small></span>
+    </a>
+    <nav class="sitenav" aria-label="การนำทางหลัก">
+      <a href="#scrollTop" aria-current="page">ม้วนภาพ</a>
+      <a href="#book">ตราตั๋ว</a>
+      <a href="#plan">ผังห้อง</a>
+    </nav>
+  </div>
+</header>
+<main id="scrollTop">
+  <section class="scroll-stage" aria-label="ม้วนภาพนิทรรศการ">
+    <div class="scroll-viewport" id="scrollViewport" aria-label="ม้วนภาพหกจุดตามเส้นทาง">
+      <div class="scroll-strip" id="scrollStrip">
+        <article class="scroll-place" id="place-0">
+          <img src="assets/canvas-01-s1.webp" alt="ภูเขาหมึกสี่ชั้นกับช่องหมอกและผู้เดินทางตัวเล็ก">
+          <div class="cover-mist">
+            <span class="eyebrow">นิทรรศการภาพม้วนหมึก</span>
+            <h1>เดินผ่าน<br>ผืนหมึก</h1>
+            <p>ม้วนภาพหกจุดตามเส้นทาง 18 กิโลเมตร ตั้งแต่ต้นม้วนถึงฝั่งที่ยังว่าง</p>
+            <span class="place-name">01 · ริมตลิ่ง · 0.0 กิโลเมตร</span>
+          </div>
+        </article>
+        <article class="scroll-place" id="place-1">
+          <img src="assets/canvas-02-s2.webp" alt="หมู่บ้านหลังคาโค้งกับสะพานข้ามคลอง">
+          <div class="place-caption"><h2>สะพานหมู่บ้าน</h2><p>บ้านหลังคาห้าหลังและสะพานหินเชื่อมหมู่บ้านกับทางเดินเลียบคลอง</p></div>
+        </article>
+        <article class="scroll-place" id="place-2">
+          <img src="assets/canvas-04-s4.webp" alt="น้ำตกห้าขั้นระหว่างหน้าผาหมึกสองฝั่ง">
+          <div class="place-caption"><h2>น้ำตกห้าขั้น</h2><p>น้ำไหลลงห้าอ่างจาก 1.2 เมตรถึง 6.0 เมตร พร้อมหมอกคลุมด้านล่าง</p></div>
+        </article>
+        <article class="scroll-place" id="place-3">
+          <img src="assets/canvas-05-s5.webp" alt="ศาลาไม้บนไหล่เขาหมึกกับสายฝน">
+          <div class="place-caption pavilion-caption">
+            <h2>ศาลาสี่ฤดู</h2>
+            <p>เปลี่ยนฤดูในภาพแล้วดูฝน แดด ใบไม้ หรือหิมะปกคลุมศาลา</p>
+            <div class="season-tools" id="seasonTools" aria-label="เลือกฤดูของภาพ">
+              <button type="button" aria-pressed="true">ฝน</button>
+              <button type="button" aria-pressed="false">ร้อน</button>
+              <button type="button" aria-pressed="false">ใบไม้</button>
+              <button type="button" aria-pressed="false">หิมะ</button>
+            </div>
+            <p id="seasonNote" aria-live="polite">สายฝนตีหลังคาและรวมตัวเป็นสายน้ำ</p>
+          </div>
+        </article>
+        <article class="scroll-place" id="place-4">
+          <img src="assets/canvas-06-s6.webp" alt="เรือสามลำข้ามท่าตื้นใต้หน้าผาหมึก">
+          <div class="place-caption"><h2>ท่าสามลำ</h2><p>เรือใบ เรือพาย และแพไม้ไผ่พาไปคนละจังหวะของเช้า</p></div>
+        </article>
+        <article class="scroll-place" id="place-5">
+          <img src="assets/canvas-08-s8.webp" alt="ฝั่งไกลกับผืนกระดาษว่างและตราประทับแดง">
+          <div class="last-silk">
+            <span class="eyebrow">ปลายทางของม้วน</span>
+            <h2>ตราตั๋ว</h2>
+            <p>ประทับตราที่ผืนสุดท้ายเพื่อรับตั๋วสำหรับรอบชมที่เลือก</p>
+            <button class="ticket-seal" type="button" id="ticketSeal">
+              <b>ตั๋ว</b><span class="seal-price" id="ticketPrice">280 บาท</span><small id="ticketChapter">ริมตลิ่ง</small>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="place-rail" role="tablist" aria-label="จุดแวะบนม้วนภาพ">
+        <button class="place-tab" type="button" role="tab" id="tab-0" aria-selected="true" aria-controls="detail-0" tabindex="0"><b>01</b>ริมตลิ่ง</button>
+        <button class="place-tab" type="button" role="tab" id="tab-1" aria-selected="false" aria-controls="detail-1" tabindex="-1"><b>02</b>สะพานหมู่บ้าน</button>
+        <button class="place-tab" type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="detail-2" tabindex="-1"><b>03</b>น้ำตกห้าขั้น</button>
+        <button class="place-tab" type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="detail-3" tabindex="-1"><b>04</b>ศาลาสี่ฤดู</button>
+        <button class="place-tab" type="button" role="tab" id="tab-4" aria-selected="false" aria-controls="detail-4" tabindex="-1"><b>05</b>ท่าสามลำ</button>
+        <button class="place-tab" type="button" role="tab" id="tab-5" aria-selected="false" aria-controls="detail-5" tabindex="-1"><b>06</b>ฝั่งไกล</button>
+      </div>
+    </div>
+    <div class="wrap scroll-desk">
+      <div class="travel-box">
+        <div class="travel-head"><span class="eyebrow">คันเลื่อนม้วน</span><span id="travelLabel">ตอนที่ 1 · 0.0 กิโลเมตร</span></div>
+        <div class="travel" id="travel" role="slider" tabindex="0" aria-label="เลื่อนม้วนภาพ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="เดินทาง 0 เปอร์เซ็นต์">
+          <div class="travel-track" id="travelTrack"><span class="travel-knob" id="travelKnob"></span></div>
+        </div>
+        <div class="travel-scale"><span>ริมตลิ่ง</span><span>สะพาน</span><span>น้ำตก</span><span>ศาลา</span><span>ท่าเรือ</span><span>ฝั่งไกล</span></div>
+      </div>
+      <div class="chapter-details" id="chapterDetails" aria-live="polite">
+        <div class="detail-panel" role="tabpanel" id="detail-0" aria-labelledby="tab-0"><h2>ริมตลิ่งและดวงอาทิตย์แดง</h2><p>ต้นม้วนเปิดด้วยทางเดินเลียบน้ำและแสงแดงของแดดเช้า</p><div class="detail-facts"><span>วันที่ <b>1</b></span><span>ระยะสะสม <b>0.0 กิโลเมตร</b></span><span>เวลานำชม <b>60 นาที</b></span><span>ราคา <b>280 บาท</b></span></div></div>
+        <div class="detail-panel" role="tabpanel" id="detail-1" aria-labelledby="tab-1" hidden><h2>สะพานหมู่บ้าน</h2><p>หลังคาโค้งห้าหลังและสะพานหินทอดข้ามคลอง</p><div class="detail-facts"><span>วันที่ <b>3</b></span><span>ระยะสะสม <b>3.6 กิโลเมตร</b></span><span>เวลานำชม <b>75 นาที</b></span><span>ราคา <b>320 บาท</b></span></div></div>
+        <div class="detail-panel" role="tabpanel" id="detail-2" aria-labelledby="tab-2" hidden><h2>น้ำตกห้าขั้น</h2><p>ผาสองฝั่งส่งน้ำลงห้าอ่างจาก 1.2 ถึง 6.0 เมตร</p><div class="detail-facts"><span>วันที่ <b>5</b></span><span>ระยะสะสม <b>7.2 กิโลเมตร</b></span><span>เวลานำชม <b>90 นาที</b></span><span>ราคา <b>360 บาท</b></span></div></div>
+        <div class="detail-panel" role="tabpanel" id="detail-3" aria-labelledby="tab-3" hidden><h2>ศาลาสี่ฤดู</h2><p>ศาลาเดียวรับฝน แดด ใบไม้ และหิมะสลับกันตามฤดู</p><div class="detail-facts"><span>วันที่ <b>7</b></span><span>ระยะสะสม <b>10.8 กิโลเมตร</b></span><span>เวลานำชม <b>105 นาที</b></span><span>ราคา <b>400 บาท</b></span></div></div>
+        <div class="detail-panel" role="tabpanel" id="detail-4" aria-labelledby="tab-4" hidden><h2>ท่าสามลำ</h2><p>เรือใบ เรือพาย และแพไม้ไผ่บอกจังหวะการข้ามที่ต่างกัน</p><div class="detail-facts"><span>วันที่ <b>9</b></span><span>ระยะสะสม <b>14.4 กิโลเมตร</b></span><span>เวลานำชม <b>90 นาที</b></span><span>ราคา <b>380 บาท</b></span></div></div>
+        <div class="detail-panel" role="tabpanel" id="detail-5" aria-labelledby="tab-5" hidden><h2>ถึงฝั่งที่ยังว่าง</h2><p>ผืนกระดาษปลายทางเปิดให้ผู้ชมเขียนตอนถัดไปของเรื่อง</p><div class="detail-facts"><span>วันที่ <b>12</b></span><span>ระยะสะสม <b>18.0 กิโลเมตร</b></span><span>เวลานำชม <b>75 นาที</b></span><span>ราคา <b>340 บาท</b></span></div></div>
+      </div>
+      <div class="desk-actions">
+        <button class="btn primary" type="button" id="pickChapter">จองตอนนี้</button>
+        <button class="btn" type="button" id="goTicket">ไปที่ตราตั๋ว</button>
+        <p class="form-note">เลื่อนผืนม้วนด้วยคันเลื่อนหรือลากผืนด้านบนได้โดยตรง</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="silk-sheet" id="book" aria-labelledby="book-title">
+    <div class="wrap">
+      <div class="sheet-head">
+        <div><span class="eyebrow">ผืนสุดท้ายของม้วน</span><h2 id="book-title">จองรอบชมภาพม้วน</h2><p>เลือกตอนที่ต้องการ ตรวจเวลาและที่นั่ง แล้วกรอกชื่อกับอีเมลเพื่อรับตราตั๋ว</p></div>
+        <div class="sheet-stamp" aria-label="ตราประทับตั๋ว"><b>ตราตั๋ว</b><span id="sheetPrice">280 บาท</span><small id="sheetChapter">ริมตลิ่ง</small></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>รอบนำชม</th><th class="num">เวลา</th><th class="num">ที่นั่งว่าง</th><th>สถานะ</th></tr></thead>
+          <tbody>
+            <tr aria-selected="true"><td>ต้นม้วน · สะพานหมู่บ้าน</td><td class="num">10:00</td><td class="num">16</td><td><span class="status">พร้อม</span></td></tr>
+            <tr><td>น้ำตกห้าขั้น · ศาลาสี่ฤดู</td><td class="num">13:00</td><td class="num">9</td><td><span class="status">พร้อม</span></td></tr>
+            <tr><td>ท่าสามลำ · ฝั่งไกล</td><td class="num">15:30</td><td class="num">4</td><td><span class="status check">รอตรวจ</span></td></tr>
+            <tr><td>รอบพิเศษ · ฝั่งที่ยังว่าง</td><td class="num">18:00</td><td class="num">0</td><td><span class="status closed">ปิดรอบ</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sheet-tools">
+        <button class="btn" type="button" data-open-dialog>ดูผังห้องจัดแสดง</button>
+        <p class="form-note">ประตูเปิด 15 นาทีก่อนรอบแรกและมีทางลาดตลอดแนว</p>
+      </div>
+      <div class="booking-state">
+        <p class="status" role="status" aria-live="polite">ยังไม่ยืนยัน · เหลือ 9 ที่นั่ง</p>
+        <p id="selectionNote">ตอนที่เลือก: ริมตลิ่ง · 280 บาท</p>
+      </div>
+      <form class="ticket-form" id="bookingForm" novalidate aria-label="ใบจองรอบชมภาพม้วน">
+        <h3>เขียนรายละเอียดบนผืนตั๋ว</h3>
+        <div class="field-line"><label for="visitor">ชื่อผู้เข้าชม</label><input id="visitor" type="text" value="คุณอรุณี" placeholder="ชื่อและนามสกุล"><p class="help">ใช้ชื่อเดียวกับบัตรประชาชนหรือบัตรนักเรียน</p></div>
+        <div class="field-line"><label for="journeySelect">รอบนำชม</label><select id="journeySelect"><option>ตอนที่ 1 · ริมตลิ่ง</option><option>ตอนที่ 2 · สะพานหมู่บ้าน</option><option>ตอนที่ 3 · น้ำตกห้าขั้น</option><option>ตอนที่ 4 · ศาลาสี่ฤดู</option><option>ตอนที่ 5 · ท่าสามลำ</option><option>ตอนที่ 6 · ฝั่งไกล</option></select></div>
+        <div class="field-line"><label for="email">อีเมลรับตั๋ว</label><input id="email" type="text" value="ticket@" aria-invalid="true" aria-describedby="email-help email-error"><p class="help" id="email-help">ใช้รับตั๋วและรหัสรอบเข้าชม</p><p class="error" id="email-error">ไม่ผ่าน · ต้องมีชื่อโดเมนหลังเครื่องหมาย @</p></div>
+        <div class="field-line"><label for="people">จำนวนผู้เข้าชม</label><input id="people" type="text" value="2" inputmode="numeric"></div>
+        <label class="check-line"><input type="checkbox" checked> รับหูฟังบรรยายไทยหนึ่งชุด</label>
+        <div class="form-actions">
+          <button class="btn primary" type="button" id="confirmBooking">ยืนยันการจอง</button>
+          <button class="btn" type="button" id="saveDraft">บันทึกร่าง</button>
+          <button class="btn text" type="button" id="clearForm">ล้างรายการ</button>
+          <button class="btn" type="button" disabled>ชำระเงิน</button>
+        </div>
+        <p class="form-note">ชำระเงินได้หลังเจ้าหน้าที่ตรวจรอบและส่งตราตั๋วคืน</p>
+      </form>
+      <div class="stamp-states">
+        <div class="stamp-state">
+          <span class="blank-seal" aria-hidden="true"></span>
+          <div><h3>ยังไม่มีตราตั๋ว</h3><p>เมื่อยืนยันรอบแรก ตราประทับและเวลานัดจะปรากฏบนผืนนี้</p><button class="btn" type="button" id="seeStops">ดูจุดแวะบนม้วน</button></div>
+        </div>
+        <div class="stamp-state" id="seatLoading" aria-busy="true">
+          <span class="ink-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div><b>กำลังตรวจที่นั่งรอบ 13:00</b><p>กำลังผึ่งหมึกตรารอบที่เลือก · ยังไม่ยืนยัน</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>หอภาพม้วนหมอก · ชื่อและข้อมูลเป็นเรื่องสมมติ</span><span>นิทรรศการภาพม้วนหมึก · 2026</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="planDialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title">ผังห้องจัดแสดง</h2>
+  <p>โซนนำชมเรียงจากซ้ายไปขวา: ต้นม้วน สะพานหมู่บ้าน น้ำตกห้าขั้น ศาลาสี่ฤดู ท่าสามลำ และฝั่งที่ยังว่าง</p>
+  <p>ทางเดินกว้าง 1.5 เมตร มีทางลาดตลอดแนวและที่นั่งพักทุก 20 เมตร</p>
+  <div class="dialog-actions"><button class="btn" type="button" data-close-dialog>ปิด</button></div>
+</dialog>
+<script>
+const chapters=[
+ {short:'ริมตลิ่ง',title:'ริมตลิ่งและดวงอาทิตย์แดง',day:1,km:0.0,mins:60,price:280,note:'ต้นม้วนเปิดด้วยทางเดินเลียบน้ำและแสงแดงของแดดเช้า'},
+ {short:'สะพานหมู่บ้าน',title:'สะพานหมู่บ้าน',day:3,km:3.6,mins:75,price:320,note:'หลังคาโค้งห้าหลังและสะพานหินทอดข้ามคลอง'},
+ {short:'น้ำตกห้าขั้น',title:'น้ำตกห้าขั้น',day:5,km:7.2,mins:90,price:360,note:'ผาสองฝั่งส่งน้ำลงห้าอ่างจาก 1.2 ถึง 6.0 เมตร'},
+ {short:'ศาลาสี่ฤดู',title:'ศาลาสี่ฤดู',day:7,km:10.8,mins:105,price:400,note:'ศาลาเดียวรับฝน แดด ใบไม้ และหิมะสลับกันตามฤดู'},
+ {short:'ท่าสามลำ',title:'ท่าสามลำ',day:9,km:14.4,mins:90,price:380,note:'เรือใบ เรือพาย และแพไม้ไผ่บอกจังหวะการข้ามที่ต่างกัน'},
+ {short:'ฝั่งไกล',title:'ถึงฝั่งที่ยังว่าง',day:12,km:18.0,mins:75,price:340,note:'ผืนกระดาษปลายทางเปิดให้ผู้ชมเขียนตอนถัดไปของเรื่อง'}
+];
+const seasons=[
+ {name:'ฝน',note:'สายฝนตีหลังคาและรวมตัวเป็นสายน้ำ'},
+ {name:'ร้อน',note:'แดดเปิดเส้นขอบฟ้าและเงาใต้ชายคาศาลา'},
+ {name:'ใบไม้',note:'ใบไม้ร่วงผ่านหลังคาและลอยตามลม'},
+ {name:'หิมะ',note:'หิมะบาง ๆ ปกคลุมยอดศาลาและผาหมึก'}
+];
+let travel=0,dragging=false,lastTrigger=null,toastTimer=0,activeSeason=0;
+const viewport=document.getElementById('scrollViewport'),strip=document.getElementById('scrollStrip'),travelEl=document.getElementById('travel'),travelTrack=document.getElementById('travelTrack'),travelKnob=document.getElementById('travelKnob'),travelLabel=document.getElementById('travelLabel'),seatLoading=document.getElementById('seatLoading'),toast=document.getElementById('toast');
+const tabs=[...document.querySelectorAll('.place-tab')],details=[...document.querySelectorAll('.detail-panel')],seasonButtons=[...document.querySelectorAll('#seasonTools button')];
+function num(v,d=1){return new Intl.NumberFormat('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v)}
+function baht(v){return new Intl.NumberFormat('th-TH',{maximumFractionDigits:0}).format(v)+' บาท'}
+function maxScroll(){return Math.max(0,strip.scrollWidth-viewport.clientWidth)}
+function activeIndex(v){return Math.min(5,Math.max(0,Math.floor(v/20)))}
+function chapter(v){return chapters[activeIndex(v)]}
+function setChapterUI(i){
+  tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1});
+  details.forEach((d,j)=>{d.hidden=j!==i});
+  const p=chapters[i];
+  travelLabel.textContent='ตอนที่ '+(i+1)+' · '+num(p.km)+' กิโลเมตร';
+  ticketPrice.textContent=baht(p.price);ticketChapter.textContent=p.short;
+  document.getElementById('sheetPrice').textContent=baht(p.price);document.getElementById('sheetChapter').textContent=p.short;
+  document.getElementById('selectionNote').textContent='ตอนที่เลือก: '+p.short+' · '+baht(p.price);
+  [...document.getElementById('journeySelect').options].forEach((o,j)=>{o.selected=j===i});
+}
+function applyTravel(v,fromScroll=false){
+  travel=Math.max(0,Math.min(100,Math.round(v)));
+  travelEl.style.setProperty('--p',travel+'%');travelEl.setAttribute('aria-valuenow',travel);travelEl.setAttribute('aria-valuetext','เดินทาง '+travel+' เปอร์เซ็นต์');
+  setChapterUI(activeIndex(travel));
+  if(!fromScroll){const max=maxScroll();viewport.scrollLeft=max*(travel/100)}
+}
+function setFromScroll(){const max=maxScroll();if(max<=0)return;const v=Math.round(viewport.scrollLeft/max*100);if(v!==travel)applyTravel(v,true)}
+viewport.addEventListener('scroll',()=>{window.cancelAnimationFrame(setFromScroll._raf);setFromScroll._raf=window.requestAnimationFrame(setFromScroll)});
+travelEl.addEventListener('pointerdown',e=>{if(e.button)return;dragging=true;travelEl.dataset.dragging='true';travelEl.setPointerCapture(e.pointerId);const r=travelTrack.getBoundingClientRect();applyTravel((e.clientX-r.left)/r.width*100);travelEl.focus({preventScroll:true})});
+travelEl.addEventListener('pointermove',e=>{if(!dragging)return;const r=travelTrack.getBoundingClientRect();applyTravel((e.clientX-r.left)/r.width*100)});
+for(const n of ['pointerup','pointercancel'])travelEl.addEventListener(n,()=>{dragging=false;travelEl.dataset.dragging='false'});
+travelEl.addEventListener('keydown',e=>{const step={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:10,PageDown:-10}[e.key];if(step){e.preventDefault();applyTravel(travel+step)}else if(e.key==='Home'){e.preventDefault();applyTravel(0)}else if(e.key==='End'){e.preventDefault();applyTravel(100)}});
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>{applyTravel(i*20);window.requestAnimationFrame(()=>travelEl.focus({preventScroll:true}))});t.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();let j=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[j].focus();applyTravel(j*20)}})});
+function setSeason(i){activeSeason=i;seasonButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));document.getElementById('seasonNote').textContent=seasons[i].note}
+seasonButtons.forEach((b,i)=>{b.addEventListener('click',()=>setSeason(i));b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();setSeason((i+d+4)%4);seasonButtons[activeSeason].focus()}})});
+function showToast(text){clearTimeout(toastTimer);toast.textContent=text;toast.hidden=false;toastTimer=setTimeout(()=>toast.hidden=true,6000)}
+document.getElementById('ticketSeal').addEventListener('click',()=>{document.getElementById('book').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});document.getElementById('visitor').focus({preventScroll:true})});
+document.getElementById('pickChapter').addEventListener('click',()=>{const p=chapter(travel);showToast('เลือกตอน '+p.short+' แล้ว กรอกรายละเอียดต่อได้เลย');document.getElementById('book').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});document.getElementById('journeySelect').focus({preventScroll:true})});
+document.getElementById('goTicket').addEventListener('click',()=>{document.getElementById('book').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+document.getElementById('seeStops').addEventListener('click',()=>{document.getElementById('scrollTop').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+document.getElementById('saveDraft').addEventListener('click',()=>showToast('บันทึกร่างตราตั๋วไว้แล้ว ยังไม่ตัดที่นั่ง'));
+document.getElementById('confirmBooking').addEventListener('click',()=>{const email=document.getElementById('email');if(email.getAttribute('aria-invalid')==='true'){email.focus();showToast('ยังยืนยันไม่ได้ · ต้องกรอกอีเมลให้สมบูรณ์ก่อน');return}showToast('ส่งคำขอจองแล้ว เจ้าหน้าที่จะตรวจรอบและประทับตราตั๋ว')});
+document.getElementById('clearForm').addEventListener('click',()=>{document.getElementById('visitor').value='';document.getElementById('email').value='';document.getElementById('people').value='';showToast('ล้างรายการในใบจองแล้ว')});
+const dialog=document.getElementById('planDialog');
+document.querySelectorAll('[data-open-dialog]').forEach(b=>b.addEventListener('click',()=>{lastTrigger=b;dialog.showModal();dialog.querySelector('[data-close-dialog]').focus()}));
+document.querySelectorAll('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>dialog.close()));
+dialog.addEventListener('close',()=>{if(lastTrigger)lastTrigger.focus()});
+let resizeRaf=0;window.addEventListener('resize',()=>{cancelAnimationFrame(resizeRaf);resizeRaf=requestAnimationFrame(()=>applyTravel(travel))});
+setSeason(0);applyTravel(0,true);
+setTimeout(()=>{seatLoading.removeAttribute('aria-busy');seatLoading.querySelector('div').innerHTML='<b>ตรวจแล้ว · เหลือ 9 ที่นั่ง</b><p>รอบ 13:00 · ยังไม่ยืนยัน</p>'},3200);
+</script>
+</body>
+</html>

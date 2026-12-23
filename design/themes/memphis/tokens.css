@@ -1,0 +1,19 @@
+/* Memphis Geometry: tokens for any UI. Generated from implement/assets/templates/memphis.html */
+:root {
+  --a1: #ef476f;
+  --a2: #118ab2;
+  --a3: #ffd166;
+  --grad: linear-gradient(#ef476f,#ef476f);
+  --bg0: #fff7ec;
+  --bg1: #fffdf7;
+  --ink: #1f2937;
+  --muted: #4b5563;
+  --line: #1f2937;
+  --glass: #fffdf7;
+  --soft: #ffe5ec;
+  --slide-bg: #fff7ec;
+  --hdr-ink: #1f2937;
+  --hdr-muted: #4b5563;
+  --sans: "Mali","Baloo 2",sans-serif;
+  --display: "Baloo 2","Mali",sans-serif;
+}

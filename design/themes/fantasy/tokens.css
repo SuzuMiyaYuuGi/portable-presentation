@@ -1,0 +1,16 @@
+/* Fantasy Codex: tokens for any UI. Generated from implement/assets/templates/fantasy.html */
+:root {
+  --a1: #d8b75b;
+  --a2: #4ab08a;
+  --a3: #9d4edd;
+  --grad: linear-gradient(90deg,#d8b75b,#4ab08a);
+  --bg0: #071b17;
+  --bg1: #102c24;
+  --ink: #f7edcf;
+  --muted: #c7bfa8;
+  --line: rgba(216,183,91,.34);
+  --glass: #15382d;
+  --soft: #23483c;
+  --sans: "Alegreya","Mitr","Leelawadee UI",serif;
+  --display: "Alegreya","Mitr","Noto Serif Thai",serif;
+}

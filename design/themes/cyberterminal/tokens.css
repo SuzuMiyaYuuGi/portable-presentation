@@ -1,0 +1,19 @@
+/* Cyberpunk Terminal: tokens for any UI. Generated from implement/assets/templates/cyberterminal.html */
+:root {
+  --a1: #39ff14;
+  --a2: #0c1d17;
+  --a3: #ffb000;
+  --grad: linear-gradient(#39ff14,#39ff14);
+  --bg0: #07100d;
+  --bg1: #0c1d17;
+  --ink: #d7ffe1;
+  --muted: #8db29b;
+  --line: rgba(57,255,20,.3);
+  --glass: #0c1d17;
+  --soft: #123426;
+  --slide-bg: #07100d;
+  --hdr-ink: #d7ffe1;
+  --hdr-muted: #8db29b;
+  --sans: "Share Tech Mono","Noto Sans Thai","DejaVu Sans Mono",monospace;
+  --display: "Share Tech Mono","Noto Sans Thai",monospace;
+}

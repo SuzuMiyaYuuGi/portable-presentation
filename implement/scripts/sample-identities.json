@@ -1,0 +1,477 @@
+{
+  "academicjournal": [
+    "OPEN FIELD REVIEW · ตัวอย่าง"
+  ],
+  "acid": [
+    "NEON ORBIT · ตัวอย่าง",
+    "NEON ORBIT"
+  ],
+  "ancient": [
+    "พิพิธภัณฑ์ตัวอย่าง"
+  ],
+  "anime": [
+    "โปรเจกต์ NEXT FRAME"
+  ],
+  "annual": [
+    "อรุณภัณฑ์ โฮลดิ้งส์"
+  ],
+  "architectureportfolio": [
+    "AXIS YARD · ตัวอย่าง"
+  ],
+  "arena": [
+    "IRONWAVE ARENA"
+  ],
+  "artdeco": [
+    "GILDED HOUR · ตัวอย่าง"
+  ],
+  "artnouveau": [
+    "VINE & LINE · ตัวอย่าง"
+  ],
+  "auroraglass": [
+    "NORTHLIGHT LAB · ตัวอย่าง"
+  ],
+  "automotiveperformance": [
+    "TORQUE VECTOR · ตัวอย่าง"
+  ],
+  "backpack": [
+    "ตั๋วใบเดียว"
+  ],
+  "bauhaus": [
+    "PRIMA FORM · ตัวอย่าง"
+  ],
+  "bento": [
+    "Orbit Workspace"
+  ],
+  "biotechlab": [
+    "CELLSPRING LAB · ตัวอย่าง"
+  ],
+  "bistro": [
+    "Bistro Noir"
+  ],
+  "blueprint": [
+    "MERIDIAN / WATER SYSTEMS"
+  ],
+  "blush": [
+    "Atelier Lavande"
+  ],
+  "brutalist": [
+    "คณะทำงานวัฒนธรรมตัวอย่าง"
+  ],
+  "brutalistcommerce": [
+    "HARD OBJECTS · ตัวอย่าง"
+  ],
+  "budget": [
+    "สำนักงานแผนงานและงบประมาณตัวอย่าง"
+  ],
+  "cabinet": [
+    "สำนักเลขาธิการคณะกรรมการตัวอย่าง",
+    "สำนักงานปลัดกระทรวงตัวอย่าง"
+  ],
+  "cartoon": [
+    "ชมรมหยดน้ำฮีโร่"
+  ],
+  "chapter": [
+    "THE RIVER REMEMBERS"
+  ],
+  "civic": [
+    "เทศบาลนครตัวอย่าง"
+  ],
+  "classic": [
+    "มูลนิธิแสงส่องอนาคต (ตัวอย่าง)"
+  ],
+  "classroom": [
+    "สถาบันเรียนรู้ตัวอย่าง"
+  ],
+  "claymorph": [
+    "PLAYDOUGH STUDIO · ตัวอย่าง"
+  ],
+  "climatedashboard": [
+    "BLUE CANOPY · ตัวอย่าง"
+  ],
+  "coffeeroastery": [
+    "DARK ROAST CLUB · ตัวอย่าง"
+  ],
+  "comicpanel": [
+    "BOLD BUBBLE · ตัวอย่าง"
+  ],
+  "consulting": [
+    "สยามโลจิสติกส์ตัวอย่าง",
+    "Northbridge Advisory"
+  ],
+  "corporate": [
+    "MERIDIAN / ตัวอย่าง",
+    "Meridian Solutions"
+  ],
+  "culinarytasting": [
+    "EMBER TABLE · ตัวอย่าง"
+  ],
+  "cyberterminal": [
+    "BYTE DISTRICT · ตัวอย่าง"
+  ],
+  "datajournalism": [
+    "EVIDENCE ROOM · ตัวอย่าง"
+  ],
+  "deepsea": [
+    "MARE-7 EXPEDITION"
+  ],
+  "documentaryfilm": [
+    "WIDE FRAME DOCS · ตัวอย่าง"
+  ],
+  "ecocraft": [
+    "MOSS & FIBER · ตัวอย่าง"
+  ],
+  "editorial": [
+    "นครา / NAKHARA"
+  ],
+  "estate": [
+    "อารยะ ดีเวลลอปเมนต์"
+  ],
+  "exhibit": [
+    "MUSEUM OF EVERYDAY THINGS"
+  ],
+  "fantasy": [
+    "สำนักแผนที่ลมหายใจ"
+  ],
+  "festivalposter": [
+    "SUNSET COMMONS · ตัวอย่าง"
+  ],
+  "fintechterminal": [
+    "LEDGER LOOP · ตัวอย่าง"
+  ],
+  "forest": [
+    "อุทยานตัวอย่าง · ป่าดงฝน"
+  ],
+  "formal": [
+    "บรรษัทโครงสร้างพื้นฐานแห่งชาติ (ตัวอย่าง)"
+  ],
+  "frontier": [
+    "NORTHLINE",
+    "TERN-9"
+  ],
+  "futuristic": [
+    "NECTAR CITY OS"
+  ],
+  "geometric": [
+    "บริษัท โครงสร้าง ร่วมสร้าง จำกัด"
+  ],
+  "governmentgazette": [
+    "CIVIC LEDGER · ตัวอย่าง"
+  ],
+  "harvest": [
+    "Harvest Field"
+  ],
+  "heritage": [
+    "บูรพาภาพถ่าย"
+  ],
+  "hightech": [
+    "AEGIS INDUSTRIAL"
+  ],
+  "impact": [
+    "มูลนิธิรากร่วมใจ (ตัวอย่าง)"
+  ],
+  "japaneseminimal": [
+    "KASUMI WORKS · ตัวอย่าง"
+  ],
+  "jewelrycatalog": [
+    "AURELIA OBJECTS · ตัวอย่าง"
+  ],
+  "koreaneditorial": [
+    "SEOUL COMMONS · ตัวอย่าง"
+  ],
+  "lab": [
+    "ทีมวิจัยตัวอย่าง"
+  ],
+  "letterpress": [
+    "PAPER & TYPE · ตัวอย่าง"
+  ],
+  "lookbook": [
+    "MAISON ARUN"
+  ],
+  "luxuryfashion": [
+    "MAISON LUMEN"
+  ],
+  "magazinecover": [
+    "FORM / QUARTERLY · ตัวอย่าง"
+  ],
+  "mediterraneantile": [
+    "AZURE COURTYARD · ตัวอย่าง"
+  ],
+  "megatype": [
+    "ใจไฟ สตูดิโอ · ตัวอย่าง"
+  ],
+  "memphis": [
+    "TANGRAM CLUB · ตัวอย่าง"
+  ],
+  "midcenturymodern": [
+    "FORMICA HOUSE · ตัวอย่าง"
+  ],
+  "ministry": [
+    "กระทรวงตัวอย่าง"
+  ],
+  "missioncontrol": [
+    "ORBITAL DESK · ตัวอย่าง"
+  ],
+  "mist": [
+    "คลาวด์ไลน์ · ตัวอย่าง"
+  ],
+  "modern": [
+    "บริษัท ฬานนท์ แอนด์ พาร์ทเนอร์ส"
+  ],
+  "monochromeeditorial": [
+    "BLACKLINE REVIEW · ตัวอย่าง"
+  ],
+  "moroccanzellige": [
+    "RIAD PATTERN · ตัวอย่าง"
+  ],
+  "museumcatalog": [
+    "EVERYDAY OBJECTS · ตัวอย่าง"
+  ],
+  "musicalbum": [
+    "ECHO ROOM 27 · ตัวอย่าง"
+  ],
+  "nasamissionlog": [
+    "RED PLANET LOG · ตัวอย่าง"
+  ],
+  "neotokyo": [
+    "KAIRO DISTRICT · ตัวอย่าง"
+  ],
+  "neumorphism": [
+    "CALM CIRCUIT · ตัวอย่าง"
+  ],
+  "newspaper": [
+    "THE NORTHLINE · ตัวอย่าง"
+  ],
+  "picturebook": [
+    "LITTLE LANTERN · ตัวอย่าง"
+  ],
+  "playful": [
+    "บ้านเรียนรู้สีสัน"
+  ],
+  "producthuntlaunch": [
+    "LAUNCH LOOP · ตัวอย่าง"
+  ],
+  "promo": [
+    "NOVA SOUND"
+  ],
+  "province": [
+    "สำนักงานพัฒนาจังหวัดตัวอย่าง"
+  ],
+  "publicpr": [
+    "สำนักบริการประชาชนตัวอย่าง"
+  ],
+  "realestatebrochure": [
+    "LANTERN COURT · ตัวอย่าง"
+  ],
+  "retro": [
+    "Orange Signal Records"
+  ],
+  "risograph": [
+    "INK LOOP PRESS · ตัวอย่าง"
+  ],
+  "scandiancalm": [
+    "NORDIC ROOM · ตัวอย่าง"
+  ],
+  "screenprint": [
+    "FAR FIELD FEST · ตัวอย่าง"
+  ],
+  "showcase": [
+    "AURALIS AUDIO",
+    "AURALIS ONE"
+  ],
+  "sky": [
+    "อัลติจูดแอร์ · เส้นทางใหม่",
+    "อัลติจูดแอร์"
+  ],
+  "socialimpact": [
+    "COMMON GROUND · ตัวอย่าง"
+  ],
+  "sportsbroadcast": [
+    "PULSE LEAGUE · ตัวอย่าง"
+  ],
+  "startuppitchdark": [
+    "SPARK VECTOR · ตัวอย่าง"
+  ],
+  "streetfood": [
+    "Street Market"
+  ],
+  "summit": [
+    "SUMMIT / ASCEND"
+  ],
+  "swissgrid": [
+    "NORD / ตัวอย่าง"
+  ],
+  "travelpostcard": [
+    "POSTCARD NORTH · ตัวอย่าง"
+  ],
+  "urban": [
+    "เขตเมืองตัวอย่าง · โครงการย่าน 07"
+  ],
+  "vaporwave": [
+    "PALM SIGNAL · ตัวอย่าง"
+  ],
+  "victorianarchive": [
+    "NINE OAKS ARCHIVE · ตัวอย่าง"
+  ],
+  "voyage": [
+    "Voyage Journal"
+  ],
+  "wellness": [
+    "ศูนย์สุขภาพสุขสบาย"
+  ],
+  "wellnessretreat": [
+    "SLOW CURRENT · ตัวอย่าง"
+  ],
+  "y2kchrome": [
+    "PIXEL NOVA · ตัวอย่าง"
+  ],
+  "splitflap": [
+    "สถานีปลายฟ้า"
+  ],
+  "horology": [
+    "ORLANE & FILS"
+  ],
+  "orrery": [
+    "ท้องฟ้าจำลองวงแหวน"
+  ],
+  "pulsemonitor": [
+    "คลินิกจังหวะดี"
+  ],
+  "powergrid": [
+    "ไฟฟ้าชุมชนลานลม"
+  ],
+  "seedling": [
+    "สวนเก้าสิบวัน"
+  ],
+  "gravitywell": [
+    "หอดูดาวตัวอย่าง"
+  ],
+  "staratlas": [
+    "สมาคมดูดาวเหนือ"
+  ],
+  "flowfield": [
+    "TIDEWELL AI"
+  ],
+  "cubespace": [
+    "KUBO SYSTEM"
+  ],
+  "kineticmesh": [
+    "PINFIELD LAB"
+  ],
+  "kinetictype": [
+    "LOUDWORDS STUDIO"
+  ],
+  "opart": [
+    "ห้องทดลองสายตา"
+  ],
+  "kaleidoscope": [
+    "เทศกาลแก้วสี"
+  ],
+  "holofoil": [
+    "PRISMON CARDS"
+  ],
+  "neonsign": [
+    "ร้านดึกดี"
+  ],
+  "origami": [
+    "PAPERCRANE PARTNERS"
+  ],
+  "popupbook": [
+    "โรงเรียนนิทานตั้งได้"
+  ],
+  "papercut": [
+    "โรงกระดาษกลางคืน"
+  ],
+  "loom": [
+    "กลุ่มทอบ้านไหมทอง"
+  ],
+  "kintsugi": [
+    "มูลนิธิต่อใหม่"
+  ],
+  "watercolor": [
+    "MALI & THAN"
+  ],
+  "typewriter": [
+    "สำนักพิมพ์บรรทัดแรก"
+  ],
+  "shadowpuppet": [
+    "คณะหนังเงาตะวัน"
+  ],
+  "thaimural": [
+    "กลุ่มอนุรักษ์ผนังเก่า"
+  ],
+  "goldmosaic": [
+    "โครงการหอทองคำ"
+  ],
+  "papyrus": [
+    "พิพิธภัณฑ์แม่น้ำยาว"
+  ],
+  "silkscroll": [
+    "หอภาพม้วนหมอก"
+  ],
+  "greatwave": [
+    "เมืองท่าคลื่นคราม"
+  ],
+  "muaythai": [
+    "ค่ายเสือหมอบ"
+  ],
+  "nighttrain": [
+    "รถไฟสายดาวใต้"
+  ],
+  "balloonfest": [
+    "เทศกาลบอลลูนทุ่งหมอก"
+  ],
+  "isocity": [
+    "เทศบาลเมืองลานน้ำ"
+  ],
+  "metromap": [
+    "NORTHLINE PROJECT"
+  ],
+  "iceberg": [
+    "FROSTLINE ADVISORY"
+  ],
+  "lighthouse": [
+    "HARBOUR & KEEL"
+  ],
+  "koipond": [
+    "STILLWATER WEALTH"
+  ],
+  "dominochain": [
+    "TIPPING POINT PMO"
+  ],
+  "dollhouse": [
+    "บ้านเจ็ดห้อง"
+  ],
+  "snowglobe": [
+    "ตลาดหิมะแก้ว"
+  ],
+  "fireworks": [
+    "คืนพลุริมน้ำ"
+  ],
+  "noirdetective": [
+    "สำนักสืบหมวกดำ"
+  ],
+  "pixelquest": [
+    "QUESTLAND ACADEMY"
+  ],
+  "climbingwall": [
+    "ยิมผาชัน"
+  ],
+  "hemicycle": [
+    "สภาเยาวชนตัวอย่าง"
+  ],
+  "banknote": [
+    "กองทุนลายน้ำ"
+  ],
+  "patisserie": [
+    "MAISON BEURRE"
+  ],
+  "cocktailbar": [
+    "THE LOW TIDE BAR"
+  ],
+  "kaiten": [
+    "ซูชิสายพานฮารุ"
+  ],
+  "stormchaser": [
+    "ศูนย์เตือนภัยอ่าวตัวอย่าง"
+  ]
+}

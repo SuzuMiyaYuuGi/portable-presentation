@@ -1,0 +1,19 @@
+/* Kintsugi: tokens for any UI. Generated from implement/assets/templates/kintsugi.html */
+:root {
+  --a1: #c99a2e;
+  --a2: #5f7d8c;
+  --a3: #d8d2c6;
+  --grad: linear-gradient(#c99a2e,#c99a2e);
+  --bg0: #efece6;
+  --bg1: #d8d2c6;
+  --ink: #2b2f33;
+  --muted: #565247;
+  --line: rgba(43,47,51,.22);
+  --glass: #d8d2c6;
+  --soft: #e3ddd2;
+  --slide-bg: #efece6;
+  --hdr-ink: #2b2f33;
+  --hdr-muted: #565247;
+  --sans: "Noto Serif Thai","Leelawadee UI",serif;
+  --display: "Noto Serif Thai","Leelawadee UI",serif;
+}

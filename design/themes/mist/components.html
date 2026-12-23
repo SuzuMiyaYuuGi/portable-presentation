@@ -1,0 +1,183 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาพรวมลูกค้า · คลาวด์ไลน์</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Anuphan:wght@400;600;700&display=swap">
+<style>
+:root{--a1:#4361ee;--a2:#101828;--a3:#ff8fab;--grad:linear-gradient(90deg,#4361ee,#4361ee);--bg0:#f8f9fc;--bg1:#ffffff;--ink:#101828;--muted:#475467;--line:rgba(16,24,40,.12);--glass:#fff;--soft:#eef1f8;--sans:"Plus Jakarta Sans","Anuphan","Leelawadee UI",Tahoma,sans-serif;--display:"Plus Jakarta Sans","Anuphan","Leelawadee UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.55 var(--sans);display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+:is(a,button,input,select,[role=tab]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.rail{background:#fff;border-right:1px solid var(--line);padding:20px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;padding:0 8px 16px}
+.orb{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid rgba(16,24,40,.12);flex:none}
+.rail a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+.rail a svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.rail a:hover{background:var(--bg0);color:var(--ink)}
+.rail a[aria-current=page]{background:var(--soft);color:var(--ink)}
+.rail a[aria-current=page] svg{color:var(--a1)}
+.app{position:relative;isolation:isolate;overflow:hidden;padding:32px 40px 64px;min-width:0}
+.app::before{content:"";position:absolute;z-index:-1;right:-16%;top:-190px;width:64%;height:600px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--a1) 62%,#fff),color-mix(in srgb,var(--a1) 30%,transparent) 55%,transparent);opacity:.8;pointer-events:none}
+.path{font:600 13px/1.5 var(--sans);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.path::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--a1)}
+h1{font:600 clamp(30px,4vw,51px)/1.34 var(--sans);margin:0 0 12px;max-width:620px}
+h1 .point,h2 .point{color:var(--a1)}
+h2{font:600 24px/1.34 var(--sans);margin:48px 0 16px}
+h3{font:600 18px/1.4 var(--sans);margin:0 0 8px}
+.lead{font-size:20px;line-height:1.55;color:var(--muted);max-width:560px;margin:0 0 20px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 14px;border-radius:999px;background:#fff;border:1px solid rgba(16,24,40,.14);font:600 13px/1.5 var(--sans)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--a1)}.dot.ok{background:#027a48}.dot.bad{background:#b42318}.dot.off{background:none;border:1.5px solid var(--muted)}
+.panel{padding:22px 24px;background:#fff;border:1px solid rgba(16,24,40,.1);border-radius:20px;color:var(--ink);text-decoration:none;display:block}
+a.panel:hover{border-color:var(--a1)}
+a.panel:focus-visible h3{text-decoration:underline}
+.fig{font:600 52px/1.3 var(--display);letter-spacing:-.04em;color:var(--a1);font-variant-numeric:tabular-nums}
+.panel p{margin:0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--a1);color:#fff;font:600 16px/1.5 var(--sans);cursor:pointer}
+.btn:hover{background:#3550d4}.btn:active{background:#2a41b4}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid #667085}.btn.alt:hover{background:var(--soft)}
+.btn.txt{background:none;color:var(--a1);padding:0 12px}.btn.txt:hover{text-decoration:underline;text-underline-offset:4px;background:none}
+.btn:disabled{background:var(--soft);color:var(--muted);cursor:not-allowed;border:0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;align-items:start}
+label{display:block;font:600 15px/1.5 var(--sans);margin-bottom:6px}
+.help{font-size:14px;color:var(--muted);margin:6px 0 0}
+.input{width:100%;min-height:48px;padding:0 16px;border:1px solid #7a8494;border-radius:14px;background:#fff;color:var(--ink);font:400 16px/1.5 var(--sans)}
+.input:focus{border-color:var(--a1);box-shadow:inset 0 0 0 1px var(--a1)}
+.input[aria-invalid=true]{border-color:#b42318}
+.err{color:#b42318;font-size:14px;margin:6px 0 0;display:flex;gap:6px;align-items:center}
+.check{display:flex;align-items:center;gap:12px;min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--a1)}
+.check label{margin:0;font-weight:400}
+.wrap{background:#fff;border:1px solid rgba(16,24,40,.1);border-radius:20px;overflow:hidden}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{background:var(--soft);font:600 14px/1.5 var(--sans);text-align:left;padding:10px 16px;border-bottom:1px solid var(--line)}
+td{height:48px;padding:6px 16px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--bg0)}
+td:first-child{font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.rail2{display:inline-flex;gap:4px;padding:4px;background:#fff;border:1px solid rgba(16,24,40,.1);border-radius:999px}
+[role=tab]{min-height:48px;padding:0 20px;border:0;border-radius:999px;background:none;color:var(--ink);font:600 15px/1.5 var(--sans);cursor:pointer;transition:background .2s}
+[role=tab]:hover{background:var(--soft)}
+[role=tab][aria-selected=true]{background:var(--ink);color:#fff}
+[role=tabpanel]{padding:16px 4px;color:var(--muted);max-width:620px}
+.answer{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;padding:24px 28px;border-radius:20px;background:var(--a1);color:#fff;margin-top:48px}
+.answer .sign{font:800 52px/1.3 var(--display)}
+.answer p{margin:0;font-size:15.5px}.answer strong{font-size:21px;display:block}
+.answer .btn{background:#fff;color:#3550d4}.answer .btn:hover{background:var(--soft)}
+.answer :is(a,button):focus-visible{outline-color:#fff}
+.sk{height:14px;border-radius:99px;background:var(--soft);margin:10px 0;animation:fade 1.6s ease-in-out infinite}
+@keyframes fade{50%{opacity:.5}}
+.empty{text-align:center;padding:40px 20px;position:relative}
+.empty .orb{margin:0 auto 12px}
+dialog{width:min(520px,calc(100% - 32px));padding:32px;border:0;border-radius:24px;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(16,24,40,.45)}
+dialog h2{margin:0 0 8px}
+dialog .row{justify-content:flex-end;margin-top:24px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);min-height:48px;display:none;align-items:center;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;z-index:9}
+.toast.on{display:flex}
+@media(prefers-reduced-motion:no-preference){
+.app::before{animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-4%,5%) scale(1.08)}}
+.panel,h1{animation:rev .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes rev{from{opacity:0;filter:blur(8px);transform:translateY(14px)}}}
+@media(max-width:760px){
+body{display:block}
+.rail{position:fixed;inset:auto 0 0 0;top:auto;height:64px;flex-direction:row;padding:0;border-right:0;border-top:1px solid var(--line);z-index:8;justify-content:space-around;gap:0}
+.rail .brand{display:none}
+.rail a{flex-direction:column;justify-content:center;gap:0;padding:0 4px;font-size:13px;min-width:44px;border-radius:0}
+.app{padding:24px 24px 104px}
+.app::before{opacity:.42}
+.answer{grid-template-columns:1fr}
+.toast{bottom:84px}
+.rail2{display:flex;overflow-x:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="rail" aria-label="เมนูหลัก">
+  <div class="brand"><span class="orb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#101828" stroke-width="1.6"><path d="M3 17l5-6 4 3 8-9"/></svg></span>คลาวด์ไลน์</div>
+  <a href="#top" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8v8H3z"/></svg>ภาพรวม</a>
+  <a href="#cust"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>ลูกค้า</a>
+  <a href="#rep"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>รายงาน</a>
+  <a href="#set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>ตั้งค่า</a>
+</nav>
+<main class="app" id="top">
+  <p class="path"><span>ภาพรวม</span> · ข้อมูลตัวอย่าง</p>
+  <h1>รวมทุกข้อมูลลูกค้า <span class="point">ไว้ในหน้าจอเดียว</span></h1>
+  <p class="lead">ดูว่าลูกค้ารายไหนใช้งานจริง และรายไหนควรโทรหาก่อนสิ้นสัปดาห์</p>
+  <div class="pills"><span class="pill"><i class="dot"></i>กำลังใช้งาน 312 ราย</span><span class="pill"><i class="dot ok"></i>ปกติ</span><span class="pill"><i class="dot bad"></i>ต้องแก้ไข 4 ราย</span><span class="pill"><i class="dot off"></i>หยุดไว้ 9 ราย</span></div>
+  <div class="row"><button class="btn" id="open">เพิ่มลูกค้า</button><button class="btn alt" id="toastb">ส่งออกรายงาน</button><button class="btn txt">ดูทั้งหมด</button><button class="btn" disabled>ซิงก์ข้อมูล</button></div>
+
+  <h2 id="cust">ลูกค้า<span class="point">ที่ใช้จริง</span></h2>
+  <div class="grid">
+    <a class="panel" href="#cust"><div class="fig">94</div><h3>ร้อยละที่ใช้ต่อเนื่อง</h3><p>ลูกค้าที่เข้าระบบอย่างน้อยสัปดาห์ละครั้ง ในไตรมาสนี้</p></a>
+    <a class="panel" href="#cust"><div class="fig">฿45 ล้าน</div><h3>รายได้ประจำต่อปี</h3><p>รวมสัญญาที่ต่ออายุแล้วถึงสิ้นปี 2570</p></a>
+    <a class="panel" href="#cust"><div class="fig">6</div><h3>รายที่ควรโทรหา</h3><p>ไม่เข้าระบบเกิน 14 วัน ให้เริ่มจากรายที่สัญญาใกล้หมด</p></a>
+  </div>
+
+  <h2 id="set">ตั้งค่า<span class="point">การแจ้งเตือน</span></h2>
+  <form class="form" novalidate onsubmit="return false">
+    <div><label for="em">อีเมลผู้รับรายงาน</label><input class="input" id="em" type="email" placeholder="ชื่อ@ตัวอย่าง.example" aria-describedby="emh"><p class="help" id="emh">ส่งทุกวันจันทร์ เวลา 8:00 น.</p></div>
+    <div><label for="pc">เกณฑ์เตือนลูกค้าเงียบ (วัน)</label><input class="input" id="pc" value="-3" aria-invalid="true" aria-describedby="pce"><p class="err" id="pce"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg>ใส่จำนวนวันตั้งแต่ 1 ถึง 90</p></div>
+    <div><label for="rg">ภูมิภาค</label><select class="input" id="rg"><option>ทั้งประเทศ</option><option>กรุงเทพและปริมณฑล</option><option>ภาคเหนือ</option></select></div>
+    <div class="check"><input type="checkbox" id="ck" checked><label for="ck">เตือนทางอีเมลเมื่อสัญญาใกล้หมด</label></div>
+  </form>
+
+  <h2 id="rep">ลูกค้า<span class="point">ล่าสุด</span></h2>
+  <div class="wrap"><div class="scroll"><table>
+    <thead><tr><th>ลูกค้า</th><th>แพ็กเกจ</th><th class="n">ต่อปี (บาท)</th><th>สถานะ</th></tr></thead>
+    <tbody>
+      <tr><td>ร้านกาแฟหน้าบ้าน</td><td>เริ่มต้น</td><td class="n">48,000</td><td><span class="pill"><i class="dot"></i>กำลังใช้งาน</span></td></tr>
+      <tr><td>คลินิกฟันสุขใจ</td><td>ธุรกิจ</td><td class="n">180,000</td><td><span class="pill"><i class="dot ok"></i>ปกติ</span></td></tr>
+      <tr><td>อู่ซ่อมรถบางนา</td><td>ธุรกิจ</td><td class="n">180,000</td><td><span class="pill"><i class="dot bad"></i>ต้องแก้ไข</span></td></tr>
+      <tr><td>โรงเรียนกวดวิชาดาว</td><td>เริ่มต้น</td><td class="n">48,000</td><td><span class="pill"><i class="dot off"></i>หยุดไว้</span></td></tr>
+    </tbody>
+  </table></div></div>
+
+  <h2>มุมมอง<span class="point">รายงาน</span></h2>
+  <div class="rail2" role="tablist" aria-label="มุมมอง">
+    <button role="tab" id="t1" aria-selected="true" aria-controls="p1">รายสัปดาห์</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">รายเดือน</button>
+    <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">รายปี</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">สัปดาห์นี้มีลูกค้าเข้าระบบ 289 จาก 312 ราย</div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>เดือนนี้ลูกค้าใหม่ 21 ราย ยกเลิก 3 ราย</div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>ปีนี้รายได้ประจำเพิ่มร้อยละ 38 จากปีก่อน</div>
+
+  <h2>สถานะ<span class="point">ข้อมูล</span></h2>
+  <div class="grid">
+    <div class="panel"><div class="empty"><span class="orb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#101828" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><h3>ยังไม่มีข้อมูล <span style="color:var(--a1)">เชื่อมระบบแรกได้เลย</span></h3><p>เชื่อมระบบขายเพื่อดูลูกค้าทั้งหมดที่นี่</p><p style="margin-top:12px"><button class="btn">เชื่อมระบบขาย</button></p></div></div>
+    <div class="panel" role="status" aria-label="กำลังโหลด"><h3>กำลังโหลด</h3><div class="sk" style="width:80%"></div><div class="sk" style="width:60%"></div><div class="sk" style="width:90%"></div></div>
+  </div>
+
+  <div class="answer"><span class="sign">→</span><p><strong>ทดลองใช้เต็มรูปแบบ 30 วัน</strong>ไม่ต้องใส่บัตร เงื่อนไข: เชื่อมระบบขายอย่างน้อยหนึ่งระบบ</p><button class="btn" id="open2">เริ่มทดลอง</button></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt">เพิ่มลูกค้าใหม่</h2>
+  <label for="dn">ชื่อลูกค้า</label><input class="input" id="dn" placeholder="เช่น ร้านกาแฟหน้าบ้าน">
+  <div class="row"><button class="btn txt" id="cancel">ยกเลิก</button><button class="btn" id="save">บันทึก</button></div>
+</dialog>
+<div class="toast" id="toast" role="status">บันทึกแล้ว</div>
+<script>
+const dlg=document.getElementById('dlg'),toast=document.getElementById('toast');let last;
+const show=()=>{toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),6000)};
+['open','open2'].forEach(i=>document.getElementById(i).onclick=e=>{last=e.currentTarget;dlg.showModal()});
+dlg.addEventListener('close',()=>last&&last.focus());
+document.getElementById('cancel').onclick=()=>dlg.close();
+document.getElementById('save').onclick=()=>{dlg.close();show()};
+document.getElementById('toastb').onclick=show;
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();pick((i+k+tabs.length)%tabs.length)}}});
+</script>
+</body>
+</html>

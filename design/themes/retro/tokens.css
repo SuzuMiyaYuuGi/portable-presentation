@@ -1,0 +1,19 @@
+/* Retro Broadcast: tokens for any UI. Generated from implement/assets/templates/retro.html */
+:root {
+  --a1: #e75d2f;
+  --a2: #18706a;
+  --a3: #e8b83f;
+  --grad: linear-gradient(90deg,#e75d2f,#e8b83f);
+  --bg0: #f0d49a;
+  --bg1: #f6e2b2;
+  --ink: #39261d;
+  --muted: #654b3c;
+  --line: #39261d;
+  --glass: #f6e2b2;
+  --soft: #d5b56f;
+  --sans: "Mitr","Leelawadee UI",sans-serif;
+  --display: "Righteous","Chonburi","Leelawadee UI",sans-serif;
+  --raster-hero: .38;
+  --raster-rest: .06;
+  --raster-saturation: .9;
+}

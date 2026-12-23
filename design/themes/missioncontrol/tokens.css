@@ -1,0 +1,19 @@
+/* Space Mission Control: tokens for any UI. Generated from implement/assets/templates/missioncontrol.html */
+:root {
+  --a1: #60a5fa;
+  --a2: #f97316;
+  --a3: #34d399;
+  --grad: linear-gradient(#60a5fa,#60a5fa);
+  --bg0: #071426;
+  --bg1: #0a1d33;
+  --ink: #e8f1ff;
+  --muted: #a5b9d4;
+  --line: #1c3050;
+  --glass: #0a1d33;
+  --soft: #173255;
+  --slide-bg: #071426;
+  --hdr-ink: #e8f1ff;
+  --hdr-muted: #a5b9d4;
+  --sans: "Noto Sans Thai","Space Mono",sans-serif;
+  --display: "Noto Sans Thai",sans-serif;
+}

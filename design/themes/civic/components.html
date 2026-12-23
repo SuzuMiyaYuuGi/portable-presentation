@@ -1,0 +1,173 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>รับฟังความคิดเห็น ถนนริมคลอง</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&family=Sarabun:wght@400;600;700;800&display=swap">
+<style>
+:root{--a1:#1f3f72;--a2:#8b1e2d;--a3:#c5a15a;--grad:linear-gradient(90deg,#1f3f72,#1f3f72);--bg0:#eee9db;--bg1:#faf7ee;--ink:#19283c;--muted:#5c6270;--line:#8992a0;--glass:#faf7ee;--soft:#ded7c6;--sans:"Public Sans","Sarabun","Leelawadee UI",sans-serif;--display:"Public Sans","Sarabun","Leelawadee UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.55 var(--sans)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(31,63,114,.07) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(31,63,114,.07) 1px,transparent 1px) 0 0/32px 32px;-webkit-mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+:is(a,button,input,select,summary):focus-visible,[role=tab]:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px var(--bg1)}
+.notice :is(a,button):focus-visible{outline-color:#fff;box-shadow:0 0 0 2px var(--a1)}
+.tri{height:6px;background:linear-gradient(90deg,var(--a1) 0 70%,var(--a3) 70% 84%,var(--a2) 84%)}
+.wrap{max-width:1164px;margin:auto;padding:0 22px}
+.hd{height:80px;display:flex;align-items:center;gap:16px;border-bottom:2px solid var(--a1);margin-top:10px;padding-bottom:10px;height:auto;min-height:80px}
+.tile{display:grid;place-items:center;width:56px;height:56px;flex:none;background:var(--a1);color:#fff;border:1px solid var(--a1);box-shadow:inset 0 0 0 3px var(--bg1)}
+.tile svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8}
+.hd b{display:block;font-weight:700;font-size:15px;line-height:1.4}.hd small{font-size:14px;color:var(--muted)}
+.path{margin-left:auto;font-size:13px;font-weight:800;background:var(--bg1);border-radius:4px;padding:5px 10px;color:var(--ink)}
+.path a{color:var(--a1)}
+.links{display:flex;gap:4px;min-height:48px}
+.links a{display:flex;align-items:center;min-height:48px;padding:0 16px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:4px solid transparent}
+.links a:hover{background:var(--soft)}
+.links a[aria-current=page]{color:var(--a1);border-bottom-color:var(--a2)}
+#menu{display:none;width:100%;min-height:48px;background:var(--bg1);border:1px solid var(--a1);color:var(--a1);font:700 16px/1.5 var(--sans);cursor:pointer;margin-top:8px}
+main{padding-bottom:56px}
+.hero{position:relative;padding:48px 0 32px;overflow:hidden}
+.bld{position:absolute;right:0;bottom:0;width:min(560px,55%);height:100%;opacity:.12;pointer-events:none}
+.hero>*:not(.bld){position:relative}
+h1,h2,h3{margin:0;font-weight:700}
+h1{font-size:clamp(32px,4.4vw,51px);line-height:1.34;max-width:760px}
+h2{font-size:clamp(24px,3vw,28px);line-height:1.34;margin-bottom:16px}h3{font-size:19px;line-height:1.4}
+h1 em,h2 em{font-style:normal;color:var(--a2)}
+.lead{font-size:22px;line-height:1.5;margin:14px 0 24px;max-width:640px;color:var(--ink)}
+.notice{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:20px 24px;background:var(--a1);color:#fff;border:3px double var(--a3)}
+.notice b.sym{font:800 52px/1 var(--display)}.notice h3{font-size:21px;color:#fff}.notice p{margin:2px 0 0;font-size:15.5px;line-height:1.5}
+section{margin-top:56px}
+.btns{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{min-height:48px;padding:0 22px;border:1px solid var(--a1);border-radius:0;background:var(--a1);color:#fff;font:700 16px/1.5 var(--sans);cursor:pointer;display:inline-flex;align-items:center;transition:background .12s}
+.btn:hover{background:#16305a}.btn:active{background:var(--ink)}
+.btn.alt{background:var(--bg1);color:var(--a1)}.btn.alt:hover{box-shadow:inset 0 0 0 1px var(--a1)}.btn.alt:active{background:var(--soft)}
+.btn.txt{background:none;border-color:transparent;color:var(--a1);text-decoration:underline;text-underline-offset:4px;padding:0 10px}.btn.txt:hover{background:none;text-decoration-thickness:3px}
+.btn[aria-disabled=true],.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--ink);cursor:not-allowed}
+.why{font-size:14px;color:var(--muted)}
+.sheets{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sheet{position:relative;padding:28px 24px 22px;background:var(--bg1);color:var(--ink);border:1px solid var(--line);border-radius:0}
+.sheet[data-file]::before{content:attr(data-file);position:absolute;right:10px;top:8px;color:var(--a2);font:700 13px/1 var(--sans);letter-spacing:.08em}
+.sheet:has(a:hover){outline:1px solid var(--a1);border-color:var(--a1)}
+.sheet a{color:var(--a1);text-decoration:underline;text-underline-offset:3px}
+.fig{display:block;color:var(--a2);font:800 52px/1.3 var(--display);letter-spacing:-.03em}.lab{display:block;color:var(--muted);font-size:15px;line-height:1.5;margin-bottom:8px}
+.sheet p{margin:6px 0 0}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:18px 16px;background:var(--bg1);border:1px solid var(--line);text-align:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;right:-14px;top:50%;width:14px;height:1px;background:var(--a1)}
+.steps .n{display:inline-grid;place-items:center;width:36px;height:36px;border:1px solid var(--a1);background:var(--bg1);color:var(--a1);font-weight:700;margin-bottom:8px}
+.steps li.done .n{background:var(--a1);color:#fff}.steps li.now{border:2px solid var(--a1)}
+.steps b{display:block;font-size:16px}.steps span.d{display:block;font-size:14.5px;line-height:1.5;color:var(--muted)}
+form{max-width:760px}
+.group{margin-bottom:22px}.group.error{padding-left:16px;border-left:4px solid var(--a2)}
+.group label{display:block;font-weight:700}.group .help{display:block;font-size:14px;color:var(--muted)}
+.msg{display:block;color:var(--a2);font-weight:700;font-size:15px}
+.input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--muted);border-radius:0;background:var(--bg1);color:var(--ink);font:400 16px/1.5 var(--sans);margin-top:4px}
+textarea.input{padding:10px 14px;min-height:96px}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--a1)}
+.tag{display:inline-block;padding:7px 14px;border:1px solid var(--a1);background:var(--bg1);color:var(--a1);font:700 13px/1.4 var(--sans)}
+.tag.rev{background:var(--soft);color:var(--ink)}.tag.closed{background:var(--a1);color:#fff}.tag.void{border-color:var(--a2);color:var(--a2)}
+.tabs{display:flex;gap:4px;margin-bottom:-1px;position:relative;z-index:1}
+[role=tab]{min-height:44px;padding:0 20px;border:1px solid var(--line);border-bottom:0;border-top:4px solid transparent;background:var(--bg0);color:var(--ink);font:600 16px/1.5 var(--sans);cursor:pointer}
+[role=tab]:hover{background:var(--soft)}
+[role=tab][aria-selected=true]{background:var(--bg1);border-top-color:var(--a1);font-weight:700}
+.panel{background:var(--bg1);border:1px solid var(--line);padding:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{background:var(--soft);color:var(--ink);text-align:left;font-weight:700;font-size:14px;padding:10px 14px}
+td{padding:10px 14px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}td:first-child{font-weight:700}td.r,th.r{text-align:right}
+tbody tr:hover{background:#f1ecdd}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.empty svg{width:160px;opacity:.3;display:block;margin:8px 0 12px}.empty h3{font-size:21px;margin-bottom:6px}
+.blank{height:16px;background:var(--soft);margin:12px 0}.blank.s{width:60%}
+dialog{width:min(600px,calc(100% - 24px));padding:28px;border:2px solid var(--a1);border-radius:0;background:var(--bg1);color:var(--ink)}
+dialog::backdrop{background:rgba(25,40,60,.6)}
+dialog .tile{width:40px;height:40px;margin-bottom:12px}dialog h2{font-size:24px;margin-right:48px}
+dialog menu{display:flex;gap:14px;margin:22px 0 0;padding:0;flex-wrap:wrap}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:1px solid var(--a1);background:var(--bg1);color:var(--a1);font:700 20px/1 var(--sans);cursor:pointer}
+#toast{display:none;margin-bottom:22px}#toast.on{display:block}
+footer{border-top:1px solid var(--line);padding:10px 0 32px;font-size:13.5px;color:var(--muted)}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.sheets,.two{grid-template-columns:1fr}.bld{display:none}.steps{grid-template-columns:1fr}.steps li{display:grid;grid-template-columns:44px 1fr;text-align:left;gap:0 12px;align-items:center}.steps .n{grid-row:1/3;margin:0}.steps li::after{display:none}.path{display:none}}
+@media(max-width:720px){#menu{display:block}.links{display:none;flex-direction:column}.links.open{display:flex}.tabs{overflow-x:auto}.notice{grid-template-columns:1fr;gap:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="tri"></div>
+<div class="wrap">
+ <div class="hd"><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg></span><div><b>สำนักผังเมือง เทศบาลนครตัวอย่าง</b><small>ระบบรับฟังความคิดเห็นสาธารณะ</small></div>
+ <p class="path" style="margin-top:0;margin-bottom:0"><a href="#top">หน้าแรก</a> · โครงการ · ถนนริมคลอง</p></div>
+ <button id="menu" type="button" aria-expanded="false" aria-controls="lk">เมนู</button>
+ <nav aria-label="เมนูหลัก"><div class="links" id="lk"><a href="#top" aria-current="page">ภาพรวม</a><a href="#sheets">เอกสารประกอบ</a><a href="#steps">ขั้นตอน</a><a href="#form">ส่งความคิดเห็น</a><a href="#reg">ทะเบียนเรื่อง</a></div></nav>
+</div>
+<main class="wrap" id="top">
+<div class="hero">
+ <svg class="bld" viewBox="0 0 560 360" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" fill="none" stroke="#1f3f72" stroke-width="2" stroke-linejoin="round"><path d="M40 120L280 20l240 100z"/><path d="M60 128h440M60 144h440"/><g><path d="M80 144v170M130 144v170M180 144v170M230 144v170M330 144v170M380 144v170M430 144v170M480 144v170"/></g><path d="M20 314h520M10 332h540M0 350h560"/><circle cx="280" cy="86" r="22"/></svg>
+ <p class="path" style="display:inline-block;margin:0 0 16px">ผม. ๐๔/๒๕๗๐ · ถนนริมคลอง</p>
+ <h1>ถนนริมคลองสายใหม่ <em>ยังไม่มีแนวทางที่ถูกเลือก</em></h1>
+ <p class="lead">เทศบาลเปิดรับความคิดเห็นถึงวันที่ 26 มกราคม 2570 ก่อนนำเสนอที่ประชุมสภาเทศบาล</p>
+ <div class="btns"><button class="btn" type="button" id="open">ส่งความคิดเห็น</button><button class="btn alt" type="button">ดาวน์โหลดร่างผัง (PDF, 4 เมกะไบต์)</button><button class="btn txt" type="button">วิธีเข้าร่วมประชุม</button><button class="btn" type="button" aria-disabled="true" disabled>ดูผลสรุป</button><span class="why">เปิดให้ดูหลังปิดรับฟังความคิดเห็น</span></div>
+</div>
+<div class="notice"><b class="sym" aria-hidden="true">=</b><div><h3>ขณะนี้ยังไม่มีการเลือกแนวทางใด</h3><p>แนวทาง ก และ ข เป็นข้อเสนอที่เท่ากัน ความคิดเห็นของท่านจะถูกรวมในรายงานถึงสภาเทศบาล</p></div></div>
+
+<section id="sheets"><h2>ข้อมูลหลักของ<em>โครงการ</em></h2>
+<div class="sheets">
+ <div class="sheet" data-file="ผม. 04/2570"><span class="fig">18</span><span class="lab">ล้านบาท วงเงินที่เสนอ ยังไม่ได้รับอนุมัติ</span><h3><a href="#sheets">รายละเอียดงบประมาณ</a></h3></div>
+ <div class="sheet" data-file="ผม. 05/2570"><span class="fig">2.4</span><span class="lab">กิโลเมตร ความยาวถนนที่ปรับปรุง</span><h3><a href="#sheets">แผนที่แนวถนน</a></h3></div>
+ <div class="sheet" data-file="ผม. 06/2570"><span class="fig">312</span><span class="lab">ความคิดเห็นที่ได้รับจนถึงวันนี้</span><h3><a href="#sheets">สรุปความคิดเห็นเบื้องต้น</a></h3></div>
+</div></section>
+
+<section id="steps"><h2>ความคิดเห็นของท่านไป<em>ที่ใด</em></h2>
+<ol class="steps">
+ <li class="done"><span class="n">1</span><b>ส่งความคิดเห็น</b><span class="d">ผ่านเว็บ จดหมาย หรือที่เคาน์เตอร์</span></li>
+ <li class="done"><span class="n">2</span><b>ลงทะเบียนเรื่อง</b><span class="d">ได้รับเลขที่ภายใน 3 วันทำการ</span></li>
+ <li class="now"><span class="n">3</span><b>รวบรวมและจัดกลุ่ม</b><span class="d">ขั้นตอนนี้ · ถึง 30 มกราคม</span></li>
+ <li><span class="n">4</span><b>เสนอสภาเทศบาล</b><span class="d">ประชุมเดือนกุมภาพันธ์ 2570</span></li>
+ <li><span class="n">5</span><b>ประกาศผล</b><span class="d">ภายใน 15 วันทำการหลังมติ</span></li>
+</ol></section>
+
+<section id="form"><h2>ส่งความคิดเห็น</h2>
+<div id="toast" class="sheet" role="status" aria-live="polite" data-file="ผม. 07/2570"><h3>รับเรื่องแล้ว เลขที่ ผม. 07/2570</h3><p>วันที่ 14 มกราคม 2570 ขั้นต่อไป: ส่วนผังเมืองจะตอบกลับภายใน 15 วันทำการ</p></div>
+<form onsubmit="return false" novalidate>
+ <div class="group"><label for="n">ชื่อผู้ส่ง</label><span class="help" id="nh">ไม่เปิดเผยชื่อในรายงานสาธารณะ</span><input class="input" id="n" type="text" value="สมศรี ตัวอย่างดี" aria-describedby="nh"></div>
+ <div class="group"><label for="o">แนวทางที่สนใจ</label><span class="help">เลือกได้หนึ่งแนวทาง</span><select class="input" id="o"><option>แนวทาง ก ถนนสองช่องจราจร</option><option>แนวทาง ข ทางเท้ากว้างและจักรยาน</option></select></div>
+ <div class="group error"><label for="e">อีเมลสำหรับรับเลขที่เรื่อง</label><span class="msg" id="eh">กรุณาใส่อีเมลให้ครบ เช่น somsri@example.test</span><input class="input" id="e" type="text" value="somsri@" aria-invalid="true" aria-describedby="eh"></div>
+ <label class="chk"><input type="checkbox" checked> ขอรับแจ้งผลทางอีเมล</label>
+ <div class="btns" style="margin-top:12px"><button class="btn" type="button" id="send">ส่งความคิดเห็น</button><button class="btn alt" type="button" id="copy">คัดลอกลิงก์</button></div>
+</form></section>
+
+<section id="reg"><h2>ทะเบียนเรื่องที่รับ<em>ล่าสุด</em></h2>
+<div class="tabs" role="tablist" aria-label="เลือกเดือน">
+ <button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0" type="button">มกราคม</button>
+ <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1" type="button">ธันวาคม</button>
+ <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1" type="button">พฤศจิกายน</button></div>
+<div class="panel"><div id="p1" role="tabpanel" aria-labelledby="t1"><div class="scroll"><table><thead><tr><th>เลขที่เรื่อง</th><th>หัวข้อ</th><th class="r">วงเงิน (ล้านบาท)</th><th>สถานะ</th></tr></thead><tbody>
+ <tr><td>ผม. 04/2570</td><td>ปรับปรุงถนนริมคลอง</td><td class="r">18.0</td><td><span class="tag">เปิดรับฟัง</span></td></tr>
+ <tr><td>ผม. 03/2570</td><td>ทางข้ามหน้าโรงเรียน</td><td class="r">2.6</td><td><span class="tag rev">อยู่ระหว่างพิจารณา</span></td></tr>
+ <tr><td>ผม. 02/2570</td><td>ที่จอดรถตลาดเช้า</td><td class="r">5.4</td><td><span class="tag closed">ปิดรับแล้ว</span></td></tr>
+ <tr><td>ผม. 01/2570</td><td>ศาลาริมน้ำท่าเรือเก่า</td><td class="r">1.1</td><td><span class="tag void">ยกเลิก</span></td></tr></tbody></table></div></div>
+ <div id="p2" role="tabpanel" aria-labelledby="t2" hidden style="padding:20px 24px"><p style="margin:0">เดือนธันวาคม 2569 ได้รับเรื่อง 7 เรื่อง ปิดรับแล้วทั้งหมด</p></div>
+ <div id="p3" role="tabpanel" aria-labelledby="t3" hidden style="padding:20px 24px"><div class="blank" aria-hidden="true"></div><div class="blank s" aria-hidden="true"></div><p style="margin:0">กำลังเปิดเอกสาร</p></div></div></section>
+
+<section><div class="two">
+ <div class="sheet empty" data-file="ผม. 00/2570"><svg viewBox="0 0 160 90" aria-hidden="true" fill="none" stroke="#1f3f72" stroke-width="2"><path d="M10 34L80 6l70 28zM20 38v36M50 38v36M110 38v36M140 38v36M4 82h152"/></svg><h3>ยังไม่มีเอกสารในเรื่องนี้</h3><p><a href="#reg">ดูโครงการทั้งหมด</a></p></div>
+ <div class="sheet" data-file="ผม. 08/2570" role="group" aria-label="สถานะการโหลด"><div class="blank" aria-hidden="true"></div><div class="blank s" aria-hidden="true"></div><p style="margin:0">กำลังเปิดเอกสาร</p></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>ข้อมูลสมมติ · เทศบาล วงเงิน และวันที่เป็นตัวอย่าง</span><span>หน้า 1 / 8</span></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><button class="x" type="button" id="cl" aria-label="ปิดหน้าต่าง">×</button>
+ <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg></span>
+ <h2 id="dt">ยืนยันการส่งความคิดเห็น</h2><p>ความคิดเห็นเรื่อง ผม. 04/2570 จะถูกลงทะเบียนและเปิดให้ดูเฉพาะเนื้อหา ไม่เปิดเผยชื่อ</p>
+ <menu><button class="btn" type="button" id="ok">ยืนยัน</button><button class="btn alt" type="button" id="no">ยกเลิก</button></menu></dialog>
+<script>
+const $=s=>document.querySelector(s),tabs=[...document.querySelectorAll('[role=tab]')],dlg=$('#dlg');
+function sel(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{const n=tabs.length,k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:n-1}[e.key];if(k!==undefined){e.preventDefault();sel((k+n)%n)}}});
+$('#menu').onclick=e=>{e.currentTarget.setAttribute('aria-expanded',$('#lk').classList.toggle('open'))};
+$('#open').onclick=()=>dlg.showModal();$('#cl').onclick=$('#no').onclick=()=>dlg.close();
+$('#ok').onclick=()=>{dlg.close();$('#toast').classList.add('on');$('#toast').scrollIntoView({block:'center'})};
+$('#send').onclick=()=>$('#eh').focus?.();$('#copy').onclick=()=>{const t=$('#toast');t.querySelector('h3').textContent='คัดลอกลิงก์แล้ว';t.querySelector('p').textContent='';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),5000)};
+</script>
+</body>
+</html>

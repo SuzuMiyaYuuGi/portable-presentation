@@ -1,0 +1,19 @@
+/* Pop-Up Book: tokens for any UI. Generated from implement/assets/templates/popupbook.html */
+:root {
+  --a1: #e4572e;
+  --a2: #2e86ab;
+  --a3: #f6c445;
+  --grad: linear-gradient(#e4572e,#e4572e);
+  --bg0: #fdf3df;
+  --bg1: #fff8e8;
+  --ink: #3a2b20;
+  --muted: #5b4333;
+  --line: rgba(58,43,32,.22);
+  --glass: #fff8e8;
+  --soft: #f5e7ce;
+  --slide-bg: #fdf3df;
+  --hdr-ink: #3a2b20;
+  --hdr-muted: #5b4333;
+  --sans: "Itim","Leelawadee UI",sans-serif;
+  --display: "Itim","Leelawadee UI",sans-serif;
+}

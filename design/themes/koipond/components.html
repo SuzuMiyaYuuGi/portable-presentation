@@ -1,0 +1,482 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สวนชาพักน้ำ · จองโต๊ะริมบ่อ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Taviraj:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#1f4a45;--bg1:#0f2b29;--ink:#f4efe4;--muted:#c9d8d0;--a1:#f6c28b;--a2:#e4572e;--a3:#f4efe4;--soft:#2f6b62;--line:rgba(244,239,228,.24);--display:"Gowun Batang","Taviraj",serif;--sans:"Taviraj","Leelawadee UI",serif}
+*{box-sizing:border-box}
+html{background:var(--bg0)}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--sans)}
+img{display:block;max-width:100%}
+a{color:var(--ink);text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--a1);outline-offset:3px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:min(1240px,calc(100% - 48px));margin:auto}
+.site-head{background:var(--bg1);border-bottom:1px solid var(--line)}
+.head-in{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:8px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.brand svg{width:28px;height:28px;color:var(--a1);flex:none}
+.brand b{display:block;font:700 15px/1.35 var(--display);letter-spacing:.05em;color:var(--ink)}
+.brand small{display:block;font:400 14px/1.4 var(--sans);color:var(--muted)}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+nav a{min-height:48px;display:inline-flex;align-items:center;padding:0 14px;color:var(--ink);text-decoration:none;font:400 15px/1.4 var(--sans)}
+nav a:hover{background:var(--soft)}
+nav a[aria-current=page]{font-weight:600;color:var(--a1);box-shadow:inset 0 -3px 0 var(--a1)}
+.hero{position:relative;min-height:580px;overflow:hidden;background:var(--bg0)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero-stone{position:absolute;left:clamp(20px,5vw,68px);bottom:26px;z-index:2;width:min(470px,calc(100% - 40px));padding:24px 26px;background:var(--bg1);border:1px solid var(--line);border-radius:28px 34px 26px 32px / 34px 26px 32px 28px;box-shadow:0 18px 30px rgba(4,20,18,.38)}
+.kicker{display:block;font:700 14px/1.45 var(--display);letter-spacing:.13em;color:var(--a1);text-transform:uppercase}
+h1{font:300 56px/1.34 var(--sans);letter-spacing:-.02em;margin:8px 0 10px;color:var(--ink)}
+.lead{margin:0 0 18px;font-size:18px;line-height:1.55;color:var(--ink)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:24px 0}
+.btn{min-height:48px;padding:0 20px;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);font:600 16px/1.4 var(--sans);display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{background:rgba(244,239,228,.12)}
+.btn.primary{background:var(--bg1);border-color:var(--bg1);color:var(--ink)}
+.btn.primary:hover{background:var(--bg0)}
+.btn.secondary{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn.text{border:0;background:transparent;min-height:48px;padding:0 6px;color:var(--a1);text-decoration:underline;text-decoration-color:var(--a1);text-decoration-thickness:1px;text-underline-offset:4px}
+.btn.text:hover{color:var(--ink);background:transparent}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--ink);cursor:not-allowed;transform:none}
+.section{padding:42px 0 18px}
+.pond-head{max-width:760px;margin:0 auto 12px;text-align:center}
+.pond-head h2{font:300 46px/1.34 var(--sans);letter-spacing:-.02em;margin:8px 0 8px}
+.pond-head p{margin:0;color:var(--muted);font-size:17px;line-height:1.6}
+.day-tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0 10px}
+.day-tab{min-height:48px;padding:0 22px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:600 15px/1.4 var(--sans)}
+.day-tab:hover{background:var(--soft)}
+.day-tab[aria-selected=true]{background:var(--bg1);border-color:var(--a1);color:var(--ink)}
+.day-panels{margin:0 0 18px;text-align:center;color:var(--muted);font-size:15px;line-height:1.5}
+.day-panels p{margin:0}
+.pond-stage{position:relative}
+.pond-frame{position:relative;overflow:hidden;aspect-ratio:16/9;background:var(--bg1);border:1px solid var(--line);border-radius:8px}
+.pond-frame>img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.feed-surface{position:absolute;inset:0;z-index:1;cursor:crosshair;touch-action:pan-y}
+.feed-surface:focus-visible{outline:4px solid var(--a1);outline-offset:-7px}
+.feed-point{position:absolute;left:62%;top:45%;width:28px;height:28px;margin:-14px 0 0 -14px;border:2px solid var(--a1);border-radius:50%;background:rgba(15,43,41,.55);box-shadow:0 0 0 4px rgba(15,43,41,.35);pointer-events:none}
+.feed-point.is-active{border-color:var(--ink);background:rgba(15,43,41,.75)}
+.feed-ripple{position:absolute;width:18px;height:18px;border:3px solid var(--a1);border-radius:50%;transform:translate(-50%,-50%);animation:kpRipple 1.2s ease-out forwards;pointer-events:none}
+.feed-pellets i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--a1);pointer-events:none}
+.feed-ripple.static{animation:none;opacity:.85;transform:translate(-50%,-50%) scale(3.2)}
+@keyframes kpRipple{from{transform:translate(-50%,-50%) scale(1);opacity:.9}to{transform:translate(-50%,-50%) scale(8);opacity:0}}
+.feed-hint{position:absolute;left:14px;top:14px;z-index:5;max-width:calc(100% - 28px);padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--bg1);color:var(--ink);font-size:14px;line-height:1.4;pointer-events:none}
+.seat-pad{position:absolute;left:var(--cx);top:var(--cy);width:var(--sz);aspect-ratio:1;transform:translate(-50%,-50%);z-index:3;padding:0;border:3px solid transparent;border-radius:50%;background:transparent;display:grid;place-items:center}
+.seat-pad:hover{border-color:rgba(246,194,139,.6)}
+.seat-pad[aria-pressed=true]{border-color:var(--a1);box-shadow:0 0 0 5px rgba(246,194,139,.28)}
+.seat-pad:disabled{cursor:not-allowed}
+.seat-pad:disabled:hover{border-color:transparent}
+.pad-tag{display:grid;justify-items:center;gap:0;padding:5px 9px;border:1px solid var(--a1);border-radius:14px;background:var(--bg1);color:var(--ink);font:600 14px/1.2 var(--sans);box-shadow:0 4px 10px rgba(4,20,18,.45)}
+.pad-tag small{display:block;font-size:13px;font-weight:400;line-height:1.2;color:var(--muted)}
+.seat-pad:disabled .pad-tag{border-color:var(--line)}
+.pond-loading{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(15,43,41,.9);color:var(--ink);font:600 16px/1.5 var(--sans)}
+.pond-loading .ripples{position:relative;width:64px;height:64px}
+.pond-loading .ripples i{position:absolute;inset:0;border:2px solid var(--a1);border-radius:50%;animation:kpPulse 1.5s ease-out infinite}
+.pond-loading .ripples i:nth-child(2){animation-delay:.35s}
+.pond-loading .ripples i:nth-child(3){animation-delay:.7s}
+@keyframes kpPulse{from{transform:scale(.3);opacity:.9}to{transform:scale(1.3);opacity:0}}
+.leaf-bill{position:absolute;left:-18px;bottom:-28px;z-index:6;width:372px;padding:42px 36px 40px;background:var(--bg1);clip-path:polygon(3% 10%,50% 0,97% 10%,100% 50%,97% 90%,50% 100%,3% 90%,0 50%);filter:drop-shadow(0 18px 24px rgba(4,20,18,.42));color:var(--ink)}
+.leaf-inner{position:relative;z-index:1}
+.leaf-bill .kicker{color:var(--a1)}
+.leaf-bill h2{font:300 28px/1.34 var(--sans);margin:4px 0 8px}
+.leaf-bill .leaf-empty{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--muted)}
+.bill-table{width:100%;border-collapse:collapse;font-size:15px}
+.bill-table th,.bill-table td{padding:7px 4px;text-align:left;border-bottom:1px solid var(--line);line-height:1.4}
+.bill-table th{font:700 13px/1.4 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bill-table th.num,.bill-table td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bill-table td.num{font-weight:600}
+.bill-table tfoot th,.bill-table tfoot td{border-bottom:0;padding-top:10px;color:var(--ink)}
+.bill-table tfoot th{font:600 15px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
+.bill-total{white-space:nowrap;font:600 20px/1.2 var(--display)}
+.bill-wait{white-space:nowrap;font-size:14px;color:var(--muted)}
+.bill-status{display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.bill-status::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--muted);flex:none}
+.bill-status[data-state=in]::before{background:var(--a1);border-color:var(--a1)}
+.seat-list{display:none}
+.stone-menu{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:48px 0 0}
+.stone-btn{min-height:68px;padding:10px 14px;border:2px solid transparent;border-radius:46% 54% 52% 48% / 50% 48% 52% 50%;background:var(--soft);color:var(--ink);font:600 15px/1.3 var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.stone-btn:hover{background:var(--bg1)}
+.stone-btn[aria-pressed=true]{background:var(--bg1);border-color:var(--a1)}
+.stone-btn small{font:400 14px/1.3 var(--sans);color:var(--ink);white-space:nowrap}
+.book-section{position:relative;margin-top:54px}
+.book-strip{height:240px;overflow:hidden;background:var(--bg1)}
+.book-strip img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.booking-stone{position:relative;z-index:2;max-width:760px;margin:-112px auto 0;padding:28px 32px 30px;background:var(--bg1);border:1px solid var(--line);border-radius:30px 38px 32px 36px / 36px 32px 38px 30px;box-shadow:0 18px 30px rgba(4,20,18,.42)}
+.booking-stone h2{font:300 42px/1.34 var(--sans);margin:8px 0 8px}
+.book-lead{margin:0 0 18px;color:var(--muted);font-size:17px;line-height:1.6}
+.booking-stone form{display:grid;gap:14px}
+.field label{display:block;font:600 15px/1.4 var(--sans);color:var(--ink);margin-bottom:5px}
+.input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg1);color:var(--ink);font:400 16px/1.5 var(--sans)}
+.input:hover{border-color:var(--ink)}
+.input::placeholder{color:var(--muted)}
+.input:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+.input[aria-invalid=true]{border:2px solid var(--ink);border-left:6px solid var(--a2);padding-left:12px}
+.help{font-size:14px;line-height:1.5;color:var(--muted);margin:4px 0 0}
+.error{font-size:14px;line-height:1.5;color:var(--ink);font-weight:600;margin:4px 0 0;padding-left:12px;border-left:4px solid var(--a2)}
+.success{font-size:14px;line-height:1.5;color:var(--ink);font-weight:600;margin:4px 0 0}
+.check-row{display:flex;align-items:center;gap:10px;min-height:48px;font-size:16px;line-height:1.5;color:var(--ink)}
+.check-row input{width:24px;height:24px;accent-color:var(--a1);flex:none}
+.recap{margin:4px 0 0;padding:10px 12px;border-left:3px solid var(--a1);background:rgba(47,107,98,.45);font-size:15px;line-height:1.5;color:var(--ink)}
+.booking-stone .actions{margin:10px 0 0}
+dialog{border:1px solid var(--line);border-radius:8px;padding:0;width:calc(100% - 32px);max-width:560px;background:var(--bg1);color:var(--ink);box-shadow:0 18px 54px rgba(4,20,18,.62)}
+dialog::backdrop{background:rgba(4,20,18,.68)}
+.dialog-in{padding:28px 30px 26px;border-top:3px solid var(--a1)}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.dialog-close{min-width:44px;min-height:44px;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);font:600 22px/1 var(--sans)}
+dialog h2{font:300 34px/1.34 var(--sans);margin:8px 0 8px}
+.dialog-route{margin:0 0 12px;color:var(--muted);font-size:16px;line-height:1.55}
+.dialog-list{list-style:none;margin:0 0 18px;padding:0}
+.dialog-list li{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+.dialog-list b{font-weight:600;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;max-width:380px;padding:13px 18px;background:var(--bg1);border:1px solid var(--line);border-left:4px solid var(--a1);border-radius:8px;color:var(--ink);font-size:15px;line-height:1.5;box-shadow:0 10px 24px rgba(4,20,18,.5)}
+.site-foot{margin-top:46px;padding:24px 0 38px;background:var(--bg1);border-top:1px solid var(--line)}
+.site-foot p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+@media(max-width:980px){.stone-menu{grid-template-columns:repeat(2,1fr)}.leaf-bill{left:-6px;width:336px;padding:38px 32px 36px}.booking-stone{margin-top:-74px}}
+@media(max-width:820px){.seat-pad{display:none}.seat-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.seat-btn{min-height:52px;padding:8px 12px;border:2px solid transparent;border-radius:999px;background:var(--soft);color:var(--ink);font:600 15px/1.35 var(--sans);display:flex;align-items:center;justify-content:space-between;gap:8px}.seat-btn[aria-pressed=true]{background:var(--bg1);border-color:var(--a1)}.seat-btn:disabled{background:var(--bg1);color:var(--muted);cursor:not-allowed}.leaf-bill{position:relative;left:auto;bottom:auto;width:auto;margin:14px 0 0;padding:26px 24px 22px;clip-path:none;border:1px solid var(--line);border-radius:26px}.pond-stage{display:flex;flex-direction:column}.stone-menu{margin-top:18px}}
+@media(max-width:720px){.wrap{width:min(1240px,calc(100% - 32px))}.head-in{min-height:56px}.hero{min-height:520px}.hero-stone{left:16px;bottom:16px;width:calc(100% - 32px);padding:20px 20px}h1{font-size:44px}.lead{font-size:16px}.pond-head h2{font-size:34px}.booking-stone{margin:-52px auto 0;padding:24px 20px 24px}.book-strip{height:170px}.booking-stone h2{font-size:34px}.toast{left:12px;right:12px;bottom:12px;max-width:none;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="สวนชาพักน้ำ หน้าแรก">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8c4.8 0 8.3 3.7 8.3 8.2 0 5.4-4.5 9.7-8.3 10.2C8.2 20.7 3.7 16.4 3.7 11 3.7 6.5 7.2 2.8 12 2.8Zm0 2.3c-3 0-5.4 2.6-5.4 5.9 0 3.9 3.1 7.4 5.4 8 2.3-.6 5.4-4.1 5.4-8 0-3.3-2.4-5.9-5.4-5.9Zm-3.6 1.4c1.9 2.6 3.2 5.3 3.2 8.9 0 2.2-.5 4.1-1.3 5.6 2.3-1.7 4.4-4.7 4.4-8.1 0-2.6-.7-4.8-2-6.5-1.4-.2-2.8-.2-4.3.1Z"/></svg>
+      <span><b>สวนชาพักน้ำ</b><small>จองโต๊ะริมบ่อ · เปิด 09:00–18:00</small></span>
+    </a>
+    <nav aria-label="เมนูหลัก">
+      <a href="#pond" aria-current="page">จองโต๊ะ</a>
+      <a href="#book">ข้อมูลการจอง</a>
+      <a href="#top">หน้าแรก</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <img src="assets/canvas-01-s1.webp" width="1280" height="720" alt="บ่อน้ำสีเขียวเข้มมองจากด้านบน มีปลาคาร์ปสองตัวว่ายวนและใบบัวสี่ใบ">
+    <div class="hero-stone">
+      <span class="kicker">STILLWATER TEA GARDEN</span>
+      <h1 id="hero-title">จองโต๊ะริมบ่อ</h1>
+      <p class="lead">เลือกใบบัวเป็นที่นั่ง หินเป็นเมนูชา แล้วปล่อยให้บ่ายไหลไปอย่างช้า ๆ</p>
+      <div class="actions">
+        <a class="btn primary" href="#pond">เลือกโต๊ะในบ่อ</a>
+        <a class="btn secondary" href="#book">กรอกข้อมูลจอง</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="pond" aria-labelledby="pond-title">
+    <div class="pond-head">
+      <span class="kicker">POND / SEATS &amp; MENU</span>
+      <h2 id="pond-title">ใบบัวคือที่นั่ง หินคือเมนู</h2>
+      <p>เลือกวันจากวงน้ำด้านล่าง แตะใบบัวที่ว่างเพื่อเลือกโต๊ะ และสะสมเมนูจากหินริมฝั่งลงในใบชา</p>
+    </div>
+    <div class="day-tabs" role="tablist" aria-label="เลือกวันที่เข้าสวน">
+      <button class="day-tab" type="button" role="tab" id="tab-today" aria-selected="true" aria-controls="panel-today" tabindex="0">วันนี้</button>
+      <button class="day-tab" type="button" role="tab" id="tab-tomorrow" aria-selected="false" aria-controls="panel-tomorrow" tabindex="-1">พรุ่งนี้</button>
+      <button class="day-tab" type="button" role="tab" id="tab-saturday" aria-selected="false" aria-controls="panel-saturday" tabindex="-1">เสาร์นี้</button>
+    </div>
+    <div class="day-panels">
+      <div role="tabpanel" id="panel-today" aria-labelledby="tab-today"><p>วันนี้ · เหลือ 3 ใบบัว · เปิด 09:00–18:00</p></div>
+      <div role="tabpanel" id="panel-tomorrow" aria-labelledby="tab-tomorrow" hidden><p>พรุ่งนี้ · เหลือ 2 ใบบัว · เปิด 09:00–18:00</p></div>
+      <div role="tabpanel" id="panel-saturday" aria-labelledby="tab-saturday" hidden><p>เสาร์นี้ · เหลือ 2 ใบบัว · เปิด 09:00–19:00</p></div>
+    </div>
+
+    <div class="pond-stage">
+      <div class="pond-frame" id="pondFrame">
+        <img src="assets/canvas-02-s2.webp" width="1280" height="720" alt="บ่อน้ำมุมสูงมีปลาคาร์ปสามตัวและใบบัวสี่ใบต่างขนาด">
+        <div class="feed-surface" id="feedSurface" tabindex="0" role="group" aria-label="พื้นผิวสระสำหรับโปรยอาหารปลา ใช้ปุ่มลูกศรเพื่อเลื่อนจุดอาหาร แล้วกด Enter หรือ Space เพื่อโปรยอาหาร"><span class="feed-point" id="feedPoint" aria-hidden="true"></span></div>
+        <span class="feed-hint">กดบนผิวน้ำ หรือโฟกัสแล้วใช้ลูกศร + Enter เพื่อโปรยอาหารปลา</span>
+        <button class="seat-pad" type="button" data-seat="A1" aria-pressed="false" aria-label="ใบบัว A1 ริมน้ำ ว่าง" style="--cx:63.44%;--cy:49.44%;--sz:26%"><span class="pad-tag"><b class="st-code">A1</b><small class="st-label">ว่าง</small></span></button>
+        <button class="seat-pad" type="button" data-seat="A2" aria-pressed="false" aria-label="ใบบัว A2 ใต้ต้นไม้ ว่าง" style="--cx:86.72%;--cy:33.06%;--sz:21%"><span class="pad-tag"><b class="st-code">A2</b><small class="st-label">ว่าง</small></span></button>
+        <button class="seat-pad" type="button" data-seat="B1" aria-pressed="false" aria-label="ใบบัว B1 กลางบ่อ ว่าง" style="--cx:85.63%;--cy:74.44%;--sz:14.5%"><span class="pad-tag"><b class="st-code">B1</b><small class="st-label">ว่าง</small></span></button>
+        <button class="seat-pad" type="button" data-seat="B2" aria-pressed="false" aria-label="ใบบัว B2 ริมหิน ว่าง" style="--cx:45.47%;--cy:77.08%;--sz:12%"><span class="pad-tag"><b class="st-code">B2</b><small class="st-label">ว่าง</small></span></button>
+        <div class="pond-loading" id="pondLoading" hidden aria-live="polite"><div class="ripples" aria-hidden="true"><i></i><i></i><i></i></div><span>กำลังตรวจใบบัวว่าง</span></div>
+      </div>
+      <div class="seat-list" id="seatList" aria-label="รายการที่นั่งในบ่อ">
+        <button class="seat-btn" type="button" data-seat="A1" aria-pressed="false"><span><b>A1</b> · ริมน้ำ</span><span class="st-label">ว่าง</span></button>
+        <button class="seat-btn" type="button" data-seat="A2" aria-pressed="false"><span><b>A2</b> · ใต้ต้นไม้</span><span class="st-label">ว่าง</span></button>
+        <button class="seat-btn" type="button" data-seat="B1" aria-pressed="false"><span><b>B1</b> · กลางบ่อ</span><span class="st-label">ว่าง</span></button>
+        <button class="seat-btn" type="button" data-seat="B2" aria-pressed="false"><span><b>B2</b> · ริมหิน</span><span class="st-label">ว่าง</span></button>
+      </div>
+      <aside class="leaf-bill" id="billLeaf" aria-label="ใบชำระเงิน">
+        <div class="leaf-inner">
+          <span class="kicker">LEAF BILL</span>
+          <h2>ใบชา</h2>
+          <p class="leaf-empty" id="billEmpty">ยังไม่มีรายการในใบชา · เลือกหินเมนูหรือโปรยอาหารปลา</p>
+          <table class="bill-table">
+            <caption class="sr-only">รายการชาและขนมในใบชา</caption>
+            <thead><tr><th>รายการ</th><th class="num">จำนวน</th><th class="num">ราคา</th><th>สถานะ</th></tr></thead>
+            <tbody>
+              <tr data-item="hot"><td>ชาเขียวร้อน</td><td class="num" data-qty>0</td><td class="num">฿60</td><td><span class="bill-status" data-state="out"><span data-status>ยังไม่เลือก</span></span></td></tr>
+              <tr data-item="iced"><td>ชาเขียวเย็น</td><td class="num" data-qty>0</td><td class="num">฿65</td><td><span class="bill-status" data-state="out"><span data-status>ยังไม่เลือก</span></span></td></tr>
+              <tr data-item="snack"><td>ขนมงาดำ</td><td class="num" data-qty>0</td><td class="num">฿45</td><td><span class="bill-status" data-state="out"><span data-status>ยังไม่เลือก</span></span></td></tr>
+              <tr data-item="feed"><td>อาหารปลา</td><td class="num" data-qty>0</td><td class="num">฿20</td><td><span class="bill-status" data-state="out"><span data-status>ยังไม่เลือก</span></span></td></tr>
+            </tbody>
+            <tfoot><tr><th colspan="2">รวม</th><td class="num bill-total" id="billTotal">฿0</td><td class="bill-wait" id="billWait">ยังไม่เริ่มชง</td></tr></tfoot>
+          </table>
+        </div>
+      </aside>
+    </div>
+
+    <div class="stone-menu" id="stoneMenu" aria-label="หินเมนูชาและขนม">
+      <button class="stone-btn" type="button" data-item="hot" aria-pressed="false">ชาเขียวร้อน<small>฿60</small></button>
+      <button class="stone-btn" type="button" data-item="iced" aria-pressed="false">ชาเขียวเย็น<small>฿65</small></button>
+      <button class="stone-btn" type="button" data-item="snack" aria-pressed="false">ขนมงาดำ<small>฿45</small></button>
+      <button class="stone-btn" type="button" data-item="feed" aria-pressed="false">อาหารปลา<small>฿20</small></button>
+    </div>
+  </section>
+
+  <section class="book-section" id="book" aria-labelledby="book-title">
+    <div class="book-strip"><img src="assets/canvas-08-s8.webp" width="1280" height="720" alt="ใบบัวใบเดียวกลางผิวน้ำสีเขียวเข้มพร้อมวงน้ำ"></div>
+    <div class="wrap">
+      <div class="booking-stone">
+        <span class="kicker">TABLE / BOOKING</span>
+        <h2 id="book-title">จองโต๊ะริมบ่อ</h2>
+        <p class="book-lead">เลือกใบบัวและเมนูด้านบน แล้วกรอกข้อมูลเพื่อยืนยันรอบชา ระบบจะเก็บใบชาไว้ให้ในใบจอง</p>
+        <form id="bookingForm" novalidate>
+          <div class="field">
+            <label for="guestName">ชื่อผู้จอง</label>
+            <input class="input" id="guestName" type="text" placeholder="เช่น คุณน้ำ" aria-describedby="nameHelp">
+            <p class="help" id="nameHelp">ชื่อนี้จะเขียนบนป้ายหินหน้าศาลา</p>
+          </div>
+          <div class="field">
+            <label for="guestPhone">เบอร์โทรติดต่อ</label>
+            <input class="input" id="guestPhone" type="text" value="08" aria-invalid="true" aria-describedby="phoneError">
+            <p class="error" id="phoneError">ไม่ผ่าน · ต้องกรอกเบอร์ให้ครบ 10 หลักก่อนยืนยัน</p>
+          </div>
+          <div class="field">
+            <label for="guestCount">จำนวนแขก</label>
+            <select class="input" id="guestCount">
+              <option>1 ท่าน</option>
+              <option>2 ท่าน</option>
+              <option>3 ท่าน</option>
+              <option>4 ท่าน</option>
+            </select>
+          </div>
+          <label class="check-row" for="quietSeat"><input type="checkbox" id="quietSeat"><span>ขอนั่งโซนเงียบ</span></label>
+          <p class="recap" id="bookingRecap">ยังไม่ได้เลือกที่นั่ง · ยังไม่มีรายการในใบชา</p>
+          <div class="actions">
+            <button class="btn primary" id="confirmBooking" type="button" disabled>ยืนยันการจอง</button>
+            <button class="btn secondary" id="checkForm" type="button">ตรวจข้อมูล</button>
+            <button class="btn text" id="clearForm" type="button">ล้างข้อมูล</button>
+          </div>
+          <p class="help" id="payHelp">ตรวจเบอร์โทรและเลือกที่นั่งก่อนยืนยัน</p>
+        </form>
+        <div class="actions">
+          <button class="btn secondary" id="openBookingDialog" type="button">ดูใบจองและเส้นทาง</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="bookingDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-in">
+    <div class="dialog-head"><span class="kicker">LEAF BILL</span><button class="dialog-close" id="closeDialog" type="button" aria-label="ปิดใบจอง">×</button></div>
+    <h2 id="dialogTitle">ใบจองและเส้นทาง</h2>
+    <ul class="dialog-list">
+      <li><span>ที่นั่ง</span><b id="dialogSeat">ยังไม่ได้เลือก</b></li>
+      <li><span>ใบชา</span><b id="dialogItems">ยังไม่มีรายการ</b></li>
+      <li><span>ยอดรวม</span><b id="dialogTotal">฿0</b></li>
+    </ul>
+    <p class="dialog-route" id="dialogRoute">เดินจากประตูสวน 40 เมตร ถึงศาลาริมบ่อ · นำเบอร์โทรมาที่ประตูเพื่อรับโต๊ะ</p>
+    <div class="actions">
+      <button class="btn primary" id="dialogConfirm" type="button">เข้าใจแล้ว</button>
+      <button class="btn secondary" id="closeDialog2" type="button">ปิด</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<p id="liveAnnounce" class="sr-only" role="status" aria-live="polite"></p>
+
+<footer class="site-foot">
+  <div class="wrap"><p>สวนชาพักน้ำ · พื้นที่และตัวเลขทั้งหมดเป็นตัวอย่างสำหรับสาธิต · เปิด 09:00–18:00</p></div>
+</footer>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const DAY_SEATS={
+    today:{A1:true,A2:true,B1:false,B2:true},
+    tomorrow:{A1:true,A2:false,B1:true,B2:false},
+    saturday:{A1:false,A2:true,B1:false,B2:true}
+  };
+  const SEAT_NAMES={A1:'ริมน้ำ',A2:'ใต้ต้นไม้',B1:'กลางบ่อ',B2:'ริมหิน'};
+  const MENU={hot:{name:'ชาเขียวร้อน',price:60},iced:{name:'ชาเขียวเย็น',price:65},snack:{name:'ขนมงาดำ',price:45},feed:{name:'อาหารปลา',price:20}};
+  let activeDay='today',selectedSeat=null,phoneOk=false,toastTimer=0;
+  const selected=new Set();
+  const feedSurface=$('feedSurface'),feedPoint=$('feedPoint'),pondFrame=$('pondFrame'),pondLoading=$('pondLoading');
+  let fx=.62,fy=.45;
+
+  function seatButtons(){return [...document.querySelectorAll('[data-seat]')]}
+  function syncSeats(){
+    seatButtons().forEach(btn=>{
+      const id=btn.dataset.seat,free=DAY_SEATS[activeDay][id],picked=selectedSeat===id;
+      btn.disabled=!free;
+      btn.setAttribute('aria-pressed',String(picked));
+      btn.setAttribute('aria-label','ใบบัว '+id+' '+SEAT_NAMES[id]+' '+(free?'ว่าง':'เต็ม'));
+      const label=btn.querySelector('.st-label'); if(label)label.textContent=free?'ว่าง':'เต็ม';
+    });
+  }
+  function billSummary(){
+    const total=[...selected].reduce((n,id)=>n+MENU[id].price,0);
+    const teas=['hot','iced'].filter(id=>selected.has(id)).length;
+    const wait=teas?4+teas*2+(selected.has('snack')?2:0)+(selected.has('feed')?1:0):0;
+    return {total,wait,count:selected.size};
+  }
+  function updateBill(){
+    const sum=billSummary();
+    document.querySelectorAll('.bill-table tbody tr').forEach(row=>{
+      const id=row.dataset.item,on=selected.has(id);
+      row.querySelector('[data-qty]').textContent=on?'1':'0';
+      row.querySelector('[data-status]').textContent=on?'ในบิล':'ยังไม่เลือก';
+      row.querySelector('.bill-status').dataset.state=on?'in':'out';
+    });
+    $('billTotal').textContent='฿'+sum.total;
+    $('billWait').textContent=sum.count===0?'ยังไม่เริ่มชง':(sum.wait?'ชง '+sum.wait+' นาที':'พร้อมเสิร์ฟ');
+    $('billEmpty').hidden=sum.count>0;
+    document.querySelectorAll('.stone-btn').forEach(b=>b.setAttribute('aria-pressed',String(selected.has(b.dataset.item))));
+    const seatText=selectedSeat?'โต๊ะ '+selectedSeat+' · '+SEAT_NAMES[selectedSeat]:'ยังไม่ได้เลือกที่นั่ง';
+    $('bookingRecap').textContent=seatText+' · '+(sum.count?'ใบชา '+sum.count+' รายการ รวม ฿'+sum.total:'ยังไม่มีรายการในใบชา');
+    updateBookingButton();
+  }
+  function updateBookingButton(){
+    $('confirmBooking').disabled=!(phoneOk&&selectedSeat);
+    $('payHelp').textContent=(phoneOk&&selectedSeat)?'ข้อมูลพร้อมยืนยันแล้ว':'ตรวจเบอร์โทรและเลือกที่นั่งก่อนยืนยัน';
+  }
+  function announce(msg){$('liveAnnounce').textContent=msg}
+  function showToast(msg){const t=$('toast');clearTimeout(toastTimer);t.textContent=msg;t.hidden=false;toastTimer=setTimeout(()=>{t.hidden=true},4800)}
+  $('toast').addEventListener('mouseenter',()=>clearTimeout(toastTimer));
+  $('toast').addEventListener('mouseleave',()=>{toastTimer=setTimeout(()=>$('toast').hidden=true,2200)});
+
+  seatButtons().forEach(btn=>btn.addEventListener('click',()=>{
+    if(btn.disabled)return;
+    const id=btn.dataset.seat;
+    selectedSeat=selectedSeat===id?null:id;
+    syncSeats();updateBill();
+    const msg=selectedSeat?'เลือกโต๊ะ '+id+' '+SEAT_NAMES[id]:'ยกเลิกโต๊ะที่เลือก';
+    announce(msg);if(selectedSeat)showToast(msg);
+  }));
+
+  const tabs=[...document.querySelectorAll('[role=tab]')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+  function setActiveTab(i,announceLoading){
+    tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1;panels[j].hidden=j!==i});
+    activeDay=['today','tomorrow','saturday'][i];
+    if(selectedSeat && !DAY_SEATS[activeDay][selectedSeat]){selectedSeat=null;showToast('ใบบัวที่เลือกเต็มในวันนี้ เลือกใบบัวอื่น')}
+    if(announceLoading){
+      pondLoading.hidden=false;pondFrame.setAttribute('aria-busy','true');
+      setTimeout(()=>{pondLoading.hidden=true;pondFrame.setAttribute('aria-busy','false');syncSeats();updateBill()},650);
+    }else{syncSeats();updateBill()}
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>setActiveTab(i,true));
+    t.addEventListener('keydown',e=>{
+      let j=-1;
+      if(e.key==='ArrowRight')j=(i+1)%tabs.length;
+      else if(e.key==='ArrowLeft')j=(i+tabs.length-1)%tabs.length;
+      else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;
+      if(j>=0){e.preventDefault();tabs[j].focus();setActiveTab(j,true)}
+    });
+  });
+
+  document.querySelectorAll('.stone-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    const id=btn.dataset.item;
+    if(selected.has(id)){selected.delete(id);showToast('นำ '+MENU[id].name+' ออกจากใบชา')}
+    else{selected.add(id);showToast('เพิ่ม '+MENU[id].name+' ลงใบชาแล้ว');if(id==='feed')dropFeed(true)}
+    updateBill();
+  }));
+
+  function updateFeedPoint(){feedPoint.style.left=(fx*100)+'%';feedPoint.style.top=(fy*100)+'%'}
+  function spawnFeedEffects(){
+    if(feedSurface.querySelector('.feed-ripple'))return;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const x=fx*100,y=fy*100;
+    const ring=document.createElement('span');ring.className='feed-ripple'+(reduced?' static':'');ring.style.left=x+'%';ring.style.top=y+'%';feedSurface.appendChild(ring);
+    const pellets=document.createElement('span');pellets.className='feed-pellets';
+    for(let i=0;i<14;i++){const a=i*2.399,r=10+Math.sqrt(i)*7;const p=document.createElement('i');p.style.left='calc('+x+'% + '+Math.cos(a)*r+'px)';p.style.top='calc('+y+'% + '+Math.sin(a)*r*.72+'px)';pellets.appendChild(p)}
+    feedSurface.appendChild(pellets);
+    setTimeout(()=>{ring.remove();pellets.remove()},1250);
+  }
+  function dropFeed(quiet){
+    selected.add('feed');
+    updateBill();
+    spawnFeedEffects();
+    feedPoint.classList.add('is-active');
+    setTimeout(()=>feedPoint.classList.remove('is-active'),900);
+    const msg='โปรยอาหารปลาแล้ว · ปลาว่ายเข้ามารวมและเพิ่มอาหารปลาลงใบชา';
+    announce(msg);if(!quiet)showToast(msg);
+  }
+  function clamp01(v){return Math.max(0,Math.min(1,v))}
+  function setFeedFromEvent(e){
+    const r=feedSurface.getBoundingClientRect();
+    if(!r.width||!r.height)return;
+    fx=clamp01((e.clientX-r.left)/r.width);fy=clamp01((e.clientY-r.top)/r.height);
+    updateFeedPoint();dropFeed(false);
+  }
+  feedSurface.addEventListener('click',setFeedFromEvent);
+  feedSurface.addEventListener('keydown',e=>{
+    const dx=48/758,dy=48/522;
+    if(e.key==='ArrowLeft'){fx=clamp01(fx-dx)}
+    else if(e.key==='ArrowRight'){fx=clamp01(fx+dx)}
+    else if(e.key==='ArrowUp'){fy=clamp01(fy-dy)}
+    else if(e.key==='ArrowDown'){fy=clamp01(fy+dy)}
+    else if(e.key==='Home'){fx=0}
+    else if(e.key==='End'){fx=1}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();dropFeed(false);return}
+    else{return}
+    e.preventDefault();updateFeedPoint();announce('จุดโปรยอาหารอยู่ที่ '+Math.round(fx*100)+' เปอร์เซ็นต์จากซ้าย');
+  });
+
+  const phone=$('guestPhone'),phoneError=$('phoneError');
+  function checkPhone(){
+    phoneOk=/^0\d{9}$/.test(phone.value.trim());
+    if(phoneOk){
+      phone.removeAttribute('aria-invalid');phoneError.className='success';phoneError.textContent='ผ่าน · เบอร์ติดต่อพร้อมยืนยัน';
+    }else{
+      phone.setAttribute('aria-invalid','true');phoneError.className='error';phoneError.textContent='ไม่ผ่าน · ต้องกรอกเบอร์ให้ครบ 10 หลักก่อนยืนยัน';
+    }
+    updateBookingButton();
+    return phoneOk;
+  }
+  $('checkForm').addEventListener('click',()=>{
+    const ok=checkPhone();
+    if(ok&&!selectedSeat){showToast('ยังไม่ได้เลือกใบบัว · แตะใบบัวที่ว่างด้านบนก่อน');announce('ยังไม่ได้เลือกที่นั่ง')}
+    else if(ok){showToast('ข้อมูลพร้อมยืนยันแล้ว')}
+  });
+  $('clearForm').addEventListener('click',()=>{
+    $('guestName').value='';phone.value='08';phoneOk=false;phone.setAttribute('aria-invalid','true');phoneError.className='error';phoneError.textContent='ไม่ผ่าน · ต้องกรอกเบอร์ให้ครบ 10 หลักก่อนยืนยัน';
+    $('guestCount').selectedIndex=0;$('quietSeat').checked=false;updateBookingButton();showToast('ล้างข้อมูลในแบบฟอร์มแล้ว');
+  });
+  $('confirmBooking').addEventListener('click',()=>{
+    checkPhone();if(!(phoneOk&&selectedSeat))return;
+    const sum=billSummary();
+    showToast('จองโต๊ะ '+selectedSeat+' แล้ว · '+(sum.count?'ใบชา '+sum.count+' รายการ รวม ฿'+sum.total:'ยังไม่ได้สั่งชา'));
+    announce('จองโต๊ะ '+selectedSeat+' '+SEAT_NAMES[selectedSeat]+' สำเร็จ');
+  });
+  function fillDialog(){
+    const sum=billSummary();
+    $('dialogSeat').textContent=selectedSeat?'โต๊ะ '+selectedSeat+' · '+SEAT_NAMES[selectedSeat]:'ยังไม่ได้เลือก';
+    $('dialogItems').textContent=sum.count?[...selected].map(id=>MENU[id].name).join(' · '):'ยังไม่มีรายการ';
+    $('dialogTotal').textContent='฿'+sum.total;
+  }
+  $('openBookingDialog').addEventListener('click',()=>{fillDialog();$('bookingDialog').showModal()});
+  $('closeDialog').addEventListener('click',()=>$('bookingDialog').close());
+  $('closeDialog2').addEventListener('click',()=>$('bookingDialog').close());
+  $('dialogConfirm').addEventListener('click',()=>$('bookingDialog').close());
+
+  updateFeedPoint();setActiveTab(0,false);
+})();
+</script>
+</body>
+</html>

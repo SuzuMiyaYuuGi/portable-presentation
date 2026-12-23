@@ -1,0 +1,23 @@
+/* Public Notice: tokens for any UI. Generated from implement/assets/templates/publicpr.html */
+:root {
+  --a1: #0b5cab;
+  --a2: #ffd34d;
+  --a3: #18a0a8;
+  --grad: linear-gradient(90deg,#ffd34d,#ffd34d);
+  --bg0: #f5f9ff;
+  --bg1: #ffffff;
+  --ink: #0a2a55;
+  --muted: #3d5577;
+  --line: #c9d8ec;
+  --glass: #ffffff;
+  --soft: #e6effa;
+  --on-a1: #ffffff;
+  --slide-bg: #f5f9ff;
+  --th-ink: #ffffff;
+  --media-r: 0px;
+  --pu-rule: #0b5cab;
+  --pu-acc: #0b5cab;
+  --pu-zebra: #e6effa;
+  --sans: "Lexend","K2D","Leelawadee UI",Tahoma,sans-serif;
+  --display: "Lexend","K2D","Leelawadee UI",sans-serif;
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison Soir จองโต๊ะและเมนูค่ำ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Maitree:wght@300;400;500;600;700&display=swap">
+<style>
+:root{--a1:#d5ad64;--a2:#f1dfbf;--a3:#9a5b35;--grad:linear-gradient(90deg,#d5ad64,#d5ad64);--bg0:#0c0b09;--bg1:#14120f;--ink:#f5eee2;--muted:#d4c6b0;--line:#4a4031;--glass:#14120f;--soft:#292319;--on-a1:#15110b;--slide-bg:#0c0b09;--media-r:0;--th-ink:#15110b;--bn-gold:#d5ad64;--bn-dot:#8a7348;--bn-zebra:transparent;--sans:"Fraunces","Maitree","Leelawadee UI",serif;--display:"Fraunces","Maitree","Noto Serif Thai",serif;--thai:"Maitree","Noto Serif Thai",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#0c0b09;color:var(--ink);font:400 18px/1.55 var(--thai)}
+.card{--ink:#1c1812;--muted:#4a4033;--line:#cbbb9d;--bn-gold:#6c4716;--bn-dot:#a08a62;--bn-zebra:#ece2cf;background:#f4ecdc;color:var(--ink)}
+.in{max-width:760px;margin:0 auto;padding:0 22px}
+.wide{max-width:1100px;margin:0 auto;padding:0 22px}
+a{color:inherit}
+:is(a,button,input,select,[role=tab],summary):focus-visible{outline:2px solid var(--bn-gold);outline-offset:4px}
+.line3{height:3px;background:#d5ad64}
+.bar{border-bottom:1px solid var(--line);background:#0c0b09}
+.bar .wide{display:flex;align-items:center;gap:34px;min-height:72px;flex-wrap:wrap}
+.ring{display:grid;place-items:center;flex:none;width:30px;height:30px;border:1px solid var(--bn-gold);border-radius:50%;color:var(--bn-gold);font:600 11px/1 Fraunces,serif}
+.name{font:600 18px/1.4 Fraunces,serif;color:#f5eee2}
+.bar nav{margin:0 auto 0 0}.bar ul{display:flex;gap:34px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.bar nav a{display:inline-flex;align-items:center;min-height:72px;font:600 16px/1.5 var(--thai);color:#d4c6b0;text-decoration:none;border-bottom:3px solid transparent}
+.bar nav a:hover{color:#f5eee2}.bar nav a[aria-current=page]{color:#f5eee2;border-bottom-color:#d5ad64}
+.lead{display:flex;align-items:center;gap:14px;font:600 13px/1.5 Fraunces,"Maitree",serif;letter-spacing:.06em;color:var(--bn-gold);margin:0 0 10px}
+.lead::before{content:"";width:36px;height:1px;background:var(--bn-gold)}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(12,11,9,.84);z-index:-1}
+.cover{position:relative;z-index:1;padding:96px 22px 80px}
+.hero-credit{position:absolute;right:16px;bottom:12px;z-index:3;max-width:calc(100% - 32px);padding:5px 9px;background:rgba(10,9,7,.92);color:#fff;font:600 13px/1.5 var(--thai);text-decoration:underline;text-underline-offset:3px}
+.cover h1{font:600 clamp(36px,6vw,62px)/1.34 var(--thai);margin:0 0 20px;max-width:15em}
+.cover p{margin:0;max-width:34em;font-size:20px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:1.35fr 1fr 1fr;margin-top:48px;border-top:1px solid rgba(255,255,255,.4)}
+.facts div{padding:14px 12px 0 0}.facts b{display:block;font:600 13px/1.5 Fraunces,serif;color:#e6c27f}.facts span{font-size:19px;color:#fff}
+.act{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:36px}
+section{padding:80px 0}
+h2{font:600 30px/1.34 var(--thai);margin:0 0 10px}
+.ctx{margin:0 0 26px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid transparent;border-radius:0;background:#d5ad64;color:#0c0b09;font:600 17px/1.5 var(--thai);cursor:pointer}
+.btn:hover{background:#f1dfbf}.btn:active{background:#e6c27f}.btn:disabled{background:#292319;color:#d4c6b0;cursor:not-allowed}
+.card .btn{background:#6c4716;color:#f4ecdc}.card .btn:hover{background:#4a3010}.card .btn:active{background:#1c1812}.card .btn:disabled{background:#ece2cf;color:#4a4033}
+.btn.sec,.card .btn.sec{background:transparent;color:var(--bn-gold);border-color:var(--bn-gold)}
+.btn.sec:hover,.card .btn.sec:hover{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.sec:active,.card .btn.sec:active{background:transparent;box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.sec:disabled,.card .btn.sec:disabled{background:transparent;border-color:var(--line);color:var(--muted)}
+.btn.txt,.card .btn.txt{background:none;color:var(--ink);padding:0 6px;border:0;border-bottom:2px dotted var(--bn-gold)}
+.btn.txt:hover,.card .btn.txt:hover{background:none;border-bottom-style:solid}.btn.txt:active,.card .btn.txt:active{background:none;color:var(--bn-gold)}
+.btn.txt:disabled,.card .btn.txt:disabled{background:none;color:var(--muted);border-bottom:0}
+.menu{list-style:none;margin:0;padding:0}
+.menu li{padding:12px 0;border-top:1px solid var(--line)}.menu li:last-child{border-bottom:1px solid var(--line)}
+.dish{display:flex;align-items:baseline;gap:14px;color:inherit;text-decoration:none;font:600 25px/1.4 var(--thai)}
+.dish i{flex:1;min-width:30px;border-bottom:2px dotted var(--bn-dot);transform:translateY(-6px)}
+.dish b{font-family:Fraunces,serif;color:var(--bn-gold)}
+.dish:hover i{border-color:var(--bn-gold)}.dish:hover span{text-decoration:underline 1px;text-underline-offset:6px}
+.menu p{margin:4px 0 0;color:var(--muted);font-size:18px}
+.note{padding:2px 0 2px 18px;border-left:3px solid var(--bn-gold);font:600 18px/1.55 var(--thai);margin-top:26px}
+.book{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+.f label{display:block;font:600 16px/1.5 var(--thai);margin-bottom:2px}
+.f .h{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.field{width:100%;min-height:48px;padding:0;border:0;border-bottom:1px solid var(--bn-gold);border-radius:0;background:none;color:var(--ink);font:400 18px/1.5 var(--thai)}
+.field:focus{border-bottom-width:3px}
+.f.err .field{border-bottom:3px solid #8f2f1c}.f.err .h{color:#8f2f1c;font-weight:600}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:20px}.chk input{width:24px;height:24px;accent-color:#6c4716}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{background:#1c1812;color:#f5eee2;font:600 15.5px/1.5 var(--thai);text-align:left;padding:11px 16px}
+td{padding:11px 16px;border-bottom:1px solid #cbbb9d;font-size:17.5px;line-height:1.5}
+tbody tr:nth-child(odd){background:#ece2cf}td:first-child{font:600 22px/1.4 Fraunces,serif;color:#6c4716}
+td:last-child{font:600 22px/1.4 Fraunces,serif;color:#6c4716;text-align:right}th:last-child{text-align:right}
+.mk{display:inline-block;width:10px;height:10px;margin-right:10px;border:1px solid #6c4716;border-radius:50%;vertical-align:middle}.mk.f{background:#6c4716}.mk.l{border:0;border-top:2px solid #6c4716;border-radius:0;height:0;width:10px}
+[role=tablist]{display:flex;gap:34px;border-bottom:1px solid var(--line);overflow-x:auto}
+[role=tab]{min-height:48px;padding:6px 0 10px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);font:600 19px/1.5 var(--thai);cursor:pointer;white-space:nowrap}
+[role=tab]:hover{color:var(--ink)}[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--bn-gold)}
+[role=tabpanel]{padding:22px 0}[role=tabpanel] p{margin:0}
+.empty .ring{width:60px;height:60px;font-size:16px}.empty .r{display:flex;align-items:center;gap:14px;margin-bottom:18px}.empty .r::after{content:"";width:60px;height:1px;background:var(--bn-gold)}
+.empty h3{font:600 25px/1.4 var(--thai);margin:0 0 10px}
+.dots li{padding:12px 0;border-top:1px solid var(--line)}.dots li:last-child{border-bottom:1px solid var(--line)}.dots i{display:block;border-bottom:2px dotted var(--bn-dot);height:22px}
+dialog{width:min(520px,calc(100vw - 32px));padding:40px;border:0;border-top:3px solid #6c4716;border-radius:0;background:#f4ecdc;color:#1c1812;--line:#cbbb9d;--bn-dot:#a08a62;--bn-gold:#6c4716;--muted:#4a4033}
+dialog::backdrop{background:rgba(10,9,7,.8)}
+dialog h2{font-size:30px;margin:0 0 18px}
+dialog .menu{margin-bottom:24px}dialog .dish{font-size:20px}
+dialog .act{margin-top:0;justify-content:flex-end}
+#toast{position:fixed;left:16px;bottom:16px;width:min(360px,calc(100vw - 32px));padding:14px 18px;background:#14120f;color:#f5eee2;border:1px solid #d5ad64;font-size:17px;line-height:1.5;z-index:20}
+#toast[hidden]{display:none}
+footer{padding:28px 0;font-size:14px;line-height:1.5}
+@media(max-width:720px){.bar .wide{gap:0}.bar nav{width:100%;overflow-x:auto}.bar ul{gap:20px}.bar nav a{min-height:52px}.wide,.in{padding-left:20px;padding-right:20px}.cover{padding:56px 20px 72px}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.facts div{min-width:0}.facts div:first-child{grid-column:1/-1}section{padding:56px 0}.dish{font-size:20px}.menu p{font-size:16px}.book{grid-template-columns:minmax(0,1fr)}dialog{padding:28px 22px}}
+@media(prefers-reduced-motion:no-preference){.cover h1,.cover p{animation:up .6s ease both}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<div class="line3"></div>
+<header class="bar"><div class="wide">
+  <span class="ring" aria-hidden="true">MS</span><span class="name">Maison Soir</span>
+  <nav aria-label="เมนูหลัก"><ul>
+    <li><a href="#" aria-current="page">คอร์สค่ำ</a></li><li><a href="#">ไวน์</a></li><li><a href="#">ห้องส่วนตัว</a></li><li><a href="#">ติดต่อ</a></li>
+  </ul></nav>
+  <button class="btn" type="button" id="od">จองโต๊ะ</button>
+</div></header>
+
+<main>
+<div class="room hero">
+  <img class="hero-photo" src="assets/photo-05-s10.webp" alt="โต๊ะอาหารที่จัดเตรียมไว้ในร้านอาหารบรรยากาศอบอุ่นยามค่ำ">
+  <div class="wide cover">
+  <p class="lead">Tasting menu</p>
+  <h1>คอร์สชิมรสตามฤดูกาล<br>หลังพระอาทิตย์ตก</h1>
+  <p>ห้องอาหารสิบสองที่นั่งกับเมนูหกจาน ทุกจานบอกวัตถุดิบและเวลาที่ใช้ ข้อมูลในหน้านี้เป็นข้อมูลสมมติ</p>
+  <div class="facts"><div><b>Seatings</b><span>18:00 · 20:30</span></div><div><b>Courses</b><span>6 จาน</span></div><div><b>Price</b><span>฿2,400</span></div></div>
+  <div class="act">
+    <button class="btn" type="button" id="od2">จองคืนนี้</button>
+    <button class="btn sec" type="button">ดูเมนูไวน์</button>
+    <button class="btn txt" type="button">อ่านเรื่องที่มา</button>
+    <button class="btn" type="button" disabled>เต็มทุกรอบ</button>
+  </div>
+  <a class="hero-credit" href="https://images.unsplash.com/photo-1608816042754-d69cb2271bea">ภาพ: Vitor Paladini / Unsplash (Unsplash License)</a>
+</div>
+
+<div class="card"><section><div class="in">
+  <p class="lead">Tonight</p>
+  <h2>จานของคืนนี้</h2>
+  <p class="ctx">ราคารวมภาษีมูลค่าเพิ่ม ผู้แพ้อาหารแจ้งก่อนมาล่วงหน้า 24 ชั่วโมง</p>
+  <ul class="menu">
+    <li><a class="dish" href="#"><span>ปลากะพงย่างเกลือ</span><i></i><b>฿420</b></a><p>ปลากะพง · เกลือทะเล · มะนาวเผา</p></li>
+    <li><a class="dish" href="#"><span>เนื้อตุ๋นแปดชั่วโมง</span><i></i><b>฿680</b></a><p>เนื้อวัว · ไวน์แดง · หอมหัวใหญ่</p></li>
+    <li><a class="dish" href="#"><span>ไอศกรีมใบเตย</span><i></i><b>หมดแล้ว</b></a><p>ใบเตย · กะทิ · เกลือดอกไม้</p></li>
+  </ul>
+  <p class="note">แจ้งอาการแพ้อาหารก่อนสั่ง เมนูมีถั่วและนมเป็นส่วนผสมในบางจาน</p>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+  <p class="lead">Reservation</p>
+  <h2>จองโต๊ะ</h2>
+  <p class="ctx">กรอกวันที่ เวลา และจำนวนผู้ร่วมโต๊ะ</p>
+  <form class="book" onsubmit="return false" novalidate>
+    <div class="f"><label for="dt">วันที่</label><input class="field" id="dt" type="text" placeholder="วว/ดด/ปปปป" aria-describedby="dth"><p class="h" id="dth">เปิดจองล่วงหน้า 30 วัน</p></div>
+    <div class="f"><label for="tm">รอบ</label><select class="field" id="tm"><option>18:00</option><option>20:30</option></select></div>
+    <div class="f err"><label for="gs">จำนวนท่าน</label><input class="field" id="gs" type="text" value="14" aria-invalid="true" aria-describedby="gsh"><p class="h" id="gsh">ตรวจอีกครั้ง: รับได้ไม่เกิน 12 ท่านต่อรอบ</p></div>
+    <label class="chk" for="al" style="grid-column:1/-1"><input id="al" type="checkbox"> ข้าพเจ้าแพ้อาหารและจะแจ้งรายละเอียดทางโทรศัพท์</label>
+  </form>
+</div></section>
+
+<section style="padding-top:0"><div class="wide">
+  <p class="lead">Rooms</p><h2>โต๊ะและห้องวันนี้</h2><p class="ctx">เรียงตามเวลาของรอบ</p>
+  <div class="sc" tabindex="0" role="region" aria-label="ตารางโต๊ะ"><table>
+    <thead><tr><th>โต๊ะ</th><th>รอบ</th><th>สถานะ</th><th>ค่าบริการ</th></tr></thead>
+    <tbody>
+      <tr><td>A1</td><td>18:00</td><td><span class="mk"></span>ว่าง</td><td>฿2,400</td></tr>
+      <tr><td>A2</td><td>18:00</td><td><span class="mk f"></span>จองแล้ว</td><td>฿2,400</td></tr>
+      <tr><td>B1</td><td>20:30</td><td><span class="mk"></span>ว่าง</td><td>฿2,400</td></tr>
+      <tr><td>PD</td><td>20:30</td><td><span class="mk l"></span>ปิด</td><td>฿18,000</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+  <p class="lead">Courses</p><h2>เลือกช่วงของคอร์ส</h2>
+  <div role="tablist" aria-label="คอร์ส">
+    <button role="tab" id="t1" aria-selected="true" aria-controls="p1" type="button">เปิดโต๊ะ</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1" type="button">จานหลัก</button>
+    <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1" type="button">ของหวาน</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1"><p>สองจานเล็กเสิร์ฟพร้อมขนมปังหมักเอง ใช้เวลาประมาณ 25 นาที</p></div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>ปลากับเนื้ออย่างละหนึ่งจาน เสิร์ฟคู่ไวน์แก้วละ 120 มล.</p></div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>ของหวานสองจานและชาร้อน ปิดคอร์สประมาณ 22:30 น.</p></div>
+</div></section>
+
+<section style="padding-top:0"><div class="in" style="display:grid;gap:48px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+  <div class="empty"><div class="r"><span class="ring" aria-hidden="true">MS</span></div><h3>คืนนี้ยังไม่มีโต๊ะว่าง</h3><p style="margin:0 0 14px">ลองเลือกคืนถัดไปหรือเข้าคิวรอที่นั่ง</p><button class="btn txt" type="button" id="ot">ดูคืนถัดไป</button></div>
+  <div aria-busy="true"><h3 style="font:600 25px/1.4 var(--thai);margin:0 0 12px">กำลังเปิดเมนู</h3><ul class="menu dots"><li><i></i></li><li><i></i></li><li><i></i></li></ul></div>
+</div></section>
+</div>
+</main>
+<footer class="card"><div class="in">Maison Soir เป็นร้านสมมติ ชื่อ ราคา และเบอร์โทรเป็นข้อมูลตัวอย่าง</div></footer>
+
+<dialog id="dlg" aria-labelledby="dtt">
+  <h2 id="dtt">ยืนยันการจอง</h2>
+  <ul class="menu"><li><span class="dish"><span>จำนวน</span><i></i><b>2 ท่าน</b></span></li><li><span class="dish"><span>รอบ</span><i></i><b>19:30</b></span></li></ul>
+  <div class="act"><button class="btn sec" type="button" id="cc">ยกเลิก</button><button class="btn" type="button" id="ok">ยืนยัน</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+const $=s=>document.querySelector(s),d=$('#dlg');let tm,op;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,6000)};
+[$('#od'),$('#od2')].forEach(b=>b.onclick=e=>{op=e.currentTarget;d.showModal()});d.addEventListener('close',()=>op&&op.focus());
+$('#cc').onclick=()=>d.close();$('#ok').onclick=()=>{d.close();toast('จองโต๊ะแล้ว 19:30 สำหรับ 2 ท่าน')};
+$('#ot').onclick=()=>toast('แสดงคืนถัดไปแล้ว');
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k)sel(tabs[(i+k+tabs.length)%tabs.length])}});
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+/* Classroom: tokens for any UI. Generated from implement/assets/templates/classroom.html */
+:root {
+  --a1: #315b57;
+  --a2: #d4554b;
+  --a3: #d9aa36;
+  --grad: linear-gradient(90deg,#315b57,#315b57);
+  --bg0: #f7f2e7;
+  --bg1: #fffdf8;
+  --ink: #29251f;
+  --muted: #5a534a;
+  --line: #ddd3c2;
+  --glass: #fffdf8;
+  --soft: #f1eadc;
+  --on-a1: #ffffff;
+  --slide-bg: #fbf7ee;
+  --th-ink: #ffffff;
+  --media-r: 3px;
+  --person-r: 3px;
+  --nb-green: #2d5a55;
+  --nb-red: #b23d33;
+  --nb-zebra: #f2ebdd;
+  --sans: "Atkinson Hyperlegible","IBM Plex Sans Thai Looped","Leelawadee UI",Tahoma,sans-serif;
+  --display: var(--sans);
+  --hand: "Sriracha","IBM Plex Sans Thai Looped",cursive;
+}

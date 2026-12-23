@@ -1,0 +1,19 @@
+/* Urban Grid: tokens for any UI. Generated from implement/assets/templates/urban.html */
+:root {
+  --a1: #ff5a1f;
+  --a2: #1b1d1f;
+  --a3: #d8ff3e;
+  --grad: linear-gradient(90deg,#ff5a1f,#ff5a1f);
+  --bg0: #bfc2c2;
+  --bg1: #e2e3df;
+  --ink: #161719;
+  --muted: #45494b;
+  --line: #161719;
+  --glass: #e2e3df;
+  --soft: #a9adad;
+  --sans: "Oswald","Prompt","Leelawadee UI",sans-serif;
+  --display: "Oswald","Prompt","Leelawadee UI",sans-serif;
+  --raster-hero: .43;
+  --raster-rest: .07;
+  --raster-saturation: .9;
+}

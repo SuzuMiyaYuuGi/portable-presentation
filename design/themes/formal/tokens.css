@@ -1,0 +1,19 @@
+/* Formal Protocol: tokens for any UI. Generated from implement/assets/templates/formal.html */
+:root {
+  --a1: #14345c;
+  --a2: #791f32;
+  --a3: #b28b45;
+  --grad: linear-gradient(90deg,#14345c,#14345c);
+  --bg0: #f4f5f7;
+  --bg1: #fff;
+  --ink: #152235;
+  --muted: #536071;
+  --line: rgba(20,52,92,.25);
+  --glass: #fff;
+  --soft: #e7eaf0;
+  --sans: "Libre Franklin","Sarabun","Leelawadee UI",sans-serif;
+  --display: "Libre Franklin","Sarabun","Leelawadee UI",sans-serif;
+  --raster-hero: .22;
+  --raster-rest: .05;
+  --raster-saturation: .82;
+}

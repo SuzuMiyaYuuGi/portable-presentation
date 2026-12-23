@@ -1,0 +1,201 @@
+<!doctype html>
+<!-- rebuilt from DESIGN.md only -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตลาดหิมะแก้ว — ชั้นหน้าต่างของขวัญฤดูหนาว</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kodchasan:wght@400;500;600;700&family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--a1:#8fc1d9;--a2:#f0c35a;--a3:#f5fbff;--bg0:#123047;--bg1:#0b2537;--ink:#f5fbff;--muted:#b9d6de;--line:rgba(143,193,217,.42);--soft:#173b4d;--wood:#8a5a37;--wood-dark:#4f2f21;--sans:"Kodchasan","Leelawadee UI",sans-serif;--display:"Kodchasan","Leelawadee UI",sans-serif;--seasonal:"Mountains of Christmas",cursive}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg0);color:var(--ink);font:400 16px/1.6 var(--sans)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent 0 31%,rgba(143,193,217,.14) 31% 31.5%,transparent 31.5% 65%,rgba(143,193,217,.14) 65% 65.5%,transparent 65.5%),linear-gradient(0deg,transparent 0 32%,rgba(143,193,217,.12) 32% 32.5%,transparent 32.5% 100%)}
+button,input,select{font:inherit}
+button,a,input,select,[role=tab]{touch-action:manipulation}
+.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+.topbar{min-height:68px;background:rgba(11,37,55,.92);border-bottom:1px solid var(--line)}
+.topbar .wrap{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 16px/1.4 var(--display)}
+.brand svg{width:30px;height:30px;color:var(--a1)}
+nav{display:flex;gap:8px}
+nav a{min-height:46px;display:grid;place-items:center;padding:0 14px;color:var(--muted);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--a2)}
+.hero{position:relative;height:560px;overflow:hidden;border-bottom:3px solid var(--a2);background:var(--bg1)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.store-sign{position:absolute;z-index:2;left:50%;top:30px;transform:translateX(-50%) rotate(-.6deg);width:min(540px,74%);padding:20px 26px 18px;background:#f5fbff;color:var(--bg1);border:3px solid var(--a1);border-radius:3px 22px 3px 3px;box-shadow:0 12px 24px rgba(2,13,20,.32);text-align:center}
+.store-sign::before{content:"";position:absolute;left:22px;top:10px;width:18px;height:18px;border:2px solid var(--bg1);border-radius:50%;background:var(--bg0)}
+.store-sign::after{content:"";position:absolute;right:22px;top:10px;width:18px;height:18px;border:2px solid var(--bg1);border-radius:50%;background:var(--bg0)}
+.kicker{display:block;margin:0 0 8px;color:var(--a1);font:700 14px/1.35 var(--seasonal);letter-spacing:.1em;text-transform:uppercase}
+.store-sign .kicker{color:#98252d}
+.store-sign h1{font:700 clamp(36px,4.1vw,52px)/1.34 var(--display);margin:0;letter-spacing:-.02em}
+.store-sign p{font-size:17px;line-height:1.5;margin:8px auto 0;max-width:420px;color:#274452}
+.btn{min-height:48px;padding:0 18px;border:2px solid var(--a1);border-radius:8px;background:var(--bg1);color:var(--ink);font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;transition:background .12s,border-color .12s,transform .12s}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--a2);border-color:var(--a2);color:var(--bg0)}
+.btn.primary:hover{background:#d8a83e}
+.btn.text{border-color:transparent;padding:0 5px;background:transparent;color:var(--bg1);text-decoration:underline;text-decoration-color:var(--a2);text-decoration-thickness:2px;text-underline-offset:4px}
+.btn.text:hover{color:#98252d;background:transparent}
+.btn:active:not(:disabled){transform:translateY(2px)}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed}
+:is(button,a,input,select,[role=tab]):focus-visible{outline:4px solid #fff;outline-offset:4px;box-shadow:0 0 0 6px var(--bg1)}
+.sill-page{position:relative;padding:58px 0 28px;border-bottom:1px solid var(--line)}
+.sill-head{text-align:center;margin:0 auto 26px;max-width:740px;padding:0 24px}
+.sill-head h2{font:700 clamp(34px,3.6vw,48px)/1.34 var(--display);margin:0}
+.sill-head p{margin:8px auto 0;max-width:620px;color:var(--muted)}
+.globe-row{display:grid;grid-template-columns:.78fr 1.3fr .9fr;gap:28px;align-items:end;max-width:1060px;margin:0 auto;padding:0 24px}
+.globe-object{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
+.globe-svg{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 18px rgba(0,0,0,.38));clip-path:circle(50%);overflow:hidden}
+.globe-small .globe-svg{max-width:220px}
+.globe-big .globe-svg{max-width:390px}
+.globe-medium .globe-svg{max-width:260px}
+.globe-name{font:600 17px/1.4 var(--display);margin:6px 0 0;text-align:center}
+.string-tag{position:relative;margin-top:16px;padding-top:30px;min-width:150px;text-align:center}
+.string-tag::before{content:"";position:absolute;left:50%;top:0;height:28px;border-left:2px solid var(--bg1);transform:translateX(-50%);opacity:.75}
+.price-tag{display:inline-block;min-width:104px;padding:9px 14px 8px;background:#f5fbff;color:var(--bg1);border-radius:3px 18px 3px 3px;transform:rotate(-1deg);box-shadow:0 8px 16px rgba(0,0,0,.28);font-weight:700;white-space:nowrap}
+.price-tag small{display:block;font-size:13px;font-weight:400;color:#274452}
+.shake-button{min-height:50px;margin-top:18px;padding:0 24px;border:3px solid #fff;border-radius:29px;background:radial-gradient(circle at 34% 22%,#fff4bd,var(--a2) 58%,#c78f25);color:var(--bg0);font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 8px 20px rgba(3,16,24,.45)}
+.shake-button:active{transform:translateY(2px)}
+.message-slip{max-width:310px;margin-top:16px;padding:15px 18px;background:#f5fbff;color:var(--bg1);border-radius:3px 22px 3px 3px;transform:rotate(.6deg);box-shadow:0 10px 22px rgba(0,0,0,.3)}
+.message-slip span{display:block;color:#98252d;font-size:14px;font-weight:700}
+.message-slip h3{font:700 24px/1.34 var(--display);margin:4px 0 2px}
+.message-slip p{margin:0;color:#274452;font-size:14px;line-height:1.5}
+.shake-live{min-height:24px;margin:8px 0 0;color:var(--muted);font-size:14px}
+.globe-art{display:none}
+.globe-art.active{display:block}
+.shelf{height:28px;margin-top:30px;background:linear-gradient(180deg,#a87349,#824b30 48%,#4f2f21);border-top:4px solid #d39a65;border-bottom:5px solid #3d241b;box-shadow:0 14px 20px rgba(0,0,0,.32)}
+.order-book-wrap{max-width:1050px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+.order-book{margin-top:-2px;padding:24px 28px 28px;background:#f5fbff;color:var(--bg1);border:4px solid var(--wood-dark);border-top:0;border-radius:0 0 14px 14px;box-shadow:0 20px 30px rgba(0,0,0,.35);transform:perspective(900px) rotateX(2deg);transform-origin:top center}
+.order-book::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(90deg,transparent,rgba(18,48,71,.28),transparent)}
+.order-book h2{font:700 32px/1.34 var(--display);margin:0 0 4px;text-align:center;color:var(--bg1)}
+.order-book>p{text-align:center;margin:0 0 16px;color:#274452;font-size:14px}
+.tabs{display:flex;justify-content:center;gap:8px;overflow-x:auto;padding-bottom:10px}
+.tab{min-height:44px;padding:0 15px;border:2px solid var(--bg1);border-radius:12px 12px 0 0;background:#fff;color:var(--bg1);font-weight:600;cursor:pointer;white-space:nowrap}
+.tab:hover{background:var(--soft)}
+.tab[aria-selected=true]{background:var(--a2);border-color:var(--bg1)}
+.panel{padding-top:14px}
+.table-wrap{max-width:100%;overflow-x:auto}
+.table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;color:var(--bg1)}
+.table th{height:44px;padding:0 10px;background:var(--bg1);color:var(--ink);text-align:left}
+.table td{height:46px;padding:0 10px;border-bottom:1px solid #b8ccd2}
+.table tr:hover td{background:#e7f1f3}
+.table .num{text-align:right;white-space:nowrap}
+.status{display:inline-flex;align-items:center;gap:7px}
+.status::before{content:"";width:11px;height:11px;border-radius:50%;background:#2f7d5c}
+.status.wait::before{background:#bd8a1d}
+.status.stop::before{background:#c8373e}
+.empty{min-height:210px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--bg1)}
+.empty svg{width:100px;height:100px;color:var(--bg1)}
+.empty h3{font:700 24px/1.34 var(--display);margin:8px 0 4px}
+.empty p{color:#3e5b66;margin:0 0 14px}
+.cover-heading{position:absolute;right:20px;top:12px;font:700 13px/1.3 var(--seasonal);color:#43555e;letter-spacing:.08em}
+.hanging-zone{position:relative;padding:0 24px 68px}
+.hanging-tag{max-width:820px;margin:0 auto;position:relative}
+.hanging-tag::before{content:"";position:absolute;left:50%;top:-38px;height:52px;border-left:3px solid #d8e9ef;transform:translateX(-50%);z-index:0}
+.tag-paper{position:relative;padding:56px 34px 34px;background:#f5fbff;color:var(--bg1);border:3px solid var(--a1);border-radius:3px 22px 3px 3px;transform:rotate(-.35deg);box-shadow:0 18px 36px rgba(0,0,0,.38)}
+.tag-paper::before{content:"";position:absolute;left:32px;top:14px;width:22px;height:22px;border:2px solid var(--bg1);border-radius:50%;background:var(--bg0)}
+.tag-title{text-align:center;margin-bottom:22px}
+.tag-title .kicker{color:#98252d}
+.tag-title h2{font:700 36px/1.34 var(--display);margin:0}
+.tag-title p{margin:6px auto 0;max-width:560px;color:#274452}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.field{display:grid;gap:5px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:600}
+.field small{font-size:14px;color:#274452}
+.field input[type=text],.field input[type=tel],.field select{min-height:48px;width:100%;padding:0 13px;border:2px solid var(--bg0);border-radius:8px;background:#fff;color:var(--bg1)}
+.field.bad input{border-left:5px solid #c8373e}
+.error-note{font-size:14px;font-weight:600;color:#98252d}
+.check{min-height:44px;display:flex;align-items:center;gap:10px}
+.check input{width:24px;height:24px;accent-color:var(--a2)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:24px 0 0}
+.loading{display:flex;align-items:center;gap:12px;min-height:52px;margin-top:8px;padding:10px 14px;border-left:4px solid var(--a2);background:var(--bg0);color:var(--ink)}
+.loading[hidden]{display:none}
+.snow-load{display:flex;gap:4px}
+.snow-load i{display:block;width:12px;height:12px;border-radius:50%;background:var(--a1)}
+.snow-load i:nth-child(2){background:var(--a2)}
+.snow-load i:nth-child(3){background:#fff}
+.tag-summary{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:2px dashed #9db8c1;font-weight:600}
+.tag-summary span{white-space:nowrap}
+.footer{padding:24px 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;color:var(--muted);font-size:14px}
+.footer strong{color:var(--ink)}
+dialog{width:min(560px,calc(100% - 30px));padding:26px;border:3px solid var(--a1);border-left:12px solid var(--a2);border-radius:16px;background:var(--bg1);color:var(--ink);box-shadow:0 18px 40px rgba(2,13,20,.55)}
+dialog::backdrop{background:rgba(3,16,24,.68)}
+dialog h2{font:700 32px/1.34 var(--display);margin:0 48px 8px 0}
+dialog p{color:var(--muted)}
+.dialog-close{position:absolute;right:16px;top:16px;width:48px;height:48px;border:2px solid var(--a1);border-radius:8px;background:var(--bg0);color:var(--ink);font-weight:700}
+.receipt{list-style:none;padding:16px;margin:18px 0;background:var(--bg0);border-radius:8px}
+.receipt li{display:flex;justify-content:space-between;gap:16px;padding:7px 0}
+.receipt strong{color:var(--a2);white-space:nowrap}
+.dialog-actions{display:flex;gap:12px;flex-wrap:wrap;padding:24px 0 0}
+.toast{position:fixed;left:24px;bottom:24px;max-width:360px;padding:14px 16px;border:3px solid var(--a1);border-left:12px solid var(--a2);border-radius:8px;background:var(--bg1);color:var(--ink);z-index:20;box-shadow:0 10px 24px rgba(2,13,20,.4)}
+.toast[hidden]{display:none}
+@media(max-width:900px){
+  .globe-row{grid-template-columns:1fr 1.2fr}
+.globe-row .globe-medium{grid-column:1/-1;justify-self:center}
+.store-sign{width:min(500px,82%)}
+.order-book{transform:none}
+}
+@media(max-width:560px){
+  .wrap{width:calc(100% - 24px)}
+.topbar .wrap{min-height:62px}
+.brand{font-size:15px}
+.brand svg{width:27px;height:27px}
+nav a{padding:0 9px;font-size:14px}
+nav a:not([aria-current]){display:none}
+.hero{height:470px}
+.hero>img{object-position:67% center}
+.store-sign{top:16px;width:calc(100% - 24px);padding:16px 18px 14px}
+.store-sign h1{font-size:34px}
+.store-sign p{font-size:15px}
+.sill-page{padding-top:42px}
+.globe-row{grid-template-columns:1fr;padding:0 18px}
+.globe-row .globe-medium{grid-column:auto}
+.globe-small .globe-svg,.globe-big .globe-svg,.globe-medium .globe-svg{max-width:240px}
+.shelf{height:20px}
+.order-book-wrap,.hanging-zone{padding-left:12px;padding-right:12px}
+.order-book{padding:20px 14px}
+.order-book::before{display:none}
+.hanging-tag::before{height:42px;top:-28px}
+.tag-paper{padding:52px 18px 24px}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.actions{display:grid}
+.actions .btn{width:100%}
+.tag-summary{display:grid}
+.footer{display:block;padding:22px 18px}
+.toast{left:12px;right:12px;bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 2h2v5.1l3.4-2 1 1.7L13 9l4.4 2.2-1 1.7-3.4-2V16h5v2h-5v4h-2v-4H6v-2h5v-5.1l-3.4 2-1-1.7L11 9 6.6 6.8l1-1.7L11 7.1V2Z"/></svg>ตลาดหิมะแก้ว</a><nav aria-label="เมนูหลัก"><a href="#sill" aria-current="page">ชั้นหน้าต่าง</a><a href="#gift">ป้ายของขวัญ</a><a href="#ledger">สมุดคำสั่ง</a></nav></div></header>
+<section class="hero" id="top" aria-labelledby="hero-title"><img src="assets/canvas-02-s2.webp" alt="ลูกแก้วหิมะ ห้าขนาดบนชั้นหน้าต่างในยามค่ำ"><div class="store-sign"><span class="kicker">ตลาดหิมะแก้ว</span><h1 id="hero-title">เขย่าหนึ่งครั้ง ได้ข้อความกลับบ้าน</h1><p>เลือกลูกแก้วจากชั้นฤดูหนาว เขย่าเพื่อ เปิด ข้อความ แล้วผูกป้ายของขวัญให้คนที่คุณคิดถึง</p></div></section>
+<main>
+<section class="sill-page" id="sill" aria-labelledby="sill-title"><div class="sill-head"><span class="kicker">ชั้นหน้าต่างยาวเดียว</span><h2 id="sill-title">สามขนาด ข้างหน้าต่างคืนนี้</h2><p>ลูกแก้วทุกใบยืนอยู่บนขอบหน้าต่างเดียวกัน ป้ายราคาแขวนด้วยเชือก และลูกใหญ่ตรงกลางเขย่าได้</p></div>
+<div class="globe-row">
+<article class="globe-object globe-small"><svg class="globe-svg" viewBox="770 210 420 420" role="img" aria-label="ลูกแก้วหิมะขนาดเล็กในยามค่ำ"><image href="assets/canvas-08-s8.webp" width="1280" height="720"/></svg><h3 class="globe-name">ลูกแก้วเล็ก</h3><div class="string-tag"><span class="price-tag"><small>สำหรับโต๊ะ</small>฿390</span></div></article>
+<article class="globe-object globe-big"><svg class="globe-svg" id="activeGlobe" viewBox="560 -20 680 680" role="img" aria-label="ลูกแก้วหิมะใหญ่สำหรับเขย่าดูข้อความ"><image class="globe-art active" data-globe="0" href="assets/canvas-03-s3.webp" width="1280" height="720"/><image class="globe-art" data-globe="1" href="assets/canvas-01-s1.webp" width="1280" height="720"/><image class="globe-art" data-globe="2" href="assets/canvas-08-s8.webp" width="1280" height="720"/></svg><button class="shake-button" type="button" id="shakeButton">เขย่าลูกแก้ว</button><div class="message-slip"><span id="messageNo">ข้อความ 1 / 6</span><h3 id="messageTitle">ได้เพื่อนใหม่หนึ่งคน</h3><p id="messageBody">นั่งโต๊ะเดียวกันที่มุมชงชา แล้วคุยกันจนตลาดปิด</p></div><p class="shake-live" id="shakeCount" aria-live="polite">ครั้งที่ 1 / 6</p><div class="string-tag"><span class="price-tag"><small>ข้อความนี้พร้อมป้าย</small><b id="messagePrice">฿690</b></span></div></article>
+<article class="globe-object globe-medium"><svg class="globe-svg" viewBox="500 -30 664 664" role="img" aria-label="ลูกแก้วหิมะขนาดกลางพร้อมหมู่บ้านฤดูหนาว"><image href="assets/canvas-01-s1.webp" width="1280" height="720"/></svg><h3 class="globe-name">ลูกแก้วกลาง</h3><div class="string-tag"><span class="price-tag"><small>สำหรับครอบครัว</small>฿590</span></div></article>
+</div><div class="shelf" aria-hidden="true"></div>
+<div class="order-book-wrap"><section class="order-book" id="ledger" aria-labelledby="ledger-title"><span class="cover-heading">สมุดคำสั่ง · 01</span><h2 id="ledger-title">สมุดคำสั่งทำของขวัญ</h2><p>สมุดเล่มนี้วางบนขอบหน้าต่างเดียวกับลูกแก้ว</p><div class="tabs" role="tablist" aria-label="สถานะคำสั่งทำ"><button class="tab" role="tab" id="tab1" aria-selected="true" aria-controls="panel1">กำลังทำ</button><button class="tab" role="tab" id="tab2" aria-selected="false" aria-controls="panel2" tabindex="-1">พร้อมส่ง</button><button class="tab" role="tab" id="tab3" aria-selected="false" aria-controls="panel3" tabindex="-1">ของขวัญองค์กร</button></div><div class="panel" role="tabpanel" id="panel1" aria-labelledby="tab1"><div class="table-wrap"><table class="table"><thead><tr><th>เลขที่</th><th>รายการ</th><th class="num">ราคา</th><th>สถานะ</th></tr></thead><tbody><tr><td>SG-018</td><td>ลูกแก้วกลาง · ได้เพื่อนใหม่</td><td class="num">฿590</td><td><span class="status">กำลังทำ</span></td></tr><tr><td>SG-019</td><td>ลูกแก้วใหญ่ · โชคดีในคืนหิมะ</td><td class="num">฿890</td><td><span class="status wait">รอแพ็ก</span></td></tr><tr><td>SG-020</td><td>ลูกแก้วเล็ก · กลับบ้านพร้อมเรื่องเล่า</td><td class="num">฿390</td><td><span class="status">พร้อมส่ง</span></td></tr><tr><td>SG-021</td><td>ลูกแก้วกลาง · สูตรครัวจากเพื่อนบ้าน</td><td class="num">฿590</td><td><span class="status stop">งดขาย</span></td></tr></tbody></table></div></div><div class="panel" role="tabpanel" id="panel2" aria-labelledby="tab2" hidden><p>คำสั่งทำที่พร้อมส่งจะถูกตรวจป้ายชื่อและเกล็ดหิมะอีกครั้งก่อนแพ็ก</p></div><div class="panel" role="tabpanel" id="panel3" aria-labelledby="tab3" hidden><div class="empty"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 34h20l3 8H11l3-8ZM24 39V27M18 27v12M30 27v12" fill="none" stroke="currentColor" stroke-width="3"/></svg><div><h3>ยังไม่มีของขวัญองค์กร</h3><p>เมื่อมีคำสั่งซื้อสำหรับบริษัท รายการจะถูกจดในหน้านี้</p><button class="btn primary" type="button" id="corporateHelp">ขอใบเสนอราคาองค์กร</button></div></div></div><div class="loading" id="stockLoading" hidden aria-live="polite"><span class="snow-load" aria-hidden="true"><i></i><i></i><i></i></span><span>กำลังเช็กชั้นสินค้าและเกล็ดหิมะ…</span></div></section></div></section>
+<section class="hanging-zone" aria-labelledby="gift-title"><div class="hanging-tag"><form class="tag-paper" id="giftForm"><div class="tag-title"><span class="kicker">ป้ายของขวัญ / คำสั่งทำ</span><h2 id="gift-title">ป้ายของขวัญห้อยจากขอบหน้าต่าง</h2><p>กรอกชื่อผู้รับและช่องทางติดต่อ ข้อความที่เลือกจากลูกแก้วจะพิมพ์บนป้ายนี้</p></div><div class="form-grid"><div class="field"><label for="recipient">ชื่อผู้รับของขวัญ</label><input id="recipient" type="text" value="คุณอรพรรณ" aria-describedby="recipientHelp"><small id="recipientHelp">ชื่อจะพิมพ์บนป้ายที่ผูกกับฐานไม้</small></div><div class="field"><label for="sizeChoice">ขนาดลูกแก้ว</label><select id="sizeChoice"><option>เล็ก</option><option selected>กลาง</option><option>ใหญ่</option></select></div><div class="field bad"><label for="phone">เบอร์โทรผู้สั่ง</label><input id="phone" type="tel" value="08" aria-invalid="true" aria-describedby="phoneError"><div class="error-note" id="phoneError">ไม่ผ่าน · กรุณาใส่เบอร์โทรให้ครบ 10 หลัก</div></div><label class="check"><input type="checkbox" id="wrap" checked><span>ต้องการห่อพร้อมส่งมอบ</span></label></div><div class="actions"><button class="btn primary" type="button" id="openGift">ตรวจป้ายของขวัญ</button><button class="btn" type="button" id="checkStock">เช็กของพร้อมส่ง</button><button class="btn text" type="button" id="helpText">วิธีส่งของขวัญ</button><button class="btn" type="button" disabled>ชำระเงินแล้ว</button></div><div class="tag-summary"><span id="summaryMessage">ข้อความ: ได้เพื่อนใหม่หนึ่งคน</span><span id="summaryRecipient">ผู้รับ: คุณอรพรรณ</span><span id="summarySize">ขนาด: กลาง</span><span id="summaryPrice">ราคา: ฿690</span></div></form></div></section>
+<footer class="footer"><span><strong>ตลาดหิมะแก้ว</strong> · ของขวัญฤดูหนาวจากช่างในย่าน</span><span>สินค้า ราคา และคำสั่งทำเป็นข้อมูลสาธิต · 01</span></footer>
+</main>
+<dialog id="giftDialog" aria-labelledby="dialogTitle"><button class="dialog-close" type="button" aria-label="ปิดหน้าตรวจป้าย">×</button><h2 id="dialogTitle">ตรวจป้ายของขวัญก่อนสั่งทำ</h2><p>ตรวจข้อความและขนาดให้ครบ ยังไม่มีการตัดเงินจากหน้านี้</p><ul class="receipt"><li><span>ผู้รับ</span><strong id="dialogRecipient">คุณอรพรรณ</strong></li><li><span>ข้อความ</span><strong id="dialogMessage">ได้เพื่อนใหม่หนึ่งคน</strong></li><li><span>ขนาด</span><strong id="dialogSize">กลาง</strong></li><li><span>ราคา</span><strong id="dialogPrice">฿690</strong></li></ul><div class="dialog-actions"><button class="btn primary" type="button" id="confirmGift">ยืนยันสั่งทำ</button><button class="btn" type="button" id="backFromDialog">กลับไปเขียนป้าย</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+const messages=[{title:'ได้เพื่อนใหม่หนึ่งคน',body:'นั่งโต๊ะเดียวกันที่มุมชงชา แล้วคุยกันจนตลาดปิด',price:690,art:0},{title:'หัวเราะก่อนลงมือ',body:'เสียงหัวเราะของเด็ก ๆ เปิดเวิร์กช็อปหลังร้าน',price:740,art:1},{title:'ได้สูตรครัวจากเพื่อนบ้าน',body:'ซุปขิงอุ่นกับขนมปังจากเตาเพื่อนบ้าน',price:790,art:2},{title:'ได้ของขวัญชิ้นพิเศษ',body:'กระดาษห่อจากเศษผ้าที่เพื่อนบ้านช่วยกันเย็บ',price:840,art:0},{title:'กลับบ้านพร้อมเรื่องเล่า',body:'เรื่องเล่าสั้น ๆ จากคนห้าฝ่ายรอบเตากลางลาน',price:890,art:1},{title:'โชคดีในคืนหิมะ',body:'เกล็ดแรกในลูกแก้วพัดวนก่อนจับกลุ่มที่หลังคาบ้าน',price:940,art:2}];const $=s=>document.querySelector(s);let messageIndex=0,shakeCount=0;
+function setMessage(i){messageIndex=(i+messages.length)%messages.length;const m=messages[messageIndex];$('#messageNo').textContent='ข้อความ '+(messageIndex+1)+' / 6';$('#messageTitle').textContent=m.title;$('#messageBody').textContent=m.body;$('#messagePrice').textContent='฿'+m.price;$('#summaryMessage').textContent='ข้อความ: '+m.title;$('#summaryPrice').textContent='ราคา: ฿'+m.price;$('#dialogMessage').textContent=m.title;$('#dialogPrice').textContent='฿'+m.price;document.querySelectorAll('.globe-art').forEach(x=>x.classList.toggle('active',+x.dataset.globe===m.art))}
+setMessage(0);$('#shakeButton').addEventListener('click',()=>{shakeCount++;setMessage(messageIndex+1);$('#shakeCount').textContent='ครั้งที่ '+((shakeCount-1)%6+1)+' / 6';const g=$('#activeGlobe');g.animate([{transform:'rotate(0deg)'},{transform:'rotate(-3deg)'},{transform:'rotate(3deg)'},{transform:'rotate(0deg)'}],{duration:600,easing:'ease-out'})});
+const tabs=[...document.querySelectorAll('[role=tab]')];function choose(i,focus=false){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j});if(focus)tabs[i].focus()}tabs.forEach((t,i)=>{t.addEventListener('click',()=>choose(i));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:e.key==='End'?99:e.key==='Home'?-99:0;if(d){e.preventDefault();choose(Math.max(0,Math.min(tabs.length-1,i+d)),true)}})});
+const dialog=$('#giftDialog');$('#openGift').addEventListener('click',()=>dialog.showModal());$('#backFromDialog').addEventListener('click',()=>dialog.close());$('.dialog-close').addEventListener('click',()=>dialog.close());const toast=$('#toast');function say(t){toast.textContent=t;toast.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>toast.hidden=true,6000)}$('#confirmGift').addEventListener('click',()=>{dialog.close();say('รับคำสั่งทำป้ายแล้ว ช่างจะตรวจชื่อและข้อความอีกครั้งก่อนแพ็ก')});$('#checkStock').addEventListener('click',()=>{const box=$('#stockLoading'),b=$('#checkStock');box.hidden=false;b.disabled=true;setTimeout(()=>{box.hidden=true;b.disabled=false;say('ลูกแก้วขนาดที่เลือกมีของพร้อมส่ง 12 ชิ้น')},1100)});$('#helpText').addEventListener('click',()=>say('ส่งของขวัญภายในกรุงเทพฯ 1–2 วันทำการ หรือรับที่ร้านได้ทุกวัน'));$('#corporateHelp').addEventListener('click',()=>say('ส่งรายละเอียดจำนวนและวันที่ต้องการมาที่เคาน์เตอร์ของขวัญ'));$('#recipient').addEventListener('input',()=>{const v=$('#recipient').value.trim()||'ผู้รับ';$('#summaryRecipient').textContent='ผู้รับ: '+v;$('#dialogRecipient').textContent=v});$('#sizeChoice').addEventListener('change',()=>{const v=$('#sizeChoice').value;$('#summarySize').textContent='ขนาด: '+v;$('#dialogSize').textContent=v});$('#phone').addEventListener('input',()=>{const e=$('#phone'),ok=/^0\d{9}$/.test(e.value.trim());e.setAttribute('aria-invalid',String(!ok));e.closest('.field').classList.toggle('bad',!ok)});
+</script>
+</body>
+</html>

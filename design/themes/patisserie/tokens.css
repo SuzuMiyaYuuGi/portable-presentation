@@ -1,0 +1,19 @@
+/* Patisserie: tokens for any UI. Generated from implement/assets/templates/patisserie.html */
+:root {
+  --a1: #6b2737;
+  --a2: #e8a598;
+  --a3: #7fb7be;
+  --grad: linear-gradient(#6b2737,#6b2737);
+  --bg0: #fbeee6;
+  --bg1: #f7d1cd;
+  --ink: #6b2737;
+  --muted: #714f57;
+  --line: #6b27373d;
+  --glass: #f7d1cd;
+  --soft: #f9e5df;
+  --slide-bg: #fbeee6;
+  --hdr-ink: #6b2737;
+  --hdr-muted: #714f57;
+  --sans: "Krub","Leelawadee UI",sans-serif;
+  --display: "Sriracha","Playfair Display SC",serif;
+}

@@ -1,0 +1,19 @@
+/* Data Journalism: tokens for any UI. Generated from implement/assets/templates/datajournalism.html */
+:root {
+  --a1: #d97706;
+  --a2: #1e3a8a;
+  --a3: #b91c1c;
+  --grad: linear-gradient(#d97706,#d97706);
+  --bg0: #fffaf0;
+  --bg1: #ffffff;
+  --ink: #1e293b;
+  --muted: #4b5563;
+  --line: rgba(30,41,59,.2);
+  --glass: #ffffff;
+  --soft: #f3ead7;
+  --slide-bg: #fffaf0;
+  --hdr-ink: #1e293b;
+  --hdr-muted: #4b5563;
+  --sans: "Sarabun","Leelawadee UI",sans-serif;
+  --display: "Sarabun","IBM Plex Mono",sans-serif;
+}

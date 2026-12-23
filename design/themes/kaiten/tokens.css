@@ -1,0 +1,19 @@
+/* Kaiten Sushi: tokens for any UI. Generated from implement/assets/templates/kaiten.html */
+:root {
+  --a1: #e4572e;
+  --a2: #5b9279;
+  --a3: #f0b429;
+  --grad: linear-gradient(#e4572e,#e4572e);
+  --bg0: #f7f4ee;
+  --bg1: #f0ebe2;
+  --ink: #1f2a30;
+  --muted: #526267;
+  --line: rgba(31,42,48,.22);
+  --glass: #f0ebe2;
+  --soft: #e9e1d5;
+  --slide-bg: #f7f4ee;
+  --hdr-ink: #1f2a30!important;
+  --hdr-muted: #42575b!important;
+  --sans: "Prompt","Leelawadee UI",sans-serif;
+  --display: "Dela Gothic One","Prompt",sans-serif;
+}

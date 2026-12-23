@@ -1,0 +1,19 @@
+/* Power Grid: tokens for any UI. Generated from implement/assets/templates/powergrid.html */
+:root {
+  --a1: #f28c28;
+  --a2: #2f7f79;
+  --a3: #d7412f;
+  --grad: linear-gradient(#f28c28,#f28c28);
+  --bg0: #fdf6e3;
+  --bg1: #f7e3b0;
+  --ink: #14342b;
+  --muted: #31554b;
+  --line: rgba(20,52,43,.28);
+  --glass: #f7e3b0;
+  --soft: #eee1b7;
+  --slide-bg: #fdf6e3;
+  --hdr-ink: #14342b;
+  --hdr-muted: #31554b;
+  --sans: "Krub","Leelawadee UI",sans-serif;
+  --display: "Sofia Sans Extra Condensed","Krub",sans-serif;
+}

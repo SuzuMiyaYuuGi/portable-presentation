@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRISMON CARDS · ร้านการ์ดสะสม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/canvas-04-s2.webp">
+<style>
+:root{--bg0:#0c0c14;--bg1:#1b1b2a;--soft:#25233c;--ink:#e8f6ff;--muted:#b7c3dd;--a1:#9be8ff;--a2:#ffb3f0;--a3:#f8ffb0;--line:rgba(155,232,255,.25);--sans:"Chakra Petch","Leelawadee UI",sans-serif;--display:"Zen Dots","Chakra Petch",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg0);scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(120% 80% at 72% 8%,#25213f 0,var(--bg0) 58%);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:var(--a1);text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--a3);outline-offset:3px}
+.top{position:relative;z-index:5;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 56px;border-bottom:1px solid var(--line);background:rgba(12,12,20,.94)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.brand svg{width:30px;height:30px;color:var(--a2);flex:none}
+.brand b{display:block;font:600 14px/1.3 var(--display);letter-spacing:.06em}
+.brand span{display:block;font-size:13px;line-height:1.4;color:var(--muted)}
+nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{background:var(--soft)}
+nav a[aria-current=page]{color:var(--a1);box-shadow:inset 0 -2px 0 var(--a1)}
+.shop-state{font-size:13px;color:var(--muted);white-space:nowrap}
+.wrap{width:min(1240px,calc(100% - 48px));margin:auto}
+.hero{display:grid;grid-template-rows:520px auto;background:#0a0a13;border-bottom:1px solid var(--line)}
+.hero-scene{position:relative;height:520px;min-height:460px;max-height:620px;overflow:hidden;background:#0a0a13}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero-copy{position:relative;z-index:2;padding:30px 56px 34px;border-top:1px solid var(--line);background:var(--bg0);text-align:center}
+.kicker{font-size:13px;line-height:1.45;letter-spacing:.08em;color:var(--a2);text-transform:uppercase;margin:0 0 12px}
+h1,h2,h3{font-family:var(--sans);font-weight:600;margin:0;line-height:1.34}
+h1{font-size:76px;letter-spacing:-.025em}
+.hero h1{font-size:64px}
+.lead{max-width:500px;margin:12px auto 22px;color:var(--muted);font-size:18px;line-height:1.58}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border:1px solid var(--a1);border-radius:12px;background:var(--bg1);color:var(--ink);font-weight:600;text-decoration:none}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--a1);border-color:var(--a1);color:var(--bg0)}
+.btn.primary:hover{background:var(--a3);border-color:var(--a3)}
+.btn:active{transform:translateY(2px)}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed;transform:none}
+.btn.text{border-color:transparent;background:transparent;color:var(--a1);padding:0 6px;text-decoration:underline;text-decoration-thickness:2px}
+.section{padding:68px 0;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--a1);text-transform:uppercase;margin:0 0 14px}
+.binder-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:24px}
+.binder-head h2,.section-head h2{font-size:46px}
+.binder-head p:not(.eyebrow),.section-head p:not(.eyebrow){margin:8px 0 0;color:var(--muted);max-width:560px}
+.search{display:grid;gap:7px;width:min(360px,100%)}
+.search label,.field label{font-size:14px;font-weight:600}
+.search input{min-height:44px;padding:0 14px;border:1px solid rgba(155,232,255,.42);border-radius:12px;background:var(--bg1);color:var(--ink)}
+.search input::placeholder{color:var(--muted);opacity:1}
+.binder-page{display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;align-items:stretch;padding:18px;border:1px solid rgba(232,246,255,.3);border-radius:18px;background:linear-gradient(135deg,#413b60,#202039 42%,#11111f 78%,#373052);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.binder-rings{display:grid;align-content:space-around;justify-items:center;padding:22px 0}
+.binder-rings i{display:block;width:30px;height:44px;border:4px solid #aab8c8;border-right-color:transparent;border-radius:50%}
+.pockets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px;border:1px solid rgba(232,246,255,.35);border-radius:12px;background:linear-gradient(140deg,rgba(241,247,255,.2),rgba(129,157,196,.1))}
+.pocket{border:1px solid rgba(234,245,255,.34);border-radius:12px;background:rgba(217,235,255,.1);overflow:hidden;min-width:0}
+.pocket[hidden]{display:none}
+.pocket-card{display:grid;place-items:center;aspect-ratio:4/5;padding:7px;background:#090d18}
+.pocket-card svg{display:block;width:100%;height:100%}
+.pocket-label{display:grid;gap:2px;min-height:62px;padding:9px 10px 10px;background:var(--bg1);border-top:1px solid var(--line)}
+.pocket-label b{font:600 14px/1.3 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pocket-label span{font-size:13px;line-height:1.35;color:var(--muted);white-space:nowrap}
+.pocket.empty{display:grid;place-items:center;min-height:212px;border:2px dashed var(--a3);background:rgba(12,12,20,.72);color:var(--muted);text-align:center;padding:16px}
+.pocket.empty b{display:block;font:600 20px/1.3 var(--display);color:var(--a3)}
+.binder-loading{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:14px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg1);color:var(--muted)}
+.binder-loading[hidden],.empty-state[hidden],#toast[hidden]{display:none}
+.cells{display:grid;grid-template-columns:repeat(3,8px);gap:3px}
+.cells i{width:8px;height:8px;border-radius:2px;background:var(--soft);animation:cell 1.4s linear infinite}
+.cells i:nth-child(2){animation-delay:.16s}.cells i:nth-child(3){animation-delay:.32s}.cells i:nth-child(4){animation-delay:.48s}.cells i:nth-child(5){animation-delay:.64s}.cells i:nth-child(6){animation-delay:.8s}.cells i:nth-child(7){animation-delay:.96s}.cells i:nth-child(8){animation-delay:1.12s}.cells i:nth-child(9){animation-delay:1.28s}
+@keyframes cell{0%,60%,100%{background:var(--soft)}30%{background:var(--a1);box-shadow:0 0 8px rgba(155,232,255,.5)}}
+.empty-state{display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;align-items:center;margin-top:18px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--bg1)}
+.empty-pocket{aspect-ratio:4/5;border:2px dashed var(--a1);border-radius:12px;display:grid;place-items:center;color:var(--a3);font:600 22px/1.3 var(--display)}
+.empty-state h3{font-size:28px;margin-bottom:6px}
+.empty-state p{margin:0 0 14px;color:var(--muted)}
+.trade .section-head{max-width:760px;margin:0 auto 28px;text-align:center}
+.trade .section-head p{margin-left:auto;margin-right:auto}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);gap:22px;align-items:center}
+.offer-card{margin:0;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--bg1);box-shadow:0 12px 28px rgba(0,0,0,.3)}
+.offer-card.face-left{transform:rotate(-1deg);border-top:3px solid var(--a1)}
+.offer-card.face-right{transform:rotate(1deg);border-top:3px solid var(--a2)}
+.offer-visual{position:relative;overflow:hidden;border-radius:12px;background:#10101c}
+.offer-card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%;transition:none}
+.trade-right-art{width:100%;aspect-ratio:4/5;border-radius:10px;background:url(assets/canvas-08-s4.webp) 83.3% 50%/456.1% auto no-repeat}
+.offer-card.face-left img{transform:rotate(calc(var(--tilt,0) * .035deg)) scaleX(calc(1 - abs(var(--tilt,0)) * .0022));transform-origin:50% 55%}
+.offer-label{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:end;padding:12px 4px 2px}
+.offer-label h3{font:600 24px/1.3 var(--display);letter-spacing:-.02em}
+.offer-label p{grid-column:1/-1;margin:0;color:var(--muted);font-size:14px}
+.offer-label b{font:600 20px/1.3 var(--display);color:var(--a3);white-space:nowrap}
+.swap{display:grid;justify-items:center;gap:10px;padding:18px 10px;border:1px solid var(--line);border-radius:18px;background:var(--soft);color:var(--ink);text-align:center}
+.swap svg{width:34px;height:34px;color:var(--a1)}
+.swap b{font:600 20px/1.3 var(--display);color:var(--a3)}
+.swap span{font-size:13px;color:var(--muted)}
+.tilt-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 28px;align-items:center;margin-top:22px;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:var(--bg1)}
+.tilt-copy h3{font-size:24px;margin-bottom:4px}
+.tilt-copy p{margin:0;color:var(--muted);font-size:14px}
+.tilt-readout{display:grid;justify-items:end;gap:2px}
+.tilt-readout b{font:600 32px/1.3 var(--display);color:var(--a1);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tilt-readout span{font-size:14px;color:var(--a3)}
+.slider-row{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.tilt-slider{width:100%;height:44px;margin:0;accent-color:var(--a1);cursor:ew-resize}
+.tilt-price{display:grid;justify-items:end;gap:4px}
+.tilt-price small{font-size:13px;color:var(--muted)}
+.tilt-price strong{font:600 26px/1.3 var(--display);color:var(--a3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tilt-actions{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:16px;border-top:1px solid var(--line)}
+.tilt-actions p{margin:0;color:var(--muted);font-size:14px}
+.inspection{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:36px;align-items:start}
+.inspection-copy h2{font-size:42px}
+.inspection-copy p:not(.eyebrow){color:var(--muted);margin:12px 0 0}
+.slip{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--bg1)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.field{display:grid;gap:7px}
+.field input,.field select{min-height:44px;width:100%;padding:0 12px;border:1px solid rgba(155,232,255,.42);border-radius:12px;background:var(--bg0);color:var(--ink)}
+.field input[aria-invalid=true]{border:2px solid var(--a2)}
+.field input:focus,.field select:focus{outline:3px solid var(--a3);outline-offset:2px}
+.help{font-size:13px;color:var(--muted);margin:0}
+.field-error{margin:0;font-size:13px;color:var(--a2);font-weight:600}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px}
+.check input{width:22px;height:22px;accent-color:var(--a1)}
+.slip-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.slip-actions small{font-size:13px;color:var(--muted)}
+.queue-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:18px}
+.queue-head h2{font-size:42px}
+.queue-head p:not(.eyebrow){margin:8px 0 0;color:var(--muted)}
+.queue-shell{border:1px solid var(--line);border-radius:18px;background:var(--bg1);overflow:hidden}
+.tabs{display:flex;gap:0;padding:0 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{min-height:48px;padding:0 18px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font-weight:600;white-space:nowrap}
+.tab:hover{color:var(--ink);background:var(--soft)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--a1);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.tabpanels{padding:18px}
+.tabpanel[hidden]{display:none}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;background:var(--bg1);font-size:14px}
+thead th{background:var(--soft);color:var(--ink);font-weight:600;white-space:nowrap}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(155,232,255,.08)}
+td.num,th.num{text-align:right;font-family:var(--display);font-variant-numeric:tabular-nums}
+td.price{color:var(--a3);font-weight:600}
+.status{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg0);font-size:13px;color:var(--ink)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a1);flex:none}
+.status.wait::before{background:var(--a2)}
+.status.ok::before{background:var(--a3)}
+.queue-empty{padding:32px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+.queue-empty b{display:block;font-size:24px;margin-bottom:6px}
+.queue-empty p{margin:0;color:var(--muted)}
+.foot{padding:26px 0 36px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot b{font-family:var(--display);color:var(--a1);font-weight:600}
+dialog{border:1px solid rgba(155,232,255,.42);border-radius:18px;padding:0;background:var(--bg1);color:var(--ink);width:min(560px,calc(100% - 32px));box-shadow:0 18px 44px rgba(0,0,0,.55)}
+dialog::backdrop{background:rgba(12,12,20,.78)}
+.dialog-in{position:relative;padding:30px}
+.dialog-close{position:absolute;right:18px;top:18px;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg0);color:var(--ink);font-size:26px;line-height:1}
+.dialog-in h2{font-size:32px;padding-right:52px}
+.dialog-in p{color:var(--muted)}
+.dialog-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.dialog-facts div{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg0)}
+.dialog-facts span{display:block;font-size:13px;color:var(--muted)}
+.dialog-facts b{font:600 18px/1.35 var(--display);color:var(--a3)}
+.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+#toast{position:fixed;left:24px;bottom:24px;z-index:20;width:min(320px,calc(100% - 48px));padding:14px 16px;border:1px solid rgba(155,232,255,.42);border-radius:12px;background:var(--bg1);color:var(--ink);font-size:14px;box-shadow:0 12px 28px rgba(0,0,0,.4)}
+@media(max-width:760px){
+  .top{padding:12px 16px;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .shop-state{width:100%;white-space:normal}
+  .wrap{width:calc(100% - 32px)}
+  .hero{grid-template-rows:460px auto}
+  .hero-scene{height:460px}
+  .hero-img{object-position:50% 65%}
+  .hero-copy{padding:22px 16px 26px}
+  .hero h1{font-size:44px}
+  .lead{font-size:16px}
+  .binder-head,.queue-head,.inspection{display:grid;grid-template-columns:1fr;gap:18px}
+  .binder-head h2,.section-head h2,.queue-head h2,.inspection-copy h2{font-size:36px}
+  .binder-page{grid-template-columns:1fr;padding:12px}
+  .binder-rings{display:none}
+  .pockets{gap:8px;padding:8px}
+  .pocket-label{padding:8px}
+  .pocket-label b{font-size:13px}
+  .pocket-label span{font-size:13px}
+  .pocket.empty{min-height:170px;padding:8px}
+  .offer{grid-template-columns:1fr;gap:16px}
+  .offer-card.face-left,.offer-card.face-right{transform:none}
+  .swap{grid-template-columns:auto auto auto;justify-content:center;padding:12px 16px}
+  .swap svg{transform:rotate(90deg)}
+  .tilt-panel{grid-template-columns:1fr;padding:18px}
+  .tilt-readout{justify-items:start}
+  .slider-row{grid-template-columns:1fr}
+  .tilt-price{justify-items:start}
+  .tilt-actions{display:grid}
+  .form-grid{grid-template-columns:1fr}
+  .empty-state{grid-template-columns:1fr}
+  .empty-pocket{max-width:140px}
+  .dialog-facts{grid-template-columns:1fr}
+  .tabpanels{padding:12px}
+  #toast{left:16px;right:16px;bottom:16px;width:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top" aria-label="PRISMON CARDS กลับขึ้นต้น">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2 30 16 16 30 2 16Z"/><path fill="#0c0c14" d="M16 9 23 16 16 23 9 16Z"/></svg>
+    <span><b>PRISMON CARDS</b><span>ร้านการ์ดและสแล็บตรวจสภาพ</span></span>
+  </a>
+  <nav aria-label="เมนูหลัก">
+    <a href="#top" aria-current="page">หน้าร้าน</a>
+    <a href="#binder">สมุดการ์ด</a>
+    <a href="#trade">ประเมินข้อเสนอ</a>
+    <a href="#queue">คิวตรวจ</a>
+  </nav>
+  <span class="shop-state" role="status" aria-live="polite">เปิดรับแลกเปลี่ยน · 10:00–20:00</span>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-scene">
+      <img class="hero-img" src="assets/canvas-10-s5.webp" alt="การ์ดโฮโลแกรมเจ็ดใบพัดออกจากขอบล่างของโต๊ะมืด">
+    </div>
+    <div class="hero-copy">
+      <p class="kicker">ชุด IRIS 003 · เปิดรับวันนี้</p>
+      <h1 id="hero-title">มือหนึ่งที่ยัง<br>ไม่เปิดชั้นลับ</h1>
+      <p class="lead">เลือกใบจากสมุด ประเมินชั้นฟอยล์ แล้วปิดข้อเสนอแลกเปลี่ยนพร้อมใบตรวจสภาพก่อนส่งต่อ</p>
+      <div class="actions">
+        <button class="btn primary" id="openDetail" type="button">ดูรายละเอียดสแล็บ</button>
+        <a class="btn" href="#trade">ประเมินข้อเสนอ</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="binder" aria-labelledby="binder-title">
+    <div class="wrap">
+      <div class="binder-head">
+        <div>
+          <p class="eyebrow">สมุดสะสม 9 ช่อง</p>
+          <h2 id="binder-title">หนึ่งหน้าสมุด แปดใบที่พร้อมส่ง</h2>
+          <p>ค้นชื่อการ์ดเพื่อตัดสินใจก่อนเปิดข้อเสนอ ช่องที่เก้ายังว่างสำหรับใบถัดไปที่ยังไม่ขึ้นชั้น</p>
+        </div>
+        <div class="search" role="search">
+          <label for="binderSearch">ค้นในสมุด</label>
+          <input id="binderSearch" type="search" placeholder="เช่น AUREOLE" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="binder-loading" id="binderLoading" hidden aria-live="polite" aria-busy="true">
+        <span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span>กำลังตรวจชั้นฟอยล์ในสมุด…</span>
+      </div>
+
+      <div class="binder-page" id="binderPage">
+        <div class="binder-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="pockets" id="pockets">
+          <article class="pocket" data-name="AUREOLE MYTHIC">
+            <div class="pocket-card" role="img" aria-label="การ์ด AUREOLE สัญลักษณ์คริสตัลสีชมพูบนพื้นฟอยล์"><svg viewBox="0 0 300 360" aria-hidden="true">
+              <defs><linearGradient id="hgc-aureole" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff4db8"/><stop offset=".5" stop-color="#ffbb55"/><stop offset="1" stop-color="#b68cff"/></linearGradient></defs>
+              <rect x="6" y="4" width="288" height="352" rx="24" fill="#080c16" stroke="#dfe9f5" stroke-width="8"/>
+              <rect x="22" y="20" width="256" height="320" rx="15" fill="url(#hgc-aureole)"/>
+              <rect x="22" y="20" width="256" height="320" rx="15" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+              <g opacity=".28" stroke="#fff" stroke-width=".8"><path d="M22 90 278 310M22 160 278 330M22 230 248 340M70 20 278 220"/></g>
+              <circle cx="150" cy="180" r="108" fill="#0b1222" opacity=".3"/><path d="M150 46 207 102 190 265 150 314 108 265 92 102Z" fill="#ffb3f0" fill-opacity=".34" stroke="#f8ffb0" stroke-width="3"/><path d="M150 86 175 150 150 236 125 150Z" fill="#ffb3f0" stroke="#fff" stroke-width="1.5"/><path d="M126 142 150 52 174 142M150 142v110" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M115 244 150 314 185 244M150 158l38 34-38 24-38-24Z" fill="none" stroke="#9be8ff" stroke-width="2"/>
+            </svg></div>
+            <div class="pocket-label"><b>AUREOLE</b><span>MYTHIC · 01/90</span></div>
+          </article>
+          <article class="pocket" data-name="SOLSTICE SECRET">
+            <div class="pocket-card" role="img" aria-label="การ์ด SOLSTICE สัญลักษณ์ดาวแปดแฉกสีทองและชมพู"><svg viewBox="0 0 300 360" aria-hidden="true">
+              <defs><linearGradient id="hgc-solstice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd03d"/><stop offset=".5" stop-color="#ff9b42"/><stop offset="1" stop-color="#bf75ff"/></linearGradient></defs>
+              <rect x="6" y="4" width="288" height="352" rx="24" fill="#080c16" stroke="#dfe9f5" stroke-width="8"/>
+              <rect x="22" y="20" width="256" height="320" rx="15" fill="url(#hgc-solstice)"/>
+              <rect x="22" y="20" width="256" height="320" rx="15" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+              <g opacity=".28" stroke="#fff" stroke-width=".8"><path d="M22 90 278 310M22 160 278 330M22 230 248 340M70 20 278 220"/></g>
+              <circle cx="150" cy="180" r="108" fill="#0b1222" opacity=".28"/><path d="M150 61 167 135 231 95 191 159 265 176 191 193 231 257 167 217 150 291 133 217 69 257 109 193 35 176 109 159 69 95 133 135Z" fill="#fff27a" fill-opacity=".35" stroke="#fff" stroke-width="2.6"/><path d="M150 104 170 162 232 176 170 190 150 248 130 190 68 176 130 162Z" fill="#ffd03d" stroke="#fff" stroke-width="2"/><circle cx="150" cy="176" r="18" fill="#ff6b8a" stroke="#fff" stroke-width="2"/>
+            </svg></div>
+            <div class="pocket-label"><b>SOLSTICE</b><span>SECRET · 02/90</span></div>
+          </article>
+          <article class="pocket" data-name="LUNARK LEGENDARY">
+            <div class="pocket-card" role="img" aria-label="การ์ด LUNARK สัญลักษณ์จันทร์เสี้ยวสีม่วงและฟ้า"><svg viewBox="0 0 300 360" aria-hidden="true">
+              <defs><linearGradient id="hgc-lunark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7a5cff"/><stop offset=".5" stop-color="#48c7ff"/><stop offset="1" stop-color="#ff9ede"/></linearGradient></defs>
+              <rect x="6" y="4" width="288" height="352" rx="24" fill="#080c16" stroke="#dfe9f5" stroke-width="8"/>
+              <rect x="22" y="20" width="256" height="320" rx="15" fill="url(#hgc-lunark)"/>
+              <rect x="22" y="20" width="256" height="320" rx="15" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+              <g opacity=".28" stroke="#fff" stroke-width=".8"><path d="M22 90 278 310M22 160 278 330M22 230 248 340M70 20 278 220"/></g>
+              <circle cx="150" cy="180" r="112" fill="#0b1222" opacity=".26"/><path d="M206 92A103 103 0 1 0 213 247A81 81 0 1 1 206 92Z" fill="#7a5cff" stroke="#ff9ede" stroke-width="3"/><path d="M170 118 179 137 200 139 184 153 188 174 170 163 152 174 156 153 140 139 161 137Z" fill="#f6ff8a" stroke="#fff" stroke-width="1.2"/><circle cx="80" cy="119" r="6" fill="#7fe3ff"/><circle cx="224" cy="252" r="5" fill="#ffb3f0"/><circle cx="190" cy="82" r="4" fill="#fff"/>
+            </svg></div>
+            <div class="pocket-label"><b>LUNARK</b><span>LEGENDARY · 04/90</span></div>
+          </article>
+          <article class="pocket" data-name="MOSSHEART RARE">
+            <div class="pocket-card" role="img" aria-label="การ์ด MOSSHEART สัญลักษณ์ต้นอ่อนสีเขียว"><svg viewBox="0 0 300 360" aria-hidden="true">
+              <defs><linearGradient id="hgc-mossheart" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00c97a"/><stop offset=".5" stop-color="#9dff69"/><stop offset="1" stop-color="#45e2ff"/></linearGradient></defs>
+              <rect x="6" y="4" width="288" height="352" rx="24" fill="#080c16" stroke="#dfe9f5" stroke-width="8"/>
+              <rect x="22" y="20" width="256" height="320" rx="15" fill="url(#hgc-mossheart)"/>
+              <rect x="22" y="20" width="256" height="320" rx="15" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+              <g opacity=".28" stroke="#fff" stroke-width=".8"><path d="M22 90 278 310M22 160 278 330M22 230 248 340M70 20 278 220"/></g>
+              <circle cx="150" cy="185" r="106" fill="#0b1222" opacity=".24"/><path d="M132 316C145 258 145 204 134 154L154 171C164 213 163 265 170 316Z" fill="#00c97a" stroke="#e9ff7c" stroke-width="2.5"/><path d="M150 238C119 228 97 207 87 178M150 204C179 201 206 183 221 157M148 172C140 151 139 132 147 115" fill="none" stroke="#9dff69" stroke-width="5" stroke-linecap="round"/><ellipse cx="85" cy="172" rx="24" ry="12" transform="rotate(35 85 172)" fill="#9dff69" stroke="#fff" stroke-width="1.4"/><ellipse cx="221" cy="153" rx="25" ry="12" transform="rotate(-35 221 153)" fill="#e9ff7c" stroke="#fff" stroke-width="1.4"/><ellipse cx="148" cy="108" rx="14" ry="24" fill="#45e2ff" stroke="#fff" stroke-width="1.4"/>
+            </svg></div>
+            <div class="pocket-label"><b>MOSSHEART</b><span>RARE · 12/90</span></div>
+          </article>
+          <article class="pocket" data-name="TIDECLAW ULTRA RARE">
+            <div class="pocket-card" role="img" aria-label="การ์ด TIDECLAW สัญลักษณ์คลื่นสามชั้นสีฟ้า"><svg viewBox="0 0 300 360" aria-hidden="true">
+              <defs><linearGradient id="hgc-tideclaw" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0ca8ff"/><stop offset=".5" stop-color="#5de8ff"/><stop offset="1" stop-color="#ffd774"/></linearGradient></defs>
+              <rect x="6" y="4" width="288" height="352" rx="24" fill="#080c16" stroke="#dfe9f5" stroke-width="8"/>
+              <rect x="22" y="20" width="256" height="320" rx="15" fill="url(#hgc-tideclaw)"/>
+              <rect x="22" y="20" width="256" height="320" rx="15" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+              <g opacity=".28" stroke="#fff" stroke-width=".8"><path d="M22 90 278 310M22 160 278 330M22 230 248 340M70 20 278 220"/></g>
+              <circle cx="150" cy="182" r="110" fill="#0b1222" opacity=".24"/><g stroke="#fff" stroke-width="2.2"><path d="M15 130C62 65 108 70 150 116C190 82 228 93 285 64L292 228L8 228Z" fill="#0ca8ff" fill-opacity=".28"/><path d="M8 172C67 119 110 127 150 165C190 139 236 149 292 119L292 252L8 252Z" fill="#5de8ff" fill-opacity=".26"/><path d="M8 215C70 174 117 181 151 204C193 179 238 194 292 164L292 286L8 286Z" fill="#ffd774" fill-opacity=".34"/></g><path d="M88 112C76 84 92 57 124 48C115 85 128 102 151 116" fill="#0ca8ff" stroke="#fff" stroke-width="2.4"/><circle cx="82" cy="246" r="6" fill="#ffd774"/><circle cx="212" cy="78" r="5" fill="#5de8ff"/><circle cx="238" cy="242" r="4" fill="#fff"/>
+            </svg></div>
+            <div class="pocket-label"><b>TIDECLAW</b><span>ULTRA · 08/90</span></div>
+          </article>
+          <article class="pocket" data-name="CINDERWING RARE">
+            <div class="pocket-card" role="img" aria-label="การ์ด CINDERWING สัญลักษณ์เปลวปีกสีส้ม"><svg viewBox="0 0 300 360" aria-hidden="true">
+              <defs><linearGradient id="hgc-cinderwing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5a3c"/><stop offset=".5" stop-color="#ffbd45"/><stop offset="1" stop-color="#ff84ba"/></linearGradient></defs>
+              <rect x="6" y="4" width="288" height="352" rx="24" fill="#080c16" stroke="#dfe9f5" stroke-width="8"/>
+              <rect x="22" y="20" width="256" height="320" rx="15" fill="url(#hgc-cinderwing)"/>
+              <rect x="22" y="20" width="256" height="320" rx="15" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+              <g opacity=".28" stroke="#fff" stroke-width=".8"><path d="M22 90 278 310M22 160 278 330M22 230 248 340M70 20 278 220"/></g>
+              <circle cx="150" cy="182" r="108" fill="#0b1222" opacity=".24"/><path d="M152 45C199 99 232 143 214 202C207 237 185 273 159 307C130 279 98 266 83 229C62 178 108 137 125 80C137 107 145 105 152 45Z" fill="#ff5a3c" stroke="#ffe08a" stroke-width="2.8"/><path d="M147 103C174 140 193 170 183 207C178 233 168 255 157 276C137 247 122 223 112 194C104 165 119 138 147 103Z" fill="#ffbd45" fill-opacity=".76"/><path d="M150 162C165 184 165 215 151 244C139 217 137 188 150 162Z" fill="#ffec72"/><circle cx="75" cy="103" r="5" fill="#ffec72"/><circle cx="228" cy="107" r="6" fill="#ff84ba"/><circle cx="206" cy="286" r="4" fill="#fff"/>
+            </svg></div>
+            <div class="pocket-label"><b>CINDERWING</b><span>RARE · 18/90</span></div>
+          </article>
+          <article class="pocket" data-name="VEILMOTH UNCOMMON">
+            <div class="pocket-card" role="img" aria-label="การ์ด VEILMOTH สัญลักษณ์ผีเสื้อกลางคืนสีม่วง"><svg viewBox="0 0 300 360" aria-hidden="true">
+              <defs><linearGradient id="hgc-veilmoth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8a6bff"/><stop offset=".5" stop-color="#d07cff"/><stop offset="1" stop-color="#75e8ff"/></linearGradient></defs>
+              <rect x="6" y="4" width="288" height="352" rx="24" fill="#080c16" stroke="#dfe9f5" stroke-width="8"/>
+              <rect x="22" y="20" width="256" height="320" rx="15" fill="url(#hgc-veilmoth)"/>
+              <rect x="22" y="20" width="256" height="320" rx="15" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+              <g opacity=".28" stroke="#fff" stroke-width=".8"><path d="M22 90 278 310M22 160 278 330M22 230 248 340M70 20 278 220"/></g>
+              <circle cx="150" cy="185" r="108" fill="#0b1222" opacity=".24"/><path d="M145 178C101 105 43 77 28 121C64 124 91 153 111 189C77 177 45 193 34 227C80 216 123 223 150 205Z" fill="#8a6bff" stroke="#f4ffc4" stroke-width="2.4"/><g transform="translate(300 0) scale(-1 1)"><path d="M145 178C101 105 43 77 28 121C64 124 91 153 111 189C77 177 45 193 34 227C80 216 123 223 150 205Z" fill="#d07cff" stroke="#f4ffc4" stroke-width="2.4"/></g><path d="M150 163C170 159 184 169 187 184C178 213 165 254 150 288C135 254 122 213 113 184C116 169 130 158 150 163Z" fill="#75e8ff" stroke="#fff" stroke-width="2"/><path d="M141 163C128 137 113 124 96 119M159 163C172 137 187 124 204 119" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="100" cy="142" r="10" fill="#f4ffc4" opacity=".7"/><circle cx="202" cy="143" r="10" fill="#f4ffc4" opacity=".7"/><circle cx="76" cy="203" r="5" fill="#fff"/><circle cx="226" cy="197" r="5" fill="#fff"/>
+            </svg></div>
+            <div class="pocket-label"><b>VEILMOTH</b><span>UNCOMMON · 33/90</span></div>
+          </article>
+          <article class="pocket" data-name="STARWHALE LEGENDARY">
+            <div class="pocket-card" role="img" aria-label="การ์ด STARWHALE สัญลักษณ์ปลาวาฬสีฟ้า"><svg viewBox="0 0 300 360" aria-hidden="true">
+              <defs><linearGradient id="hgc-starwhale" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#55d6ff"/><stop offset=".5" stop-color="#90fff2"/><stop offset="1" stop-color="#ffe07b"/></linearGradient></defs>
+              <rect x="6" y="4" width="288" height="352" rx="24" fill="#080c16" stroke="#dfe9f5" stroke-width="8"/>
+              <rect x="22" y="20" width="256" height="320" rx="15" fill="url(#hgc-starwhale)"/>
+              <rect x="22" y="20" width="256" height="320" rx="15" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+              <g opacity=".28" stroke="#fff" stroke-width=".8"><path d="M22 90 278 310M22 160 278 330M22 230 248 340M70 20 278 220"/></g>
+              <circle cx="150" cy="185" r="110" fill="#0b1222" opacity=".24"/><path d="M42 202C67 142 137 116 207 142C232 150 245 166 251 179C272 148 281 143 291 139C278 169 280 197 296 226C269 216 252 210 236 220C195 271 104 284 59 246C67 232 66 216 42 202Z" fill="#55d6ff" stroke="#f4ffc4" stroke-width="2.8"/><path d="M96 188C122 158 172 155 206 177" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="177" cy="190" r="7" fill="#14213a"/><path d="M88 219C125 243 176 244 218 218" fill="none" stroke="#ffe07b" stroke-width="5" stroke-linecap="round"/><path d="M121 135C118 113 122 96 135 82M131 137C142 117 154 103 170 94" fill="none" stroke="#90fff2" stroke-width="4" stroke-linecap="round"/><circle cx="67" cy="129" r="5" fill="#ffe07b"/><circle cx="247" cy="109" r="4" fill="#fff"/><circle cx="236" cy="279" r="5" fill="#90fff2"/>
+            </svg></div>
+            <div class="pocket-label"><b>STARWHALE</b><span>LEGENDARY · 21/90</span></div>
+          </article>
+          <article class="pocket empty" aria-label="ช่องที่เก้ายังว่าง">
+            <div><b>ว่าง 09</b><span>รอใบที่ยังไม่พบ</span></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="empty-state" id="binderEmpty" hidden>
+        <div class="empty-pocket" aria-hidden="true">09</div>
+        <div>
+          <h3>ไม่พบการ์ดในสมุดช่องนี้</h3>
+          <p>ลองค้นด้วยชื่อชุดหรือชื่อการ์ดอื่น หากยังไม่มีในสมุด สามารถฝากแจ้งเตือนเมื่อเข้าคลัง</p>
+          <button class="btn" type="button" id="clearSearch">ล้างคำค้นหา</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section trade" id="trade" aria-labelledby="trade-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">ข้อเสนอแลกเปลี่ยน · 2 ฝั่ง</p>
+        <h2 id="trade-title">การ์ดหนึ่งใบต่อหน้าอีกใบ</h2>
+        <p>ตั้งมุมตรวจชั้นฟอยล์ของการ์ดฝั่งซ้าย ภาพและส่วนต่างจะเปลี่ยนตามค่าที่อ่านได้ทันที</p>
+      </div>
+
+      <div class="offer">
+        <figure class="offer-card face-left">
+          <div class="offer-visual">
+            <img id="offerImage" src="assets/canvas-06-s3.webp" alt="การ์ด AUREOLE เอียงอยู่ในแสงเป็นวงกลม">
+          </div>
+          <figcaption class="offer-label">
+            <h3>AUREOLE</h3>
+            <b>฿2,480</b>
+            <p>MYTHIC · 01/90 · ฝั่งของคุณ</p>
+          </figcaption>
+        </figure>
+
+        <div class="swap" aria-label="แลกเปลี่ยนหนึ่งต่อหนึ่งพร้อมส่วนต่าง">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7 13h20m0 0-6-6m6 6-6 6M29 23H9m0 0 6-6m-6 6 6 6"/></svg>
+          <b>1 : 1</b>
+          <span>บวกส่วนต่าง</span>
+        </div>
+
+        <figure class="offer-card face-right">
+          <div class="offer-visual">
+            <div class="trade-right-art" role="img" aria-label="การ์ด SOLSTICE ดวงดาวแปดแฉกในช่องที่สองของหน้าสมุด"></div>
+          </div>
+          <figcaption class="offer-label">
+            <h3>SOLSTICE</h3>
+            <b>฿4,280</b>
+            <p>SECRET · 02/90 · ฝั่งที่ต้องการ</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="tilt-panel">
+        <div class="tilt-copy">
+          <h3>เอียงการ์ดเพื่อเปิดชั้นลับ</h3>
+          <p>ใช้ปุ่มลูกศรหรือลากแถบ ตั้งแต่ −40° ถึง +40° ชั้นลับจะเปิดเมื่อถึง +24°</p>
+        </div>
+        <div class="tilt-readout" aria-live="polite">
+          <b id="tiltValue">0°</b>
+          <span id="tiltState">ชั้นลับยังซ่อน</span>
+        </div>
+        <div class="slider-row">
+          <input class="tilt-slider" id="tiltSlider" type="range" min="-40" max="40" step="1" value="0" aria-label="มุมเอียงการ์ด AUREOLE" aria-describedby="tiltState">
+          <div class="tilt-price">
+            <small>ส่วนต่างที่ต้องจ่าย</small>
+            <strong id="tradePrice">฿1,200</strong>
+          </div>
+        </div>
+        <div class="tilt-actions">
+          <p>ส่วนต่าง = ฿1,200 + (มุมที่มากกว่า 0 × ฿15) และจบที่ ฿1,800</p>
+          <button class="btn primary" id="tradeConfirm" type="button">ยืนยันข้อเสนอ ฿1,200</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="inspection" aria-labelledby="inspection-title">
+    <div class="wrap inspection">
+      <div class="inspection-copy">
+        <p class="eyebrow">ฝากการ์ดเข้าสแล็บ</p>
+        <h2 id="inspection-title">ตรวจจริงก่อนเปลี่ยนมือ</h2>
+        <p>กรอกชื่อและอีเมลสำหรับแจ้งผลตรวจ การ์ดจะยังไม่ถูกจัดส่งจนกว่าจะตอบยืนยันยอดและสภาพจากทีมตรวจ</p>
+      </div>
+      <form class="slip" id="inspectionForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="ownerName">ชื่อผู้ฝาก</label>
+            <input id="ownerName" type="text" value="คุณนภัส" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="ownerEmail">อีเมลแจ้งผล</label>
+            <input id="ownerEmail" type="email" value="owner@" autocomplete="email" aria-invalid="true" aria-describedby="emailError emailHelp">
+            <p class="help" id="emailHelp">ใช้สำหรับส่งเลขสแล็บและผลตรวจเท่านั้น</p>
+            <p class="field-error" id="emailError">ไม่ผ่าน · กรุณากรอกอีเมลให้ครบ เช่น name@example.com</p>
+          </div>
+          <div class="field">
+            <label for="serviceType">ระดับตรวจ</label>
+            <select id="serviceType">
+              <option>ตรวจมาตรฐาน · 2 วันทำการ</option>
+              <option>ตรวจละเอียด · 4 วันทำการ</option>
+              <option>ตรวจซองปิดผนึก</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cardSerial">เลขการ์ด</label>
+            <input id="cardSerial" type="text" value="01/90" autocomplete="off">
+          </div>
+        </div>
+        <label class="check"><input id="consent" type="checkbox" checked><span>ยืนยันว่าการ์ดใบนี้อยู่ในครอบครองและพร้อมส่งตรวจ</span></label>
+        <div class="slip-actions">
+          <button class="btn primary" id="submitInspection" type="submit" disabled>บันทึกคำขอตรวจ</button>
+          <button class="btn" type="button" id="resetForm">คืนค่าแบบฟอร์ม</button>
+          <small id="formHint">ปุ่มบันทึกจะเปิดเมื่ออีเมลถูกต้องและยอมรับเงื่อนไข</small>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="queue" aria-labelledby="queue-title">
+    <div class="wrap">
+      <div class="queue-head">
+        <div>
+          <p class="eyebrow">คิวบนชั้นสแล็บ</p>
+          <h2 id="queue-title">คิวตรวจของวันนี้</h2>
+          <p>แต่ละแท็บคือถาดบนชั้น ตัวเลขราคาและเลขสแล็บอ่านตรงแนวเดียวกัน</p>
+        </div>
+      </div>
+
+      <div class="queue-shell">
+        <div class="tabs" role="tablist" aria-label="ถาดคิวตรวจ">
+          <button class="tab" id="tab-received" role="tab" aria-selected="true" aria-controls="panel-received" tabindex="0">รับเข้าเช้า</button>
+          <button class="tab" id="tab-check" role="tab" aria-selected="false" aria-controls="panel-check" tabindex="-1">กำลังตรวจ</button>
+          <button class="tab" id="tab-wait" role="tab" aria-selected="false" aria-controls="panel-wait" tabindex="-1">รออะไหล่</button>
+        </div>
+        <div class="tabpanels">
+          <div class="tabpanel" id="panel-received" role="tabpanel" aria-labelledby="tab-received">
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>เลขสแล็บ</th><th>การ์ด</th><th>เจ้าของ</th><th class="num">ค่าบริการ</th><th>สถานะ</th></tr></thead>
+                <tbody>
+                  <tr><td>#SL-1042</td><td>AUREOLE</td><td>คุณนภัส</td><td class="num price">฿240</td><td><span class="status ok">ผ่านแล้ว</span></td></tr>
+                  <tr><td>#SL-1043</td><td>SOLSTICE</td><td>คุณปวีณ</td><td class="num price">฿240</td><td><span class="status">พร้อมรับ</span></td></tr>
+                  <tr><td>#SL-1044</td><td>LUNARK</td><td>คุณเมษา</td><td class="num price">฿360</td><td><span class="status wait">รอตรวจ</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="tabpanel" id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>เลขสแล็บ</th><th>การ์ด</th><th>จุดที่ตรวจ</th><th class="num">คาดเสร็จ</th><th>สถานะ</th></tr></thead>
+                <tbody>
+                  <tr><td>#SL-1039</td><td>TIDECLAW</td><td>มุม ขอบ ฟอยล์</td><td class="num">12:40</td><td><span class="status wait">กำลังตรวจ</span></td></tr>
+                  <tr><td>#SL-1040</td><td>CINDERWING</td><td>จัดกึ่งกลาง</td><td class="num">13:10</td><td><span class="status wait">กำลังตรวจ</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="tabpanel" id="panel-wait" role="tabpanel" aria-labelledby="tab-wait" hidden>
+            <div class="queue-empty">
+              <b>ยังไม่มีสแล็บที่รออะไหล่</b>
+              <p>เมื่อมีเคสที่ต้องรออะไหล่หรือเปลี่ยนกล่อง ใบนั้นจะถูกย้ายมาถาดนี้พร้อมเลขติดตาม</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>PRISMON CARDS · ข้อมูลร้านและการ์ดตัวอย่างสำหรับสาธิต</span>
+  <span><b>09:48</b> · ชั้นสแล็บเปิดอยู่</span>
+</footer>
+
+<dialog id="detailDialog" aria-labelledby="detail-title">
+  <div class="dialog-in">
+    <button class="dialog-close" id="detailClose" type="button" aria-label="ปิดรายละเอียด">×</button>
+    <p class="eyebrow">สแล็บตรวจสภาพ · SL-1042</p>
+    <h2 id="detail-title">AUREOLE · MYTHIC 01/90</h2>
+    <p>การ์ดผ่านการตรวจสี่ด้านและบรรจุในกล่องใสกันรอย ข้อเสนอแลกเปลี่ยนจะยังไม่ถูกส่งจนกว่าคุณจะยืนยันในหน้าถัดไป</p>
+    <div class="dialog-facts">
+      <div><span>คะแนนรวม</span><b>9.5 / 10</b></div>
+      <div><span>ชั้นฟอยล์</span><b>7 ชั้น</b></div>
+      <div><span>คริสตัล</span><b>54 เหลี่ยม</b></div>
+      <div><span>สถานะ</span><b>พร้อมแลก</b></div>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn" id="detailLater" type="button">กลับไปดูสมุด</button>
+      <button class="btn primary" id="detailGo" type="button">ไปที่ข้อเสนอ</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const toast = $('toast');
+let toastTimer;
+function say(message) {
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 6000);
+}
+toast.addEventListener('mouseenter', () => clearTimeout(toastTimer));
+toast.addEventListener('mouseleave', () => { toastTimer = setTimeout(() => { toast.hidden = true; }, 2500); });
+
+const dialog = $('detailDialog');
+$('openDetail').addEventListener('click', () => dialog.showModal());
+$('detailClose').addEventListener('click', () => dialog.close());
+$('detailLater').addEventListener('click', () => { dialog.close(); $('binder').scrollIntoView({behavior:'smooth'}); });
+$('detailGo').addEventListener('click', () => { dialog.close(); $('trade').scrollIntoView({behavior:'smooth'}); });
+dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+
+const slider = $('tiltSlider');
+const offerImage = $('offerImage');
+const tiltValue = $('tiltValue');
+const tiltState = $('tiltState');
+const tradePrice = $('tradePrice');
+const tradeConfirm = $('tradeConfirm');
+function money(v) { return '฿' + Math.round(v).toLocaleString('en-US'); }
+function setTilt(raw) {
+  const v = Math.max(-40, Math.min(40, Number(raw) || 0));
+  slider.value = v;
+  const shown = (v > 0 ? '+' : '') + v + '°';
+  const revealed = v >= 24;
+  tiltValue.textContent = shown;
+  tiltState.textContent = v < -10 ? 'กลับด้าน · ชั้นลับยังปิด' : (revealed ? 'เห็นเลเยอร์ลับ · พร้อมยืนยัน' : 'ชั้นลับยังซ่อน');
+  const extra = Math.max(0, v) * 15;
+  const total = 1200 + extra;
+  tradePrice.textContent = money(total);
+  tradeConfirm.textContent = 'ยืนยันข้อเสนอ ' + money(total);
+  slider.setAttribute('aria-valuetext', shown + ', ' + tiltState.textContent);
+  offerImage.style.setProperty('--tilt', v);
+  document.querySelector('.offer-card.face-left').style.setProperty('--tilt', v);
+  const source = revealed ? 'assets/canvas-04-s2.webp' : 'assets/canvas-06-s3.webp';
+  if (!offerImage.src.endsWith(source)) {
+    offerImage.src = source;
+    offerImage.alt = revealed ? 'การ์ด AUREOLE แสดงชั้นฟอยล์เจ็ดชั้น' : 'การ์ด AUREOLE เอียงอยู่ในแสงเป็นวงกลม';
+  }
+}
+slider.addEventListener('input', (event) => setTilt(event.target.value));
+setTilt(0);
+tradeConfirm.addEventListener('click', () => {
+  say('บันทึกข้อเสนอ AUREOLE ↔ SOLSTICE ที่ ' + tradePrice.textContent + ' แล้ว');
+});
+
+const search = $('binderSearch');
+const binderPage = $('binderPage');
+const binderLoading = $('binderLoading');
+const binderEmpty = $('binderEmpty');
+const pockets = [...document.querySelectorAll('#pockets .pocket')];
+let searchTimer;
+function applySearch() {
+  const q = search.value.trim().toLowerCase();
+  binderLoading.hidden = true;
+  binderEmpty.hidden = true;
+  binderPage.hidden = false;
+  if (!q) {
+    pockets.forEach((p) => { p.hidden = false; });
+    return;
+  }
+  let hits = 0;
+  pockets.forEach((p) => {
+    const hit = (p.dataset.name || '').toLowerCase().includes(q);
+    p.hidden = !hit;
+    if (hit) hits += 1;
+  });
+  if (!hits) {
+    binderPage.hidden = true;
+    binderEmpty.hidden = false;
+  }
+}
+search.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  binderLoading.hidden = false;
+  binderPage.hidden = true;
+  binderEmpty.hidden = true;
+  searchTimer = setTimeout(applySearch, 260);
+});
+$('clearSearch').addEventListener('click', () => {
+  search.value = '';
+  applySearch();
+  search.focus();
+});
+
+const email = $('ownerEmail');
+const emailError = $('emailError');
+const consent = $('consent');
+const submitInspection = $('submitInspection');
+function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }
+function updateForm() {
+  const ok = validEmail(email.value) && consent.checked;
+  email.setAttribute('aria-invalid', String(!validEmail(email.value)));
+  emailError.hidden = validEmail(email.value);
+  submitInspection.disabled = !ok;
+}
+email.addEventListener('input', updateForm);
+consent.addEventListener('change', updateForm);
+updateForm();
+$('resetForm').addEventListener('click', () => {
+  $('ownerName').value = 'คุณนภัส';
+  email.value = 'owner@';
+  $('cardSerial').value = '01/90';
+  consent.checked = true;
+  updateForm();
+});
+$('inspectionForm').addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (submitInspection.disabled) return;
+  say('บันทึกคำขอตรวจหมายเลข ' + $('cardSerial').value + ' แล้ว');
+});
+
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function selectTab(index, focus) {
+  tabs.forEach((tab, i) => {
+    const selected = i === index;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    const panel = $(tab.getAttribute('aria-controls'));
+    panel.hidden = !selected;
+    if (selected && focus) tab.focus();
+  });
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => selectTab(i, false));
+  tab.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    let next = i;
+    if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+    if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = tabs.length - 1;
+    selectTab(next, true);
+  });
+});
+</script>
+</body>
+</html>

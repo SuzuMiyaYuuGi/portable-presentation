@@ -1,0 +1,18 @@
+/* Cartoon Pop: tokens for any UI. Generated from implement/assets/templates/cartoon.html */
+:root {
+  --a1: #ff3d71;
+  --a2: #1649ff;
+  --a3: #ffd52a;
+  --grad: linear-gradient(90deg,#ff3d71,#ff3d71);
+  --bg0: #fff7df;
+  --bg1: #fffdf7;
+  --ink: #111827;
+  --muted: #384152;
+  --line: #111827;
+  --glass: #fff;
+  --soft: #ffe98b;
+  --sans: "Mali","Leelawadee UI",sans-serif;
+  --display: "Bangers","Mali","Leelawadee UI",sans-serif;
+  --raster-hero: .5;
+  --raster-rest: .05;
+}

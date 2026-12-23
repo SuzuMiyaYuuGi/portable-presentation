@@ -1,0 +1,19 @@
+/* Biotech Lab: tokens for any UI. Generated from implement/assets/templates/biotechlab.html */
+:root {
+  --a1: #0f766e;
+  --a2: #14532d;
+  --a3: #84cc16;
+  --grad: linear-gradient(#0f766e,#0f766e);
+  --bg0: #ecfdf5;
+  --bg1: #ffffff;
+  --ink: #12372e;
+  --muted: #4e6f65;
+  --line: #b9dccf;
+  --glass: #ffffff;
+  --soft: #d9f3e9;
+  --slide-bg: #ecfdf5;
+  --hdr-ink: #12372e;
+  --hdr-muted: #4e6f65;
+  --sans: "Anuphan","Inter",sans-serif;
+  --display: "Anuphan","Inter",sans-serif;
+}
