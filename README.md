@@ -20,7 +20,7 @@ Gallery สร้างจาก `implement/assets/templates/` ด้วย `nod
 ```bash
 node scripts/rebuild-templates.mjs --only <id>
 cd ..
-git add implement Portable-Presentation-All-Templates.html
+git add .
 git commit -m "Add <id> presentation template"
 git push
 ```
